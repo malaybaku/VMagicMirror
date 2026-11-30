@@ -53,6 +53,7 @@ There are several ways to get VRMA files.
 - By [AnimationClipToVrmaSample](https://github.com/malaybaku/AnimationClipToVrmaSample) project, you can convert Humanoid AnimationClip data in Unity project to `.vrma` file. See detail in the repository (, though repository is JP based).
 - UniVRM 0.114.0 and later version has feature to convert BVH file to `.vrma` files. Note that this convert process cannot maintain fingers' motion.
 - [VRoid News](https://vroid.com/news/6HozzBIV0KkcKf9dc1fZGW) refers to their published VRMA in BOOTH, and other some apps to get VRMA data.
+- [Shapeweld](https://shapeweld.com/tools/vrm-animations) offers fifteen free motion-capture `.vrma` clips (idles, emotes, dances) that can be previewed on your own VRM in the browser, and converts a Humanoid FBX animation (for example from Mixamo) to `.vrma` without Unity at [FBX to VRMA](https://shapeweld.com/tools/fbx-to-vrma).
 
 #### 3. Setup file
 {: .doc-sec2 }

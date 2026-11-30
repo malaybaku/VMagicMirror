@@ -55,6 +55,7 @@ VRMAファイル (`.vrma`) の入手方法については以下を参考にし�
 - [AnimationClipToVrmaSample](https://github.com/malaybaku/AnimationClipToVrmaSample) のプロジェクトを使用すると、Unity上でHumanoid向けのモーションデータとして読み込まれたAnimationClipをVRMAファイルに変換できます。この方法を用いる場合、詳細な使い方はリンク先を参照ください。
 - UniVRM v0.114.0以降のバージョンではBVHファイルを `.vrma` ファイルに変換できます。ただし、この方法では指のモーション情報が `.vrma` ファイルに保存されません。
 - [VRM Animationに関するVRoid News](https://vroid.com/news/6HozzBIV0KkcKf9dc1fZGW)では、BOOTHで公開されているデータや、その他の入手方法が紹介されています。
+- [Shapeweld](https://shapeweld.com/ja/tools/vrm-animations) では、モーションキャプチャーの `.vrma` クリップ15本（待機・感情表現・ダンス）を無料で配布しており、ブラウザー上で自分のVRMに当てて確認できます。また、Mixamo などのヒューマノイドの FBX アニメーションを Unity なしで `.vrma` に変換できます（[FBX → VRMA](https://shapeweld.com/ja/tools/fbx-to-vrma)）。
 
 </div>
 

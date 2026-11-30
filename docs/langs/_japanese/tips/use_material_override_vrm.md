@@ -7,9 +7,11 @@ title: VRMにMToon以外のシェーダーを適用して読み込む
 
 このページでは、VRMモデルのマテリアルを差し替えた `.mouv` (Material Override Unity VRM) ファイルを作成し、VMagicMirrorで表示する方法を説明します。
 
-VRChatアバターをVRMに変換した場合など、VRMモデルと、適用したい非MToonのマテリアルのアセットが手元にある方向けの手順です。
+本ページでは手元でVRMモデル、および適用したい非MToonのマテリアルのアセットがある場合の手順を紹介します。
 
-VRM 1.0 / 0.x双方のモデルが利用できますが、安定性の観点からVRM 1.0のモデルを使用することを推奨しています。
+VRChat用のUnityプロジェクトからアバターを出力する場合、 [VRChatアバターをVMagicMirrorで使用する](../use_vrchat_avatar) を参照してください。
+
+このページの方法ではVRM 1.0 / 0.x双方のモデルが利用できますが、安定性の観点からVRM 1.0のモデルを使用することを推奨しています。
 
 #### できること・制限
 {: .doc-sec2 }
@@ -23,6 +25,7 @@ VRMをベースに、マテリアルだけを好きなものに差し替えて�
 - この方法でマテリアルを適用した場合、VRMの MaterialBindingによる表情（マテリアルの色やUVを変える表情など）の動作は保証されません。
 - 書き出しには元のVRMのデータを使用します。Unity上でメッシュ、ボーン、コンポーネントなどを変更・追加しても、それらの変更を持ち込む用途には使えません。
 - `.mouv` は通常の `.vrm` とは異なる形式です。一般的なVRM対応アプリでそのまま使えるものではありません。
+  - `.mouv` はユーザー定義シェーダーの持ち込みを目的とした、現時点(2026/11)では実質的にVMagicMirror専用のファイルフォーマットです。
 
 </div>
 
@@ -39,7 +42,7 @@ VRMをベースに、マテリアルだけを好きなものに差し替えて�
 
 エクスポートには [MaterialOverrideVrm](https://github.com/malaybaku/MaterialOverrideVrm) のテンプレートプロジェクトを使います。必要なパッケージとURPの設定が用意されています。モデルや差し替え用マテリアルは含まれていません。
 
-1. [v0.3.0のリリースページ](https://github.com/malaybaku/MaterialOverrideVrm/releases/tag/v0.3.0)から、`MaterialOverrideVrm-Unity6-v0.3.0.zip` をダウンロードして展開します。
+1. [v0.3.4のリリースページ](https://github.com/malaybaku/MaterialOverrideVrm/releases/tag/v0.3.4)から、`MaterialOverrideVrm-Unity6-v0.3.4.zip` をダウンロードして展開します。
 2. Unity Hubで Unity 6000.3.13f1 (Unity 6.3 LTS) をインストールします。
 3. Unity Hubのプロジェクト追加から、展開したフォルダ内の `Assets`、`Packages`、`ProjectSettings` が入ったプロジェクトフォルダを選択し、上記のUnityバージョンで開きます。パッケージの取得とインポートの完了を待ちます。
 4. Projectウィンドウから `Assets/Scenes/Export.unity` を開きます。
@@ -48,7 +51,7 @@ VRMをベースに、マテリアルだけを好きなものに差し替えて�
 
 **NOTE**
 
-Unity 2022を使う場合は、同じリリースページにある `MaterialOverrideVrm-Unity2022-v0.3.0.zip` をUnity 2022.3.22f1 で開いても作業できます。
+Unity 2022を使う場合は、同じリリースページにある `MaterialOverrideVrm-Unity2022-v0.3.4.zip` をUnity 2022.3.22f1 で開いても作業できます。
 
 </div>
 
@@ -68,12 +71,12 @@ Unity 2022を使う場合は、同じリリースページにある `MaterialOve
 続いて `Window > Package Manager` の `+` から `Add package from git URL...` を選び、次のURLでパッケージを導入します。
 
 ```text
-https://github.com/malaybaku/MaterialOverrideVrm.git?path=/Packages/com.baxter.material-override-vrm#v0.3.0
+https://github.com/malaybaku/MaterialOverrideVrm.git?path=/Packages/com.baxter.material-override-vrm#v0.3.4
 ```
 
 パッケージを入れるだけではURPに切り替わりません。 Unity 6では `Packages/manifest.json` の `dependencies` に `"com.unity.render-pipelines.universal": "17.3.0"` も指定してください（Unity 2022ではURP 14.0.10を使用します）。
 
-`Tools > Material Overridable VRM > URP Export Setup` を開き、ダイアログに従ってURP設定を適用してください。既存のマテリアルは自動変換されないため、差し替え用マテリアルもURP対応のものを準備します。
+`Tools > Material Override VRM > URP Export Setup` を開き、ダイアログに従ってURP設定を適用してください。既存のマテリアルは自動変換されないため、差し替え用マテリアルもURP対応のものを準備します。
 
 </div>
 
@@ -110,6 +113,8 @@ https://github.com/malaybaku/MaterialOverrideVrm.git?path=/Packages/com.baxter.m
 2. Hierarchyでモデルのルートを選択し、Inspectorの `MaterialOverrideSource` にある `Preview Material Override (Play Mode)` を押します。
 3. SceneビューやGameビューで、意図した部分にマテリアルが適用されていること、色やテクスチャなどの見た目に問題がないことを確認します。
 4. 確認後、再生ボタンをもう一度押して Play Modeを終了します。
+
+URPが有効でない場合は、プレビューを開始できません。ダイアログが表示されたらPlay Modeを終了し、`Tools > Material Override VRM > URP Export Setup` からURPを設定して、再度プレビューを実行してください。
 
 <div class="row">
 {% include docimg.html file="/images/tips/mouv_playmode_preview.png" customclass="col l12 m12 s12" imgclass="fit-doc-img" %}

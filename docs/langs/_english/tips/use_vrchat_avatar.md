@@ -15,9 +15,12 @@ Avatar shown: [Shinano](https://booth.pm/en/items/6106863) by @ぽんでろ
 
 <div class="note-area" markdown="1">
 
+**Note: Before you begin**
+
 - VMagicMirror v5.2.0 or later is required. We recommend v5.3.0 or later.
 - The features described here work the same way in the free and paid editions.
 - This guide assumes you are familiar with Unity, the VRChat SDK, and VCC or ALCOM.
+- The export package used in this guide has beta-level stability. For details, see [Material Override VRM for VRChat on GitHub](https://github.com/malaybaku/MaterialOverrideVrmVRC).
 
 </div>
 

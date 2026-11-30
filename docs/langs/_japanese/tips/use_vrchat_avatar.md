@@ -14,9 +14,12 @@ title: VRChatアバターをVMagicMirrorで使用する
 
 <div class="note-area" markdown="1">
 
-- このTipsの機能を使うにはVMagicMirror v5.2.0以上が必要です。推奨バージョンは5.3.0以上です。
-- このTipsで記載した機能はエディションによる制限はなく、無償版と有償版で同様に動作します。
+**NOTE: このTipsの機能を使うにあたって**
+
+- VMagicMirror v5.2.0以上が必要です。推奨バージョンは5.3.0以上です。
+- 本機能はエディションによる制限はなく、無償版と有償版で同様に動作します。
 - このTipsページではUnityやVRC SDK, VCC/ALCOMの基本的な知識があることを前提としています。
+- 本機能の一環として整備されている [Material Override VRM for VRChat](https://github.com/malaybaku/MaterialOverrideVrmVRC) の安定性はベータ版相当であることに注意してください。詳細はGitHubページを参照してください。
 
 </div>
 

@@ -47,7 +47,7 @@
     <sys:String x:Key="Home_VrmDragDropInstruction">拖放 VRM 文件即可加载</sys:String>
 
     <sys:String x:Key="Home_LoadVrmOnNextStartup">下次启动时加载相同VRM模型</sys:String>
-    <sys:String x:Key="Home_AutoAdjust">角色体型自动补正</sys:String>
+    <sys:String x:Key="Home_AutoAdjust">按虚拟形象体型调整</sys:String>
 
     <sys:String x:Key="Home_Manual_Header">使用手册</sys:String>
     <sys:String x:Key="Home_Manual_Open">打开使用手册</sys:String>

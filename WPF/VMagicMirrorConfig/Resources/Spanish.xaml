@@ -21,7 +21,7 @@
     <!-- Top Tab -->
     <sys:String x:Key="TopBar_Home">Inicio</sys:String>
     <sys:String x:Key="TopBar_Streaming">Transmisión</sys:String>
-    <sys:String x:Key="TopBar_FaceTracker">Seguimiento facial</sys:String>
+    <sys:String x:Key="TopBar_FaceTracker">Rostro</sys:String>
     <sys:String x:Key="TopBar_VMCP">Protocolo VMC</sys:String>
     <sys:String x:Key="TopBar_Accessory">Accesorios</sys:String>
     <sys:String x:Key="TopBar_Buddy">Personajes</sys:String>
@@ -47,7 +47,7 @@
     <sys:String x:Key="Home_VrmDragDropInstruction">Arrastra aquí el VRM</sys:String>
 
     <sys:String x:Key="Home_LoadVrmOnNextStartup">Cargar el VRM actual al iniciar</sys:String>
-    <sys:String x:Key="Home_AutoAdjust">Ajustar tamaño según el VRM</sys:String>
+    <sys:String x:Key="Home_AutoAdjust">Ajustar según el avatar</sys:String>
 
     <sys:String x:Key="Home_Manual_Header">Manual</sys:String>
     <sys:String x:Key="Home_Manual_Open">Abrir el manual</sys:String>

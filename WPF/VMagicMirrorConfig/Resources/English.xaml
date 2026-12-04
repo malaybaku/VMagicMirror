@@ -47,7 +47,7 @@
     <sys:String x:Key="Home_VrmDragDropInstruction">Load VRM by Drag &amp; Drop</sys:String>
 
     <sys:String x:Key="Home_LoadVrmOnNextStartup">Load current VRM on next startup</sys:String>
-    <sys:String x:Key="Home_AutoAdjust">Adjust Size by VRM</sys:String>
+    <sys:String x:Key="Home_AutoAdjust">Fit to Avatar Size</sys:String>
 
     <sys:String x:Key="Home_Manual_Header">Manual</sys:String>
     <sys:String x:Key="Home_Manual_Open">Open Manual URL</sys:String>

@@ -47,7 +47,7 @@
     <sys:String x:Key="Home_VrmDragDropInstruction">拖放 VRM 檔案即可載入</sys:String>
 
     <sys:String x:Key="Home_LoadVrmOnNextStartup">下次啟動時載入目前的 VRM</sys:String>
-    <sys:String x:Key="Home_AutoAdjust">依角色體型自動調整</sys:String>
+    <sys:String x:Key="Home_AutoAdjust">依虛擬角色體型調整</sys:String>
 
     <sys:String x:Key="Home_Manual_Header">使用手冊</sys:String>
     <sys:String x:Key="Home_Manual_Open">開啟使用手冊</sys:String>

@@ -162,7 +162,7 @@
                                           />
                             </DockPanel>
 
-                            <TextBlock Margin="10,5,10,0"
+                            <TextBlock Margin="25,10,10,15"
                                        Text="{DynamicResource Home_TranslationNotice}"
                                        TextWrapping="Wrap">
                                 <TextBlock.Style>

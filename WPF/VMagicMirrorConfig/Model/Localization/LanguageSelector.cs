@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
@@ -10,6 +11,12 @@ namespace Baku.VMagicMirrorConfig
         //NOTE: 外部ファイルで他の名前も指定できることに注意
         public const string LangNameJapanese = "Japanese";
         public const string LangNameEnglish = "English";
+
+        private static readonly Dictionary<string, string> BuiltInDictionaryPaths = new(StringComparer.Ordinal)
+        {
+            [LangNameJapanese] = "/VMagicMirrorConfig;component/Resources/Japanese.xaml",
+            [LangNameEnglish] = "/VMagicMirrorConfig;component/Resources/English.xaml",
+        };
 
         private static LanguageSelector? _instance;
         public static LanguageSelector Instance => _instance ??= new LanguageSelector();
@@ -29,11 +36,7 @@ namespace Baku.VMagicMirrorConfig
         /// </remarks>
         public event Action? LanguageChanged;
 
-        private readonly ObservableCollection<string> _availableLanguageNames = new ObservableCollection<string>()
-        {
-            LangNameJapanese, 
-            LangNameEnglish,
-        };
+        private readonly ObservableCollection<string> _availableLanguageNames = new(BuiltInDictionaryPaths.Keys);
         public ReadOnlyObservableCollection<string> AvailableLanguageNames { get; }
 
         private string _languageName = nameof(LangNameJapanese);
@@ -56,7 +59,7 @@ namespace Baku.VMagicMirrorConfig
         public void Initialize(IMessageSender sender)
         {
             _sender = sender;
-            _dictionaryLoader.LoadFromDefaultLocation();
+            _dictionaryLoader.LoadFromDefaultLocation(BuiltInDictionaryPaths.ContainsKey);
             ApplyFallbackLocalize();
 
             foreach (var langName in _dictionaryLoader
@@ -74,41 +77,40 @@ namespace Baku.VMagicMirrorConfig
         private bool IsValidLanguageName(string languageName)
         {
             return
-                languageName == LangNameJapanese ||
-                languageName == LangNameEnglish ||
+                BuiltInDictionaryPaths.ContainsKey(languageName) ||
                 _dictionaryLoader.GetLoadedDictionaries().ContainsKey(languageName);
         }
 
         private void SetLanguage(string languageName)
         {
-            //NOTE: 日本語と英語についてはexe内部から読み込む。わざわざ外に配置して壊すのも嫌なので
-            var dict =
-                (languageName == LangNameJapanese || languageName == LangNameEnglish)
-                ? new ResourceDictionary()
-                {
-                    Source = new Uri(
-                        $"/VMagicMirrorConfig;component/Resources/{languageName}.xaml",
-                        UriKind.Relative
-                        ),
-                }
+            var dict = BuiltInDictionaryPaths.TryGetValue(languageName, out var path)
+                ? LoadBuiltInDictionary(path)
                 : _dictionaryLoader.GetLoadedDictionaries()[languageName];
 
             Application.Current.Resources.MergedDictionaries[0] = dict;
             _sender?.SendMessage(MessageFactory.Language(languageName));
         }
 
+        private static ResourceDictionary LoadBuiltInDictionary(string path) => new()
+        {
+            Source = new Uri(path, UriKind.Relative),
+        };
+
         /// <summary>
-        /// 日英以外のローカライズファイルでキーが漏れている場合に英語で補填する処理
+        /// 外付け辞書に不足しているキーを英語で補填する。
         /// </summary>
         private void ApplyFallbackLocalize()
         {
-            var englishDict = new ResourceDictionary()
+            var externalDictionaries = _dictionaryLoader.GetLoadedDictionaries();
+            if (externalDictionaries.Count == 0)
             {
-                Source = new Uri($"/VMagicMirrorConfig;component/Resources/English.xaml", UriKind.Relative),
-            };
+                return;
+            }
+
+            var englishDict = LoadBuiltInDictionary(BuiltInDictionaryPaths[LangNameEnglish]);
             var englishDictKeys = englishDict.Keys.Cast<string>().ToHashSet();
 
-            foreach (var pair in _dictionaryLoader.GetLoadedDictionaries())
+            foreach (var pair in externalDictionaries)
             {
                 bool missingKeyFound = false;
                 var d = pair.Value;

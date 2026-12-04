@@ -19,7 +19,6 @@
     <None Remove="Images\vmmc_logo.png" />
   </ItemGroup>
   <ItemGroup>
-    <Page Remove="Localizations\Chinese_Simplified.xaml" />
   </ItemGroup>
   <ItemGroup>
     <Compile 
@@ -43,10 +42,4 @@
     <Resource Include="Images\vmmc_logo.ico" />
     <Resource Include="Images\vmmc_logo.png" />
   </ItemGroup>
-  <ItemGroup>
-    <None Include="Localizations\Chinese_Simplified.xaml" />
-  </ItemGroup>
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="mkdir $(ProjectDir)$(OutDir)Localization &gt; NUL 2&gt;&amp;1&#xD;&#xA;copy $(ProjectDir)Localizations\Chinese_Simplified.xaml $(ProjectDir)$(OutDir)Localization" />
-  </Target>
 </Project>

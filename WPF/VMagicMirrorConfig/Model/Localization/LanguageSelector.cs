@@ -11,11 +11,13 @@ namespace Baku.VMagicMirrorConfig
         //NOTE: 外部ファイルで他の名前も指定できることに注意
         public const string LangNameJapanese = "Japanese";
         public const string LangNameEnglish = "English";
+        private const string LangNameChineseSimplified = "Chinese_Simplified";
 
         private static readonly Dictionary<string, string> BuiltInDictionaryPaths = new(StringComparer.Ordinal)
         {
             [LangNameJapanese] = "/VMagicMirrorConfig;component/Resources/Japanese.xaml",
             [LangNameEnglish] = "/VMagicMirrorConfig;component/Resources/English.xaml",
+            [LangNameChineseSimplified] = "/VMagicMirrorConfig;component/Resources/Chinese_Simplified.xaml",
         };
 
         private static LanguageSelector? _instance;

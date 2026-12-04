@@ -871,7 +871,7 @@ VMCPを使わない場合、「設定タブをメインウィンドウから非�
     <sys:String x:Key="DialogMessage_ResetCategorySetting">選択したカテゴリの設定をリセットしますか？</sys:String>
     <sys:String x:Key="DialogTitle_LoadSettingFileError">ロード失敗</sys:String>
     <sys:String x:Key="DialogMessage_LoadSettingFileError">設定ファイルのロードに失敗しました。エラー: </sys:String>
-    <sys:String x:Key="DialogTitle_DeleteWtMItem">モーションの削除</sys:String>
+    <sys:String x:Key="DialogTitle_DeleteWtmItem">モーションの削除</sys:String>
     <sys:String x:Key="DialogMessage_DeleteWtmItem">このモーション'{0}'を削除しますか？</sys:String>
     <sys:String x:Key="DialogTitle_ForgetBlendShapeInfo">ブレンドシェイプ情報のクリア</sys:String>
     <sys:String x:Key="DialogMessage_ForgetBlendShapeInfo">このブレンドシェイプ'{0}'の設定を削除しますか？</sys:String>

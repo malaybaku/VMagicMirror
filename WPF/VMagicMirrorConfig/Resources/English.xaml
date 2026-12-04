@@ -779,10 +779,10 @@ Input favorite key combination in text area.
     
     <sys:String x:Key="SettingFile_Automation">Automation</sys:String>
     <sys:String x:Key="SettingFile_Instruction" xml:space="preserve">WARNING:
-This feature enables to skip license check when loading local file VRM.
-You must confirm the models' license beforehand.
+Automation lets you switch avatars without using the app interface.
+Use this feature only with models whose licenses you have checked.
 
-VRoid Hub model is not supported in this feature.</sys:String>
+Automation cannot switch to VRoid Hub models.</sys:String>
     <sys:String x:Key="SettingFile_Enable">Enable Automation Support</sys:String>
     <sys:String x:Key="SettingFile_Disable">Disable Automation Support</sys:String>
     <sys:String x:Key="SettingFile_PortNumber">Port Number:</sys:String>
@@ -865,7 +865,7 @@ If you want to save current setting, cancel this dialog and save before reset.</
     <sys:String x:Key="DialogMessage_ResetCategorySetting">Are you sure you want to reset selected category setting?</sys:String>
     <sys:String x:Key="DialogTitle_LoadSettingFileError">Load failed</sys:String>
     <sys:String x:Key="DialogMessage_LoadSettingFileError">Failed to load setting file. Error: </sys:String>
-    <sys:String x:Key="DialogTitle_DeleteWtMItem">Delete Item</sys:String>
+    <sys:String x:Key="DialogTitle_DeleteWtmItem">Delete Item</sys:String>
     <sys:String x:Key="DialogMessage_DeleteWtmItem">Are you sure to delete this item '{0}'?</sys:String>
     <sys:String x:Key="DialogTitle_ForgetBlendShapeInfo">Clear Blend Shape Setting</sys:String>
     <sys:String x:Key="DialogMessage_ForgetBlendShapeInfo">Are you sure to clear the blend shape setting of '{0}'?</sys:String>

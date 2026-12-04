@@ -859,7 +859,7 @@
     <sys:String x:Key="DialogMessage_ResetCategorySetting">确定要重置所选类别的设置吗？</sys:String>
     <sys:String x:Key="DialogTitle_LoadSettingFileError">加载失败</sys:String>
     <sys:String x:Key="DialogMessage_LoadSettingFileError">无法加载设置文件。错误：</sys:String>
-    <sys:String x:Key="DialogTitle_DeleteWtMItem">删除动作</sys:String>
+    <sys:String x:Key="DialogTitle_DeleteWtmItem">删除动作</sys:String>
     <sys:String x:Key="DialogMessage_DeleteWtmItem">确定要删除动作「{0}」吗？</sys:String>
     <sys:String x:Key="DialogTitle_ForgetBlendShapeInfo">清除 BlendShape 设置</sys:String>
     <sys:String x:Key="DialogMessage_ForgetBlendShapeInfo">确定要清除「{0}」的 BlendShape 设置吗？</sys:String>

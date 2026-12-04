@@ -63,7 +63,7 @@
     <!-- English is reviewed by a person, so the notice is left empty.
     <sys:String x:Key="Home_TranslationNotice">Some translations may be inaccurate. Switch to English to check the wording if needed.</sys:String>
     -->
-    <sys:String x:Key="Home_TranslationNotice"></sys:String>
+    <x:Static x:Key="Home_TranslationNotice" Member="sys:String.Empty" />
     <sys:String x:Key="Home_ActivateOnStartupHeader">Start on Windows startup</sys:String>
     <sys:String x:Key="Home_MinimizeOnLaunch">Minimize control panel on start</sys:String>
     

@@ -15,6 +15,13 @@ namespace Baku.VMagicMirror.Mmf
         // - 特に、チャンクの先頭バイトが `2` のチャンクを検出したら、indexを0に戻しつつ、MMFの冒頭1バイトを `0` にリセット
         public sealed class InternalReader
         {
+#if UNITY_5_3_OR_NEWER
+            // Unity の Mono では 1ms 間隔の空待ちで Timer-Scheduler の CPU 負荷が高くなる。
+            private const int IdleReadDelayMilliseconds = 8;
+#else
+            private const int IdleReadDelayMilliseconds = 1;
+#endif
+
             private readonly byte[] _readBuffer = new byte[MemoryMappedFileCapacity];
             private MemoryMappedFile? _file;
             private MemoryMappedViewAccessor? _accessor;
@@ -129,7 +136,7 @@ namespace Baku.VMagicMirror.Mmf
                     {
                         case MessageStateEmpty:
                             // 何もないので待つ: アプリ起動中の大体の時間はここを通過し続ける
-                            await Task.Delay(1, token).ConfigureAwait(false);
+                            await Task.Delay(IdleReadDelayMilliseconds, token).ConfigureAwait(false);
                             break;
                         case MessageStateDataExist:
                             // 単にデータを読めばいい状態になった

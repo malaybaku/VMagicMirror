@@ -12,12 +12,18 @@ namespace Baku.VMagicMirrorConfig
         public const string LangNameJapanese = "Japanese";
         public const string LangNameEnglish = "English";
         private const string LangNameChineseSimplified = "Chinese_Simplified";
+        private const string LangNameChineseTraditional = "Chinese_Traditional";
+        private const string LangNameKorean = "Korean";
+        private const string LangNameSpanish = "Spanish";
 
         private static readonly Dictionary<string, string> BuiltInDictionaryPaths = new(StringComparer.Ordinal)
         {
             [LangNameJapanese] = "/VMagicMirrorConfig;component/Resources/Japanese.xaml",
             [LangNameEnglish] = "/VMagicMirrorConfig;component/Resources/English.xaml",
             [LangNameChineseSimplified] = "/VMagicMirrorConfig;component/Resources/Chinese_Simplified.xaml",
+            [LangNameChineseTraditional] = "/VMagicMirrorConfig;component/Resources/Chinese_Traditional.xaml",
+            [LangNameKorean] = "/VMagicMirrorConfig;component/Resources/Korean.xaml",
+            [LangNameSpanish] = "/VMagicMirrorConfig;component/Resources/Spanish.xaml",
         };
 
         private static LanguageSelector? _instance;

@@ -25,7 +25,7 @@ With VMagicMirror v1.6.2 or later, you can try localization by following steps.
 - Copy latest version's English localization file from [here](https://raw.githubusercontent.com/malaybaku/VMagicMirror/master/WPF/VMagicMirrorConfig/Resources/English.xaml) (right-click and select 'Save Link as...').
 - Change file name to the language, e.g. "German.xaml". This file name will be displayed on the app.
 - Put the file to `ConfigApp/Localization` folder.
-- Use a name distinct from the built-in languages (`Japanese`, `English`, and `Chinese_Simplified`). The app uses the built-in dictionary when names match.
+- Use a name distinct from the built-in languages (`Japanese`, `English`, `Chinese_Simplified`, `Chinese_Traditional`, `Korean`, and `Spanish`). The app uses the built-in dictionary when names match.
 - Edit the file. See detail in next section.
 - Start VMagicMirror.
 

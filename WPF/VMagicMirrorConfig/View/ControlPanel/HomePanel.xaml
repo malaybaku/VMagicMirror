@@ -162,6 +162,20 @@
                                           />
                             </DockPanel>
 
+                            <TextBlock Margin="10,5,10,0"
+                                       Text="{DynamicResource Home_TranslationNotice}"
+                                       TextWrapping="Wrap">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <Trigger Property="Text" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
                             <CheckBox Margin="10,10,10,5"
                                       Content="{DynamicResource Home_ActivateOnStartupHeader}"
                                       IsChecked="{Binding ActivateOnStartup}"

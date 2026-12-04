@@ -1,0 +1,981 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xml:space="preserve"
+                    >
+    <!-- Common -->
+    <sys:String x:Key="Common_Cancel">取消</sys:String>
+    <sys:String x:Key="Common_Close">关闭</sys:String>
+    <sys:String x:Key="Common_SeeMore">查看详情…</sys:String>
+    <sys:String x:Key="Common_GetFullEdition">获取完整版</sys:String>
+
+    <!-- Window Title Bar -->
+    <sys:String x:Key="TitleBar_Help">帮助</sys:String>
+    <sys:String x:Key="TitleBar_Visit_OfficialPage">官方网站</sys:String>
+    <sys:String x:Key="TitleBar_Visit_DownloadPage_Standard">下载标准版</sys:String>
+    <sys:String x:Key="TitleBar_Visit_DownloadPage_Full">下载完整版</sys:String>
+    <sys:String x:Key="TitleBar_Visit_Fanbox">FANBOX</sys:String>
+    <sys:String x:Key="TitleBar_Check_Update">检查更新</sys:String>
+    <sys:String x:Key="TitleBar_About">关于VMagicMirror</sys:String>
+
+    <!-- Top Tab -->
+    <sys:String x:Key="TopBar_Home">主页</sys:String>
+    <sys:String x:Key="TopBar_Streaming">直播设置</sys:String>
+    <sys:String x:Key="TopBar_FaceTracker">面部追踪</sys:String>
+    <sys:String x:Key="TopBar_VMCP">VMC 协议</sys:String>
+    <sys:String x:Key="TopBar_Accessory">饰品</sys:String>
+    <sys:String x:Key="TopBar_Buddy">伙伴</sys:String>
+    <sys:String x:Key="TopBar_HandTrack">手部追踪</sys:String>
+
+    <!-- Top Tab In Setting -->
+    <sys:String x:Key="TopBar_Setting_Window">窗口设置</sys:String>
+    <sys:String x:Key="TopBar_Setting_FaceMotion">表情设置</sys:String>
+    <sys:String x:Key="TopBar_Setting_Motion">动作设置</sys:String>
+    <sys:String x:Key="TopBar_Setting_Layout">布局设置</sys:String>
+    <sys:String x:Key="TopBar_Setting_Devices">设备</sys:String>
+    <sys:String x:Key="TopBar_Setting_Effects">特效</sys:String>
+    <sys:String x:Key="TopBar_Setting_HotKey">快捷键</sys:String>
+    <sys:String x:Key="TopBar_Setting_VMCP">VMCP</sys:String>
+    <sys:String x:Key="TopBar_Setting_FileIo">文件</sys:String>
+
+    <!-- Home -->
+    <sys:String x:Key="Home_LoadVrm">读取VRM</sys:String>
+    <sys:String x:Key="Home_LoadVrmFromFile">读取PC上的文件</sys:String>
+    <sys:String x:Key="Home_LoadVrm_Or">或者</sys:String>
+    <sys:String x:Key="Home_ConnectToVRoidHub">从VRoid Hub读取</sys:String>
+    <sys:String x:Key="Home_OpenVRoidHub">在浏览器中打开VRoid Hub</sys:String>
+    <sys:String x:Key="Home_VrmDragDropInstruction">拖放 VRM 文件即可加载</sys:String>
+
+    <sys:String x:Key="Home_LoadVrmOnNextStartup">下次启动时加载相同VRM模型</sys:String>
+    <sys:String x:Key="Home_AutoAdjust">按虚拟形象体型调整</sys:String>
+
+    <sys:String x:Key="Home_Manual_Header">使用手册</sys:String>
+    <sys:String x:Key="Home_Manual_Open">打开使用手册</sys:String>
+
+    <sys:String x:Key="Home_SettingFileIo">详细设定</sys:String>
+    <sys:String x:Key="Home_OpenSetting">打开详细设定窗口</sys:String>
+
+    <sys:String x:Key="Home_SettingManagement">设定的管理</sys:String>
+    <sys:String x:Key="Home_Reset">重置</sys:String>
+    <sys:String x:Key="Home_LoadPrevSetting">读取旧版本设定</sys:String>
+
+    <sys:String x:Key="Home_OtherSettings_Header">其他设定</sys:String>
+    <sys:String x:Key="Home_TranslationNotice">部分翻译可能不准确。如有需要，请切换到英语核对。</sys:String>
+    <sys:String x:Key="Home_ActivateOnStartupHeader">开机启动</sys:String>
+    <sys:String x:Key="Home_MinimizeOnLaunch">启动时最小化控制面板</sys:String>
+
+    <!-- Streaming -->
+    <sys:String x:Key="Streaming_Window">窗口设置</sys:String>
+    <sys:String x:Key="Streaming_Face">表情设置</sys:String>
+    <sys:String x:Key="Streaming_Motion">动作设置</sys:String>
+    <sys:String x:Key="Streaming_WordToMotion">打字动作</sys:String>
+    <sys:String x:Key="Streaming_View">显示相关</sys:String>
+
+    <sys:String x:Key="Streaming_DeviceLayout">布局设置</sys:String>
+    <sys:String x:Key="Streaming_DeviceLayout_Reset">重置</sys:String>
+
+    <sys:String x:Key="Streaming_Screenshot">截图</sys:String>
+    <sys:String x:Key="Streaming_Screenshot_OpenSaveFolder">打开截图文件夹…</sys:String>
+
+    <sys:String x:Key="Streaming_Visibility_OutlineWillNotWorkWarning">未开启「透明窗口」，描边不会生效。</sys:String>
+    <sys:String x:Key="Streaming_WordToMotion_GameInputActiveWarning">游戏输入也会使用手柄！</sys:String>
+
+    <!-- Face Tracker -->
+    <sys:String x:Key="FaceTracker_Title">面部追踪</sys:String>
+    <sys:String x:Key="FaceTracker_SelectType">面部追踪方式：</sys:String>
+    <sys:String x:Key="FaceTracker_SelectType_WebCam">摄像头</sys:String>
+    <sys:String x:Key="FaceTracker_SelectType_ExTracker">外部追踪</sys:String>
+
+    <sys:String x:Key="FaceTracker_EnableWebCamera">使用摄像头</sys:String>
+    <sys:String x:Key="FaceTracker_EnablePerfectSync">使用 Perfect Sync</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_Title">摄像头</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_Instruction">使用摄像头追踪面部。</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_EnableExpressionTracking">使用摄像头追踪表情</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_ExpressionTrackingDisabledBySingleTaskMode">手部追踪已启用防崩溃模式。为保证稳定性，表情追踪暂时关闭。</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_ApplyBlink">应用摄像头检测到的眨眼动作</sys:String>
+    <sys:String x:Key="FaceTracker_HighPowerWebCamera_UseImageBasedLipSync">使用摄像头进行口型同步</sys:String>
+    <sys:String x:Key="FaceTracker_EnableMicrophone">使用麦克风</sys:String>
+    <sys:String x:Key="FaceTracker_LipSyncMicrophoneName">口型同步麦克风</sys:String>
+    <sys:String x:Key="FaceTracker_HighPowerWebCamera_OpenEyeCalibrationWindow">打开眨眼追踪设置</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_Detail">详细设置</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_QuickMotion">快速应用动作</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode">看向鼠标指针</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode_Always">始终看向指针</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode_CameraOffOnly">摄像头关闭时看向指针</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode_Never">从不看向指针</sys:String>
+
+    <!-- Ex.Tracker -->
+    <sys:String x:Key="ExTracker_Title">外部追踪</sys:String>
+    <sys:String x:Key="ExTracker_Instruction" xml:space="preserve">使用外部应用提供的追踪数据。
+
+- 可在降低电脑负载的同时使用高质量的面部追踪数据。
+- 推荐为支持 Perfect Sync 的虚拟形象使用此方式。</sys:String>
+    <sys:String x:Key="ExTracker_Enable">启用外部追踪</sys:String>
+    <sys:String x:Key="ExTracker_Enable_ImageLipSync">嘴部也使用外部追踪的数据</sys:String>
+
+    <sys:String x:Key="ExTracker_Enable_PerfectSync">使用 Perfect Sync</sys:String>
+    <sys:String x:Key="PerfectSync_IgnoreCase">忽略 Perfect Sync 表情名称的大小写</sys:String>
+    <sys:String x:Key="Motion_Face_PerfectSync">Perfect Sync</sys:String>
+    <sys:String x:Key="PerfectSync_UseMeshBlendShapes">缺少表情时使用网格中的 Perfect Sync BlendShape</sys:String>
+    <sys:String x:Key="ExTracker_PerfectSync_UseVRoidDefault">使用VRoid用的默认设定（※仅在VRoid模型中有用）</sys:String>
+    <sys:String x:Key="ExTracker_HowTo_PerfectSync">完美同步是什么? (打开网页-日语)</sys:String>
+    <sys:String x:Key="ExTracker_PerfectSync_MissingBlendShape_Header">模型似乎不支持完美同步 (点击查看详情)</sys:String>
+
+    <sys:String x:Key="ExTracker_Calibrate">在当前位置校准脸部</sys:String>
+
+    <sys:String x:Key="ExTracker_SourceSelect">连接APP</sys:String>
+    <sys:String x:Key="ExTracker_SourceSelect_Instruction">选择连接APP。现在只支持IOS的应用。</sys:String>
+
+    <sys:String x:Key="ExTracker_Source_None">无</sys:String>
+    <sys:String x:Key="ExTracker_Source_iFacialMocap">iFacialMocap</sys:String>
+    <sys:String x:Key="ExTracker_iFM_IpHint">iPhone的IP地址</sys:String>
+    <sys:String x:Key="ExTracker_iFM_IpFixed">或在应用中设置电脑的 IP 地址：</sys:String>
+    <sys:String x:Key="ExTracker_iFM_RefreshIpAddress">查看电脑的 IP 地址</sys:String>
+    <sys:String x:Key="ExTracker_Source_HowToCollaborate">※查看APP连接的方法 (打开网页)</sys:String>
+
+    <sys:String x:Key="ExTracker_iFM_HasTrouble_Header">请确认连接的应用程序设置</sys:String>
+    <sys:String x:Key="ExTracker_iFM_HasTrouble_OpenUrl">查看故障排查指南（打开网页）</sys:String>
+
+    <sys:String x:Key="ExTracker_FaceSwitch">表情切换</sys:String>
+
+    <sys:String x:Key="FaceSwitch_Notice_WebCamLowPower" xml:space="preserve">关闭表情追踪时，只能使用以下输入切换表情：
+
+- 追踪丢失检测
+- 通过 VMC 协议接收的表情数据</sys:String>
+
+    <sys:String x:Key="FaceSwitch_Notice_WebCamHighPower">摄像头表情追踪无法检测「鼓腮」和「吐舌」。</sys:String>
+
+    <sys:String x:Key="ExTracker_FaceSwitch_Instruction" xml:space="preserve">做出指定表情时，应用所选的 BlendShape。
+勾选「保持口型同步」即可继续口型同步。
+
+也可以设置在面部追踪丢失时使用的表情。</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_ShowAccessoryOption">显示饰品选项</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_AccessoryLabel">饰品：</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_KeepLipSync">保持口型同步</sys:String>
+
+    <!-- ExTracker FaceSwitch Trigger -->
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_mouthSmile">微笑</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_eyeSquint">眯眼</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_eyeWide">睁大眼睛</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_browUp">抬眉</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_browDown">眉毛下压</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_tongueOut">吐舌</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_cheekPuff">鼓腮</sys:String>
+
+    <sys:String x:Key="ExTracker_FaceSwitch_SpecialTrigger_TrackingLost">追踪丢失</sys:String>
+
+    <!-- Face Tracker Eye Calibration -->
+    <sys:String x:Key="EyeCalibration_Header">眨眼追踪设置</sys:String>
+    <sys:String x:Key="EyeCalibration_Instruction" xml:space="preserve">在此设置眨眼追踪。
+启用「使用摄像头追踪表情」时，这些设置才会生效。
+
+- 移动摄像头或更换眼镜后，可能需要重新调整。
+- 可在详细设置窗口的「表情设置」标签页调整虚拟形象的眼睛。</sys:String>
+
+    <sys:String x:Key="EyeCalibration_Settings">设置</sys:String>
+    <sys:String x:Key="EyeCalibration_EyeOpenBlinkValue">睁眼时的眨眼值 (%)</sys:String>
+    <sys:String x:Key="EyeCalibration_EyeCloseBlinkValue">闭眼时的眨眼值 (%)</sys:String>
+    <sys:String x:Key="EyeCalibration_ApplySameValueBothEye">使用双眼平均值</sys:String>
+    <sys:String x:Key="EyeCalibration_ApplyToPerfectSync">启用 Perfect Sync 时使用校准值</sys:String>
+    <sys:String x:Key="EyeCalibration_ShowPreview">显示眨眼值预览</sys:String>
+    <sys:String x:Key="EyeCalibration_ResetPreviewValue">重置预览</sys:String>
+    <sys:String x:Key="EyeCalibration_LeftEyeLabel">左眼</sys:String>
+    <sys:String x:Key="EyeCalibration_RightEyeLabel">右眼</sys:String>
+    <sys:String x:Key="EyeCalibration_SeeMore">查看详情…</sys:String>
+
+    <!-- VMCP -->
+    <sys:String x:Key="VMCP_Header">VMC 协议</sys:String>
+    <sys:String x:Key="VMCP_Instruction" xml:space="preserve">可通过 VMC 协议（VMCP）与其他应用收发数据。
+支持以下功能：
+
+接收：
+  - 上半身姿势
+  - 手部和手指姿势
+  - 下半身姿势
+  - 面部 BlendShape
+
+发送：
+  - 全身姿势
+  - 面部 BlendShape</sys:String>
+    <sys:String x:Key="VMCP_Enable">启用 VMC 协议接收</sys:String>
+    <sys:String x:Key="VMCP_ReceiveSetting_Header">接收设置</sys:String>
+    <sys:String x:Key="VMCP_AdvancedSetting_Header">高级设置</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_AppName">应用名称</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_AppName_Placeholder">应用名称</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_Connected">状态</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_PortNumber">端口</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_UpperBodyPose" xml:space="preserve">上
+半身</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_HandPose">手部</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_LowerBodyPose">下半身</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_Facial">表情</sys:String>
+    <sys:String x:Key="VMCP_Notice_Priority">※靠上的项目优先。</sys:String>
+    <sys:String x:Key="VMCP_PortInputError">※端口号必须在 0–65535 之间。</sys:String>
+    <sys:String x:Key="VMCP_ShouldApply">※有尚未应用的更改。</sys:String>
+    <sys:String x:Key="VMCP_Apply">应用更改</sys:String>
+    <sys:String x:Key="VMCP_Revert">撤销更改</sys:String>
+    <sys:String x:Key="VMCP_EnableReceiveLerp">平滑接收到的姿势</sys:String>
+    <sys:String x:Key="VMCP_EnableUpperBodyAdditionalMove">将接收到的脊椎和头部姿势与面部追踪结果叠加</sys:String>
+
+    <sys:String x:Key="VMCP_Send_Header">发送设置</sys:String>
+    <sys:String x:Key="VMCP_Send_Enable">启用 VMC 协议发送</sys:String>
+    <sys:String x:Key="VMCP_Send_DestAddress">目标地址</sys:String>
+    <sys:String x:Key="VMCP_Send_DestPort">目标端口</sys:String>
+    <sys:String x:Key="VMCP_Send_SendBone">发送骨骼姿势</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFingerBone">发送手指骨骼姿势</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFacial">发送 BlendShape 数据</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFacialNonStandard">同时发送非标准 BlendShape</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFacialVrm0">转换为 VRM 0.x BlendShape 名称（目标应用无法加载 VRM 1.0 时启用）</sys:String>
+    <sys:String x:Key="VMCP_Send_Prefer30fps">限制为每秒发送 30 次</sys:String>
+    <sys:String x:Key="VMCP_Send_EditionLimitationNote" xml:space="preserve">标准版启用 VMC 协议发送时会显示特效。
+除使用游戏输入期间不发送动作数据外，发送的数据与完整版相同。
+完整版可关闭此特效。</sys:String>
+    <sys:String x:Key="VMCP_Send_ShowEffectDuringEnabled">显示特效</sys:String>
+    <sys:String x:Key="VMCP_Send_IpAddressError">※请检查 IP 地址格式。</sys:String>
+    <sys:String x:Key="VMCP_Send_PortInputError">※端口号必须在 0–65535 之间。</sys:String>
+
+    <!-- HandTracking -->
+    <sys:String x:Key="HandTracking_Header">手部追踪</sys:String>
+    <sys:String x:Key="HandTracking_Instruction" xml:space="preserve">使用摄像头追踪手部。
+同时使用摄像头进行面部追踪时，两者共用同一台摄像头。</sys:String>
+    <sys:String x:Key="HandTracking_EditionLimitationNote" xml:space="preserve">※标准版在手部追踪期间会显示特效。
+完整版可关闭此特效。</sys:String>
+    <sys:String x:Key="HandTracking_Enable">启用手部追踪</sys:String>
+    <sys:String x:Key="HandTracking_ShowEffectDuringTracking">在手部追踪期间显示特效</sys:String>
+    <sys:String x:Key="HandTracking_EnableElbowTracking">启用肘部追踪（实验性）</sys:String>
+    <sys:String x:Key="HandTracking_AlwaysUseSingleMediaPipeTask">防崩溃模式</sys:String>
+    <sys:String x:Key="HandTracking_AlwaysUseSingleMediaPipeTask_Description" xml:space="preserve">此选项会改变摄像头同时追踪面部和手部时的运行方式。
+如果应用在这种情况下崩溃，请启用此选项。
+在此模式下，表情追踪会暂时关闭。</sys:String>
+    <sys:String x:Key="HandTracking_DisableHorizontalFlip">禁用水平翻转</sys:String>
+    <sys:String x:Key="HandTracking_MotionScale">动作幅度 (%)</sys:String>
+    <sys:String x:Key="HandTracking_OffsetX">手部水平偏移 (cm)</sys:String>
+    <sys:String x:Key="HandTracking_OffsetY">手部垂直偏移 (cm)</sys:String>
+    <sys:String x:Key="HandTracking_HeadPoseAdjustFactor">手部跟随头部 (%)</sys:String>
+
+    <sys:String x:Key="HandTracking_ShowAreaChecker">显示检测状态（不显示摄像头原始画面）</sys:String>
+
+    <sys:String x:Key="HandTracking_DetectionResult">检测状态：</sys:String>
+    <sys:String x:Key="HandTracking_NotDetected">（未检测到：试着把手举到脸旁）</sys:String>
+    <sys:String x:Key="HandTracking_DetectionResult_Notice" xml:space="preserve">提示：
+- 将整只手保持在摄像头画面内可提高追踪稳定性。
+- 避免用手遮住脸。
+- 单手追踪比双手追踪更稳定。</sys:String>
+
+    <!-- Accessory Panel -->
+    <sys:String x:Key="Accessory_Header">饰品</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">加载「Accessory」文件夹中的饰品文件。
+支持 PNG 图片以及 GLB 或 GLTF 模型。</sys:String>
+    <sys:String x:Key="Accessory_OpenFolder">打开文件夹</sys:String>
+    <sys:String x:Key="Accessory_ReloadFiles">重新加载</sys:String>
+    <sys:String x:Key="Accessory_SeeMore">查看详情…</sys:String>
+
+    <sys:String x:Key="Accessory_Item_FileName">文件：</sys:String>
+    <sys:String x:Key="Accessory_Item_DisplayName">显示名称</sys:String>
+    <sys:String x:Key="Accessory_Item_AttachTarget">附加到</sys:String>
+    <sys:String x:Key="Accessory_Item_BillboardMode">在最前方显示 2D 饰品（仅图片）</sys:String>
+    <sys:String x:Key="Accessory_Item_UseAsBlinkEffect">用作眨眼特效（仅 PNG 序列图）</sys:String>
+    <sys:String x:Key="Accessory_Item_BillboardMode_Warning" xml:space="preserve">※附加到世界（World）的饰品无法以 2D 形式显示在最前方。
+请关闭最前方显示，或将饰品附加到其他位置。</sys:String>
+    <sys:String x:Key="Accessory_Item_Position">位置</sys:String>
+    <sys:String x:Key="Accessory_Item_Rotation">旋转</sys:String>
+    <sys:String x:Key="Accessory_Item_Scale">缩放</sys:String>
+    <sys:String x:Key="Accessory_Item_Fps">帧率（PNG 序列图）</sys:String>
+    <sys:String x:Key="Accessory_Item_MaxTextureSize">图片尺寸上限</sys:String>
+    <sys:String x:Key="Accessory_Item_MaxTextureSize_Unlimited">无限制</sys:String>
+
+    <!-- Buddy -->
+    <sys:String x:Key="Buddy_Header">伙伴</sys:String>
+    <sys:String x:Key="Buddy_Instruction">在「Buddy」文件夹中配置资源和脚本，即可显示伙伴角色。</sys:String>
+    <sys:String x:Key="Buddy_EditionLimitation" xml:space="preserve">※标准版启用「使用交互 API」时会显示特效。
+完整版可解除此限制。</sys:String>
+    <sys:String x:Key="Buddy_SyncShadowToMainAvatar">虚拟形象开启阴影时也显示伙伴阴影</sys:String>
+    <sys:String x:Key="Buddy_OpenFolder">打开文件夹</sys:String>
+    <sys:String x:Key="Buddy_ReloadAll">全部重新加载</sys:String>
+
+    <sys:String x:Key="Buddy_Item_Reload">重新加载</sys:String>
+    <sys:String x:Key="Buddy_Item_FolderName">文件夹：</sys:String>
+    <sys:String x:Key="Buddy_Item_ResetProperties">恢复默认设置</sys:String>
+
+    <sys:String x:Key="Buddy_Log_FatalError">发生严重错误：</sys:String>
+    <sys:String x:Key="Buddy_Log_FatalError_Copy">复制文本</sys:String>
+    <sys:String x:Key="Buddy_Log_FatalError_Ignore">忽略错误</sys:String>
+
+    <sys:String x:Key="Buddy_InteractionApiEnabled_StandardEdition">使用交互 API（标准版会显示特效）</sys:String>
+    <sys:String x:Key="Buddy_InteractionApiEnabled_FullEdition">使用交互 API（通常保持开启）</sys:String>
+
+    <sys:String x:Key="Buddy_DeveloperMode">开发者模式</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_Enabled">开发者模式已启用</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_Instruction" xml:space="preserve">启用开发者模式后启动伙伴，
+日志文件会记录更详细的信息。
+
+※日志过多时，此窗口可能无法显示所有日志。
+此时请直接打开对应伙伴的日志文件查看。</sys:String>
+
+    <sys:String x:Key="Buddy_Item_DeveloperModeUnapplied_Instruction" xml:space="preserve">此伙伴在开启开发者模式前已启动，因此部分日志不可用。
+关闭并重新开启该伙伴，即可获取更详细的日志。</sys:String>
+
+    <sys:String x:Key="Buddy_DeveloperMode_SeeMore">打开开发者文档…</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_LogLevel">日志级别</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_OpenLogFile">打开日志文件</sys:String>
+
+    <sys:String x:Key="Buddy_FilePathString_OpenFile">浏览…</sys:String>
+
+    <sys:String x:Key="Buddy_Transform_Attach">附加到</sys:String>
+    <sys:String x:Key="Buddy_Transform_Position">位置</sys:String>
+    <sys:String x:Key="Buddy_Transform_Rotation">旋转</sys:String>
+    <sys:String x:Key="Buddy_Transform_Scale">缩放</sys:String>
+
+    <!-- Settings General -->
+    <sys:String x:Key="Setting_Color_Expander_Header">颜色设置（点击展开）</sys:String>
+
+    <!-- Window -->
+    <sys:String x:Key="Window_Header">窗口设置</sys:String>
+    <sys:String x:Key="Window_Basics">基础设定</sys:String>
+    <sys:String x:Key="Window_BackgroundColor">背景色</sys:String>
+    <sys:String x:Key="Window_Transparent">透明背景</sys:String>
+    <sys:String x:Key="Window_Draggable">（透明窗口时）拖动虚拟形象</sys:String>
+    <sys:String x:Key="Window_TopMost">（透明窗口时）始终置顶</sys:String>
+    <sys:String x:Key="Window_ResetPosition">角色位置复位</sys:String>
+
+    <sys:String x:Key="Window_BackgroundImage">背景图片：</sys:String>
+    <sys:String x:Key="Window_BackgroundImage_Load">加载…</sys:String>
+    <sys:String x:Key="Window_BackgroundImage_Clear">清除</sys:String>
+
+    <sys:String x:Key="Window_Crop">裁剪</sys:String>
+    <sys:String x:Key="Window_Crop_Enable">启用裁剪（仅透明窗口）</sys:String>
+    <sys:String x:Key="Window_Crop_Size">区域大小 (%)</sys:String>
+    <sys:String x:Key="Window_Crop_SquareRate">矩形比例 (%)</sys:String>
+    <sys:String x:Key="Window_Crop_BorderWidth">边框宽度 (%)</sys:String>
+    <sys:String x:Key="Window_Crop_BorderColor">边框颜色：</sys:String>
+
+    <sys:String x:Key="Window_SpoutOutput">Spout</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Instruction" xml:space="preserve">Spout 支持以固定分辨率输出画面。
+
+- 输出通道名称固定为「VMagicMirrorSpout」。
+- 使用纵向分辨率时，虚拟形象窗口两侧可能出现黑边。</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Enable">启用 Spout 输出</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution">分辨率（宽 × 高）：</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_SameAsScreen">与窗口相同</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1280">1280 × 720（固定）</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1920">1920 × 1080（固定）</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed2560">2560 × 1440（固定）</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed3840">3840 × 2160（固定）</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1280Vertical">720 × 1280（固定）</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1920Vertical">1080 × 1920（固定）</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed2560Vertical">1440 × 2560（固定）</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed3840Vertical">2160 × 3840（固定）</sys:String>
+
+    <sys:String x:Key="Window_TransparencySupport">角色透明度的详细说明</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level">角色透明化的等级</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Alpha">角色透明化的数值(32-255)</sys:String>
+
+    <sys:String x:Key="Window_TransparencySupport_Level_0">级别 0：始终不透明。</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_1">级别 1：关闭「拖动虚拟形象」后，鼠标指针靠近虚拟形象时变为半透明。</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_2">级别 2：鼠标指针靠近虚拟形象时变为半透明。</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_3">级别 3：关闭「拖动虚拟形象」时变为半透明。</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_4">级别 4：始终半透明。</sys:String>
+
+    <!-- Motion -->
+    <sys:String x:Key="Motion_Header">动作设置</sys:String>
+
+    <!-- Motion : Full Body -->
+    <sys:String x:Key="Motion_FullBody">上半身</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode">全身动作模式</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode_Default">默认</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode_Standing">仅站立</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode_GameInput">游戏输入</sys:String>
+    <sys:String x:Key="Motion_FullBody_NoHandTrackMode">保持垂手模式（※身体的动作增加）</sys:String>
+    <sys:String x:Key="Motion_FullBody_NoHandTrackMode_Streaming">进入垂手模式</sys:String>
+    <sys:String x:Key="Motion_FullBody_TwistBodyMotion">启用身体扭转</sys:String>
+    <sys:String x:Key="Motion_FullBody_TwistBodyMotionStrength">扭转强度 (%)</sys:String>
+    <sys:String x:Key="Motion_FullBody_SpineAngleOffset">向后仰</sys:String>
+    <sys:String x:Key="Motion_FullBody_EnableCustomHandDownPose">自定义垂手姿势</sys:String>
+    <sys:String x:Key="Motion_FullBody_EnableCustomHandDownPose_AlwaysDownWarning" xml:space="preserve">要编辑手部姿势：
+- 开启「保持垂手模式」
+- 开启「自由布局模式」</sys:String>
+    <sys:String x:Key="Motion_FullBody_EnableCustomHandDownPose_Reset">恢复默认垂手姿势</sys:String>
+    <sys:String x:Key="Motion_FullBody_OpenGameInputSetting">游戏输入设置…</sys:String>
+
+    <sys:String x:Key="Motion_ShoulderAndBack">肩部／背部</sys:String>
+
+    <!-- Motion : Arm -->
+    <sys:String x:Key="Motion_Arm">手臂与肘部</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableHidMotion">反映打字/鼠标动作</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableRandomTyping">随机化打字动作以隐藏实际输入</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableShoulderModify">启用肩部运动补偿</sys:String>
+    <sys:String x:Key="Motion_Arm_ShoulderRotationOffset">肩部抬升偏移</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableTypingAndMouseTimeout">（打字、鼠标）没有输入时放下手</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">将右手的鼠标动作设为FPS模式</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">启用后，玩 FPS 游戏时的右手动作更自然，但触控和数位板操作的响应会变慢。</sys:String>
+
+    <sys:String x:Key="Motion_Arm_WaistWidth">腰部宽度 (cm)</sys:String>
+    <sys:String x:Key="Motion_Arm_ElbowCloseStrength">上臂贴近身体的力度 (%)</sys:String>
+    <sys:String x:Key="Motion_Arm_ShowPresentationPointer">显示辅助指针</sys:String>
+    <sys:String x:Key="Motion_Arm_PresenterArmRadiusMin">演示时的最小手部半径 (cm)</sys:String>
+
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode">键鼠动作</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode">手柄动作</sys:String>
+    <sys:String x:Key="Motion_Arm_ModeSpecitic">所选动作的设置</sys:String>
+    <sys:String x:Key="Motion_Arm_Typing_Section">键盘和触控板动作</sys:String>
+    <sys:String x:Key="Motion_Arm_Presentation_Section">演示</sys:String>
+
+    <!-- NOTE: will be used in both View and ViewModel code -->
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_Default">默认</sys:String>
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_Presentation">演示</sys:String>
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_PenTablet">数位板</sys:String>
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_None">无</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_Default">默认</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_ArcadeStick">街机摇杆</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_CarHandle">方向盘</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_GunController">枪型控制器</sys:String>
+
+    <!-- Motion : Hand -->
+    <sys:String x:Key="Motion_Hand">手与手指</sys:String>
+    <sys:String x:Key="Motion_Hand_WristToHandTip">从手腕到指尖的长度[cm]</sys:String>
+    <sys:String x:Key="Motion_Hand_HandYOffsetBasic">手的高度调整[cm]</sys:String>
+    <sys:String x:Key="Motion_Hand_HandYOffsetAfterKeyDown">(打字后)手的高度调整[cm]</sys:String>
+
+    <!-- Motion : Wait -->
+    <sys:String x:Key="Motion_Wait">待机动作</sys:String>
+    <sys:String x:Key="Motion_Wait_EnableWaitMotion">启动待机动作</sys:String>
+    <sys:String x:Key="Motion_Wait_WaitMotionScale">动作幅度 [%]</sys:String>
+    <sys:String x:Key="Motion_Wait_WaitMotionPeriod">周期 [sec]</sys:String>
+
+    <!-- Face -->
+    <sys:String x:Key="Motion_Face">表情设置</sys:String>
+
+    <!-- Face : Basic -->
+    <sys:String x:Key="Motion_Face_Basics">基本设置</sys:String>
+
+    <sys:String x:Key="Motion_Mouth">嘴・嘴唇</sys:String>
+    <sys:String x:Key="Motion_Mouth_EnableLipSync">口型同步</sys:String>
+    <sys:String x:Key="Motion_Mouth_MicrophoneName">麦克风</sys:String>
+    <sys:String x:Key="Motion_Mouth_Microphone_Sensitivity">灵敏度 [dB]</sys:String>
+    <sys:String x:Key="Motion_Mouth_Microphone_Visualize">检查音量</sys:String>
+    <sys:String x:Key="Motion_Mouth_Microphone_AdjustLipSync">根据音量调整口型同步</sys:String>
+
+    <sys:String x:Key="Motion_Face_EnableFaceTracking">启用面部追踪</sys:String>
+    <sys:String x:Key="Motion_Face_CameraName">相机</sys:String>
+    <sys:String x:Key="Motion_Face_Calibration">修正姿势和表情</sys:String>
+    <sys:String x:Key="Motion_Face_DefaultFun">Fun表情的数值[%]</sys:String>
+    <sys:String x:Key="Motion_Face_EnableBodyLeanZ">面部追踪时允许身体前后移动</sys:String>
+    <sys:String x:Key="Motion_Face_DisableFaceTrackingHorizontalFlip">关闭左右翻转</sys:String>
+    <sys:String x:Key="Motion_Face_EnableImageBasedHandTracking">同时追踪手部和面部</sys:String>
+    <sys:String x:Key="Motion_Face_EnableWebCamHighPowerMode">高分辨率模式</sys:String>
+    <sys:String x:Key="Motion_Face_FolderMaybeIncorrect_Header">请考虑移动应用程序文件夹！</sys:String>
+    <sys:String x:Key="Motion_Face_FolderMaybeIncorrect_Tooltip" xml:space="preserve">应用安装路径含有多字节字符。
+这可能导致面部追踪异常。
+
+如果发现虚拟形象无法转动头部，
+请退出应用，将应用文件夹移到仅含单字节字符的路径下。
+
+如果面部追踪正常，可以忽略此提醒。</sys:String>
+    <sys:String x:Key="Motion_Face_ExTrackerWorking_Header">※外部追踪已启用，摄像头追踪已禁用。</sys:String>
+    <sys:String x:Key="Motion_Face_ExTrackerWorking_TurnOffExTracker">使用web相机时点击此处</sys:String>
+
+    <sys:String x:Key="Motion_Face_BlinkAdjust">用脸的动作和声音来修正眨眼</sys:String>
+    <sys:String x:Key="Motion_Face_NoCamMotion">不使用相机时，以声音为基础移动虚拟形象</sys:String>
+    <sys:String x:Key="Motion_Face_EnableTrackingLostBlendShape">摄像头追踪丢失时闭眼</sys:String>
+
+    <!-- Face : Eye -->
+    <sys:String x:Key="Motion_Eye">眼·视线</sys:String>
+    <sys:String x:Key="Motion_Eye_MoveDuringClip">应用表情时允许眼睛移动</sys:String>
+    <sys:String x:Key="Motion_Eye_UseAvatarEyeBoneMap">应用虚拟形象中定义的眼球骨骼曲线</sys:String>
+    <sys:String x:Key="Motion_Eye_RotScale">眼睛的运动幅度[%]</sys:String>
+    <sys:String x:Key="Motion_Eye_ApproxRotRangePrefix">（参考）眼球骨骼的大致活动范围：</sys:String>
+    <sys:String x:Key="Motion_Eye_ApproxRotRangeSuffix"> [deg]</sys:String>
+
+    <!-- Face : BlendShape -->
+    <sys:String x:Key="Motion_Face_BlendShape">BlendShape</sys:String>
+    <sys:String x:Key="Motion_Face_NeutralClip">默认表情 BlendShape</sys:String>
+    <sys:String x:Key="Motion_Face_NeutralClip_Help" xml:space="preserve">※Neutral BlendShape 会与眨眼一起用作默认表情。
+  如果模型使用 Neutral BlendShape 等定义了自定义默认表情，可使用此选项。</sys:String>
+    <sys:String x:Key="Motion_Face_OffsetClip">体型调整 BlendShape</sys:String>
+    <sys:String x:Key="Motion_Face_OffsetClip_Help" xml:space="preserve">※Offset BlendShape 始终生效。
+  如果模型有用于调整体型的 BlendShape，可使用此选项。</sys:String>
+    <sys:String x:Key="Motion_Face_DisableBlendShapeInterpolate">禁用 BlendShape 插值</sys:String>
+
+
+    <!-- Layout Setting -->
+    <sys:String x:Key="Layout_Header">布局</sys:String>
+
+    <!-- Layout : Camera -->
+    <sys:String x:Key="Layout_Camera">相机</sys:String>
+    <sys:String x:Key="Layout_Camera_HowTo">使用方法</sys:String>
+    <sys:String x:Key="Layout_Camera_HowTo_Content" xml:space="preserve">启用「自由相机模式」后，
+可以进行以下相机操作：
+
+前后移动：滚动鼠标滚轮
+旋转（任选一种）：
+- 按住右键拖动
+- 按住 Alt 和鼠标左键拖动
+平移（任选一种）：
+- 按住中键拖动
+- 按住 Shift 和鼠标左键拖动</sys:String>
+    <sys:String x:Key="Layout_EnableFreeCameraMode">自由相机模式</sys:String>
+    <sys:String x:Key="Layout_Camera_ResetPosition">重置位置</sys:String>
+    <sys:String x:Key="Layout_Camera_Fov">视野角 [deg]</sys:String>
+    <sys:String x:Key="Layout_Camera_QuickSave">快速保存</sys:String>
+    <sys:String x:Key="Layout_Camera_QuickLoad">快速读取</sys:String>
+
+    <!-- Layout : Devices -->
+    <sys:String x:Key="Layout_DeviceLayout">设备的布局</sys:String>
+    <sys:String x:Key="Layout_DeviceFreeLayout">自由布局模式</sys:String>
+
+    <!-- Layout : Keyboard / Mouse Pad -->
+    <sys:String x:Key="Layout_Hid">设备显示</sys:String>
+    <sys:String x:Key="Layout_HidVisible">键盘与触控板</sys:String>
+    <sys:String x:Key="Layout_MidiVisible">MIDI控制器</sys:String>
+    <sys:String x:Key="Layout_GamepadVisible">显示游戏手柄</sys:String>
+    <sys:String x:Key="Layout_Pen_Visibility">笔（数位板动作）</sys:String>
+    <sys:String x:Key="Layout_Pen_UnavaiableModel">无法显示笔</sys:String>
+
+    <sys:String x:Key="Layout_Hid_Streaming">键盘与触控板</sys:String>
+    <sys:String x:Key="Layout_Midi_Streaming">MIDI 控制器</sys:String>
+
+    <sys:String x:Key="Layout_Hid_TypingEffect_Header">打字时的特效</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Header_Streaming">打字特效</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_None">无</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Text">文字</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Light">光</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Manga">漫画</sys:String>
+
+    <sys:String x:Key="Layout_HideUnusedDevices">隐藏未使用的设备</sys:String>
+
+    <sys:String x:Key="Layout_Gamepad">游戏手柄</sys:String>
+
+    <sys:String x:Key="Layout_Texture_Tips_Notice">提示：如需更换设备外观，请查看下方说明。</sys:String>
+    <sys:String x:Key="Layout_Texture_Tips_ButtonText">查看详情（打开网页）</sys:String>
+
+    <!-- Devices -->
+    <sys:String x:Key="Devices_Header">设备连接</sys:String>
+
+    <!-- Devices: MIDI -->
+    <sys:String x:Key="Devices_Midi_Header">MIDI</sys:String>
+    <sys:String x:Key="Devices_Midi_ReadEnable">通过VMagicMirror获取MIDI控制器输入</sys:String>
+
+    <!-- Devices: Gamepad -->
+    <sys:String x:Key="Devices_Gamepad_Header">游戏手柄</sys:String>
+
+    <sys:String x:Key="Devices_GamepadEnable">用VMagicMirror取得游戏手柄的输入</sys:String>
+    <sys:String x:Key="Devices_Gamepad_PreferDirectInput">使用DirectInput (使用DUAL SHOCK 4时)</sys:String>
+    <sys:String x:Key="Devices_GamepadDeviceNumber">设备编号</sys:String>
+
+    <sys:String x:Key="Devices_GamepadLean">角色倾斜输入</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_None">无</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_LeftButtons">左十字键</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_LeftStick">左摇杆</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_RightStick">右摇杆</sys:String>
+
+    <sys:String x:Key="Devices_GamepadLean_Reverse">倾斜方向翻转</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_ReverseHorizontal">左右</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_ReverseVertical">前后</sys:String>
+
+
+    <!-- Light Setting -->
+    <sys:String x:Key="Effect_Header">效果</sys:String>
+
+    <sys:String x:Key="ImageQuality">画质</sys:String>
+    <sys:String x:Key="ImageQuality_CurrentQuality">现在的设定</sys:String>
+    <sys:String x:Key="ImageQuality_Framerate">帧率</sys:String>
+    <sys:String x:Key="ImageQuality_Framerate_UseVSync">与显示器刷新率同步</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias">抗锯齿</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_None">关闭</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_Low">低</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_Mid">中</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_High">高</sys:String>
+    <sys:String x:Key="ImageQuality_UseBoneFrameReduction">降低骨骼动作帧率</sys:String>
+    <sys:String x:Key="ImageQuality_DisableHdrAlways">画质为高或更高时也关闭 HDR</sys:String>
+    <sys:String x:Key="ImageQuality_DisableHdrAlways_Notice">关闭 HDR 可降低性能开销，但会降低光照效果的质量。</sys:String>
+
+    <sys:String x:Key="Light">光照</sys:String>
+    <sys:String x:Key="Light_Color">灯光颜色</sys:String>
+    <sys:String x:Key="Light_Intensity">亮度[%]</sys:String>
+    <sys:String x:Key="Light_Yaw">方向(横)[deg]</sys:String>
+    <sys:String x:Key="Light_Pitch">方向(上下)[deg]</sys:String>
+    <sys:String x:Key="Light_BgAdjust">根据桌面颜色调整灯光</sys:String>
+    <sys:String x:Key="Setting_EditColor">编辑颜色</sys:String>
+
+    <sys:String x:Key="Shadow">阴影</sys:String>
+    <sys:String x:Key="Shadow_Enable">启动影子</sys:String>
+    <sys:String x:Key="Shadow_Enable_Streaming">角色阴影</sys:String>
+    <sys:String x:Key="Shadow_Color">阴影颜色</sys:String>
+    <sys:String x:Key="Shadow_Blur">模糊范围</sys:String>
+    <sys:String x:Key="Shadow_Intensity">浓度[%]</sys:String>
+    <sys:String x:Key="Shadow_Yaw">方向(横)[deg]</sys:String>
+    <sys:String x:Key="Shadow_Pitch">方向(上下)[deg]</sys:String>
+    <sys:String x:Key="Shadow_DepthOffset">深度调整 [cm]</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_Header">全身阴影设置（点击展开）</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_UseAlways">始终使用全身阴影</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_UseOnLocomotion">使用游戏输入时应用</sys:String>
+
+    <sys:String x:Key="Bloom">泛光</sys:String>
+    <sys:String x:Key="Bloom_Enable">启用效果</sys:String>
+    <sys:String x:Key="Bloom_Color">泛光颜色</sys:String>
+    <sys:String x:Key="Bloom_Intensity">强度[%]</sys:String>
+    <sys:String x:Key="Bloom_Threshold">阈值[%]</sys:String>
+
+    <sys:String x:Key="AO_Title">环境光遮蔽</sys:String>
+    <sys:String x:Key="AO_Enable">启用效果</sys:String>
+    <sys:String x:Key="AO_Color">颜色</sys:String>
+    <sys:String x:Key="AO_Intensity">强度 (%)</sys:String>
+
+    <sys:String x:Key="OutlineEffect">描边（需要透明背景）</sys:String>
+    <sys:String x:Key="OutlineEffect_Enable">启用描边</sys:String>
+    <sys:String x:Key="OutlineEffect_Enable_Short">透明背景时描边</sys:String>
+    <sys:String x:Key="OutlineEffect_Color">描边颜色</sys:String>
+    <sys:String x:Key="OutlineEffect_Thickness">粗细</sys:String>
+    <sys:String x:Key="OutlineEffect_HighQualityMode">高画质模式（占用更多 GPU 资源）</sys:String>
+
+    <sys:String x:Key="RimEffect">边缘光</sys:String>
+    <sys:String x:Key="RimEffect_Enable">启用效果</sys:String>
+    <sys:String x:Key="RimEffect_Color">边缘光颜色</sys:String>
+    <sys:String x:Key="RimEffect_HdrColorIntensity">自发光</sys:String>
+    <sys:String x:Key="RimEffect_Intensity">强度 (%)</sys:String>
+    <sys:String x:Key="RimEffect_Thickness">粗细</sys:String>
+    <sys:String x:Key="RimEffect_Angle">角度 (°)</sys:String>
+
+    <sys:String x:Key="Wind">风</sys:String>
+    <sys:String x:Key="Wind_Enable">启动风</sys:String>
+    <sys:String x:Key="Wind_Enable_Streaming">风</sys:String>
+    <sys:String x:Key="Wind_Strength">风的强度[%]</sys:String>
+    <sys:String x:Key="Wind_Interval">风力变化间隔 (%)</sys:String>
+    <sys:String x:Key="Wind_Yaw">风的方向[deg]</sys:String>
+
+
+    <!-- Word To Motion -->
+    <sys:String x:Key="WordToMotion_Header">打字动作</sys:String>
+
+    <sys:String x:Key="WordToMotion_Enable">启动打字动作</sys:String>
+    <sys:String x:Key="WordToMotion_UseGamepadForInput">用游戏手柄的按钮控制表情/动作</sys:String>
+    <sys:String x:Key="WordToMotion_Instruction" xml:space="preserve">这里是「打字动作」标签页。
+输入指定单词即可触发虚拟形象的动作。
+试着输入「joy」。</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice">指定这个功能专用的设备</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_None">无</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_Gamepad">游戏手柄</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_Keyboard">键盘(数字的0-9)</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_Keyboard_Short">键盘</sys:String>
+
+    <sys:String x:Key="WordToMotion_AssignDevice_Select_Header">设备分配</sys:String>
+
+
+    <sys:String x:Key="WordToMotion_KeyAssign">按键分配</sys:String>
+    <sys:String x:Key="WordToMotion_LoadDefaultSet">重置为默认设置</sys:String>
+
+    <sys:String x:Key="WordToMotion_Word_Header">触发词</sys:String>
+    <sys:String x:Key="WordToMotion_Word_Limit">*只允许半角字母、数字和空格</sys:String>
+
+    <sys:String x:Key="WordToMotion_BodyMotion_Header">全身动作</sys:String>
+    <sys:String x:Key="WordToMotion_MotionType_None">无</sys:String>
+    <sys:String x:Key="WordToMotion_MotionType_BuiltIn">默认动作</sys:String>
+    <sys:String x:Key="WordToMotion_MotionType_Custom">自定义动作</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_BuiltIn_Label">动作</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_BuiltIn_Hint">动作选择</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_Label">动作</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_Hint">动作选择</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_HowTo">使用方法</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_Doctor">检查动作数据是否有效</sys:String>
+
+    <sys:String x:Key="WordToMotion_Accessory_Header">饰品</sys:String>
+    <sys:String x:Key="WordToMotion_Accessory_Placeholder">选择饰品</sys:String>
+    <sys:String x:Key="WordToMotion_Accessory_Notice">动作播放期间显示此饰品。</sys:String>
+
+    <sys:String x:Key="WordToMotion_Face_Header">表情</sys:String>
+    <sys:String x:Key="WordToMotion_Face_Enable">启动表情</sys:String>
+    <sys:String x:Key="WordToMotion_Face_Duration">全身动作为「无」时的表情持续时间 (秒)</sys:String>
+    <sys:String x:Key="WordToMotion_Face_Hold">动作结束后保持表情</sys:String>
+    <sys:String x:Key="WordToMotion_Face_PreferLipSync">保持口型同步</sys:String>
+
+    <sys:String x:Key="WordToMotion_Face_CommonClip_Header">基础的表情</sys:String>
+    <sys:String x:Key="WordToMotion_Face_ExtraClip_Header">角色自带的表情</sys:String>
+
+    <sys:String x:Key="WordToMotion_EnablePreview">当前角色预览</sys:String>
+
+    <sys:String x:Key="WordToMotion_MidiAssign">MIDI的按键指定</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_MidiNotActive_Title">需要启用 MIDI 输入</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_MidiNotActive_Message" xml:space="preserve">此设置需要启用 MIDI 输入。要继续吗？
+（可在「设备」标签页启用或关闭 MIDI 输入。）</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_Instruction" xml:space="preserve">最多可分配 16 个 MIDI 音符来触发动作。
+- 点击右侧的输入框。
+- 按下 MIDI 键以输入音符编号。</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_Current">现在的按键</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_After">变更后的按键</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_Clear">清除</sys:String>
+
+    <sys:String x:Key="WordToMotion_DeviceItem_None">无</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_KeyboardWord">键盘（文字）</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_Gamepad">手柄</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_KeyboardTenKey">键盘（数字 0–9）</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_MidiController">MIDI 控制器</sys:String>
+
+    <!-- VMCP Setting Window Only -->
+    <sys:String x:Key="VMCP_Setting_EnableVMCPTab">在主窗口显示 VMCP 标签页</sys:String>
+    <sys:String x:Key="VMCP_Setting_DisableVMCPTab">在主窗口隐藏 VMCP 标签页</sys:String>
+
+    <sys:String x:Key="VMCP_Setting_EnableVMCPTab_Notice" xml:space="preserve">此功能目前未启用。
+选择「在主窗口显示 VMCP 标签页」即可在主窗口打开详细设置。</sys:String>
+    <sys:String x:Key="VMCP_Setting_DisableVMCPTab_Notice" xml:space="preserve">此功能已启用。
+可在主窗口的「VMCP」标签页调整详细设置。
+
+如果不使用此功能，可选择「在主窗口隐藏 VMCP 标签页」。</sys:String>
+
+    <!-- HotKey -->
+    <sys:String x:Key="Hotkey_Header">快捷键</sys:String>
+    <sys:String x:Key="Hotkey_Instruction" xml:space="preserve">可在此编辑快捷键。
+在输入框中按下想使用的组合键。
+※若与其他应用的按键冲突，可暂时禁用快捷键。</sys:String>
+    <sys:String x:Key="Hotkey_Enable">启用快捷键</sys:String>
+    <sys:String x:Key="Hotkey_Reset">恢复默认设置</sys:String>
+    <sys:String x:Key="Hotkey_Invalid_Key_Notice">※注册快捷键失败，请试试其他按键。</sys:String>
+
+    <sys:String x:Key="Hotkey_Action_None">（无操作）</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetCamera_Format">相机姿势：{0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_CallWtm_Format">打字动作：{0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleAccessory_Format">显示或隐藏饰品：{0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_Default">全身动作模式 &gt; 默认</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_AlwaysHandDown">全身动作模式 &gt; 仅站立</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_GameInputLocomotion">全身动作模式 &gt; 游戏输入</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_Unknown">全身动作模式 &gt; （未知）</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_Default">键鼠动作 &gt; 默认</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_PresentationMode">键鼠动作 &gt; 演示</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_PenTablet">键鼠动作 &gt; 数位板</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_None">键鼠动作 &gt; 无</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_Unknown">键鼠动作 &gt; （未知）</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleVMCPReceiveActive">VMC 协议：切换接收状态</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleKeyboardVisibility">显示或隐藏键盘</sys:String>
+    <sys:String x:Key="Hotkey_Action_TogglePenVisibility">显示或隐藏笔</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleGamepadVisibility">显示或隐藏手柄</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleShadowVisibility">显示或隐藏阴影</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleOutlineVisibility">显示或隐藏描边</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleWindVisibility">启用或关闭风效</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleHandTracking">切换手部追踪状态</sys:String>
+    <sys:String x:Key="Hotkey_Action_DisableHandTracking">禁用手部追踪</sys:String>
+    <sys:String x:Key="Hotkey_Action_EnableHandTracking">启用手部追踪</sys:String>
+
+    <!-- Save/Load -->
+    <sys:String x:Key="SettingFile_Header">文件管理</sys:String>
+    <sys:String x:Key="SettingFile_SaveAndLoad">保存／加载</sys:String>
+    <sys:String x:Key="SettingFile_Save">保存</sys:String>
+    <sys:String x:Key="SettingFile_Load">加载</sys:String>
+    <sys:String x:Key="SettingFile_Save_Instruction">请选择保存位置。</sys:String>
+    <sys:String x:Key="SettingFile_Load_Instruction">请选择要加载的数据。</sys:String>
+    <sys:String x:Key="SettingFile_LoadCharacter">加载虚拟形象</sys:String>
+    <sys:String x:Key="SettingFile_LoadNonCharacter">加载虚拟形象以外的设置</sys:String>
+    <sys:String x:Key="SettingFile_Export">导出</sys:String>
+    <sys:String x:Key="SettingFile_Import">导入</sys:String>
+
+    <sys:String x:Key="SettingFile_VRM">VRM 文件</sys:String>
+    <sys:String x:Key="SettingFile_VRM_SkipLocalVrmLicenceCheck">加载本地 VRM 文件时跳过许可证检查</sys:String>
+    <sys:String x:Key="SettingFile_VRM_SkipLocalVrmLicenceCheck_Enable">启用</sys:String>
+    <sys:String x:Key="SettingFile_VRM_SkipLocalVrmLicenceCheck_Disable">禁用（使用默认设置）</sys:String>
+
+    <sys:String x:Key="SettingFile_Automation">自动化</sys:String>
+    <sys:String x:Key="SettingFile_Instruction" xml:space="preserve">注意：
+此功能可在不操作界面的情况下切换虚拟形象。
+请仅对已确认许可证的模型使用此功能。
+
+此功能不支持自动切换到 VRoid Hub 模型。</sys:String>
+    <sys:String x:Key="SettingFile_Enable">启用自动化支持</sys:String>
+    <sys:String x:Key="SettingFile_Disable">禁用自动化支持</sys:String>
+    <sys:String x:Key="SettingFile_PortNumber">端口号：</sys:String>
+    <sys:String x:Key="SettingFile_PortNumber_Warning">端口号无效，请输入 0–65535 之间的数字。</sys:String>
+    <sys:String x:Key="SettingFile_ApplyPortNumber">应用</sys:String>
+    <sys:String x:Key="SettingFile_SeeMore">查看使用方法（打开网页）</sys:String>
+
+    <!-- GameInput Key Assign -->
+    <sys:String x:Key="GameInputKeyAssign_Header">游戏输入设置</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Instruction" xml:space="preserve">「全身动作模式」设为「游戏输入」时应用以下设置。
+- 此模式下，虚拟形象可移动、跳跃、下蹲等。
+- 打字动作等其他动作功能可能无法正常使用。
+- 这些设置使用独立的设置文件。</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Reset">恢复默认设置</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Export">导出</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Import">导入</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_SeeMore">查看详情…</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Gamepad">手柄</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Gamepad_Enable">使用手柄</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard">键盘／鼠标</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_Enable">使用键盘／鼠标</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Option_LocomotionStyle">移动方式</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_LocomotionStyle_FirstPerson">第一人称</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_LocomotionStyle_ThirdPerson">第三人称</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_LocomotionStyle_SideView2D">2D 横版</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Option_AlwaysRun">默认跑步</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Option_AlwaysRun_Note">※启用时，「跑步」键会改为步行键。</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Option_AlwaysAim">始终瞄准</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_Section">键盘（点击收起）</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Action_None">（无）</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_StickAction_Move">移动</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_StickAction_LookAround">转动视角</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Run">跑步</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Jump">跳跃</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Crouch">下蹲</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Trigger">开枪</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Punch">挥拳</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_WasdMove">使用 WASD 移动</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_ArrowMove">使用方向键移动</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_ShiftRun">使用 Shift 跑步</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_SpaceJump">使用空格键跳跃</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_AdvancedAssign">更多按键设置：</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Mouse_Section">鼠标（点击收起）</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Mouse_UseLookAround">移动鼠标转动视角</sys:String>
+    <!-- ここはゲームパッドと同様に図示することで不要になるかも -->
+    <sys:String x:Key="GameInputKeyAssign_Mouse_LeftClick">左键</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Mouse_RightClick">右键</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Mouse_MiddleClick">中键</sys:String>
+
+    <!-- NOTE: used from ViewModel code. -->
+    <sys:String x:Key="SettingFile_SaveCompleted">已将当前设置保存至第 {0} 号。</sys:String>
+    <sys:String x:Key="SettingFile_LoadCompleted">已加载第 {0} 号设置。</sys:String>
+    <sys:String x:Key="SettingFile_SaveCompleted_ExportedFile">已将当前设置保存到文件。</sys:String>
+    <sys:String x:Key="SettingFile_LoadCompleted_ExportedFile">已从文件加载设置。</sys:String>
+
+    <!-- Update Window -->
+    <sys:String x:Key="UpdateDialog_Title">VMagicMirror - 有可用更新</sys:String>
+    <sys:String x:Key="UpdateDialog_ReleaseNoteHeader">更新日志</sys:String>
+    <sys:String x:Key="UpdateDialog_OtherChanges">其他更改：</sys:String>
+    <sys:String x:Key="UpdateDialog_GetLatest">获取最新版本</sys:String>
+    <sys:String x:Key="UpdateDialog_AskMeLater">稍后提醒</sys:String>
+    <sys:String x:Key="UpdateDialog_SkipThisVersion">跳过此版本</sys:String>
+
+    <!-- Dialog Messages -->
+    <sys:String x:Key="DialogTitle_LoadLocalVrm">加载 VRM</sys:String>
+    <sys:String x:Key="DialogMessage_LoadLocalVrm">请在预览窗口确认许可证。要加载此虚拟形象吗？</sys:String>
+    <sys:String x:Key="DialogTitle_ResetAllSetting">重置设置</sys:String>
+    <sys:String x:Key="DialogMessage_ResetAllSetting" xml:space="preserve">重置将删除当前设置并重启 VMagicMirror。
+
+确定要重置吗？
+
+如需保留当前设置，请取消并先保存设置。</sys:String>
+    <sys:String x:Key="DialogTitle_ResetCategorySetting">重置设置</sys:String>
+    <sys:String x:Key="DialogMessage_ResetCategorySetting">确定要重置所选类别的设置吗？</sys:String>
+    <sys:String x:Key="DialogTitle_LoadSettingFileError">加载失败</sys:String>
+    <sys:String x:Key="DialogMessage_LoadSettingFileError">无法加载设置文件。错误：</sys:String>
+    <sys:String x:Key="DialogTitle_DeleteWtmItem">删除动作</sys:String>
+    <sys:String x:Key="DialogMessage_DeleteWtmItem">确定要删除动作「{0}」吗？</sys:String>
+    <sys:String x:Key="DialogTitle_ForgetBlendShapeInfo">清除 BlendShape 设置</sys:String>
+    <sys:String x:Key="DialogMessage_ForgetBlendShapeInfo">确定要清除「{0}」的 BlendShape 设置吗？</sys:String>
+    <sys:String x:Key="DialogTitle_InvalidIpAddress">IP 地址无效</sys:String>
+    <sys:String x:Key="DialogMessage_InvalidIpAddress">设置的 IP 地址无效，请检查输入。</sys:String>
+    <sys:String x:Key="DialogTitle_ShowVRoidSdkUi">正在连接 VRoid Hub</sys:String>
+    <sys:String x:Key="DialogMessage_ShowVRoidSdkUi">请选择要加载的模型，或取消操作。</sys:String>
+    <sys:String x:Key="DialogTitle_LoadPreviousVRoidModel">正在连接 VRoid Hub</sys:String>
+    <sys:String x:Key="DialogMessage_LoadPreviousVRoidModel">正在尝试加载上次使用的虚拟形象。请选择模型，或取消操作。</sys:String>
+    <sys:String x:Key="DialogTitle_LoadSavedVRoidModel">正在连接 VRoid Hub</sys:String>
+    <sys:String x:Key="DialogMessage_LoadSavedVRoidModel">正在尝试加载设置文件中的虚拟形象。请选择模型，或取消操作。</sys:String>
+    <sys:String x:Key="DialogTitle_ExTrackerMissingBlendShape">缺少 BlendShapeClip</sys:String>
+    <sys:String x:Key="DialogMessage_ExTrackerMissingBlendShape" xml:space="preserve">缺少 Perfect Sync 所需的部分 BlendShapeClip。
+
+如果虚拟形象显示正常，可以忽略此提醒。
+否则，请关闭此对话框并查看「关于 Perfect Sync」，
+了解如何配置模型。
+
+---
+未定义的 BlendShapeClip 名称：</sys:String>
+    <sys:String x:Key="DialogTitle_ExTrackerCheckTurnOff">关闭外部追踪</sys:String>
+    <sys:String x:Key="DialogMessage_ExTrackerCheckTurnOff" xml:space="preserve">要关闭外部追踪吗？
+
+选择「确定」以启用摄像头追踪。</sys:String>
+
+    <sys:String x:Key="DialogTitle_ConfirmSettingFileSave">保存设置</sys:String>
+    <sys:String x:Key="DialogMessage_ConfirmSettingFileSave">确定要将当前设置保存至第 {0} 号吗？如果已有设置，将覆盖原有内容。</sys:String>
+
+    <sys:String x:Key="DialogTitle_ConfirmSettingFileLoad">加载设置</sys:String>
+    <sys:String x:Key="DialogMessage_ConfirmSettingFileLoad" xml:space="preserve">确定要加载第 {0} 号设置吗？
+
+加载虚拟形象以外的设置时，大多数当前设置将被覆盖。</sys:String>
+
+    <sys:String x:Key="DialogTitle_GuardSettingWindowDuringSaveLoad">正在保存／加载</sys:String>
+    <sys:String x:Key="DialogMessage_GuardSettingWindowDuringSaveLoad">保存或加载期间，设置窗口将被锁定。</sys:String>
+
+    <sys:String x:Key="DialogTitle_EnableAutomation">启用自动化</sys:String>
+    <sys:String x:Key="DialogMessage_EnableAutomation" xml:space="preserve">确定要启用自动化吗？
+
+此功能可在不操作界面的情况下切换虚拟形象和设置。
+请仅对已确认许可证的 VRM 模型使用此功能。</sys:String>
+    <sys:String x:Key="DialogTitle_DisableAutomation">禁用自动化</sys:String>
+    <sys:String x:Key="DialogMessage_DisableAutomation">确定要禁用自动化吗？</sys:String>
+
+    <sys:String x:Key="DialogTitle_PenUnavailable">此 VRM 不支持显示笔</sys:String>
+    <sys:String x:Key="DialogMessage_PenUnavailable">显示笔需要右手食指骨骼。请检查模型设置。</sys:String>
+
+    <sys:String x:Key="DialogTitle_AlreadyLatestVersion">已是最新版本</sys:String>
+    <sys:String x:Key="DialogMessage_AlreadyLatestVersion">当前版本（{0}）已是最新版本。</sys:String>
+
+    <sys:String x:Key="DialogTitle_Vrm10NotSupported">不支持 VRM 1.0</sys:String>
+    <sys:String x:Key="DialogMessage_Vrm10NotSupported" xml:space="preserve">VRM 1.0 支持仍在开发中。请在此版本中使用 VRM 0.x 模型。</sys:String>
+
+    <sys:String x:Key="DialogTitle_ResetVmcpSourceItemConfirm">重置接收设置</sys:String>
+    <sys:String x:Key="DialogMessage_ResetVmcpSourceItemConfirm">确定要清除所选的 VMC 协议设置吗？</sys:String>
+
+    <sys:String x:Key="DialogTitle_EnableVMCPTab">显示 VMC 协议标签页</sys:String>
+    <sys:String x:Key="DialogMessage_EnableVMCPTab" xml:space="preserve">继续将在主控制面板显示「VMCP」标签页。
+可在当前标签页撤销此更改。</sys:String>
+
+    <sys:String x:Key="DialogTitle_DisableVMCPTab">隐藏 VMC 协议标签页</sys:String>
+    <sys:String x:Key="DialogMessage_DisableVMCPTab" xml:space="preserve">继续将在主控制面板隐藏「VMCP」标签页。
+此操作会关闭当前启用的 VMCP 发送和接收功能。
+发送和接收的详细设置将保留。</sys:String>
+
+    <sys:String x:Key="DialogTitle_ResetSingleBuddySettings">重置伙伴设置</sys:String>
+    <sys:String x:Key="DialogMessage_ResetSingleBuddySettings">确定要重置「{0}」的设置吗？</sys:String>
+
+    <sys:String x:Key="DialogTitle_SkipLocalVrmLicenseCheck">跳过本地 VRM 许可证检查</sys:String>
+    <sys:String x:Key="DialogMessage_SkipLocalVrmLicenseCheck" xml:space="preserve">确定要在加载本地 VRM 文件时跳过许可证检查吗？
+
+- 即使启用此选项，仍需遵守每个加载的 VRM 模型的许可证。
+
+- 启用此选项前，请务必确认将要使用的 VRM 文件的许可证。
+
+- 此设置在使用 VRoid Hub 时不生效。</sys:String>
+
+    <sys:String x:Key="DialogTitle_DisableSkipLocalVrmLicenseCheck">启用本地 VRM 许可证检查</sys:String>
+    <sys:String x:Key="DialogMessage_DisableSkipLocalVrmLicenseCheck" xml:space="preserve">确定要在加载本地 VRM 文件时检查许可证吗？
+
+- 选择「确定」启用许可证检查（默认设置）。</sys:String>
+
+
+    <!-- Snackbar Messages -->
+    <sys:String x:Key="Snackbar_General_TextCopied">已复制到剪贴板</sys:String>
+    <sys:String x:Key="Snackbar_MicrophoneDisconnected_Format">所选麦克风已断开：{0}</sys:String>
+    <sys:String x:Key="Snackbar_MicrophoneReconnected_Format">已检测到所选麦克风：{0}</sys:String>
+    <sys:String x:Key="Snackbar_CameraReconnected_Format">已检测到所选摄像头：{0}</sys:String>
+    <sys:String x:Key="Snackbar_Buddy_LogFileNotFound_Format">找不到伙伴的日志文件：{0}</sys:String>
+    <sys:String x:Key="Snackbar_LocalVrmLicenceCheckSkipped_Format">已跳过 VRM 许可证检查：{0}</sys:String>
+
+    <!-- Other: Not on Dialog, but used from code -->
+    <sys:String x:Key="CommonUi_DoNothing">（无操作）</sys:String>
+    <sys:String x:Key="CommonUi_None">（无）</sys:String>
+
+    <!-- Localize dependent URLs -->
+    <sys:String x:Key="URL_help_top">https://malaybaku.github.io/VMagicMirror/en</sys:String>
+    <sys:String x:Key="URL_changelog">https://malaybaku.github.io/VMagicMirror/en/changelog/</sys:String>
+    <sys:String x:Key="URL_docs_ex_tracker">https://malaybaku.github.io/VMagicMirror/en/docs/external_tracker</sys:String>
+    <sys:String x:Key="URL_docs_hand_tracking">https://malaybaku.github.io/VMagicMirror/en/docs/hand_tracking</sys:String>
+    <sys:String x:Key="URL_docs_setting_files">https://malaybaku.github.io/VMagicMirror/en/docs/setting_files</sys:String>
+    <sys:String x:Key="URL_docs_accessory">https://malaybaku.github.io/VMagicMirror/en/docs/accessory</sys:String>
+    <sys:String x:Key="URL_docs_buddy">https://malaybaku.github.io/VMagicMirror/en/docs/buddy</sys:String>
+    <sys:String x:Key="URL_docs_game_input">https://malaybaku.github.io/VMagicMirror/en/docs/game_input</sys:String>
+    <sys:String x:Key="URL_docs_vmc_protocol">https://malaybaku.github.io/VMagicMirror/en/docs/vmc_protocol</sys:String>
+    <sys:String x:Key="URL_docs_face_tracker">https://malaybaku.github.io/VMagicMirror/en/docs/face_tracker</sys:String>
+    <sys:String x:Key="URL_docs_face_tracker_blink_settings">https://malaybaku.github.io/VMagicMirror/en/docs/face_tracker#blink_tracking_settings</sys:String>
+
+    <sys:String x:Key="URL_tips_perfect_sync">https://malaybaku.github.io/VMagicMirror/en/tips/perfect_sync</sys:String>
+    <sys:String x:Key="URL_tips_texture_replace">https://malaybaku.github.io/VMagicMirror/en/tips/change_textures</sys:String>
+    <sys:String x:Key="URL_ifacialmocap_troubleshoot">https://malaybaku.github.io/VMagicMirror/en/docs/external_tracker_ifacialmocap#troubleshoot</sys:String>
+
+    <!-- NOTE: メインのdocとレポジトリが違い、かつローカライズしてない(JP only)ことに注意 -->
+    <sys:String x:Key="URL_docs_buddy_developer">https://malaybaku.github.io/VMagicMirrorBuddyDoc/</sys:String>
+
+    <sys:String x:Key="ModelLoad_Loading_Format">正在加载模型：{0}</sys:String>
+    <sys:String x:Key="ModelLoad_Slow_Format">模型加载时间超出预期：{0}</sys:String>
+    <sys:String x:Key="ModelLoad_VerySlow">正在加载模型，耗时较长。如果等待后仍未完成，请尝试重启应用。</sys:String>
+</ResourceDictionary>

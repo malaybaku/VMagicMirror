@@ -25,6 +25,7 @@ With VMagicMirror v1.6.2 or later, you can try localization by following steps.
 - Copy latest version's English localization file from [here](https://raw.githubusercontent.com/malaybaku/VMagicMirror/master/WPF/VMagicMirrorConfig/Resources/English.xaml) (right-click and select 'Save Link as...').
 - Change file name to the language, e.g. "German.xaml". This file name will be displayed on the app.
 - Put the file to `ConfigApp/Localization` folder.
+- Use a name distinct from the built-in languages (`Japanese`, `English`, `Chinese_Simplified`, `Chinese_Traditional`, `Korean`, and `Spanish`). The app uses the built-in dictionary when names match.
 - Edit the file. See detail in next section.
 - Start VMagicMirror.
 
@@ -96,7 +97,7 @@ To apply your localization to distributed app, you have some options.
 1. Pull Request based
 2. Issue based
 
-First way is to create a new pull request on this repository's `develop` branch, to add a new file at "./WPF/VMagicMirrorConfig/Localization/xxx.xaml". You will find `Chinese_Simplified.xaml` on same directory.
+For a pull request targeting the `develop` branch, place the dictionary under `WPF/VMagicMirrorConfig/Resources/`. The built-in Simplified Chinese dictionary is `Chinese_Simplified.xaml` in that folder. Register the new language in `LanguageSelector.cs` and include the dictionary in `WPF/VMagicMirrorTest/VMagicMirrorTest.csproj` so its keys are checked against English.
 
 Second way is to create a new issue on this repository, with localization file attached and title like `localization proposal to (language name)`.
 

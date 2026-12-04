@@ -17,6 +17,18 @@ lang: en
 
 </div>
 
+#### Which languages does VMagicMirror support?
+{: .doc-sec2 }
+
+In v5.4.0 and later, VMagicMirror supports Japanese, English, Simplified Chinese, Traditional Chinese, Korean, and Spanish.
+
+In v5.3.0 and earlier, VMagicMirror supports Japanese and English, with partial support for Simplified Chinese.
+
+Translations into languages other than Japanese and English may be incomplete or inaccurate. If needed, switch to English to check the wording.
+
+We maintain this help site in Japanese and English only and currently have no plans to support additional languages.
+
+
 #### Control panel does not appear for the first app launch
 {: .doc-sec2 }
 

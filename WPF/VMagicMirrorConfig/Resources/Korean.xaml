@@ -1,0 +1,981 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xml:space="preserve"
+                    >
+    <!-- Common -->
+    <sys:String x:Key="Common_Cancel">취소</sys:String>
+    <sys:String x:Key="Common_Close">닫기</sys:String>
+    <sys:String x:Key="Common_SeeMore">자세히…</sys:String>
+    <sys:String x:Key="Common_GetFullEdition">풀 에디션 받기</sys:String>
+
+    <!-- Window Title Bar -->
+    <sys:String x:Key="TitleBar_Help">도움말</sys:String>
+    <sys:String x:Key="TitleBar_Visit_OfficialPage">웹 페이지</sys:String>
+    <sys:String x:Key="TitleBar_Visit_DownloadPage_Standard">표준 에디션 다운로드</sys:String>
+    <sys:String x:Key="TitleBar_Visit_DownloadPage_Full">풀 에디션 다운로드</sys:String>
+    <sys:String x:Key="TitleBar_Visit_Fanbox">Fanbox</sys:String>
+    <sys:String x:Key="TitleBar_Check_Update">업데이트 확인</sys:String>
+    <sys:String x:Key="TitleBar_About">VMagicMirror 정보</sys:String>
+
+    <!-- Top Tab -->
+    <sys:String x:Key="TopBar_Home">홈</sys:String>
+    <sys:String x:Key="TopBar_Streaming">방송</sys:String>
+    <sys:String x:Key="TopBar_FaceTracker">얼굴 추적</sys:String>
+    <sys:String x:Key="TopBar_VMCP">VMC 프로토콜</sys:String>
+    <sys:String x:Key="TopBar_Accessory">액세서리</sys:String>
+    <sys:String x:Key="TopBar_Buddy">버디</sys:String>
+    <sys:String x:Key="TopBar_HandTrack">손 추적</sys:String>
+
+    <!-- Top Tab In Setting -->
+    <sys:String x:Key="TopBar_Setting_Window">창</sys:String>
+    <sys:String x:Key="TopBar_Setting_FaceMotion">얼굴·표정</sys:String>
+    <sys:String x:Key="TopBar_Setting_Motion">모션</sys:String>
+    <sys:String x:Key="TopBar_Setting_Layout">레이아웃</sys:String>
+    <sys:String x:Key="TopBar_Setting_Devices">장치</sys:String>
+    <sys:String x:Key="TopBar_Setting_Effects">효과</sys:String>
+    <sys:String x:Key="TopBar_Setting_HotKey">단축키</sys:String>
+    <sys:String x:Key="TopBar_Setting_VMCP">VMCP</sys:String>
+    <sys:String x:Key="TopBar_Setting_FileIo">파일</sys:String>
+
+    <!-- Home -->
+    <sys:String x:Key="Home_LoadVrm">VRM 불러오기</sys:String>
+    <sys:String x:Key="Home_LoadVrmFromFile">PC에서 파일 불러오기</sys:String>
+    <sys:String x:Key="Home_LoadVrm_Or">또는</sys:String>
+    <sys:String x:Key="Home_ConnectToVRoidHub">VRoid Hub에서 불러오기</sys:String>
+    <sys:String x:Key="Home_OpenVRoidHub">브라우저에서 VRoid Hub 열기</sys:String>
+    <sys:String x:Key="Home_VrmDragDropInstruction">끌어다 놓아 VRM 불러오기</sys:String>
+
+    <sys:String x:Key="Home_LoadVrmOnNextStartup">다음 실행 시 현재 VRM 불러오기</sys:String>
+    <sys:String x:Key="Home_AutoAdjust">아바타 체형에 맞게 조정</sys:String>
+
+    <sys:String x:Key="Home_Manual_Header">사용 설명서</sys:String>
+    <sys:String x:Key="Home_Manual_Open">사용 설명서 열기</sys:String>
+
+    <sys:String x:Key="Home_SettingFileIo">상세 설정</sys:String>
+    <sys:String x:Key="Home_OpenSetting">설정 창 열기</sys:String>
+
+    <sys:String x:Key="Home_SettingManagement">설정 파일</sys:String>
+    <sys:String x:Key="Home_Reset">설정 초기화</sys:String>
+    <sys:String x:Key="Home_LoadPrevSetting">이전 버전 설정 불러오기</sys:String>
+
+    <sys:String x:Key="Home_OtherSettings_Header">기타 설정</sys:String>
+    <sys:String x:Key="Home_TranslationNotice">일부 번역이 부정확할 수 있습니다. 필요하면 영어로 전환해 확인하세요.</sys:String>
+    <sys:String x:Key="Home_ActivateOnStartupHeader">Windows 시작 시 실행</sys:String>
+    <sys:String x:Key="Home_MinimizeOnLaunch">실행 시 제어판 최소화</sys:String>
+
+    <!-- Streaming -->
+    <sys:String x:Key="Streaming_Window">창</sys:String>
+    <sys:String x:Key="Streaming_Face">얼굴·표정</sys:String>
+    <sys:String x:Key="Streaming_Motion">모션</sys:String>
+    <sys:String x:Key="Streaming_WordToMotion">Word to Motion</sys:String>
+    <sys:String x:Key="Streaming_View">표시</sys:String>
+
+    <sys:String x:Key="Streaming_DeviceLayout">장치 배치</sys:String>
+    <sys:String x:Key="Streaming_DeviceLayout_Reset">초기화</sys:String>
+
+    <sys:String x:Key="Streaming_Screenshot">스크린샷</sys:String>
+    <sys:String x:Key="Streaming_Screenshot_OpenSaveFolder">저장 폴더 열기…</sys:String>
+
+    <sys:String x:Key="Streaming_Visibility_OutlineWillNotWorkWarning">「배경 투명」이 꺼져 있어 외곽선이 적용되지 않습니다.</sys:String>
+    <sys:String x:Key="Streaming_WordToMotion_GameInputActiveWarning">게임 입력도 게임패드를 사용 중입니다!</sys:String>
+
+    <!-- Face Tracker -->
+    <sys:String x:Key="FaceTracker_Title">얼굴 추적</sys:String>
+    <sys:String x:Key="FaceTracker_SelectType">얼굴 추적 방식: </sys:String>
+    <sys:String x:Key="FaceTracker_SelectType_WebCam">웹캠</sys:String>
+    <sys:String x:Key="FaceTracker_SelectType_ExTracker">외부 추적 (iFacialMocap)</sys:String>
+
+    <sys:String x:Key="FaceTracker_EnableWebCamera">웹캠 사용</sys:String>
+    <sys:String x:Key="FaceTracker_EnablePerfectSync">Perfect Sync 사용</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_Title">웹캠</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_Instruction">웹캠으로 얼굴을 추적합니다.</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_EnableExpressionTracking">카메라로 표정 추적</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_ExpressionTrackingDisabledBySingleTaskMode">앱 충돌 방지 모드에서 손 추적을 사용할 때는 안정성을 위해 표정 추적이 잠시 꺼집니다.</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_ApplyBlink">카메라로 감지한 눈 깜박임 적용</sys:String>
+    <sys:String x:Key="FaceTracker_HighPowerWebCamera_UseImageBasedLipSync">카메라 기반 립싱크 적용</sys:String>
+    <sys:String x:Key="FaceTracker_EnableMicrophone">마이크 사용</sys:String>
+    <sys:String x:Key="FaceTracker_LipSyncMicrophoneName">립싱크용 마이크</sys:String>
+    <sys:String x:Key="FaceTracker_HighPowerWebCamera_OpenEyeCalibrationWindow">눈 깜박임 추적 설정 열기</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_Detail">상세 설정</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_QuickMotion">움직임 빠르게 반영</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode">마우스 포인터 바라보기</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode_Always">항상 바라보기</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode_CameraOffOnly">카메라가 꺼졌을 때만 바라보기</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode_Never">바라보지 않기</sys:String>
+
+    <!-- Ex.Tracker -->
+    <sys:String x:Key="ExTracker_Title">외부 추적</sys:String>
+    <sys:String x:Key="ExTracker_Instruction" xml:space="preserve">외부 앱을 사용해 얼굴을 추적합니다.
+
+- PC 부하를 줄이면서 정밀하게 얼굴을 추적할 수 있습니다.
+- 아바타가 Perfect Sync를 지원하는 경우 이 방식이 표정을 가장 정확하게 반영합니다.</sys:String>
+    <sys:String x:Key="ExTracker_Enable">외부 추적 켜기</sys:String>
+    <sys:String x:Key="ExTracker_Enable_ImageLipSync">외부 추적 데이터로 립싱크 적용</sys:String>
+
+    <sys:String x:Key="ExTracker_Enable_PerfectSync">Perfect Sync 사용</sys:String>
+    <sys:String x:Key="PerfectSync_IgnoreCase">Perfect Sync 표정 키의 대소문자 무시</sys:String>
+    <sys:String x:Key="Motion_Face_PerfectSync">Perfect Sync</sys:String>
+    <sys:String x:Key="PerfectSync_UseMeshBlendShapes">정의되지 않은 표정을 메시의 블렌드 셰이프로 보완</sys:String>
+    <sys:String x:Key="ExTracker_PerfectSync_UseVRoidDefault">VRoid용 기본 설정 사용 (VRoid 모델 전용)</sys:String>
+    <sys:String x:Key="ExTracker_HowTo_PerfectSync">Perfect Sync란? (웹 페이지 열기)</sys:String>
+    <sys:String x:Key="ExTracker_PerfectSync_MissingBlendShape_Header">모델이 Perfect Sync를 지원하지 않습니다 (클릭해서 자세히 보기)</sys:String>
+
+    <sys:String x:Key="ExTracker_Calibrate">현재 얼굴 자세로 보정</sys:String>
+
+    <sys:String x:Key="ExTracker_SourceSelect">앱 연결</sys:String>
+    <sys:String x:Key="ExTracker_SourceSelect_Instruction">연결할 앱을 선택하세요. 현재는 iOS 앱만 지원합니다.</sys:String>
+
+    <sys:String x:Key="ExTracker_Source_None">없음</sys:String>
+    <sys:String x:Key="ExTracker_Source_iFacialMocap">iFacialMocap</sys:String>
+    <sys:String x:Key="ExTracker_iFM_IpHint">iPhone IP 주소…</sys:String>
+    <sys:String x:Key="ExTracker_iFM_IpFixed">또는 앱에서 PC의 IP 주소를 입력하세요: </sys:String>
+    <sys:String x:Key="ExTracker_iFM_RefreshIpAddress">PC의 IP 주소 확인</sys:String>
+    <sys:String x:Key="ExTracker_Source_HowToCollaborate">※ 연결 방법 보기 (웹 페이지 열기)</sys:String>
+
+    <sys:String x:Key="ExTracker_iFM_HasTrouble_Header">연결한 앱의 설정을 확인하세요</sys:String>
+    <sys:String x:Key="ExTracker_iFM_HasTrouble_OpenUrl">문제 해결 안내 열기 (웹 페이지)</sys:String>
+
+    <sys:String x:Key="ExTracker_FaceSwitch">표정 전환</sys:String>
+
+    <sys:String x:Key="FaceSwitch_Notice_WebCamLowPower" xml:space="preserve">표정 추적이 꺼져 있으면 다음 입력만 사용할 수 있습니다.
+
+- 추적이 끊겼을 때 표정 전환
+- VMC 프로토콜로 받은 표정 전환 데이터</sys:String>
+
+    <sys:String x:Key="FaceSwitch_Notice_WebCamHighPower">카메라로 표정을 추적할 때는 「볼 부풀리기」와 「혀 내밀기」를 감지하지 못합니다.</sys:String>
+
+    <sys:String x:Key="ExTracker_FaceSwitch_Instruction" xml:space="preserve">특정 표정을 지으면 선택한 블렌드 셰이프가 적용됩니다.
+「립싱크 유지」를 켜면 표정을 바꾼 뒤에도 립싱크를 사용할 수 있습니다.
+
+얼굴 추적이 끊겼을 때 적용할 표정도 지정할 수 있습니다.</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_ShowAccessoryOption">액세서리 옵션 표시</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_AccessoryLabel">액세서리:</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_KeepLipSync">립싱크 유지</sys:String>
+
+    <!-- ExTracker FaceSwitch Trigger -->
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_mouthSmile">미소 짓기</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_eyeSquint">눈 가늘게 뜨기</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_eyeWide">눈 크게 뜨기</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_browUp">눈썹 올리기</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_browDown">눈썹 내리기</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_tongueOut">혀 내밀기</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_cheekPuff">볼 부풀리기</sys:String>
+
+    <sys:String x:Key="ExTracker_FaceSwitch_SpecialTrigger_TrackingLost">얼굴 추적이 끊겼을 때</sys:String>
+
+    <!-- Face Tracker Eye Calibration -->
+    <sys:String x:Key="EyeCalibration_Header">눈 깜박임 추적 설정</sys:String>
+    <sys:String x:Key="EyeCalibration_Instruction" xml:space="preserve">이 창에서 사용자의 눈 깜박임 추적을 설정합니다.
+「카메라로 표정 추적」이 켜져 있을 때 적용됩니다.
+
+- 웹캠을 옮기거나 안경을 바꾸면 다시 조정해야 할 수 있습니다.
+- 아바타의 눈 움직임은 상세 설정의 「얼굴·표정」 탭에서 설정합니다.</sys:String>
+
+    <sys:String x:Key="EyeCalibration_Settings">설정</sys:String>
+    <sys:String x:Key="EyeCalibration_EyeOpenBlinkValue">눈을 떴을 때의 깜박임 값 (%)</sys:String>
+    <sys:String x:Key="EyeCalibration_EyeCloseBlinkValue">눈을 감았을 때의 깜박임 값 (%)</sys:String>
+    <sys:String x:Key="EyeCalibration_ApplySameValueBothEye">양쪽 깜박임 값의 평균 사용</sys:String>
+    <sys:String x:Key="EyeCalibration_ApplyToPerfectSync">Perfect Sync에도 보정값 적용</sys:String>
+    <sys:String x:Key="EyeCalibration_ShowPreview">깜박임 값 미리 보기</sys:String>
+    <sys:String x:Key="EyeCalibration_ResetPreviewValue">미리 보기 초기화</sys:String>
+    <sys:String x:Key="EyeCalibration_LeftEyeLabel">왼쪽 눈</sys:String>
+    <sys:String x:Key="EyeCalibration_RightEyeLabel">오른쪽 눈</sys:String>
+    <sys:String x:Key="EyeCalibration_SeeMore">자세히…</sys:String>
+
+    <!-- VMCP -->
+    <sys:String x:Key="VMCP_Header">VMC 프로토콜</sys:String>
+    <sys:String x:Key="VMCP_Instruction" xml:space="preserve">VMC 프로토콜(VMCP)을 지원하는 다른 앱과 데이터를 주고받을 수 있습니다.
+지원 항목은 다음과 같습니다.
+
+수신:
+  - 상체 자세
+  - 손·손가락 자세
+  - 하체 자세
+  - 표정 (블렌드 셰이프)
+
+송신:
+  - 전신 자세
+  - 표정 (블렌드 셰이프)</sys:String>
+    <sys:String x:Key="VMCP_Enable">VMC 프로토콜 수신 켜기</sys:String>
+    <sys:String x:Key="VMCP_ReceiveSetting_Header">수신 설정</sys:String>
+    <sys:String x:Key="VMCP_AdvancedSetting_Header">상세 설정</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_AppName">앱 이름</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_AppName_Placeholder">앱 이름</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_Connected">상태</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_PortNumber">포트</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_UpperBodyPose" xml:space="preserve">상체
+자세</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_HandPose">손</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_LowerBodyPose">하체</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_Facial">표정</sys:String>
+    <sys:String x:Key="VMCP_Notice_Priority">※ 위쪽 수신 항목이 우선 적용됩니다.</sys:String>
+    <sys:String x:Key="VMCP_PortInputError">※ 포트 번호는 0~65535 사이여야 합니다.</sys:String>
+    <sys:String x:Key="VMCP_ShouldApply">※ 적용하지 않은 변경 사항이 있습니다.</sys:String>
+    <sys:String x:Key="VMCP_Apply">변경 사항 적용</sys:String>
+    <sys:String x:Key="VMCP_Revert">변경 취소</sys:String>
+    <sys:String x:Key="VMCP_EnableReceiveLerp">받은 자세를 부드럽게 적용</sys:String>
+    <sys:String x:Key="VMCP_EnableUpperBodyAdditionalMove">받은 자세에 얼굴 추적 기반 머리 자세 합성</sys:String>
+
+    <sys:String x:Key="VMCP_Send_Header">송신 설정</sys:String>
+    <sys:String x:Key="VMCP_Send_Enable">VMC 프로토콜 송신 켜기</sys:String>
+    <sys:String x:Key="VMCP_Send_DestAddress">대상 주소</sys:String>
+    <sys:String x:Key="VMCP_Send_DestPort">대상 포트</sys:String>
+    <sys:String x:Key="VMCP_Send_SendBone">본 자세 보내기</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFingerBone">손가락 본 자세도 보내기</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFacial">블렌드 셰이프 데이터 보내기</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFacialNonStandard">사용자 정의 블렌드 셰이프도 보내기</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFacialVrm0">VRM 0.x 블렌드 셰이프 이름으로 변환 (대상 앱의 VRM 1.0 미지원 시)</sys:String>
+    <sys:String x:Key="VMCP_Send_Prefer30fps">초당 30회로 전송 제한</sys:String>
+    <sys:String x:Key="VMCP_Send_EditionLimitationNote" xml:space="preserve">표준 에디션에서는 VMC 프로토콜 송신 중 시각 효과가 표시됩니다.
+게임 입력 모드에서 모션 데이터를 보내지 않는 점을 제외하면 풀 에디션과 같은 데이터를 보냅니다.
+풀 에디션에서는 시각 효과를 끌 수 있습니다.</sys:String>
+    <sys:String x:Key="VMCP_Send_ShowEffectDuringEnabled">송신 중 시각 효과 표시</sys:String>
+    <sys:String x:Key="VMCP_Send_IpAddressError">※ IP 주소 형식을 확인하세요.</sys:String>
+    <sys:String x:Key="VMCP_Send_PortInputError">※ 포트 번호는 0~65535 사이여야 합니다.</sys:String>
+
+    <!-- HandTracking -->
+    <sys:String x:Key="HandTracking_Header">손 추적</sys:String>
+    <sys:String x:Key="HandTracking_Instruction" xml:space="preserve">웹캠으로 손을 추적합니다.
+웹캠으로 얼굴도 추적할 경우 같은 카메라를 사용합니다.</sys:String>
+    <sys:String x:Key="HandTracking_EditionLimitationNote" xml:space="preserve">※ 표준 에디션에서는 손 추적 중 시각 효과가 표시됩니다.
+풀 에디션에서는 시각 효과를 끌 수 있습니다.</sys:String>
+    <sys:String x:Key="HandTracking_Enable">손 추적 켜기</sys:String>
+    <sys:String x:Key="HandTracking_ShowEffectDuringTracking">손 추적 중 효과 표시</sys:String>
+    <sys:String x:Key="HandTracking_EnableElbowTracking">팔꿈치 추적 켜기 (실험 기능)</sys:String>
+    <sys:String x:Key="HandTracking_AlwaysUseSingleMediaPipeTask">앱 충돌 방지 모드</sys:String>
+    <sys:String x:Key="HandTracking_AlwaysUseSingleMediaPipeTask_Description" xml:space="preserve">이 옵션은 웹캠으로 얼굴과 손을 동시에 추적할 때의 내부 동작을 바꿉니다.
+동시 추적 중 앱이 비정상 종료되면 이 옵션을 켜세요.
+이 모드에서는 표정 추적이 일시적으로 꺼집니다.</sys:String>
+    <sys:String x:Key="HandTracking_DisableHorizontalFlip">좌우 반전 끄기</sys:String>
+    <sys:String x:Key="HandTracking_MotionScale">움직임 크기 (%)</sys:String>
+    <sys:String x:Key="HandTracking_OffsetX">손의 가로 위치 조정 (cm)</sys:String>
+    <sys:String x:Key="HandTracking_OffsetY">손의 높이 조정 (cm)</sys:String>
+    <sys:String x:Key="HandTracking_HeadPoseAdjustFactor">머리 움직임에 따라 손 이동 (%)</sys:String>
+
+    <sys:String x:Key="HandTracking_ShowAreaChecker">손 감지 상태 표시 (카메라 영상은 표시하지 않음)</sys:String>
+
+    <sys:String x:Key="HandTracking_DetectionResult">손 감지 상태:</sys:String>
+    <sys:String x:Key="HandTracking_NotDetected">미감지: 얼굴 옆으로 손을 들어 보세요</sys:String>
+    <sys:String x:Key="HandTracking_DetectionResult_Notice" xml:space="preserve">도움말:
+- 손 전체가 카메라 화면에 들어오면 더 안정적으로 추적됩니다.
+- 손으로 얼굴을 가리지 마세요.
+- 양손 추적이 불안정하면 한 손만 비춰 보세요.</sys:String>
+
+    <!-- Accessory Panel -->
+    <sys:String x:Key="Accessory_Header">액세서리</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">「Accessory」 폴더의 파일을 액세서리로 불러옵니다.
+PNG 이미지와 GLB/GLTF 3D 모델을 사용할 수 있습니다.</sys:String>
+    <sys:String x:Key="Accessory_OpenFolder">폴더 열기</sys:String>
+    <sys:String x:Key="Accessory_ReloadFiles">다시 불러오기</sys:String>
+    <sys:String x:Key="Accessory_SeeMore">자세히…</sys:String>
+
+    <sys:String x:Key="Accessory_Item_FileName">파일:</sys:String>
+    <sys:String x:Key="Accessory_Item_DisplayName">표시 이름</sys:String>
+    <sys:String x:Key="Accessory_Item_AttachTarget">배치 대상</sys:String>
+    <sys:String x:Key="Accessory_Item_BillboardMode">2D를 맨 앞에 표시 (이미지 전용)</sys:String>
+    <sys:String x:Key="Accessory_Item_UseAsBlinkEffect">눈 깜박임 효과에 사용 (연속 번호 PNG 전용)</sys:String>
+    <sys:String x:Key="Accessory_Item_BillboardMode_Warning" xml:space="preserve">※ 월드에 배치한 2D 액세서리는 맨 앞에 표시할 수 없습니다.
+맨 앞 표시를 끄거나 월드가 아닌 다른 대상에 배치하세요.</sys:String>
+    <sys:String x:Key="Accessory_Item_Position">위치</sys:String>
+    <sys:String x:Key="Accessory_Item_Rotation">회전</sys:String>
+    <sys:String x:Key="Accessory_Item_Scale">크기</sys:String>
+    <sys:String x:Key="Accessory_Item_Fps">FPS (연속 번호 PNG 전용)</sys:String>
+    <sys:String x:Key="Accessory_Item_MaxTextureSize">이미지 크기 상한</sys:String>
+    <sys:String x:Key="Accessory_Item_MaxTextureSize_Unlimited">제한 없음</sys:String>
+
+    <!-- Buddy -->
+    <sys:String x:Key="Buddy_Header">버디</sys:String>
+    <sys:String x:Key="Buddy_Instruction">「Buddy」 폴더에 이미지, 3D 모델, 스크립트를 배치해 버디를 표시할 수 있습니다.</sys:String>
+    <sys:String x:Key="Buddy_EditionLimitation" xml:space="preserve">※ 표준 에디션에서 「상호작용 API 사용」을 켜면 시각 효과가 표시됩니다.
+풀 에디션에서는 이 효과를 끌 수 있습니다.</sys:String>
+    <sys:String x:Key="Buddy_SyncShadowToMainAvatar">아바타의 그림자가 켜져 있으면 버디에도 표시</sys:String>
+    <sys:String x:Key="Buddy_OpenFolder">폴더 열기</sys:String>
+    <sys:String x:Key="Buddy_ReloadAll">모두 다시 불러오기</sys:String>
+
+    <sys:String x:Key="Buddy_Item_Reload">다시 불러오기</sys:String>
+    <sys:String x:Key="Buddy_Item_FolderName">폴더 이름: </sys:String>
+    <sys:String x:Key="Buddy_Item_ResetProperties">기본값으로 초기화</sys:String>
+
+    <sys:String x:Key="Buddy_Log_FatalError">버디 시작·실행 중 치명적 오류:</sys:String>
+    <sys:String x:Key="Buddy_Log_FatalError_Copy">텍스트 복사</sys:String>
+    <sys:String x:Key="Buddy_Log_FatalError_Ignore">무시하고 닫기</sys:String>
+
+    <sys:String x:Key="Buddy_InteractionApiEnabled_StandardEdition">상호작용 API 사용 (표준 에디션에서는 시각 효과 표시)</sys:String>
+    <sys:String x:Key="Buddy_InteractionApiEnabled_FullEdition">상호작용 API 사용 (일반적으로 켜짐)</sys:String>
+
+    <sys:String x:Key="Buddy_DeveloperMode">개발자 모드</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_Enabled">개발자 모드가 켜져 있습니다</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_Instruction" xml:space="preserve">개발자 모드를 켠 후 버디를 시작하면
+로그 파일에 더 자세한 정보가 기록됩니다.
+
+※ 로그가 너무 많으면 일부 내용이 이 창에 표시되지 않을 수 있습니다.
+이 경우 해당 버디의 로그 파일을 직접 열어 확인하세요.</sys:String>
+
+    <sys:String x:Key="Buddy_Item_DeveloperModeUnapplied_Instruction" xml:space="preserve">이 버디는 개발자 모드를 켜기 전에 시작되어 로그 일부를 볼 수 없습니다.
+버디를 껐다 켜면 더 자세한 로그를 볼 수 있습니다.</sys:String>
+
+    <sys:String x:Key="Buddy_DeveloperMode_SeeMore">개발자 문서 열기…</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_LogLevel">로그 수준</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_OpenLogFile">로그 파일 열기</sys:String>
+
+    <sys:String x:Key="Buddy_FilePathString_OpenFile">찾아보기…</sys:String>
+
+    <sys:String x:Key="Buddy_Transform_Attach">본에 연결</sys:String>
+    <sys:String x:Key="Buddy_Transform_Position">위치</sys:String>
+    <sys:String x:Key="Buddy_Transform_Rotation">회전</sys:String>
+    <sys:String x:Key="Buddy_Transform_Scale">크기</sys:String>
+
+    <!-- Settings General -->
+    <sys:String x:Key="Setting_Color_Expander_Header">색상 편집 (클릭해서 펼치기)</sys:String>
+
+    <!-- Window -->
+    <sys:String x:Key="Window_Header">창 / 영상 출력</sys:String>
+    <sys:String x:Key="Window_Basics">기본 설정</sys:String>
+    <sys:String x:Key="Window_BackgroundColor">배경색</sys:String>
+    <sys:String x:Key="Window_Transparent">배경 투명</sys:String>
+    <sys:String x:Key="Window_Draggable">(투명일 때) 아바타 끌기</sys:String>
+    <sys:String x:Key="Window_TopMost">(투명일 때) 항상 맨 앞에 표시</sys:String>
+    <sys:String x:Key="Window_ResetPosition">창 위치 초기화</sys:String>
+
+    <sys:String x:Key="Window_BackgroundImage">배경 이미지:</sys:String>
+    <sys:String x:Key="Window_BackgroundImage_Load">불러오기…</sys:String>
+    <sys:String x:Key="Window_BackgroundImage_Clear">지우기</sys:String>
+
+    <sys:String x:Key="Window_Crop">잘라내기</sys:String>
+    <sys:String x:Key="Window_Crop_Enable">(투명일 때) 모양에 맞게 자르기</sys:String>
+    <sys:String x:Key="Window_Crop_Size">영역 크기 (%)</sys:String>
+    <sys:String x:Key="Window_Crop_SquareRate">정사각형에 가깝게 (%)</sys:String>
+    <sys:String x:Key="Window_Crop_BorderWidth">테두리 두께 (%)</sys:String>
+    <sys:String x:Key="Window_Crop_BorderColor">테두리 색상:</sys:String>
+
+    <sys:String x:Key="Window_SpoutOutput">Spout 출력</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Instruction" xml:space="preserve">Spout으로 고정 해상도 영상을 출력할 수 있습니다.
+
+- 출력 채널 이름은 「VMagicMirrorSpout」입니다.
+- 세로 해상도를 선택하면 아바타 창 좌우에 검은 여백이 생길 수 있으며 이는 정상입니다.</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Enable">Spout 출력 켜기</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution">해상도 (너비 × 높이):</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_SameAsScreen">창과 같음</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1280">1280 × 720 (고정)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1920">1920 × 1080 (고정)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed2560">2560 × 1440 (고정)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed3840">3840 × 2160 (고정)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1280Vertical">720 × 1280 (고정)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1920Vertical">1080 × 1920 (고정)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed2560Vertical">1440 × 2560 (고정)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed3840Vertical">2160 × 3840 (고정)</sys:String>
+
+    <sys:String x:Key="Window_TransparencySupport">아바타 투명도 상세 설정</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level">아바타 투명화 수준</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Alpha">반투명 상태의 알파 값 (32~255)</sys:String>
+
+    <sys:String x:Key="Window_TransparencySupport_Level_0">수준 0: 항상 불투명합니다.</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_1">수준 1: 아바타 끌기가 꺼져 있고 포인터가 아바타 근처에 있으면 반투명해집니다.</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_2">수준 2: 포인터가 아바타 근처에 있으면 반투명해집니다.</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_3">수준 3: 아바타 끌기가 꺼져 있으면 반투명해집니다.</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_4">수준 4: 항상 반투명합니다.</sys:String>
+
+    <!-- Motion -->
+    <sys:String x:Key="Motion_Header">모션</sys:String>
+
+    <!-- Motion : Full Body -->
+    <sys:String x:Key="Motion_FullBody">상체</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode">몸동작 모드</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode_Default">기본</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode_Standing">항상 손 내리기</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode_GameInput">게임 입력</sys:String>
+    <sys:String x:Key="Motion_FullBody_NoHandTrackMode">항상 손 내리기 모드 (몸 움직임이 커짐)</sys:String>
+    <sys:String x:Key="Motion_FullBody_NoHandTrackMode_Streaming">항상 손 내리기 모드</sys:String>
+    <sys:String x:Key="Motion_FullBody_TwistBodyMotion">몸 비틀기 모션 켜기</sys:String>
+    <sys:String x:Key="Motion_FullBody_TwistBodyMotionStrength">비틀기 강도 (%)</sys:String>
+    <sys:String x:Key="Motion_FullBody_SpineAngleOffset">등 굽히기</sys:String>
+    <sys:String x:Key="Motion_FullBody_EnableCustomHandDownPose">손을 내린 위치 직접 조정</sys:String>
+    <sys:String x:Key="Motion_FullBody_EnableCustomHandDownPose_AlwaysDownWarning" xml:space="preserve">손 위치를 편집하려면:
+- 「항상 손 내리기 모드」를 켭니다.
+- 「자유 배치 모드」를 켭니다.</sys:String>
+    <sys:String x:Key="Motion_FullBody_EnableCustomHandDownPose_Reset">손 위치를 기본값으로 초기화</sys:String>
+    <sys:String x:Key="Motion_FullBody_OpenGameInputSetting">게임 입력 상세 설정…</sys:String>
+
+    <sys:String x:Key="Motion_ShoulderAndBack">어깨·등</sys:String>
+
+    <!-- Motion : Arm -->
+    <sys:String x:Key="Motion_Arm">팔·팔꿈치</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableHidMotion">키보드·마우스 동작 반영</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableRandomTyping">타이핑 동작을 무작위로 바꿔 입력 숨기기</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableShoulderModify">어깨 모션 보정</sys:String>
+    <sys:String x:Key="Motion_Arm_ShoulderRotationOffset">어깨 들림 조정</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableTypingAndMouseTimeout">입력이 없으면 손 내리기</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">FPS용 마우스 모션 사용</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">FPS 게임 중 오른손 움직임이 자연스러워지지만 화면 터치나 펜 태블릿에 대한 반응이 느려집니다.</sys:String>
+
+    <sys:String x:Key="Motion_Arm_WaistWidth">허리 너비 (cm)</sys:String>
+    <sys:String x:Key="Motion_Arm_ElbowCloseStrength">위팔을 몸에 붙이는 강도 (%)</sys:String>
+    <sys:String x:Key="Motion_Arm_ShowPresentationPointer">보조 포인터 표시</sys:String>
+    <sys:String x:Key="Motion_Arm_PresenterArmRadiusMin">손이 몸에 겹치지 않는 최소 반경 (cm)</sys:String>
+
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode">키보드·마우스 모션</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode">게임패드 모션</sys:String>
+    <sys:String x:Key="Motion_Arm_ModeSpecitic">모드별 세부 설정</sys:String>
+    <sys:String x:Key="Motion_Arm_Typing_Section">키보드·터치패드 모션</sys:String>
+    <sys:String x:Key="Motion_Arm_Presentation_Section">프레젠테이션</sys:String>
+
+    <!-- NOTE: will be used in both View and ViewModel code -->
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_Default">기본</sys:String>
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_Presentation">프레젠테이션</sys:String>
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_PenTablet">펜 태블릿</sys:String>
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_None">동작 없음</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_Default">기본</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_ArcadeStick">아케이드 스틱</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_CarHandle">운전대</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_GunController">총형 컨트롤러</sys:String>
+
+    <!-- Motion : Hand -->
+    <sys:String x:Key="Motion_Hand">손·손가락</sys:String>
+    <sys:String x:Key="Motion_Hand_WristToHandTip">손목부터 손끝까지의 길이 (cm)</sys:String>
+    <sys:String x:Key="Motion_Hand_HandYOffsetBasic">손 높이 조정 (cm)</sys:String>
+    <sys:String x:Key="Motion_Hand_HandYOffsetAfterKeyDown">키 입력 후 손 높이 조정 (cm)</sys:String>
+
+    <!-- Motion : Wait -->
+    <sys:String x:Key="Motion_Wait">대기 모션</sys:String>
+    <sys:String x:Key="Motion_Wait_EnableWaitMotion">대기 모션 켜기</sys:String>
+    <sys:String x:Key="Motion_Wait_WaitMotionScale">움직임 크기 (%)</sys:String>
+    <sys:String x:Key="Motion_Wait_WaitMotionPeriod">주기 (초)</sys:String>
+
+    <!-- Face -->
+    <sys:String x:Key="Motion_Face">얼굴·표정</sys:String>
+
+    <!-- Face : Basic -->
+    <sys:String x:Key="Motion_Face_Basics">기본 설정</sys:String>
+
+    <sys:String x:Key="Motion_Mouth">입·립싱크</sys:String>
+    <sys:String x:Key="Motion_Mouth_EnableLipSync">립싱크</sys:String>
+    <sys:String x:Key="Motion_Mouth_MicrophoneName">마이크</sys:String>
+    <sys:String x:Key="Motion_Mouth_Microphone_Sensitivity">마이크 감도 (dB)</sys:String>
+    <sys:String x:Key="Motion_Mouth_Microphone_Visualize">음량 표시</sys:String>
+    <sys:String x:Key="Motion_Mouth_Microphone_AdjustLipSync">음량으로 입 벌림 조정</sys:String>
+
+    <sys:String x:Key="Motion_Face_EnableFaceTracking">얼굴 추적</sys:String>
+    <sys:String x:Key="Motion_Face_CameraName">카메라</sys:String>
+    <sys:String x:Key="Motion_Face_Calibration">자세·표정 보정</sys:String>
+    <sys:String x:Key="Motion_Face_DefaultFun">Relaxed 블렌드 기본값 (%)</sys:String>
+    <sys:String x:Key="Motion_Face_EnableBodyLeanZ">앞뒤 이동 켜기</sys:String>
+    <sys:String x:Key="Motion_Face_DisableFaceTrackingHorizontalFlip">좌우 반전 끄기</sys:String>
+    <sys:String x:Key="Motion_Face_EnableImageBasedHandTracking">얼굴과 함께 손도 추적</sys:String>
+    <sys:String x:Key="Motion_Face_EnableWebCamHighPowerMode">고해상도 모드</sys:String>
+    <sys:String x:Key="Motion_Face_FolderMaybeIncorrect_Header">※ 앱 폴더 경로를 확인하세요!</sys:String>
+    <sys:String x:Key="Motion_Face_FolderMaybeIncorrect_Tooltip" xml:space="preserve">앱 폴더 경로에 전각 또는 멀티바이트 문자가 포함되어 있습니다.
+이 경우 얼굴 추적이 제대로 작동하지 않을 수 있습니다.
+
+아바타가 고개를 돌리지 않는 등 얼굴 추적에 문제가 생기면 앱을 종료하고
+폴더 전체를 반각 문자만 포함된 경로로 옮기세요.
+
+얼굴 추적이 정상이라면 이 경고를 무시해도 됩니다.</sys:String>
+    <sys:String x:Key="Motion_Face_ExTrackerWorking_Header">※ 외부 추적이 켜져 있어 웹캠 추적이 꺼져 있습니다.</sys:String>
+    <sys:String x:Key="Motion_Face_ExTrackerWorking_TurnOffExTracker">웹캠 추적 켜기</sys:String>
+
+    <sys:String x:Key="Motion_Face_BlinkAdjust">얼굴 움직임과 음성으로 깜박임 보정</sys:String>
+    <sys:String x:Key="Motion_Face_NoCamMotion">웹캠을 사용하지 않을 때 음성으로 아바타 움직이기</sys:String>
+    <sys:String x:Key="Motion_Face_EnableTrackingLostBlendShape">카메라 추적이 끊기면 눈 감기</sys:String>
+
+    <!-- Face : Eye -->
+    <sys:String x:Key="Motion_Eye">눈·시선</sys:String>
+    <sys:String x:Key="Motion_Eye_MoveDuringClip">표정 전환 중에도 눈 움직이기</sys:String>
+    <sys:String x:Key="Motion_Eye_UseAvatarEyeBoneMap">아바타에 정의된 눈 본 커브 사용</sys:String>
+    <sys:String x:Key="Motion_Eye_RotScale">눈 움직임 크기 (%)</sys:String>
+    <sys:String x:Key="Motion_Eye_ApproxRotRangePrefix">(눈 본의 대략적인 가동 범위: </sys:String>
+    <sys:String x:Key="Motion_Eye_ApproxRotRangeSuffix">°)</sys:String>
+
+    <!-- Face : BlendShape -->
+    <sys:String x:Key="Motion_Face_BlendShape">블렌드 셰이프</sys:String>
+    <sys:String x:Key="Motion_Face_NeutralClip">기본 표정 블렌드 셰이프</sys:String>
+    <sys:String x:Key="Motion_Face_NeutralClip_Help" xml:space="preserve">※ Neutral 블렌드 셰이프를 평소 표정으로 사용하며 눈 깜박임도 적용합니다.
+  모델이 Neutral 등으로 기본 표정을 정의한 경우 사용하세요.</sys:String>
+    <sys:String x:Key="Motion_Face_OffsetClip">체형 조정 블렌드 셰이프</sys:String>
+    <sys:String x:Key="Motion_Face_OffsetClip_Help" xml:space="preserve">※ 체형 조정 블렌드 셰이프는 항상 적용됩니다.
+  블렌드 셰이프로 체형을 조정하거나 부품의 표시를 전환하는 모델에 사용하세요.</sys:String>
+    <sys:String x:Key="Motion_Face_DisableBlendShapeInterpolate">표정 전환 보간 끄기</sys:String>
+
+
+    <!-- Layout Setting -->
+    <sys:String x:Key="Layout_Header">레이아웃</sys:String>
+
+    <!-- Layout : Camera -->
+    <sys:String x:Key="Layout_Camera">카메라</sys:String>
+    <sys:String x:Key="Layout_Camera_HowTo">사용 방법…</sys:String>
+    <sys:String x:Key="Layout_Camera_HowTo_Content" xml:space="preserve">「자유 카메라 모드」를 켜면
+다음과 같이 카메라를 조작할 수 있습니다.
+
+앞뒤 이동: 마우스 휠
+회전 (둘 중 하나):
+- 오른쪽 버튼으로 끌기
+- Alt + 왼쪽 버튼으로 끌기
+평행 이동 (둘 중 하나):
+- 가운데 버튼으로 끌기
+- Shift + 왼쪽 버튼으로 끌기</sys:String>
+    <sys:String x:Key="Layout_EnableFreeCameraMode">자유 카메라 모드</sys:String>
+    <sys:String x:Key="Layout_Camera_ResetPosition">위치 초기화</sys:String>
+    <sys:String x:Key="Layout_Camera_Fov">시야각 (도)</sys:String>
+    <sys:String x:Key="Layout_Camera_QuickSave">빠른 저장</sys:String>
+    <sys:String x:Key="Layout_Camera_QuickLoad">빠른 불러오기</sys:String>
+
+    <!-- Layout : Devices -->
+    <sys:String x:Key="Layout_DeviceLayout">장치 배치</sys:String>
+    <sys:String x:Key="Layout_DeviceFreeLayout">자유 배치 모드</sys:String>
+
+    <!-- Layout : Keyboard / Mouse Pad -->
+    <sys:String x:Key="Layout_Hid">장치 표시</sys:String>
+    <sys:String x:Key="Layout_HidVisible">키보드·터치패드</sys:String>
+    <sys:String x:Key="Layout_MidiVisible">MIDI 컨트롤러</sys:String>
+    <sys:String x:Key="Layout_GamepadVisible">게임패드</sys:String>
+    <sys:String x:Key="Layout_Pen_Visibility">펜 (펜 태블릿 모션에서)</sys:String>
+    <sys:String x:Key="Layout_Pen_UnavaiableModel">이 VRM은 펜을 지원하지 않습니다</sys:String>
+
+    <sys:String x:Key="Layout_Hid_Streaming">키보드·터치패드</sys:String>
+    <sys:String x:Key="Layout_Midi_Streaming">MIDI 컨트롤러</sys:String>
+
+    <sys:String x:Key="Layout_Hid_TypingEffect_Header">타이핑 효과</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Header_Streaming">타이핑 효과</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_None">없음</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Text">텍스트</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Light">빛</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Manga">만화풍</sys:String>
+
+    <sys:String x:Key="Layout_HideUnusedDevices">사용하지 않는 장치 숨기기</sys:String>
+
+    <sys:String x:Key="Layout_Gamepad">게임패드</sys:String>
+
+    <sys:String x:Key="Layout_Texture_Tips_Notice">※ 이미지 파일을 교체해 장치의 색상과 외관을 바꿀 수 있습니다.</sys:String>
+    <sys:String x:Key="Layout_Texture_Tips_ButtonText">자세히 보기 (웹 페이지)</sys:String>
+
+    <!-- Devices -->
+    <sys:String x:Key="Devices_Header">장치 연결</sys:String>
+
+    <!-- Devices: MIDI -->
+    <sys:String x:Key="Devices_Midi_Header">MIDI</sys:String>
+    <sys:String x:Key="Devices_Midi_ReadEnable">VMagicMirror에서 MIDI 입력 받기</sys:String>
+
+    <!-- Devices: Gamepad -->
+    <sys:String x:Key="Devices_Gamepad_Header">게임패드</sys:String>
+
+    <sys:String x:Key="Devices_GamepadEnable">게임패드 입력 받기</sys:String>
+    <sys:String x:Key="Devices_Gamepad_PreferDirectInput">DirectInput 사용 (DUALSHOCK 4 사용 시 켜기)</sys:String>
+    <sys:String x:Key="Devices_GamepadDeviceNumber">장치 번호</sys:String>
+
+    <sys:String x:Key="Devices_GamepadLean">게임패드로 아바타 기울이기</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_None">없음</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_LeftButtons">왼쪽 십자 키</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_LeftStick">왼쪽 스틱</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_RightStick">오른쪽 스틱</sys:String>
+
+    <sys:String x:Key="Devices_GamepadLean_Reverse">기울이는 방향 반전</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_ReverseHorizontal">좌우</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_ReverseVertical">앞뒤</sys:String>
+
+
+    <!-- Light Setting -->
+    <sys:String x:Key="Effect_Header">효과</sys:String>
+
+    <sys:String x:Key="ImageQuality">화질</sys:String>
+    <sys:String x:Key="ImageQuality_CurrentQuality">기본 화질</sys:String>
+    <sys:String x:Key="ImageQuality_Framerate">프레임률</sys:String>
+    <sys:String x:Key="ImageQuality_Framerate_UseVSync">모니터 주사율에 맞추기</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias">안티앨리어싱</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_None">끔</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_Low">낮음</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_Mid">중간</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_High">높음</sys:String>
+    <sys:String x:Key="ImageQuality_UseBoneFrameReduction">본 모션에만 낮은 FPS 적용</sys:String>
+    <sys:String x:Key="ImageQuality_DisableHdrAlways">높음 이상의 화질에서도 HDR 끄기</sys:String>
+    <sys:String x:Key="ImageQuality_DisableHdrAlways_Notice">HDR을 끄면 부하는 줄지만 조명 표현 품질이 낮아집니다.</sys:String>
+
+    <sys:String x:Key="Light">조명</sys:String>
+    <sys:String x:Key="Light_Color">조명 색상</sys:String>
+    <sys:String x:Key="Light_Intensity">밝기 (%)</sys:String>
+    <sys:String x:Key="Light_Yaw">좌우 방향 (도)</sys:String>
+    <sys:String x:Key="Light_Pitch">상하 방향 (도)</sys:String>
+    <sys:String x:Key="Light_BgAdjust">바탕 화면 색 기반 조명</sys:String>
+    <sys:String x:Key="Setting_EditColor">색상 편집</sys:String>
+
+    <sys:String x:Key="Shadow">그림자</sys:String>
+    <sys:String x:Key="Shadow_Enable">그림자 켜기</sys:String>
+    <sys:String x:Key="Shadow_Enable_Streaming">아바타 그림자</sys:String>
+    <sys:String x:Key="Shadow_Color">그림자 색상</sys:String>
+    <sys:String x:Key="Shadow_Blur">흐림 크기</sys:String>
+    <sys:String x:Key="Shadow_Intensity">진하기 (%)</sys:String>
+    <sys:String x:Key="Shadow_Yaw">좌우 방향 (도)</sys:String>
+    <sys:String x:Key="Shadow_Pitch">상하 방향 (도)</sys:String>
+    <sys:String x:Key="Shadow_DepthOffset">깊이 오프셋 (cm)</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_Header">전신 그림자 설정 (클릭해서 펼치기)</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_UseAlways">항상 전신 그림자 적용</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_UseOnLocomotion">하체 모션이 활성화되면 적용</sys:String>
+
+    <sys:String x:Key="Bloom">블룸</sys:String>
+    <sys:String x:Key="Bloom_Enable">효과 켜기</sys:String>
+    <sys:String x:Key="Bloom_Color">블룸 색상</sys:String>
+    <sys:String x:Key="Bloom_Intensity">강도 (%)</sys:String>
+    <sys:String x:Key="Bloom_Threshold">임곗값 (%)</sys:String>
+
+    <sys:String x:Key="AO_Title">앰비언트 오클루전</sys:String>
+    <sys:String x:Key="AO_Enable">효과 켜기</sys:String>
+    <sys:String x:Key="AO_Color">효과 색상</sys:String>
+    <sys:String x:Key="AO_Intensity">효과 강도 (%)</sys:String>
+
+    <sys:String x:Key="OutlineEffect">외곽선 (배경 투명 필요)</sys:String>
+    <sys:String x:Key="OutlineEffect_Enable">외곽선 효과 켜기</sys:String>
+    <sys:String x:Key="OutlineEffect_Enable_Short">외곽선 (투명 배경일 때)</sys:String>
+    <sys:String x:Key="OutlineEffect_Color">외곽선 색상</sys:String>
+    <sys:String x:Key="OutlineEffect_Thickness">두께</sys:String>
+    <sys:String x:Key="OutlineEffect_HighQualityMode">고품질 모드 (GPU 부하 증가)</sys:String>
+
+    <sys:String x:Key="RimEffect">림 라이트</sys:String>
+    <sys:String x:Key="RimEffect_Enable">효과 켜기</sys:String>
+    <sys:String x:Key="RimEffect_Color">림 라이트 색상</sys:String>
+    <sys:String x:Key="RimEffect_HdrColorIntensity">발광 밝기</sys:String>
+    <sys:String x:Key="RimEffect_Intensity">적용률 (%)</sys:String>
+    <sys:String x:Key="RimEffect_Thickness">림 두께</sys:String>
+    <sys:String x:Key="RimEffect_Angle">각도 (도)</sys:String>
+
+    <sys:String x:Key="Wind">바람</sys:String>
+    <sys:String x:Key="Wind_Enable">바람 켜기</sys:String>
+    <sys:String x:Key="Wind_Enable_Streaming">바람</sys:String>
+    <sys:String x:Key="Wind_Strength">바람 강도 (%)</sys:String>
+    <sys:String x:Key="Wind_Interval">바람 세기 변화 간격 (%)</sys:String>
+    <sys:String x:Key="Wind_Yaw">바람 방향 (도)</sys:String>
+
+
+    <!-- Word To Motion -->
+    <sys:String x:Key="WordToMotion_Header">Word to Motion</sys:String>
+
+    <sys:String x:Key="WordToMotion_Enable">Word to Motion 켜기</sys:String>
+    <sys:String x:Key="WordToMotion_UseGamepadForInput">게임패드 버튼으로 표정·모션 실행</sys:String>
+    <sys:String x:Key="WordToMotion_Instruction" xml:space="preserve">「Word to Motion」 탭입니다.
+단어를 입력하면 아바타를 움직일 수 있습니다.
+「joy」를 입력해 보세요.</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice">이 기능에 장치 할당</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_None">없음</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_Gamepad">게임패드</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_Keyboard">키보드 (숫자 0~9)</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_Keyboard_Short">키보드</sys:String>
+
+    <sys:String x:Key="WordToMotion_AssignDevice_Select_Header">입력 장치: </sys:String>
+
+
+    <sys:String x:Key="WordToMotion_KeyAssign">키 할당</sys:String>
+    <sys:String x:Key="WordToMotion_LoadDefaultSet">기본 설정으로 초기화</sys:String>
+
+    <sys:String x:Key="WordToMotion_Word_Header">입력 단어</sys:String>
+    <sys:String x:Key="WordToMotion_Word_Limit">※ 반각 영문자, 숫자, 공백만 입력할 수 있습니다.</sys:String>
+
+    <sys:String x:Key="WordToMotion_BodyMotion_Header">전신 모션</sys:String>
+    <sys:String x:Key="WordToMotion_MotionType_None">없음</sys:String>
+    <sys:String x:Key="WordToMotion_MotionType_BuiltIn">내장 모션</sys:String>
+    <sys:String x:Key="WordToMotion_MotionType_Custom">사용자 지정 모션</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_BuiltIn_Label">모션</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_BuiltIn_Hint">모션 선택</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_Label">모션</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_Hint">모션 선택</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_HowTo">사용 방법…</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_Doctor">모션 데이터 검사</sys:String>
+
+    <sys:String x:Key="WordToMotion_Accessory_Header">액세서리</sys:String>
+    <sys:String x:Key="WordToMotion_Accessory_Placeholder">액세서리 선택</sys:String>
+    <sys:String x:Key="WordToMotion_Accessory_Notice">모션 실행 중에만 표시됩니다.</sys:String>
+
+    <sys:String x:Key="WordToMotion_Face_Header">표정</sys:String>
+    <sys:String x:Key="WordToMotion_Face_Enable">표정 적용</sys:String>
+    <sys:String x:Key="WordToMotion_Face_Duration">전신 모션이 없을 때 표정 유지 시간 (초)</sys:String>
+    <sys:String x:Key="WordToMotion_Face_Hold">모션이 끝난 후에도 표정 유지</sys:String>
+    <sys:String x:Key="WordToMotion_Face_PreferLipSync">립싱크 유지</sys:String>
+
+    <sys:String x:Key="WordToMotion_Face_CommonClip_Header">기본 표정</sys:String>
+    <sys:String x:Key="WordToMotion_Face_ExtraClip_Header">아바타 전용 표정</sys:String>
+
+    <sys:String x:Key="WordToMotion_EnablePreview">현재 아바타로 미리 보기</sys:String>
+
+    <sys:String x:Key="WordToMotion_MidiAssign">MIDI 노트 할당</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_MidiNotActive_Title">MIDI 입력 필요</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_MidiNotActive_Message" xml:space="preserve">이 설정을 사용하려면 MIDI 입력을 켜야 합니다. 계속하시겠습니까?
+(「장치」 탭에서 MIDI 입력을 켜거나 끌 수 있습니다.)</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_Instruction" xml:space="preserve">모션 실행에 MIDI 노트를 최대 16개까지 할당할 수 있습니다.
+- 오른쪽 입력란을 클릭합니다.
+- MIDI 컨트롤러의 키를 눌러 노트 번호를 입력합니다.</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_Current">현재 노트</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_After">변경할 노트</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_Clear">지우기</sys:String>
+
+    <sys:String x:Key="WordToMotion_DeviceItem_None">없음</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_KeyboardWord">키보드 (단어)</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_Gamepad">게임패드</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_KeyboardTenKey">키보드 (숫자 0~9)</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_MidiController">MIDI 컨트롤러</sys:String>
+
+    <!-- VMCP Setting Window Only -->
+    <sys:String x:Key="VMCP_Setting_EnableVMCPTab">메인 창에 VMCP 탭 표시</sys:String>
+    <sys:String x:Key="VMCP_Setting_DisableVMCPTab">메인 창에서 VMCP 탭 숨기기</sys:String>
+
+    <sys:String x:Key="VMCP_Setting_EnableVMCPTab_Notice" xml:space="preserve">이 기능이 꺼져 있습니다.
+「메인 창에 VMCP 탭 표시」를 선택하면 메인 창에 설정 탭이 나타납니다.</sys:String>
+    <sys:String x:Key="VMCP_Setting_DisableVMCPTab_Notice" xml:space="preserve">이 기능이 켜져 있습니다.
+메인 창의 「VMC 프로토콜」 탭에서 상세 설정을 할 수 있습니다.
+
+VMCP를 사용하지 않으면 「메인 창에서 VMCP 탭 숨기기」를 선택하세요.</sys:String>
+
+    <!-- HotKey -->
+    <sys:String x:Key="Hotkey_Header">단축키</sys:String>
+    <sys:String x:Key="Hotkey_Instruction" xml:space="preserve">이 탭에서 단축키를 등록하거나 편집합니다.
+입력란에서 원하는 키 조합을 누르세요.
+※ 다른 앱의 입력과 충돌하면 단축키를 잠시 끌 수 있습니다.</sys:String>
+    <sys:String x:Key="Hotkey_Enable">단축키 켜기</sys:String>
+    <sys:String x:Key="Hotkey_Reset">기본값으로 초기화</sys:String>
+    <sys:String x:Key="Hotkey_Invalid_Key_Notice">※ 키를 등록하지 못했습니다. 다른 조합을 사용하세요.</sys:String>
+
+    <sys:String x:Key="Hotkey_Action_None">(동작 없음)</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetCamera_Format">카메라 자세: {0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_CallWtm_Format">Word to Motion: {0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleAccessory_Format">액세서리 표시 전환: {0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_Default">몸동작 모드: 기본</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_AlwaysHandDown">몸동작 모드: 항상 손 내리기</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_GameInputLocomotion">몸동작 모드: 게임 입력</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_Unknown">몸동작 모드: (알 수 없음)</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_Default">키보드·마우스 모션: 기본</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_PresentationMode">키보드·마우스 모션: 프레젠테이션</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_PenTablet">키보드·마우스 모션: 펜 태블릿</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_None">키보드·마우스 모션: 동작 없음</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_Unknown">키보드·마우스 모션: (알 수 없음)</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleVMCPReceiveActive">VMC 프로토콜: 수신 켜기/끄기</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleKeyboardVisibility">키보드 표시 전환</sys:String>
+    <sys:String x:Key="Hotkey_Action_TogglePenVisibility">펜 표시 전환</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleGamepadVisibility">게임패드 표시 전환</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleShadowVisibility">그림자 표시 전환</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleOutlineVisibility">외곽선 표시 전환</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleWindVisibility">바람 켜기/끄기</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleHandTracking">손 추적 켜기/끄기</sys:String>
+    <sys:String x:Key="Hotkey_Action_DisableHandTracking">손 추적 끄기</sys:String>
+    <sys:String x:Key="Hotkey_Action_EnableHandTracking">손 추적 켜기</sys:String>
+
+    <!-- Save/Load -->
+    <sys:String x:Key="SettingFile_Header">파일 관리</sys:String>
+    <sys:String x:Key="SettingFile_SaveAndLoad">저장 / 불러오기</sys:String>
+    <sys:String x:Key="SettingFile_Save">저장</sys:String>
+    <sys:String x:Key="SettingFile_Load">불러오기</sys:String>
+    <sys:String x:Key="SettingFile_Save_Instruction">저장 위치를 선택하세요.</sys:String>
+    <sys:String x:Key="SettingFile_Load_Instruction">불러올 데이터를 선택하세요.</sys:String>
+    <sys:String x:Key="SettingFile_LoadCharacter">아바타 불러오기</sys:String>
+    <sys:String x:Key="SettingFile_LoadNonCharacter">아바타 외 설정 불러오기</sys:String>
+    <sys:String x:Key="SettingFile_Export">내보내기</sys:String>
+    <sys:String x:Key="SettingFile_Import">가져오기</sys:String>
+
+    <sys:String x:Key="SettingFile_VRM">VRM 파일</sys:String>
+    <sys:String x:Key="SettingFile_VRM_SkipLocalVrmLicenceCheck">PC의 VRM 파일을 불러올 때 라이선스 확인 건너뛰기</sys:String>
+    <sys:String x:Key="SettingFile_VRM_SkipLocalVrmLicenceCheck_Enable">건너뛰기</sys:String>
+    <sys:String x:Key="SettingFile_VRM_SkipLocalVrmLicenceCheck_Disable">건너뛰지 않음 (기본값)</sys:String>
+
+    <sys:String x:Key="SettingFile_Automation">자동화</sys:String>
+    <sys:String x:Key="SettingFile_Instruction" xml:space="preserve">주의:
+자동화를 사용하면 앱 화면을 조작하지 않고 아바타를 바꿀 수 있습니다.
+라이선스를 확인한 모델에만 이 기능을 사용하세요.
+
+자동화로 VRoid Hub 모델로 전환할 수 없습니다.</sys:String>
+    <sys:String x:Key="SettingFile_Enable">자동화 켜기</sys:String>
+    <sys:String x:Key="SettingFile_Disable">자동화 끄기</sys:String>
+    <sys:String x:Key="SettingFile_PortNumber">포트 번호:</sys:String>
+    <sys:String x:Key="SettingFile_PortNumber_Warning">포트 번호가 올바르지 않습니다. 0~65535 사이의 숫자를 입력하세요.</sys:String>
+    <sys:String x:Key="SettingFile_ApplyPortNumber">적용</sys:String>
+    <sys:String x:Key="SettingFile_SeeMore">사용 방법 (웹 페이지)</sys:String>
+
+    <!-- GameInput Key Assign -->
+    <sys:String x:Key="GameInputKeyAssign_Header">게임 입력 설정</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Instruction" xml:space="preserve">「몸동작 모드」를 「게임 입력」으로 설정하면 적용됩니다.
+- 아바타를 이동시키거나, 점프하거나, 웅크리게 할 수 있습니다.
+- Word to Motion 등 다른 모션 기능이 제대로 작동하지 않을 수 있습니다.
+- 이 설정은 전용 파일에 저장하거나 불러올 수 있습니다.</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Reset">기본값으로 초기화</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Export">설정 내보내기</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Import">설정 가져오기</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_SeeMore">자세히…</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Gamepad">게임패드</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Gamepad_Enable">게임패드 사용</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard">키보드·마우스</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_Enable">키보드·마우스 사용</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Option_LocomotionStyle">이동 방식</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_LocomotionStyle_FirstPerson">1인칭 (방향 유지)</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_LocomotionStyle_ThirdPerson">3인칭 (이동 방향을 바라봄)</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_LocomotionStyle_SideView2D">횡스크롤 방식</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Option_AlwaysRun">기본적으로 달리기</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Option_AlwaysRun_Note">※ 켜면 「달리기」 버튼을 누를 때 걷습니다.</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Option_AlwaysAim">항상 조준</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_Section">키보드 (클릭해서 접기)</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Action_None">(없음)</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_StickAction_Move">이동</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_StickAction_LookAround">둘러보기</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Run">달리기</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Jump">점프</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Crouch">웅크리기</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Trigger">발사</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Punch">주먹질</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_WasdMove">WASD로 이동</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_ArrowMove">방향키로 이동</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_ShiftRun">Shift 키로 달리기</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_SpaceJump">Space 키로 점프</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_AdvancedAssign">추가 키 할당:</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Mouse_Section">마우스 (클릭해서 접기)</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Mouse_UseLookAround">마우스를 움직여 둘러보기</sys:String>
+    <!-- ここはゲームパッドと同様に図示することで不要になるかも -->
+    <sys:String x:Key="GameInputKeyAssign_Mouse_LeftClick">왼쪽 클릭</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Mouse_RightClick">오른쪽 클릭</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Mouse_MiddleClick">가운데 버튼 클릭</sys:String>
+
+    <!-- NOTE: used from ViewModel code. -->
+    <sys:String x:Key="SettingFile_SaveCompleted">현재 설정을 {0}번에 저장했습니다.</sys:String>
+    <sys:String x:Key="SettingFile_LoadCompleted">{0}번 설정을 불러왔습니다.</sys:String>
+    <sys:String x:Key="SettingFile_SaveCompleted_ExportedFile">현재 설정을 파일에 저장했습니다.</sys:String>
+    <sys:String x:Key="SettingFile_LoadCompleted_ExportedFile">파일에서 설정을 불러왔습니다.</sys:String>
+
+    <!-- Update Window -->
+    <sys:String x:Key="UpdateDialog_Title">VMagicMirror - 업데이트가 있습니다</sys:String>
+    <sys:String x:Key="UpdateDialog_ReleaseNoteHeader">릴리스 노트</sys:String>
+    <sys:String x:Key="UpdateDialog_OtherChanges">기타 변경 사항: </sys:String>
+    <sys:String x:Key="UpdateDialog_GetLatest">최신 버전 받기</sys:String>
+    <sys:String x:Key="UpdateDialog_AskMeLater">나중에 알림</sys:String>
+    <sys:String x:Key="UpdateDialog_SkipThisVersion">이 버전 건너뛰기</sys:String>
+
+    <!-- Dialog Messages -->
+    <sys:String x:Key="DialogTitle_LoadLocalVrm">VRM 불러오기</sys:String>
+    <sys:String x:Key="DialogMessage_LoadLocalVrm">뷰어 창에서 라이선스를 확인하세요. 아바타를 불러올까요?</sys:String>
+    <sys:String x:Key="DialogTitle_ResetAllSetting">설정 초기화</sys:String>
+    <sys:String x:Key="DialogMessage_ResetAllSetting" xml:space="preserve">초기화하면 현재 설정이 삭제되고 VMagicMirror가 다시 시작됩니다.
+
+설정을 초기화할까요?
+
+현재 설정을 보관하려면 취소하고 먼저 저장하세요.</sys:String>
+    <sys:String x:Key="DialogTitle_ResetCategorySetting">설정 초기화</sys:String>
+    <sys:String x:Key="DialogMessage_ResetCategorySetting">선택한 범주의 설정을 초기화할까요?</sys:String>
+    <sys:String x:Key="DialogTitle_LoadSettingFileError">불러오기 실패</sys:String>
+    <sys:String x:Key="DialogMessage_LoadSettingFileError">설정 파일을 불러오지 못했습니다. 오류: </sys:String>
+    <sys:String x:Key="DialogTitle_DeleteWtmItem">모션 삭제</sys:String>
+    <sys:String x:Key="DialogMessage_DeleteWtmItem">「{0}」 모션을 삭제할까요?</sys:String>
+    <sys:String x:Key="DialogTitle_ForgetBlendShapeInfo">블렌드 셰이프 설정 지우기</sys:String>
+    <sys:String x:Key="DialogMessage_ForgetBlendShapeInfo">「{0}」의 블렌드 셰이프 설정을 지울까요?</sys:String>
+    <sys:String x:Key="DialogTitle_InvalidIpAddress">잘못된 IP 주소</sys:String>
+    <sys:String x:Key="DialogMessage_InvalidIpAddress">IP 주소가 올바르지 않습니다. 입력 내용을 확인하세요.</sys:String>
+    <sys:String x:Key="DialogTitle_ShowVRoidSdkUi">VRoid Hub에 연결 중</sys:String>
+    <sys:String x:Key="DialogMessage_ShowVRoidSdkUi">아바타 창에서 불러올 모델을 선택하거나 취소하세요.</sys:String>
+    <sys:String x:Key="DialogTitle_LoadPreviousVRoidModel">VRoid Hub에 연결 중</sys:String>
+    <sys:String x:Key="DialogMessage_LoadPreviousVRoidModel">이전에 사용한 아바타를 불러오려 합니다. 모델을 선택하거나 취소하세요.</sys:String>
+    <sys:String x:Key="DialogTitle_LoadSavedVRoidModel">VRoid Hub에 연결 중</sys:String>
+    <sys:String x:Key="DialogMessage_LoadSavedVRoidModel">설정 파일에 지정된 아바타를 불러오려 합니다. 모델을 선택하거나 취소하세요.</sys:String>
+    <sys:String x:Key="DialogTitle_ExTrackerMissingBlendShape">정의되지 않은 BlendShapeClip</sys:String>
+    <sys:String x:Key="DialogMessage_ExTrackerMissingBlendShape" xml:space="preserve">Perfect Sync에 필요한 일부 BlendShapeClip이 정의되지 않았습니다.
+
+아바타가 정상적으로 보이면 이 메시지를 무시해도 됩니다.
+그렇지 않으면 이 창을 닫고 「Perfect Sync란?」을 열어
+모델 설정 방법을 확인하세요.
+
+---
+정의되지 않은 BlendShapeClip 이름:</sys:String>
+    <sys:String x:Key="DialogTitle_ExTrackerCheckTurnOff">외부 추적 끄기</sys:String>
+    <sys:String x:Key="DialogMessage_ExTrackerCheckTurnOff" xml:space="preserve">외부 추적을 끄시겠습니까?
+
+「확인」을 선택하면 웹캠 추적이 켜집니다.</sys:String>
+
+    <sys:String x:Key="DialogTitle_ConfirmSettingFileSave">설정 저장</sys:String>
+    <sys:String x:Key="DialogMessage_ConfirmSettingFileSave">현재 설정을 {0}번에 저장할까요? 기존 설정이 있으면 덮어씁니다.</sys:String>
+
+    <sys:String x:Key="DialogTitle_ConfirmSettingFileLoad">설정 불러오기</sys:String>
+    <sys:String x:Key="DialogMessage_ConfirmSettingFileLoad" xml:space="preserve">{0}번 설정을 불러올까요?
+
+아바타 외 설정을 불러오면 현재 설정의 대부분을 덮어씁니다.</sys:String>
+
+    <sys:String x:Key="DialogTitle_GuardSettingWindowDuringSaveLoad">저장 / 불러오기 진행 중</sys:String>
+    <sys:String x:Key="DialogMessage_GuardSettingWindowDuringSaveLoad">설정을 저장하거나 불러오는 동안에는 설정 창을 사용할 수 없습니다.</sys:String>
+
+    <sys:String x:Key="DialogTitle_EnableAutomation">자동화 켜기</sys:String>
+    <sys:String x:Key="DialogMessage_EnableAutomation" xml:space="preserve">자동화를 켤까요?
+
+자동화를 사용하면 앱 화면을 조작하지 않고 설정과 아바타를 바꿀 수 있습니다.
+라이선스를 확인한 VRM 모델에만 이 기능을 사용하세요.</sys:String>
+    <sys:String x:Key="DialogTitle_DisableAutomation">자동화 끄기</sys:String>
+    <sys:String x:Key="DialogMessage_DisableAutomation">자동화를 끌까요?</sys:String>
+
+    <sys:String x:Key="DialogTitle_PenUnavailable">VRM이 펜을 지원하지 않습니다</sys:String>
+    <sys:String x:Key="DialogMessage_PenUnavailable">펜을 표시하려면 오른손 검지 본이 필요합니다. 모델 설정을 확인하세요.</sys:String>
+
+    <sys:String x:Key="DialogTitle_AlreadyLatestVersion">최신 버전</sys:String>
+    <sys:String x:Key="DialogMessage_AlreadyLatestVersion">현재 버전({0})이 최신 버전입니다.</sys:String>
+
+    <sys:String x:Key="DialogTitle_Vrm10NotSupported">VRM 1.0 미지원</sys:String>
+    <sys:String x:Key="DialogMessage_Vrm10NotSupported" xml:space="preserve">VRM 1.0은 지원 준비 중입니다. 이 버전에서는 VRM 0.x 모델을 사용하세요.</sys:String>
+
+    <sys:String x:Key="DialogTitle_ResetVmcpSourceItemConfirm">수신 설정 초기화</sys:String>
+    <sys:String x:Key="DialogMessage_ResetVmcpSourceItemConfirm">선택한 VMC 프로토콜 수신 설정을 삭제할까요?</sys:String>
+
+    <sys:String x:Key="DialogTitle_EnableVMCPTab">VMC 프로토콜 탭 표시</sys:String>
+    <sys:String x:Key="DialogMessage_EnableVMCPTab" xml:space="preserve">계속하면 메인 제어판에 「VMC 프로토콜」 탭이 표시됩니다.
+이 탭에서 설정을 되돌릴 수 있습니다.</sys:String>
+
+    <sys:String x:Key="DialogTitle_DisableVMCPTab">VMC 프로토콜 탭 숨기기</sys:String>
+    <sys:String x:Key="DialogMessage_DisableVMCPTab" xml:space="preserve">계속하면 메인 제어판에서 「VMC 프로토콜」 탭이 숨겨집니다.
+VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 끕니다.
+탭을 숨긴 후에도 송수신 상세 설정은 유지됩니다.</sys:String>
+
+    <sys:String x:Key="DialogTitle_ResetSingleBuddySettings">버디 설정 초기화</sys:String>
+    <sys:String x:Key="DialogMessage_ResetSingleBuddySettings">「{0}」의 설정을 초기화할까요?</sys:String>
+
+    <sys:String x:Key="DialogTitle_SkipLocalVrmLicenseCheck">로컬 VRM 라이선스 확인 건너뛰기</sys:String>
+    <sys:String x:Key="DialogMessage_SkipLocalVrmLicenseCheck" xml:space="preserve">로컬 .vrm 파일을 불러올 때 라이선스 확인을 건너뛸까요?
+
+- 이 옵션을 사용하더라도 불러오는 각 VRM의 라이선스를 준수해야 합니다.
+
+- 사용할 VRM 파일의 라이선스를 반드시 미리 확인하세요.
+
+- VRoid Hub를 사용할 때는 이 설정이 적용되지 않습니다.</sys:String>
+
+    <sys:String x:Key="DialogTitle_DisableSkipLocalVrmLicenseCheck">로컬 VRM 라이선스 확인 켜기</sys:String>
+    <sys:String x:Key="DialogMessage_DisableSkipLocalVrmLicenseCheck" xml:space="preserve">로컬 .vrm 파일을 불러올 때 라이선스를 확인할까요?
+
+- 「확인」을 선택하면 기본 설정인 라이선스 확인이 켜집니다.</sys:String>
+
+
+    <!-- Snackbar Messages -->
+    <sys:String x:Key="Snackbar_General_TextCopied">클립보드에 복사했습니다</sys:String>
+    <sys:String x:Key="Snackbar_MicrophoneDisconnected_Format">선택한 마이크가 연결 해제되었습니다: {0}</sys:String>
+    <sys:String x:Key="Snackbar_MicrophoneReconnected_Format">선택한 마이크 연결을 감지했습니다: {0}</sys:String>
+    <sys:String x:Key="Snackbar_CameraReconnected_Format">선택한 카메라 연결을 감지했습니다: {0}</sys:String>
+    <sys:String x:Key="Snackbar_Buddy_LogFileNotFound_Format">버디 로그 파일이 없습니다: {0}</sys:String>
+    <sys:String x:Key="Snackbar_LocalVrmLicenceCheckSkipped_Format">VRM 라이선스 확인을 건너뛰었습니다: {0}</sys:String>
+
+    <!-- Other: Not on Dialog, but used from code -->
+    <sys:String x:Key="CommonUi_DoNothing">(동작 없음)</sys:String>
+    <sys:String x:Key="CommonUi_None">(없음)</sys:String>
+
+    <!-- Localize dependent URLs -->
+    <sys:String x:Key="URL_help_top">https://malaybaku.github.io/VMagicMirror/en</sys:String>
+    <sys:String x:Key="URL_changelog">https://malaybaku.github.io/VMagicMirror/en/changelog/</sys:String>
+    <sys:String x:Key="URL_docs_ex_tracker">https://malaybaku.github.io/VMagicMirror/en/docs/external_tracker</sys:String>
+    <sys:String x:Key="URL_docs_hand_tracking">https://malaybaku.github.io/VMagicMirror/en/docs/hand_tracking</sys:String>
+    <sys:String x:Key="URL_docs_setting_files">https://malaybaku.github.io/VMagicMirror/en/docs/setting_files</sys:String>
+    <sys:String x:Key="URL_docs_accessory">https://malaybaku.github.io/VMagicMirror/en/docs/accessory</sys:String>
+    <sys:String x:Key="URL_docs_buddy">https://malaybaku.github.io/VMagicMirror/en/docs/buddy</sys:String>
+    <sys:String x:Key="URL_docs_game_input">https://malaybaku.github.io/VMagicMirror/en/docs/game_input</sys:String>
+    <sys:String x:Key="URL_docs_vmc_protocol">https://malaybaku.github.io/VMagicMirror/en/docs/vmc_protocol</sys:String>
+    <sys:String x:Key="URL_docs_face_tracker">https://malaybaku.github.io/VMagicMirror/en/docs/face_tracker</sys:String>
+    <sys:String x:Key="URL_docs_face_tracker_blink_settings">https://malaybaku.github.io/VMagicMirror/en/docs/face_tracker#blink_tracking_settings</sys:String>
+
+    <sys:String x:Key="URL_tips_perfect_sync">https://malaybaku.github.io/VMagicMirror/en/tips/perfect_sync</sys:String>
+    <sys:String x:Key="URL_tips_texture_replace">https://malaybaku.github.io/VMagicMirror/en/tips/change_textures</sys:String>
+    <sys:String x:Key="URL_ifacialmocap_troubleshoot">https://malaybaku.github.io/VMagicMirror/en/docs/external_tracker_ifacialmocap#troubleshoot</sys:String>
+
+    <!-- NOTE: メインのdocとレポジトリが違い、かつローカライズしてない(JP only)ことに注意 -->
+    <sys:String x:Key="URL_docs_buddy_developer">https://malaybaku.github.io/VMagicMirrorBuddyDoc/</sys:String>
+
+    <sys:String x:Key="ModelLoad_Loading_Format">모델을 불러오는 중: {0}</sys:String>
+    <sys:String x:Key="ModelLoad_Slow_Format">모델을 불러오는 데 평소보다 오래 걸립니다: {0}</sys:String>
+    <sys:String x:Key="ModelLoad_VerySlow">모델을 불러오는 데 시간이 매우 오래 걸립니다. 잠시 기다려도 완료되지 않으면 앱을 다시 시작해 보세요.</sys:String>
+</ResourceDictionary>

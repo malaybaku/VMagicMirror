@@ -166,7 +166,7 @@
                     <Setter.Value>
                         <Style TargetType="{x:Type dragablz:DragablzItem}" BasedOn="{StaticResource MaterialDesignAlternateDragableTabItemStyle}">
                             <Setter Property="Height" Value="50"/>
-                            <Setter Property="Padding" Value="8" />
+                            <Setter Property="Padding" Value="8,6" />
                         </Style>
                     </Setter.Value>
                 </Setter>

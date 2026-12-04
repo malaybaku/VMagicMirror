@@ -1,0 +1,989 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xml:space="preserve"
+                    >
+    <!-- Common -->
+    <sys:String x:Key="Common_Cancel">Cancelar</sys:String>
+    <sys:String x:Key="Common_Close">Cerrar</sys:String>
+    <sys:String x:Key="Common_SeeMore">Ver más…</sys:String>
+    <sys:String x:Key="Common_GetFullEdition">Obtener edición completa</sys:String>
+
+    <!-- Window Title Bar -->
+    <sys:String x:Key="TitleBar_Help">Ayuda</sys:String>
+    <sys:String x:Key="TitleBar_Visit_OfficialPage">Sitio web</sys:String>
+    <sys:String x:Key="TitleBar_Visit_DownloadPage_Standard">Descargar edición estándar</sys:String>
+    <sys:String x:Key="TitleBar_Visit_DownloadPage_Full">Descargar edición completa</sys:String>
+    <sys:String x:Key="TitleBar_Visit_Fanbox">Fanbox</sys:String>
+    <sys:String x:Key="TitleBar_Check_Update">Buscar actualización</sys:String>
+    <sys:String x:Key="TitleBar_About">Acerca de VMagicMirror</sys:String>
+
+    <!-- Top Tab -->
+    <sys:String x:Key="TopBar_Home">Inicio</sys:String>
+    <sys:String x:Key="TopBar_Streaming">Transmisión</sys:String>
+    <sys:String x:Key="TopBar_FaceTracker">Rostro</sys:String>
+    <sys:String x:Key="TopBar_VMCP">Protocolo VMC</sys:String>
+    <sys:String x:Key="TopBar_Accessory">Accesorios</sys:String>
+    <sys:String x:Key="TopBar_Buddy">Personajes</sys:String>
+    <sys:String x:Key="TopBar_HandTrack">Manos</sys:String>
+
+    <!-- Top Tab In Setting -->
+    <sys:String x:Key="TopBar_Setting_Window">Ventana</sys:String>
+    <sys:String x:Key="TopBar_Setting_FaceMotion">Cara</sys:String>
+    <sys:String x:Key="TopBar_Setting_Motion">Movimiento</sys:String>
+    <sys:String x:Key="TopBar_Setting_Layout">Diseño</sys:String>
+    <sys:String x:Key="TopBar_Setting_Devices">Dispositivos</sys:String>
+    <sys:String x:Key="TopBar_Setting_Effects">Efectos</sys:String>
+    <sys:String x:Key="TopBar_Setting_HotKey">Atajos</sys:String>
+    <sys:String x:Key="TopBar_Setting_VMCP">VMCP</sys:String>
+    <sys:String x:Key="TopBar_Setting_FileIo">Archivos</sys:String>
+
+    <!-- Home -->
+    <sys:String x:Key="Home_LoadVrm">Cargar VRM</sys:String>
+    <sys:String x:Key="Home_LoadVrmFromFile">Cargar archivo local</sys:String>
+    <sys:String x:Key="Home_LoadVrm_Or">o</sys:String>
+    <sys:String x:Key="Home_ConnectToVRoidHub">Cargar desde VRoid Hub</sys:String>
+    <sys:String x:Key="Home_OpenVRoidHub">Abrir VRoid Hub</sys:String>
+    <sys:String x:Key="Home_VrmDragDropInstruction">Arrastra aquí el VRM</sys:String>
+
+    <sys:String x:Key="Home_LoadVrmOnNextStartup">Cargar el VRM actual al iniciar</sys:String>
+    <sys:String x:Key="Home_AutoAdjust">Ajustar según el avatar</sys:String>
+
+    <sys:String x:Key="Home_Manual_Header">Manual</sys:String>
+    <sys:String x:Key="Home_Manual_Open">Abrir el manual</sys:String>
+
+    <sys:String x:Key="Home_SettingFileIo">Configuración</sys:String>
+    <sys:String x:Key="Home_OpenSetting">Abrir configuración</sys:String>
+
+    <sys:String x:Key="Home_SettingManagement">Archivos de ajustes</sys:String>
+    <sys:String x:Key="Home_Reset">Restablecer ajustes</sys:String>
+    <sys:String x:Key="Home_LoadPrevSetting">Cargar de versión anterior</sys:String>
+
+    <sys:String x:Key="Home_OtherSettings_Header">Otras preferencias</sys:String>
+    <sys:String x:Key="Home_TranslationNotice">Algunas traducciones pueden ser imprecisas. Si es necesario, cambia a inglés para comprobar el texto.</sys:String>
+    <sys:String x:Key="Home_ActivateOnStartupHeader">Iniciar al arrancar Windows</sys:String>
+    <sys:String x:Key="Home_MinimizeOnLaunch">Minimizar el panel al iniciar</sys:String>
+
+    <!-- Streaming -->
+    <sys:String x:Key="Streaming_Window">Ventana</sys:String>
+    <sys:String x:Key="Streaming_Face">Cara</sys:String>
+    <sys:String x:Key="Streaming_Motion">Movimiento</sys:String>
+    <sys:String x:Key="Streaming_WordToMotion">Word to Motion</sys:String>
+    <sys:String x:Key="Streaming_View">Vista</sys:String>
+
+    <sys:String x:Key="Streaming_DeviceLayout">Diseño de dispositivos</sys:String>
+    <sys:String x:Key="Streaming_DeviceLayout_Reset">Restablecer</sys:String>
+
+    <sys:String x:Key="Streaming_Screenshot">Captura de pantalla</sys:String>
+    <sys:String x:Key="Streaming_Screenshot_OpenSaveFolder">Carpeta de capturas…</sys:String>
+
+    <sys:String x:Key="Streaming_Visibility_OutlineWillNotWorkWarning">El contorno no se aplica porque «Ventana transparente» está desactivada.</sys:String>
+    <sys:String x:Key="Streaming_WordToMotion_GameInputActiveWarning">¡El modo de juego también utiliza el mando!</sys:String>
+
+    <!-- Face Tracker -->
+    <sys:String x:Key="FaceTracker_Title">Seguimiento facial</sys:String>
+    <sys:String x:Key="FaceTracker_SelectType">Tipo de seguimiento facial: </sys:String>
+    <sys:String x:Key="FaceTracker_SelectType_WebCam">Cámara web</sys:String>
+    <sys:String x:Key="FaceTracker_SelectType_ExTracker">Externo</sys:String>
+
+    <sys:String x:Key="FaceTracker_EnableWebCamera">Usar cámara web</sys:String>
+    <sys:String x:Key="FaceTracker_EnablePerfectSync">Usar Perfect Sync</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_Title">Cámara web</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_Instruction">Sigue tu rostro con la cámara web.</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_EnableExpressionTracking">Seguir expresiones con la cámara</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_ExpressionTrackingDisabledBySingleTaskMode">El seguimiento de expresiones se desactiva temporalmente mientras las manos se siguen en modo de prevención de fallos.</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_ApplyBlink">Aplicar el parpadeo detectado por la cámara</sys:String>
+    <sys:String x:Key="FaceTracker_HighPowerWebCamera_UseImageBasedLipSync">Sincronizar los labios con la cámara web</sys:String>
+    <sys:String x:Key="FaceTracker_EnableMicrophone">Usar micrófono</sys:String>
+    <sys:String x:Key="FaceTracker_LipSyncMicrophoneName">Micrófono de sinc. labial</sys:String>
+    <sys:String x:Key="FaceTracker_HighPowerWebCamera_OpenEyeCalibrationWindow">Configurar la detección de parpadeo</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_Detail">Detalles</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_QuickMotion">Respuesta rápida</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode">Mirar el puntero del ratón</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode_Always">Mirar siempre</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode_CameraOffOnly">Mirar si la cámara está apagada</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode_Never">No mirar nunca</sys:String>
+
+    <!-- Ex.Tracker -->
+    <sys:String x:Key="ExTracker_Title">Seguimiento externo</sys:String>
+    <sys:String x:Key="ExTracker_Instruction" xml:space="preserve">Usa una aplicación externa de seguimiento.
+
+- Obtén un seguimiento facial preciso con menos carga para el equipo.
+- Se recomienda para avatares compatibles con Perfect Sync.</sys:String>
+    <sys:String x:Key="ExTracker_Enable">Activar seguimiento externo</sys:String>
+    <sys:String x:Key="ExTracker_Enable_ImageLipSync">Sincronizar los labios con datos externos</sys:String>
+
+    <sys:String x:Key="ExTracker_Enable_PerfectSync">Usar Perfect Sync</sys:String>
+    <sys:String x:Key="PerfectSync_IgnoreCase">No distinguir mayúsculas y minúsculas en nombres de expresiones de Perfect Sync</sys:String>
+    <sys:String x:Key="Motion_Face_PerfectSync">Perfect Sync</sys:String>
+    <sys:String x:Key="PerfectSync_UseMeshBlendShapes">Usar los BlendShapes de la malla para las expresiones de Perfect Sync que falten</sys:String>
+    <sys:String x:Key="ExTracker_PerfectSync_UseVRoidDefault">Perfect Sync con ajustes predefinidos de VRoid</sys:String>
+    <sys:String x:Key="ExTracker_HowTo_PerfectSync">Acerca de Perfect Sync (abrir web)</sys:String>
+    <sys:String x:Key="ExTracker_PerfectSync_MissingBlendShape_Header">El modelo no admite Perfect Sync (ver detalles)</sys:String>
+
+    <sys:String x:Key="ExTracker_Calibrate">Calibrar el rostro</sys:String>
+
+    <sys:String x:Key="ExTracker_SourceSelect">Conectar con app</sys:String>
+    <sys:String x:Key="ExTracker_SourceSelect_Instruction">Selecciona la aplicación. Esta versión solo admite aplicaciones de iOS.</sys:String>
+
+    <sys:String x:Key="ExTracker_Source_None">Ninguno</sys:String>
+    <sys:String x:Key="ExTracker_Source_iFacialMocap">iFacialMocap</sys:String>
+    <sys:String x:Key="ExTracker_iFM_IpHint">Dirección IP del iPhone…</sys:String>
+    <sys:String x:Key="ExTracker_iFM_IpFixed">O indica en la app la IP del equipo: </sys:String>
+    <sys:String x:Key="ExTracker_iFM_RefreshIpAddress">Consultar la IP del equipo</sys:String>
+    <sys:String x:Key="ExTracker_Source_HowToCollaborate">* Ver cómo conectarse (abrir web)</sys:String>
+
+    <sys:String x:Key="ExTracker_iFM_HasTrouble_Header">Comprueba los ajustes de la aplicación conectada</sys:String>
+    <sys:String x:Key="ExTracker_iFM_HasTrouble_OpenUrl">Abrir guía de solución de problemas</sys:String>
+
+    <sys:String x:Key="ExTracker_FaceSwitch">Cambiar expresiones</sys:String>
+
+    <sys:String x:Key="FaceSwitch_Notice_WebCamLowPower" xml:space="preserve">Con el seguimiento de expresiones desactivado, solo se usan estas entradas:
+
+- Pérdida de seguimiento
+- Datos de cambio de expresión recibidos mediante el protocolo VMC</sys:String>
+
+    <sys:String x:Key="FaceSwitch_Notice_WebCamHighPower">El seguimiento de expresiones por cámara no detecta las mejillas hinchadas ni la lengua fuera.</sys:String>
+
+    <sys:String x:Key="ExTracker_FaceSwitch_Instruction" xml:space="preserve">Al hacer un gesto facial concreto se aplica el BlendShape elegido.
+Activa «Mantener sinc. labial» para seguir sincronizando los labios.
+
+También puedes elegir una expresión para cuando se pierda el seguimiento facial.</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_ShowAccessoryOption">Mostrar la opción de accesorios</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_AccessoryLabel">Accesorio:</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_KeepLipSync">Mantener sinc. labial</sys:String>
+
+    <!-- ExTracker FaceSwitch Trigger -->
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_mouthSmile">Sonreír</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_eyeSquint">Entrecerrar los ojos</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_eyeWide">Abrir mucho los ojos</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_browUp">Levantar las cejas</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_browDown">Bajar las cejas</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_tongueOut">Sacar la lengua</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_cheekPuff">Hinchar las mejillas</sys:String>
+
+    <sys:String x:Key="ExTracker_FaceSwitch_SpecialTrigger_TrackingLost">Se pierde el seguimiento</sys:String>
+
+    <!-- Face Tracker Eye Calibration -->
+    <sys:String x:Key="EyeCalibration_Header">Detección de parpadeo</sys:String>
+    <sys:String x:Key="EyeCalibration_Instruction" xml:space="preserve">Ajusta aquí cómo se detecta el parpadeo.
+Estos ajustes se aplican al activar «Seguir expresiones con la cámara».
+
+- Si mueves la cámara web o cambias de gafas, quizá debas ajustar de nuevo la detección.
+- Ajusta los ojos del avatar en Configuración &gt; Cara.</sys:String>
+
+    <sys:String x:Key="EyeCalibration_Settings">Ajustes</sys:String>
+    <sys:String x:Key="EyeCalibration_EyeOpenBlinkValue">Nivel de parpadeo con el ojo abierto (%)</sys:String>
+    <sys:String x:Key="EyeCalibration_EyeCloseBlinkValue">Nivel de parpadeo con el ojo cerrado (%)</sys:String>
+    <sys:String x:Key="EyeCalibration_ApplySameValueBothEye">Usar el promedio de ambos ojos</sys:String>
+    <sys:String x:Key="EyeCalibration_ApplyToPerfectSync">Aplicar el ajuste con Perfect Sync</sys:String>
+    <sys:String x:Key="EyeCalibration_ShowPreview">Vista previa del parpadeo</sys:String>
+    <sys:String x:Key="EyeCalibration_ResetPreviewValue">Reiniciar vista previa</sys:String>
+    <sys:String x:Key="EyeCalibration_LeftEyeLabel">Ojo izquierdo</sys:String>
+    <sys:String x:Key="EyeCalibration_RightEyeLabel">Ojo derecho</sys:String>
+    <sys:String x:Key="EyeCalibration_SeeMore">Ver más…</sys:String>
+
+    <!-- VMCP -->
+    <sys:String x:Key="VMCP_Header">Protocolo VMC</sys:String>
+    <sys:String x:Key="VMCP_Instruction" xml:space="preserve">El protocolo VMC (VMCP) permite intercambiar datos con otras aplicaciones.
+Funciones disponibles:
+
+Recepción:
+  - Postura del tren superior
+  - Postura de manos y dedos
+  - Postura del tren inferior
+  - BlendShapes faciales
+
+Envío:
+  - Postura de todo el cuerpo
+  - BlendShapes faciales
+</sys:String>
+    <sys:String x:Key="VMCP_Enable">Activar recepción por VMC</sys:String>
+    <sys:String x:Key="VMCP_ReceiveSetting_Header">Ajustes de recepción</sys:String>
+    <sys:String x:Key="VMCP_AdvancedSetting_Header">Ajustes avanzados</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_AppName">Aplicación</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_AppName_Placeholder">Aplicación</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_Connected">Estado</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_PortNumber">Puerto</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_UpperBodyPose" xml:space="preserve">Tren
+sup.</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_HandPose">Manos</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_LowerBodyPose">Tren inf.</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_Facial">Cara</sys:String>
+    <sys:String x:Key="VMCP_Notice_Priority">* Los elementos de arriba tienen prioridad.</sys:String>
+    <sys:String x:Key="VMCP_PortInputError">* El puerto debe estar entre 0 y 65535.</sys:String>
+    <sys:String x:Key="VMCP_ShouldApply">* Hay cambios sin aplicar.</sys:String>
+    <sys:String x:Key="VMCP_Apply">Aplicar cambios</sys:String>
+    <sys:String x:Key="VMCP_Revert">Revertir</sys:String>
+    <sys:String x:Key="VMCP_EnableReceiveLerp">Suavizar la postura recibida</sys:String>
+    <sys:String x:Key="VMCP_EnableUpperBodyAdditionalMove">Combinar el seguimiento de la cabeza con la postura recibida</sys:String>
+
+    <sys:String x:Key="VMCP_Send_Header">Ajustes de envío</sys:String>
+    <sys:String x:Key="VMCP_Send_Enable">Activar envío por VMC</sys:String>
+    <sys:String x:Key="VMCP_Send_DestAddress">Dirección de destino</sys:String>
+    <sys:String x:Key="VMCP_Send_DestPort">Puerto de destino</sys:String>
+    <sys:String x:Key="VMCP_Send_SendBone">Enviar pose de huesos</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFingerBone">Enviar posturas de los dedos</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFacial">Enviar datos de BlendShapes</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFacialNonStandard">Enviar BlendShapes personalizados</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFacialVrm0">Usar nombres de BlendShape de VRM 0.x si el destino no admite VRM 1.0</sys:String>
+    <sys:String x:Key="VMCP_Send_Prefer30fps">Limitar a 30 envíos por segundo</sys:String>
+    <sys:String x:Key="VMCP_Send_EditionLimitationNote" xml:space="preserve">La edición estándar muestra un efecto visual mientras el envío por VMC está activo.
+Envía los mismos datos que la edición completa, salvo que no envía datos de movimiento mientras el modo de juego está activo.
+La edición completa permite quitar el efecto.</sys:String>
+    <sys:String x:Key="VMCP_Send_ShowEffectDuringEnabled">Mostrar efecto</sys:String>
+    <sys:String x:Key="VMCP_Send_IpAddressError">* Comprueba el formato de la dirección IP.</sys:String>
+    <sys:String x:Key="VMCP_Send_PortInputError">* El puerto debe estar entre 0 y 65535.</sys:String>
+
+    <!-- HandTracking -->
+    <sys:String x:Key="HandTracking_Header">Seguimiento de manos</sys:String>
+    <sys:String x:Key="HandTracking_Instruction" xml:space="preserve">Sigue las manos con la cámara web.
+Si usas el seguimiento facial por cámara web, se usa la misma cámara.</sys:String>
+    <sys:String x:Key="HandTracking_EditionLimitationNote" xml:space="preserve">* La edición estándar muestra un efecto al seguir las manos.
+La edición completa permite quitarlo.</sys:String>
+    <sys:String x:Key="HandTracking_Enable">Activar seguimiento de manos</sys:String>
+    <sys:String x:Key="HandTracking_ShowEffectDuringTracking">Mostrar efecto al seguir las manos</sys:String>
+    <sys:String x:Key="HandTracking_EnableElbowTracking">Seguir los codos (experimental) </sys:String>
+    <sys:String x:Key="HandTracking_AlwaysUseSingleMediaPipeTask">Modo de prevención de fallos</sys:String>
+    <sys:String x:Key="HandTracking_AlwaysUseSingleMediaPipeTask_Description" xml:space="preserve">Este modo cambia cómo se usa la cámara al seguir el rostro y las manos a la vez.
+Actívalo si la aplicación falla al usar ambos seguimientos.
+En este modo se desactiva temporalmente el seguimiento de expresiones.</sys:String>
+    <sys:String x:Key="HandTracking_DisableHorizontalFlip">Desactivar inversión horizontal</sys:String>
+    <sys:String x:Key="HandTracking_MotionScale">Escala de movimiento (%)</sys:String>
+    <sys:String x:Key="HandTracking_OffsetX">Desplazamiento horizontal de manos (cm)</sys:String>
+    <sys:String x:Key="HandTracking_OffsetY">Desplazamiento vertical de manos (cm)</sys:String>
+    <sys:String x:Key="HandTracking_HeadPoseAdjustFactor">Las manos siguen la cabeza (%)</sys:String>
+
+    <sys:String x:Key="HandTracking_ShowAreaChecker">Mostrar la detección (sin imagen de cámara)</sys:String>
+
+    <sys:String x:Key="HandTracking_DetectionResult">Estado de detección:</sys:String>
+    <sys:String x:Key="HandTracking_NotDetected">(Sin detección: prueba a levantar las manos junto al rostro)</sys:String>
+    <sys:String x:Key="HandTracking_DetectionResult_Notice" xml:space="preserve">Consejos:
+- Mantén toda la mano dentro del encuadre para mejorar el seguimiento.
+- Evita taparte el rostro con las manos.
+- El seguimiento es más estable con una sola mano.</sys:String>
+
+    <!-- Accessory Panel -->
+    <sys:String x:Key="Accessory_Header">Accesorios</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">Carga accesorios desde la carpeta «Accessory».
+Se admiten imágenes PNG y modelos 3D en GLB o glTF.</sys:String>
+    <sys:String x:Key="Accessory_OpenFolder">Abrir carpeta</sys:String>
+    <sys:String x:Key="Accessory_ReloadFiles">Recargar</sys:String>
+    <sys:String x:Key="Accessory_SeeMore">Ver más…</sys:String>
+
+    <sys:String x:Key="Accessory_Item_FileName">Archivo:</sys:String>
+    <sys:String x:Key="Accessory_Item_DisplayName">Nombre visible</sys:String>
+    <sys:String x:Key="Accessory_Item_AttachTarget">Vincular a</sys:String>
+    <sys:String x:Key="Accessory_Item_BillboardMode">2D en primer plano (solo imágenes)</sys:String>
+    <sys:String x:Key="Accessory_Item_UseAsBlinkEffect">Usar al parpadear (PNG numerados)</sys:String>
+    <sys:String x:Key="Accessory_Item_BillboardMode_Warning" xml:space="preserve">* Un accesorio 2D vinculado al mundo no puede quedar en primer plano.
+Desactiva el primer plano o vincula el accesorio a otro elemento.</sys:String>
+    <sys:String x:Key="Accessory_Item_Position">Posición</sys:String>
+    <sys:String x:Key="Accessory_Item_Rotation">Rotación</sys:String>
+    <sys:String x:Key="Accessory_Item_Scale">Escala</sys:String>
+    <sys:String x:Key="Accessory_Item_Fps">FPS (PNG numerados)</sys:String>
+    <sys:String x:Key="Accessory_Item_MaxTextureSize">Tamaño máx. de imagen</sys:String>
+    <sys:String x:Key="Accessory_Item_MaxTextureSize_Unlimited">Sin límite</sys:String>
+
+    <!-- Buddy -->
+    <sys:String x:Key="Buddy_Header">Personajes secundarios</sys:String>
+    <sys:String x:Key="Buddy_Instruction">Coloca los recursos y scripts en la carpeta «Buddy» para mostrar personajes secundarios.</sys:String>
+    <sys:String x:Key="Buddy_EditionLimitation" xml:space="preserve">* La edición estándar muestra un efecto al activar «Usar la API de interacción».
+La edición completa permite quitarlo.</sys:String>
+    <sys:String x:Key="Buddy_SyncShadowToMainAvatar">Usar sombras si el avatar las tiene activadas</sys:String>
+    <sys:String x:Key="Buddy_OpenFolder">Abrir carpeta</sys:String>
+    <sys:String x:Key="Buddy_ReloadAll">Recargar todo</sys:String>
+
+    <sys:String x:Key="Buddy_Item_Reload">Recargar</sys:String>
+    <sys:String x:Key="Buddy_Item_FolderName">Carpeta: </sys:String>
+    <sys:String x:Key="Buddy_Item_ResetProperties">Restaurar valores</sys:String>
+
+    <sys:String x:Key="Buddy_Log_FatalError">Error grave:</sys:String>
+    <sys:String x:Key="Buddy_Log_FatalError_Copy">Copiar texto</sys:String>
+    <sys:String x:Key="Buddy_Log_FatalError_Ignore">Ignorar error</sys:String>
+
+    <sys:String x:Key="Buddy_InteractionApiEnabled_StandardEdition">Usar la API de interacción (efecto visual en la edición estándar)</sys:String>
+    <sys:String x:Key="Buddy_InteractionApiEnabled_FullEdition">Usar la API de interacción (recomendado)</sys:String>
+
+    <sys:String x:Key="Buddy_DeveloperMode">Modo de desarrollo</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_Enabled">Modo de desarrollo activo</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_Instruction" xml:space="preserve">Si inicias un personaje secundario en modo de desarrollo,
+se guardan registros más detallados en su archivo de registro.
+
+* Si hay demasiadas entradas, la vista puede omitir algunas.
+En ese caso, consulta el archivo de registro del personaje.
+</sys:String>
+
+    <sys:String x:Key="Buddy_Item_DeveloperModeUnapplied_Instruction" xml:space="preserve">Algunos registros no están disponibles porque este personaje se inició antes de activar el modo de desarrollo.
+Reinicia el personaje (desactívalo y actívalo) para obtener registros más detallados.</sys:String>
+
+    <sys:String x:Key="Buddy_DeveloperMode_SeeMore">Abrir documentación técnica…</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_LogLevel">Nivel de registro</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_OpenLogFile">Abrir registro</sys:String>
+
+    <sys:String x:Key="Buddy_FilePathString_OpenFile">Examinar…</sys:String>
+
+    <sys:String x:Key="Buddy_Transform_Attach">Vincular a</sys:String>
+    <sys:String x:Key="Buddy_Transform_Position">Posición</sys:String>
+    <sys:String x:Key="Buddy_Transform_Rotation">Rotación</sys:String>
+    <sys:String x:Key="Buddy_Transform_Scale">Escala</sys:String>
+
+    <!-- Settings General -->
+    <sys:String x:Key="Setting_Color_Expander_Header">Editar color (ampliar)</sys:String>
+
+    <!-- Window -->
+    <sys:String x:Key="Window_Header">Ventana y salida de video</sys:String>
+    <sys:String x:Key="Window_Basics">Ajustes básicos</sys:String>
+    <sys:String x:Key="Window_BackgroundColor">Fondo</sys:String>
+    <sys:String x:Key="Window_Transparent">Ventana transparente</sys:String>
+    <sys:String x:Key="Window_Draggable">Arrastrar el avatar (ventana transparente)</sys:String>
+    <sys:String x:Key="Window_TopMost">Mantener al frente (ventana transparente)</sys:String>
+    <sys:String x:Key="Window_ResetPosition">Restablecer posición</sys:String>
+
+    <sys:String x:Key="Window_BackgroundImage">Imagen de fondo:</sys:String>
+    <sys:String x:Key="Window_BackgroundImage_Load">Cargar…</sys:String>
+    <sys:String x:Key="Window_BackgroundImage_Clear">Borrar</sys:String>
+
+    <sys:String x:Key="Window_Crop">Recorte</sys:String>
+    <sys:String x:Key="Window_Crop_Enable">Recortar (ventana transparente)</sys:String>
+    <sys:String x:Key="Window_Crop_Size">Tamaño del área (%)</sys:String>
+    <sys:String x:Key="Window_Crop_SquareRate">Hacia un cuadrado (%)</sys:String>
+    <sys:String x:Key="Window_Crop_BorderWidth">Ancho del borde (%)</sys:String>
+    <sys:String x:Key="Window_Crop_BorderColor">Color del borde:</sys:String>
+
+    <sys:String x:Key="Window_SpoutOutput">Spout</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Instruction" xml:space="preserve">Spout permite emitir a una resolución fija.
+
+- El nombre del canal de salida es «VMagicMirrorSpout».
+- Con una resolución vertical, pueden aparecer franjas negras a los lados de la ventana del avatar.</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Enable">Activar salida Spout</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution">Resolución (ancho × alto):</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_SameAsScreen">Igual a la ventana</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1280">1280 × 720 (fija)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1920">1920 × 1080 (fija)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed2560">2560 × 1440 (fija)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed3840">3840 × 2160 (fija)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1280Vertical">720 × 1280 (fija)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1920Vertical">1080 × 1920 (fija)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed2560Vertical">1440 × 2560 (fija)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed3840Vertical">2160 × 3840 (fija)</sys:String>
+
+    <sys:String x:Key="Window_TransparencySupport">Transparencia del avatar</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level">Nivel de transparencia</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Alpha">Opacidad al ser transparente (32–255)</sys:String>
+
+    <sys:String x:Key="Window_TransparencySupport_Level_0">Nivel 0: Siempre opaco.</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_1">Nivel 1: El avatar se vuelve semitransparente si «Arrastrar el avatar» está desactivado y el puntero se acerca.</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_2">Nivel 2: El avatar se vuelve semitransparente si el puntero se acerca.</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_3">Nivel 3: El avatar se vuelve semitransparente si «Arrastrar el avatar» está desactivado.</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_4">Nivel 4: Siempre semitransparente.</sys:String>
+
+    <!-- Motion -->
+    <sys:String x:Key="Motion_Header">Movimiento</sys:String>
+
+    <!-- Motion : Full Body -->
+    <sys:String x:Key="Motion_FullBody">Tren superior</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode">Modo de movimiento</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode_Default">Por defecto</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode_Standing">Solo de pie</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode_GameInput">Modo de juego</sys:String>
+    <sys:String x:Key="Motion_FullBody_NoHandTrackMode">Mantener las manos abajo (más movimiento corporal)</sys:String>
+    <sys:String x:Key="Motion_FullBody_NoHandTrackMode_Streaming">Manos abajo</sys:String>
+    <sys:String x:Key="Motion_FullBody_TwistBodyMotion">Activar giro del torso</sys:String>
+    <sys:String x:Key="Motion_FullBody_TwistBodyMotionStrength">Intensidad del giro (%)</sys:String>
+    <sys:String x:Key="Motion_FullBody_SpineAngleOffset">Inclinar hacia atrás</sys:String>
+    <sys:String x:Key="Motion_FullBody_EnableCustomHandDownPose">Personalizar postura de manos</sys:String>
+    <sys:String x:Key="Motion_FullBody_EnableCustomHandDownPose_AlwaysDownWarning" xml:space="preserve">Para ajustar la postura de las manos:
+- Activa «Mantener las manos abajo».
+- Activa «Diseño libre».</sys:String>
+    <sys:String x:Key="Motion_FullBody_EnableCustomHandDownPose_Reset">Restaurar postura de manos</sys:String>
+    <sys:String x:Key="Motion_FullBody_OpenGameInputSetting">Configurar modo de juego…</sys:String>
+
+    <sys:String x:Key="Motion_ShoulderAndBack">Hombros y espalda</sys:String>
+
+    <!-- Motion : Arm -->
+    <sys:String x:Key="Motion_Arm">Brazo</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableHidMotion">Simular uso del teclado y el ratón</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableRandomTyping">Tecleo aleatorio para ocultar la entrada</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableShoulderModify">Ajustar el movimiento del hombro</sys:String>
+    <sys:String x:Key="Motion_Arm_ShoulderRotationOffset">Elevación del hombro</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableTypingAndMouseTimeout">Bajar la mano si no hay actividad</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">Adaptar el ratón para juegos FPS</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">Hace más natural el movimiento de la mano derecha al jugar en primera persona, pero ralentiza la respuesta a la pantalla táctil o a la tableta gráfica.</sys:String>
+
+    <sys:String x:Key="Motion_Arm_WaistWidth">Ancho de cintura (cm)</sys:String>
+    <sys:String x:Key="Motion_Arm_ElbowCloseStrength">Fuerza al acercar el brazo al cuerpo (%)</sys:String>
+    <sys:String x:Key="Motion_Arm_ShowPresentationPointer">Mostrar puntero auxiliar</sys:String>
+    <sys:String x:Key="Motion_Arm_PresenterArmRadiusMin">Radio mínimo de la mano (cm)</sys:String>
+
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode">Acciones de teclado y ratón</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode">Movimiento con mando</sys:String>
+    <sys:String x:Key="Motion_Arm_ModeSpecitic">Opciones de movimiento</sys:String>
+    <sys:String x:Key="Motion_Arm_Typing_Section">Movimiento de teclado y panel táctil</sys:String>
+    <sys:String x:Key="Motion_Arm_Presentation_Section">Presentación</sys:String>
+
+    <!-- NOTE: will be used in both View and ViewModel code -->
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_Default">Por defecto</sys:String>
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_Presentation">Presentación</sys:String>
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_PenTablet">Tableta gráfica</sys:String>
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_None">Ninguno</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_Default">Por defecto</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_ArcadeStick">Palanca arcade</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_CarHandle">Volante</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_GunController">Mando de pistola</sys:String>
+
+    <!-- Motion : Hand -->
+    <sys:String x:Key="Motion_Hand">Mano</sys:String>
+    <sys:String x:Key="Motion_Hand_WristToHandTip">Distancia de muñeca a dedos (cm)</sys:String>
+    <sys:String x:Key="Motion_Hand_HandYOffsetBasic">Altura de la mano (cm)</sys:String>
+    <sys:String x:Key="Motion_Hand_HandYOffsetAfterKeyDown">Altura de la mano al pulsar una tecla (cm)</sys:String>
+
+    <!-- Motion : Wait -->
+    <sys:String x:Key="Motion_Wait">Movimiento en reposo</sys:String>
+    <sys:String x:Key="Motion_Wait_EnableWaitMotion">Activar</sys:String>
+    <sys:String x:Key="Motion_Wait_WaitMotionScale">Escala (%)</sys:String>
+    <sys:String x:Key="Motion_Wait_WaitMotionPeriod">Periodo (s)</sys:String>
+
+    <!-- Face -->
+    <sys:String x:Key="Motion_Face">Cara</sys:String>
+
+    <!-- Face : Basic -->
+    <sys:String x:Key="Motion_Face_Basics">Ajustes básicos</sys:String>
+
+    <sys:String x:Key="Motion_Mouth">Boca</sys:String>
+    <sys:String x:Key="Motion_Mouth_EnableLipSync">Sincronización labial</sys:String>
+    <sys:String x:Key="Motion_Mouth_MicrophoneName">Micrófono</sys:String>
+    <sys:String x:Key="Motion_Mouth_Microphone_Sensitivity">Sensibilidad (dB)</sys:String>
+    <sys:String x:Key="Motion_Mouth_Microphone_Visualize">Mostrar volumen</sys:String>
+    <sys:String x:Key="Motion_Mouth_Microphone_AdjustLipSync">Ajustar sinc. labial según el volumen</sys:String>
+
+    <sys:String x:Key="Motion_Face_EnableFaceTracking">Seguir el rostro</sys:String>
+    <sys:String x:Key="Motion_Face_CameraName">Cámara</sys:String>
+    <sys:String x:Key="Motion_Face_Calibration">Calibrar posición</sys:String>
+    <sys:String x:Key="Motion_Face_DefaultFun">Mezcla Relaxed por defecto (%)</sys:String>
+    <sys:String x:Key="Motion_Face_EnableBodyLeanZ">Permitir moverse hacia delante y atrás</sys:String>
+    <sys:String x:Key="Motion_Face_DisableFaceTrackingHorizontalFlip">Desactivar inversión horizontal</sys:String>
+    <sys:String x:Key="Motion_Face_EnableImageBasedHandTracking">Seguir las manos por cámara</sys:String>
+    <sys:String x:Key="Motion_Face_EnableWebCamHighPowerMode">Modo de alta resolución</sys:String>
+    <sys:String x:Key="Motion_Face_FolderMaybeIncorrect_Header">* Comprueba la ruta de la carpeta.</sys:String>
+    <sys:String x:Key="Motion_Face_FolderMaybeIncorrect_Tooltip" xml:space="preserve">La ruta de instalación contiene caracteres multibyte.
+Esto puede alterar el seguimiento facial.
+
+Si el avatar no gira la cabeza correctamente,
+cierra la aplicación y mueve su carpeta a una ruta que solo use caracteres de un byte.
+
+Si el seguimiento facial funciona bien, ignora este aviso.
+</sys:String>
+    <sys:String x:Key="Motion_Face_ExTrackerWorking_Header">* La cámara no se usa porque el seguimiento externo está activo.</sys:String>
+    <sys:String x:Key="Motion_Face_ExTrackerWorking_TurnOffExTracker">Activar seguimiento por cámara</sys:String>
+
+    <sys:String x:Key="Motion_Face_BlinkAdjust">Ajustar el parpadeo al mover la cabeza y los labios</sys:String>
+    <sys:String x:Key="Motion_Face_NoCamMotion">Mover el avatar con la voz si no se usa la cámara</sys:String>
+    <sys:String x:Key="Motion_Face_EnableTrackingLostBlendShape">Cerrar los ojos al perder el seguimiento facial</sys:String>
+
+    <!-- Face : Eye -->
+    <sys:String x:Key="Motion_Eye">Ojos</sys:String>
+    <sys:String x:Key="Motion_Eye_MoveDuringClip">Mover los ojos durante las expresiones</sys:String>
+    <sys:String x:Key="Motion_Eye_UseAvatarEyeBoneMap">Usar la curva de huesos oculares del avatar</sys:String>
+    <sys:String x:Key="Motion_Eye_RotScale">Escala del movimiento ocular (%)</sys:String>
+    <sys:String x:Key="Motion_Eye_ApproxRotRangePrefix">(Giro aprox. de los ojos: </sys:String>
+    <sys:String x:Key="Motion_Eye_ApproxRotRangeSuffix">°)</sys:String>
+
+    <!-- Face : BlendShape -->
+    <sys:String x:Key="Motion_Face_BlendShape">BlendShape</sys:String>
+    <sys:String x:Key="Motion_Face_NeutralClip">BlendShape de expresión neutra</sys:String>
+    <sys:String x:Key="Motion_Face_NeutralClip_Help" xml:space="preserve">* El BlendShape neutro se aplica como expresión habitual, junto con el parpadeo.
+  Úsalo si el modelo define una expresión predeterminada personalizada, por ejemplo, en Neutral.</sys:String>
+    <sys:String x:Key="Motion_Face_OffsetClip">BlendShape de ajuste corporal</sys:String>
+    <sys:String x:Key="Motion_Face_OffsetClip_Help" xml:space="preserve">* Este BlendShape se aplica siempre.
+  Úsalo si el modelo tiene un BlendShape para ajustar la forma del cuerpo.</sys:String>
+    <sys:String x:Key="Motion_Face_DisableBlendShapeInterpolate">Desactivar interpolación de BlendShapes</sys:String>
+
+
+    <!-- Layout Setting -->
+    <sys:String x:Key="Layout_Header">Diseño</sys:String>
+
+    <!-- Layout : Camera -->
+    <sys:String x:Key="Layout_Camera">Cámara</sys:String>
+    <sys:String x:Key="Layout_Camera_HowTo">Ver instrucciones…</sys:String>
+    <sys:String x:Key="Layout_Camera_HowTo_Content" xml:space="preserve">«Cámara libre» permite mover
+la cámara de estas formas:
+
+Acercar o alejar: rueda del ratón
+Girar (dos opciones):
+- Arrastrar con el botón derecho
+- Alt + arrastrar con el botón izquierdo
+Desplazar (dos opciones):
+- Arrastrar con el botón central
+- Mayús + arrastrar con el botón izquierdo</sys:String>
+    <sys:String x:Key="Layout_EnableFreeCameraMode">Cámara libre</sys:String>
+    <sys:String x:Key="Layout_Camera_ResetPosition">Restablecer posición</sys:String>
+    <sys:String x:Key="Layout_Camera_Fov">Campo visual (°)</sys:String>
+    <sys:String x:Key="Layout_Camera_QuickSave">Guardado rápido</sys:String>
+    <sys:String x:Key="Layout_Camera_QuickLoad">Carga rápida</sys:String>
+
+    <!-- Layout : Devices -->
+    <sys:String x:Key="Layout_DeviceLayout">Dispositivos</sys:String>
+    <sys:String x:Key="Layout_DeviceFreeLayout">Diseño libre</sys:String>
+
+    <!-- Layout : Keyboard / Mouse Pad -->
+    <sys:String x:Key="Layout_Hid">Mostrar dispositivos</sys:String>
+    <sys:String x:Key="Layout_HidVisible">Teclado y panel táctil</sys:String>
+    <sys:String x:Key="Layout_MidiVisible">Controlador MIDI</sys:String>
+    <sys:String x:Key="Layout_GamepadVisible">Mando</sys:String>
+    <sys:String x:Key="Layout_Pen_Visibility">Lápiz (con tableta gráfica)</sys:String>
+    <sys:String x:Key="Layout_Pen_UnavaiableModel">Lápiz no disponible</sys:String>
+
+    <sys:String x:Key="Layout_Hid_Streaming">Teclado y panel táctil</sys:String>
+    <sys:String x:Key="Layout_Midi_Streaming">Controlador MIDI</sys:String>
+
+    <sys:String x:Key="Layout_Hid_TypingEffect_Header">Efecto al escribir</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Header_Streaming">Efecto al escribir</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_None">Ninguno</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Text">Texto</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Light">Luz</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Manga">Manga</sys:String>
+
+    <sys:String x:Key="Layout_HideUnusedDevices">Ocultar dispositivos sin uso</sys:String>
+
+    <sys:String x:Key="Layout_Gamepad">Mando</sys:String>
+
+    <sys:String x:Key="Layout_Texture_Tips_Notice">Para cambiar el aspecto de los dispositivos, consulta la guía de abajo.</sys:String>
+    <sys:String x:Key="Layout_Texture_Tips_ButtonText">Ver detalles (abrir web)</sys:String>
+
+    <!-- Devices -->
+    <sys:String x:Key="Devices_Header">Dispositivos</sys:String>
+
+    <!-- Devices: MIDI -->
+    <sys:String x:Key="Devices_Midi_Header">MIDI</sys:String>
+    <sys:String x:Key="Devices_Midi_ReadEnable">Usar controlador MIDI con VMagicMirror</sys:String>
+
+    <!-- Devices: Gamepad -->
+    <sys:String x:Key="Devices_Gamepad_Header">Mando</sys:String>
+
+    <sys:String x:Key="Devices_GamepadEnable">Capturar entradas</sys:String>
+    <sys:String x:Key="Devices_Gamepad_PreferDirectInput">Usar DirectInput (para DUALSHOCK 4)</sys:String>
+    <sys:String x:Key="Devices_GamepadDeviceNumber">Número de dispositivo</sys:String>
+
+    <sys:String x:Key="Devices_GamepadLean">Inclinar con el joystick</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_None">Ninguno</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_LeftButtons">Botones izquierdos</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_LeftStick">Joystick izquierdo</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_RightStick">Joystick derecho</sys:String>
+
+    <sys:String x:Key="Devices_GamepadLean_Reverse">Invertir inclinación</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_ReverseHorizontal">Izquierda / derecha</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_ReverseVertical">Delante / atrás</sys:String>
+
+
+    <!-- Light Setting -->
+    <sys:String x:Key="Effect_Header">Efectos</sys:String>
+
+    <sys:String x:Key="ImageQuality">Calidad de imagen</sys:String>
+    <sys:String x:Key="ImageQuality_CurrentQuality">Calidad</sys:String>
+    <sys:String x:Key="ImageQuality_Framerate">FPS</sys:String>
+    <sys:String x:Key="ImageQuality_Framerate_UseVSync">Igualar la frecuencia del monitor</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias">Suavizado de bordes</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_None">Desactivado</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_Low">Bajo</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_Mid">Medio</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_High">Alto</sys:String>
+    <sys:String x:Key="ImageQuality_UseBoneFrameReduction">Reducir FPS de los huesos</sys:String>
+    <sys:String x:Key="ImageQuality_DisableHdrAlways">Desactivar HDR incluso con calidad alta o superior</sys:String>
+    <sys:String x:Key="ImageQuality_DisableHdrAlways_Notice">Desactivar HDR reduce la carga, pero empeora la calidad de la iluminación.</sys:String>
+
+    <sys:String x:Key="Light">Luz</sys:String>
+    <sys:String x:Key="Light_Color">Color de la luz</sys:String>
+    <sys:String x:Key="Light_Intensity">Intensidad (%)</sys:String>
+    <sys:String x:Key="Light_Yaw">Giro horizontal (°)</sys:String>
+    <sys:String x:Key="Light_Pitch">Inclinación vertical (°)</sys:String>
+    <sys:String x:Key="Light_BgAdjust">Luz según color del escritorio</sys:String>
+    <sys:String x:Key="Setting_EditColor">Editar color</sys:String>
+
+    <sys:String x:Key="Shadow">Sombra</sys:String>
+    <sys:String x:Key="Shadow_Enable">Activar sombra</sys:String>
+    <sys:String x:Key="Shadow_Enable_Streaming">Sombra del avatar</sys:String>
+    <sys:String x:Key="Shadow_Color">Color de la sombra</sys:String>
+    <sys:String x:Key="Shadow_Blur">Desenfoque</sys:String>
+    <sys:String x:Key="Shadow_Intensity">Intensidad (%)</sys:String>
+    <sys:String x:Key="Shadow_Yaw">Giro horizontal (°)</sys:String>
+    <sys:String x:Key="Shadow_Pitch">Inclinación vertical (°)</sys:String>
+    <sys:String x:Key="Shadow_DepthOffset">Ajuste de profundidad (cm)</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_Header">Sombra de cuerpo completo (ampliar)</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_UseAlways">Aplicar siempre la sombra de cuerpo completo</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_UseOnLocomotion">Aplicar en modo de juego</sys:String>
+
+    <sys:String x:Key="Bloom">Resplandor</sys:String>
+    <sys:String x:Key="Bloom_Enable">Activar efecto</sys:String>
+    <sys:String x:Key="Bloom_Color">Color del resplandor</sys:String>
+    <sys:String x:Key="Bloom_Intensity">Intensidad (%)</sys:String>
+    <sys:String x:Key="Bloom_Threshold">Umbral (%)</sys:String>
+
+    <sys:String x:Key="AO_Title">Oclusión ambiental</sys:String>
+    <sys:String x:Key="AO_Enable">Activar efecto</sys:String>
+    <sys:String x:Key="AO_Color">Color</sys:String>
+    <sys:String x:Key="AO_Intensity">Intensidad (%)</sys:String>
+
+    <sys:String x:Key="OutlineEffect">Contorno (requiere fondo transparente)</sys:String>
+    <sys:String x:Key="OutlineEffect_Enable">Activar contorno</sys:String>
+    <sys:String x:Key="OutlineEffect_Enable_Short">Contorno si no hay fondo</sys:String>
+    <sys:String x:Key="OutlineEffect_Color">Color del contorno</sys:String>
+    <sys:String x:Key="OutlineEffect_Thickness">Grosor</sys:String>
+    <sys:String x:Key="OutlineEffect_HighQualityMode">Alta calidad (mayor uso de GPU)</sys:String>
+
+    <sys:String x:Key="RimEffect">Luz de borde</sys:String>
+    <sys:String x:Key="RimEffect_Enable">Activar efecto</sys:String>
+    <sys:String x:Key="RimEffect_Color">Color de la luz de borde</sys:String>
+    <sys:String x:Key="RimEffect_HdrColorIntensity">Emisión</sys:String>
+    <sys:String x:Key="RimEffect_Intensity">Intensidad (%)</sys:String>
+    <sys:String x:Key="RimEffect_Thickness">Grosor</sys:String>
+    <sys:String x:Key="RimEffect_Angle">Ángulo (°)</sys:String>
+
+    <sys:String x:Key="Wind">Viento</sys:String>
+    <sys:String x:Key="Wind_Enable">Activar viento</sys:String>
+    <sys:String x:Key="Wind_Enable_Streaming">Viento</sys:String>
+    <sys:String x:Key="Wind_Strength">Fuerza (%)</sys:String>
+    <sys:String x:Key="Wind_Interval">Intervalo del viento (%)</sys:String>
+    <sys:String x:Key="Wind_Yaw">Dirección (°)</sys:String>
+
+
+    <!-- Word To Motion -->
+    <sys:String x:Key="WordToMotion_Header">Word to Motion</sys:String>
+
+    <sys:String x:Key="WordToMotion_Enable">Activar Word to Motion</sys:String>
+    <sys:String x:Key="WordToMotion_UseGamepadForInput">Activar movimientos con el mando</sys:String>
+    <sys:String x:Key="WordToMotion_Instruction" xml:space="preserve">Esta es la pestaña «Word to Motion».
+Escribe palabras para activar movimientos del avatar.
+Prueba a escribir «joy».</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice">Asignar dispositivo</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_None">Ninguno</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_Gamepad">Mando</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_Keyboard">Teclado numérico (0–9)</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_Keyboard_Short">Teclado</sys:String>
+
+    <sys:String x:Key="WordToMotion_AssignDevice_Select_Header">Dispositivo: </sys:String>
+
+
+    <sys:String x:Key="WordToMotion_KeyAssign">Teclas</sys:String>
+    <sys:String x:Key="WordToMotion_LoadDefaultSet">Restaurar lista inicial</sys:String>
+
+    <sys:String x:Key="WordToMotion_Word_Header">Palabra</sys:String>
+    <sys:String x:Key="WordToMotion_Word_Limit">* Solo A–Z, a–z, 0–9 y espacios.</sys:String>
+
+    <sys:String x:Key="WordToMotion_BodyMotion_Header">Movimiento corporal</sys:String>
+    <sys:String x:Key="WordToMotion_MotionType_None">Ninguno</sys:String>
+    <sys:String x:Key="WordToMotion_MotionType_BuiltIn">Integrado</sys:String>
+    <sys:String x:Key="WordToMotion_MotionType_Custom">Personalizado</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_BuiltIn_Label">Movimiento</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_BuiltIn_Hint">Elegir movimiento</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_Label">Movimiento</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_Hint">Elegir movimiento</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_HowTo">Ver instrucciones…</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_Doctor">Comprobar el archivo de movimiento</sys:String>
+
+    <sys:String x:Key="WordToMotion_Accessory_Header">Accesorio</sys:String>
+    <sys:String x:Key="WordToMotion_Accessory_Placeholder">Elegir accesorio</sys:String>
+    <sys:String x:Key="WordToMotion_Accessory_Notice">Se muestra durante el movimiento.</sys:String>
+
+    <sys:String x:Key="WordToMotion_Face_Header">Expresión facial</sys:String>
+    <sys:String x:Key="WordToMotion_Face_Enable">Activar expresión facial</sys:String>
+    <sys:String x:Key="WordToMotion_Face_Duration">Duración sin movimiento corporal (s)</sys:String>
+    <sys:String x:Key="WordToMotion_Face_Hold">Mantener expresión tras el movimiento</sys:String>
+    <sys:String x:Key="WordToMotion_Face_PreferLipSync">Mantener sinc. labial</sys:String>
+
+    <sys:String x:Key="WordToMotion_Face_CommonClip_Header">BlendShapes básicos</sys:String>
+    <sys:String x:Key="WordToMotion_Face_ExtraClip_Header">BlendShapes propios del avatar</sys:String>
+
+    <sys:String x:Key="WordToMotion_EnablePreview">Activar vista previa</sys:String>
+
+    <sys:String x:Key="WordToMotion_MidiAssign">Asignar notas MIDI</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_MidiNotActive_Title">Se necesita entrada MIDI</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_MidiNotActive_Message" xml:space="preserve">Debes activar la entrada MIDI para usar esta opción. ¿Continuar?
+(Puedes activar o desactivar la entrada MIDI en la pestaña «Dispositivos».)</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_Instruction" xml:space="preserve">Asigna hasta 16 notas MIDI para activar un movimiento.
+- Haz clic en el campo de la derecha.
+- Pulsa una tecla MIDI para introducir el número de nota.</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_Current">Nota actual</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_After">Nueva nota</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_Clear">Borrar</sys:String>
+
+    <sys:String x:Key="WordToMotion_DeviceItem_None">Ninguno</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_KeyboardWord">Teclado (texto)</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_Gamepad">Mando</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_KeyboardTenKey">Teclado numérico (0–9)</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_MidiController">Controlador MIDI</sys:String>
+
+    <!-- VMCP Setting Window Only -->
+    <sys:String x:Key="VMCP_Setting_EnableVMCPTab">Mostrar pestaña VMCP en la ventana principal</sys:String>
+    <sys:String x:Key="VMCP_Setting_DisableVMCPTab">Ocultar pestaña VMCP en la ventana principal</sys:String>
+
+    <sys:String x:Key="VMCP_Setting_EnableVMCPTab_Notice" xml:space="preserve">Esta función está inactiva.
+Selecciona «Mostrar pestaña VMCP en la ventana principal» para abrir sus ajustes allí.</sys:String>
+    <sys:String x:Key="VMCP_Setting_DisableVMCPTab_Notice" xml:space="preserve">Esta función está activa.
+Los ajustes están en la pestaña «Protocolo VMC» de la ventana principal.
+
+Si no usas esta función, selecciona «Ocultar pestaña VMCP en la ventana principal».</sys:String>
+
+    <!-- HotKey -->
+    <sys:String x:Key="Hotkey_Header">Atajos</sys:String>
+    <sys:String x:Key="Hotkey_Instruction" xml:space="preserve">Aquí puedes configurar atajos de teclado.
+Pulsa la combinación de teclas en el campo de edición.
+* Puedes desactivar los atajos temporalmente para evitar conflictos con otras aplicaciones.</sys:String>
+    <sys:String x:Key="Hotkey_Enable">Activar atajos</sys:String>
+    <sys:String x:Key="Hotkey_Reset">Restaurar valores</sys:String>
+    <sys:String x:Key="Hotkey_Invalid_Key_Notice">* No se pudo registrar el atajo. Prueba otras teclas.</sys:String>
+
+    <sys:String x:Key="Hotkey_Action_None">(No hacer nada)</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetCamera_Format">Posición de cámara: {0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_CallWtm_Format">Word to Motion: {0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleAccessory_Format">Mostrar u ocultar accesorio: {0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_Default">Modo de movimiento &gt; Por defecto</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_AlwaysHandDown">Modo de movimiento &gt; Solo de pie</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_GameInputLocomotion">Modo de movimiento &gt; Modo de juego</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_Unknown">Modo de movimiento &gt; (Desconocido)</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_Default">Teclado y ratón &gt; Por defecto</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_PresentationMode">Teclado y ratón &gt; Presentación</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_PenTablet">Teclado y ratón &gt; Tableta gráfica</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_None">Teclado y ratón &gt; Ninguno</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_Unknown">Teclado y ratón &gt; (Desconocido)</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleVMCPReceiveActive">Protocolo VMC: alternar recepción</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleKeyboardVisibility">Mostrar u ocultar el teclado</sys:String>
+    <sys:String x:Key="Hotkey_Action_TogglePenVisibility">Mostrar u ocultar el lápiz</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleGamepadVisibility">Mostrar u ocultar el mando</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleShadowVisibility">Mostrar u ocultar la sombra</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleOutlineVisibility">Mostrar u ocultar el contorno</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleWindVisibility">Activar o desactivar el viento</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleHandTracking">Alternar seguimiento de manos</sys:String>
+    <sys:String x:Key="Hotkey_Action_DisableHandTracking">Desactivar seguimiento de manos</sys:String>
+    <sys:String x:Key="Hotkey_Action_EnableHandTracking">Activar seguimiento de manos</sys:String>
+
+    <!-- Save/Load -->
+    <sys:String x:Key="SettingFile_Header">Gestión de archivos</sys:String>
+    <sys:String x:Key="SettingFile_SaveAndLoad">Guardar y cargar</sys:String>
+    <sys:String x:Key="SettingFile_Save">Guardar</sys:String>
+    <sys:String x:Key="SettingFile_Load">Cargar</sys:String>
+    <sys:String x:Key="SettingFile_Save_Instruction">Elige dónde guardar los ajustes.</sys:String>
+    <sys:String x:Key="SettingFile_Load_Instruction">Elige qué datos cargar.</sys:String>
+    <sys:String x:Key="SettingFile_LoadCharacter">Cargar avatar</sys:String>
+    <sys:String x:Key="SettingFile_LoadNonCharacter">Cargar ajustes sin el avatar</sys:String>
+    <sys:String x:Key="SettingFile_Export">Exportar</sys:String>
+    <sys:String x:Key="SettingFile_Import">Importar</sys:String>
+
+    <sys:String x:Key="SettingFile_VRM">Archivo VRM</sys:String>
+    <sys:String x:Key="SettingFile_VRM_SkipLocalVrmLicenceCheck">Omitir comprobación de licencia al cargar un .vrm local</sys:String>
+    <sys:String x:Key="SettingFile_VRM_SkipLocalVrmLicenceCheck_Enable">Activar</sys:String>
+    <sys:String x:Key="SettingFile_VRM_SkipLocalVrmLicenceCheck_Disable">Desactivar (valor predeterminado)</sys:String>
+
+    <sys:String x:Key="SettingFile_Automation">Automatización</sys:String>
+    <sys:String x:Key="SettingFile_Instruction" xml:space="preserve">AVISO:
+La automatización permite cambiar de avatar sin usar la interfaz.
+Usa esta función solo con modelos cuya licencia ya hayas revisado.
+
+La automatización no permite cambiar a modelos de VRoid Hub.</sys:String>
+    <sys:String x:Key="SettingFile_Enable">Activar automatización</sys:String>
+    <sys:String x:Key="SettingFile_Disable">Desactivar automatización</sys:String>
+    <sys:String x:Key="SettingFile_PortNumber">Número de puerto:</sys:String>
+    <sys:String x:Key="SettingFile_PortNumber_Warning">Puerto no válido. Introduce un número del 0 al 65535.</sys:String>
+    <sys:String x:Key="SettingFile_ApplyPortNumber">Aplicar</sys:String>
+    <sys:String x:Key="SettingFile_SeeMore">Ver instrucciones (abrir web)</sys:String>
+
+    <!-- GameInput Key Assign -->
+    <sys:String x:Key="GameInputKeyAssign_Header">Ajustes del modo de juego</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Instruction" xml:space="preserve">Estos ajustes se usan al elegir «Modo de juego» en «Modo de movimiento».
+- El avatar puede moverse, saltar, agacharse, etc.
+- Otras funciones de movimiento, como Word to Motion, pueden verse afectadas.
+- Estos ajustes se guardan en un archivo independiente.</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Reset">Restaurar valores</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Export">Exportar</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Import">Importar</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_SeeMore">Ver más…</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Gamepad">Mando</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Gamepad_Enable">Usar mando</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard">Teclado y ratón</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_Enable">Usar teclado y ratón</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Option_LocomotionStyle">Estilo de movimiento</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_LocomotionStyle_FirstPerson">Primera persona</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_LocomotionStyle_ThirdPerson">Tercera persona</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_LocomotionStyle_SideView2D">Vista lateral en 2D</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Option_AlwaysRun">Correr por defecto</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Option_AlwaysRun_Note">* Si se activa, el botón «Correr» cambia a «Caminar».</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Option_AlwaysAim">Apuntar siempre</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_Section">Teclado (contraer)</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Action_None">(Ninguno)</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_StickAction_Move">Moverse</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_StickAction_LookAround">Mirar alrededor</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Run">Correr</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Jump">Saltar</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Crouch">Agacharse</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Trigger">Disparar</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Punch">Dar un puñetazo</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_WasdMove">Moverse con WASD</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_ArrowMove">Moverse con las flechas</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_ShiftRun">Correr con Mayús</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_SpaceJump">Saltar con Espacio</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_AdvancedAssign">Asignación avanzada de teclas:</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Mouse_Section">Ratón (contraer)</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Mouse_UseLookAround">Mirar alrededor al mover el ratón</sys:String>
+    <!-- ここはゲームパッドと同様に図示することで不要になるかも -->
+    <sys:String x:Key="GameInputKeyAssign_Mouse_LeftClick">Clic izquierdo</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Mouse_RightClick">Clic derecho</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Mouse_MiddleClick">Clic central</sys:String>
+
+    <!-- NOTE: used from ViewModel code. -->
+    <sys:String x:Key="SettingFile_SaveCompleted">Ajustes guardados en la ranura {0}.</sys:String>
+    <sys:String x:Key="SettingFile_LoadCompleted">Ajustes de la ranura {0} cargados.</sys:String>
+    <sys:String x:Key="SettingFile_SaveCompleted_ExportedFile">Ajustes guardados en un archivo.</sys:String>
+    <sys:String x:Key="SettingFile_LoadCompleted_ExportedFile">Ajustes cargados desde un archivo.</sys:String>
+
+    <!-- Update Window -->
+    <sys:String x:Key="UpdateDialog_Title">VMagicMirror - Actualización disponible</sys:String>
+    <sys:String x:Key="UpdateDialog_ReleaseNoteHeader">Notas de la versión</sys:String>
+    <sys:String x:Key="UpdateDialog_OtherChanges">Otros cambios: </sys:String>
+    <sys:String x:Key="UpdateDialog_GetLatest">Obtener la última versión</sys:String>
+    <sys:String x:Key="UpdateDialog_AskMeLater">Recordar más tarde</sys:String>
+    <sys:String x:Key="UpdateDialog_SkipThisVersion">Omitir esta versión</sys:String>
+
+    <!-- Dialog Messages -->
+    <sys:String x:Key="DialogTitle_LoadLocalVrm">Cargar VRM</sys:String>
+    <sys:String x:Key="DialogMessage_LoadLocalVrm">Comprueba la licencia en la ventana de vista previa. ¿Quieres cargar el avatar?</sys:String>
+    <sys:String x:Key="DialogTitle_ResetAllSetting">Restablecer ajustes</sys:String>
+    <sys:String x:Key="DialogMessage_ResetAllSetting" xml:space="preserve">Al restablecer los ajustes, se borrará la configuración actual y VMagicMirror se reiniciará.
+
+¿Quieres restablecer los ajustes?
+
+Si quieres conservar los ajustes actuales, cancela y guárdalos primero.</sys:String>
+    <sys:String x:Key="DialogTitle_ResetCategorySetting">Restablecer ajustes</sys:String>
+    <sys:String x:Key="DialogMessage_ResetCategorySetting">¿Quieres restablecer los ajustes de la categoría seleccionada?</sys:String>
+    <sys:String x:Key="DialogTitle_LoadSettingFileError">Error al cargar</sys:String>
+    <sys:String x:Key="DialogMessage_LoadSettingFileError">No se pudo cargar el archivo de ajustes. Error: </sys:String>
+    <sys:String x:Key="DialogTitle_DeleteWtmItem">Eliminar movimiento</sys:String>
+    <sys:String x:Key="DialogMessage_DeleteWtmItem">¿Quieres eliminar el movimiento «{0}»?</sys:String>
+    <sys:String x:Key="DialogTitle_ForgetBlendShapeInfo">Borrar ajuste de BlendShape</sys:String>
+    <sys:String x:Key="DialogMessage_ForgetBlendShapeInfo">¿Quieres borrar el ajuste de BlendShape de «{0}»?</sys:String>
+    <sys:String x:Key="DialogTitle_InvalidIpAddress">Dirección IP no válida</sys:String>
+    <sys:String x:Key="DialogMessage_InvalidIpAddress">La dirección IP configurada no es válida. Comprueba el valor.</sys:String>
+    <sys:String x:Key="DialogTitle_ShowVRoidSdkUi">Conectando con VRoid Hub</sys:String>
+    <sys:String x:Key="DialogMessage_ShowVRoidSdkUi">Selecciona el modelo que quieres cargar o cancela la operación.</sys:String>
+    <sys:String x:Key="DialogTitle_LoadPreviousVRoidModel">Conectando con VRoid Hub</sys:String>
+    <sys:String x:Key="DialogMessage_LoadPreviousVRoidModel">Se está intentando cargar el último avatar utilizado. Selecciona un modelo o cancela la operación.</sys:String>
+    <sys:String x:Key="DialogTitle_LoadSavedVRoidModel">Conectando con VRoid Hub</sys:String>
+    <sys:String x:Key="DialogMessage_LoadSavedVRoidModel">Se está intentando cargar el avatar del archivo de ajustes. Selecciona un modelo o cancela la operación.</sys:String>
+    <sys:String x:Key="DialogTitle_ExTrackerMissingBlendShape">Faltan clips de BlendShape</sys:String>
+    <sys:String x:Key="DialogMessage_ExTrackerMissingBlendShape" xml:space="preserve">Faltan clips de BlendShape necesarios para Perfect Sync.
+
+Si el avatar se ve bien, puedes ignorar este aviso.
+Si hay algún problema, cierra este cuadro y consulta «Acerca de Perfect Sync»
+para ver cómo preparar el modelo.
+
+---
+Nombres de clips de BlendShape sin definir:
+</sys:String>
+    <sys:String x:Key="DialogTitle_ExTrackerCheckTurnOff">Desactivar seguimiento externo</sys:String>
+    <sys:String x:Key="DialogMessage_ExTrackerCheckTurnOff" xml:space="preserve">¿Quieres desactivar el seguimiento externo?
+
+Selecciona «Aceptar» para activar el seguimiento con la cámara web.
+</sys:String>
+
+    <sys:String x:Key="DialogTitle_ConfirmSettingFileSave">Guardar ajustes</sys:String>
+    <sys:String x:Key="DialogMessage_ConfirmSettingFileSave">¿Quieres guardar los ajustes actuales en la ranura {0}? Si ya contiene ajustes, se sobrescribirán.</sys:String>
+
+    <sys:String x:Key="DialogTitle_ConfirmSettingFileLoad">Cargar ajustes</sys:String>
+    <sys:String x:Key="DialogMessage_ConfirmSettingFileLoad" xml:space="preserve">¿Quieres cargar los ajustes de la ranura {0}?
+
+Si cargas los ajustes sin el avatar, se sobrescribirá la mayoría de los ajustes actuales.</sys:String>
+
+    <sys:String x:Key="DialogTitle_GuardSettingWindowDuringSaveLoad">Guardado o carga en curso</sys:String>
+    <sys:String x:Key="DialogMessage_GuardSettingWindowDuringSaveLoad">La ventana de configuración se bloquea mientras se guardan o cargan los ajustes.</sys:String>
+
+    <sys:String x:Key="DialogTitle_EnableAutomation">Activar automatización</sys:String>
+    <sys:String x:Key="DialogMessage_EnableAutomation" xml:space="preserve">¿Quieres activar la automatización?
+
+Esta función permite cambiar de avatar y de ajustes sin usar la interfaz.
+Úsala solo después de comprobar las licencias de los modelos VRM que vayas a utilizar.
+</sys:String>
+    <sys:String x:Key="DialogTitle_DisableAutomation">Desactivar automatización</sys:String>
+    <sys:String x:Key="DialogMessage_DisableAutomation">¿Quieres desactivar la automatización?</sys:String>
+
+    <sys:String x:Key="DialogTitle_PenUnavailable">El VRM no admite el lápiz</sys:String>
+    <sys:String x:Key="DialogMessage_PenUnavailable">Para mostrar el lápiz, el modelo necesita huesos en el dedo índice derecho. Comprueba la configuración del modelo.</sys:String>
+
+    <sys:String x:Key="DialogTitle_AlreadyLatestVersion">Última versión</sys:String>
+    <sys:String x:Key="DialogMessage_AlreadyLatestVersion">La versión actual ({0}) es la más reciente.</sys:String>
+
+    <sys:String x:Key="DialogTitle_Vrm10NotSupported">VRM 1.0 no es compatible</sys:String>
+    <sys:String x:Key="DialogMessage_Vrm10NotSupported" xml:space="preserve">La compatibilidad con VRM 1.0 está en desarrollo. Por ahora, usa modelos VRM 0.x.</sys:String>
+
+    <sys:String x:Key="DialogTitle_ResetVmcpSourceItemConfirm">Restablecer ajustes de recepción</sys:String>
+    <sys:String x:Key="DialogMessage_ResetVmcpSourceItemConfirm">¿Quieres borrar los ajustes del protocolo VMC seleccionados?</sys:String>
+
+    <sys:String x:Key="DialogTitle_EnableVMCPTab">Mostrar pestaña VMCP</sys:String>
+    <sys:String x:Key="DialogMessage_EnableVMCPTab" xml:space="preserve">Si continúas, se mostrará la pestaña «Protocolo VMC» en el panel de control principal.
+Puedes revertir este cambio desde esta pestaña.</sys:String>
+
+    <sys:String x:Key="DialogTitle_DisableVMCPTab">Ocultar pestaña VMCP</sys:String>
+    <sys:String x:Key="DialogMessage_DisableVMCPTab" xml:space="preserve">Si continúas, se ocultará la pestaña «Protocolo VMC» del panel de control principal.
+Se desactivará el envío y la recepción de datos si estaban activos.
+Los ajustes de envío y recepción se conservarán.</sys:String>
+
+    <sys:String x:Key="DialogTitle_ResetSingleBuddySettings">Restablecer ajustes del personaje</sys:String>
+    <sys:String x:Key="DialogMessage_ResetSingleBuddySettings">¿Quieres restablecer los ajustes de «{0}»?</sys:String>
+
+    <sys:String x:Key="DialogTitle_SkipLocalVrmLicenseCheck">Omitir comprobación de licencia de VRM local</sys:String>
+    <sys:String x:Key="DialogMessage_SkipLocalVrmLicenseCheck" xml:space="preserve">¿Quieres omitir la comprobación de licencias al cargar archivos .vrm locales?
+
+- Aunque actives esta opción, debes respetar la licencia de cada VRM que cargues.
+
+- Comprueba con antelación las licencias de los archivos VRM que vayas a usar.
+
+- Este ajuste no se aplica a los modelos de VRoid Hub.
+    </sys:String>
+
+    <sys:String x:Key="DialogTitle_DisableSkipLocalVrmLicenseCheck">Activar comprobación de licencia de VRM local</sys:String>
+    <sys:String x:Key="DialogMessage_DisableSkipLocalVrmLicenseCheck" xml:space="preserve">¿Quieres comprobar las licencias al cargar archivos .vrm locales?
+
+- Selecciona «Aceptar» para activar la comprobación de licencias, que es el ajuste predeterminado.
+    </sys:String>
+
+
+    <!-- Snackbar Messages -->
+    <sys:String x:Key="Snackbar_General_TextCopied">Copiado al portapapeles</sys:String>
+    <sys:String x:Key="Snackbar_MicrophoneDisconnected_Format">Micrófono seleccionado desconectado: {0}</sys:String>
+    <sys:String x:Key="Snackbar_MicrophoneReconnected_Format">Micrófono seleccionado detectado: {0}</sys:String>
+    <sys:String x:Key="Snackbar_CameraReconnected_Format">Cámara seleccionada detectada: {0}</sys:String>
+    <sys:String x:Key="Snackbar_Buddy_LogFileNotFound_Format">No se encontró el archivo de registro del personaje: {0}</sys:String>
+    <sys:String x:Key="Snackbar_LocalVrmLicenceCheckSkipped_Format">Se omitió la comprobación de licencia de VRM: {0}</sys:String>
+
+    <!-- Other: Not on Dialog, but used from code -->
+    <sys:String x:Key="CommonUi_DoNothing">(No hacer nada)</sys:String>
+    <sys:String x:Key="CommonUi_None">(Ninguno)</sys:String>
+
+    <!-- Localize dependent URLs -->
+    <sys:String x:Key="URL_help_top">https://malaybaku.github.io/VMagicMirror/en</sys:String>
+    <sys:String x:Key="URL_changelog">https://malaybaku.github.io/VMagicMirror/en/changelog/</sys:String>
+    <sys:String x:Key="URL_docs_ex_tracker">https://malaybaku.github.io/VMagicMirror/en/docs/external_tracker</sys:String>
+    <sys:String x:Key="URL_docs_hand_tracking">https://malaybaku.github.io/VMagicMirror/en/docs/hand_tracking</sys:String>
+    <sys:String x:Key="URL_docs_setting_files">https://malaybaku.github.io/VMagicMirror/en/docs/setting_files</sys:String>
+    <sys:String x:Key="URL_docs_accessory">https://malaybaku.github.io/VMagicMirror/en/docs/accessory</sys:String>
+    <sys:String x:Key="URL_docs_buddy">https://malaybaku.github.io/VMagicMirror/en/docs/buddy</sys:String>
+    <sys:String x:Key="URL_docs_game_input">https://malaybaku.github.io/VMagicMirror/en/docs/game_input</sys:String>
+    <sys:String x:Key="URL_docs_vmc_protocol">https://malaybaku.github.io/VMagicMirror/en/docs/vmc_protocol</sys:String>
+    <sys:String x:Key="URL_docs_face_tracker">https://malaybaku.github.io/VMagicMirror/en/docs/face_tracker</sys:String>
+    <sys:String x:Key="URL_docs_face_tracker_blink_settings">https://malaybaku.github.io/VMagicMirror/en/docs/face_tracker#blink_tracking_settings</sys:String>
+
+    <sys:String x:Key="URL_tips_perfect_sync">https://malaybaku.github.io/VMagicMirror/en/tips/perfect_sync</sys:String>
+    <sys:String x:Key="URL_tips_texture_replace">https://malaybaku.github.io/VMagicMirror/en/tips/change_textures</sys:String>
+    <sys:String x:Key="URL_ifacialmocap_troubleshoot">https://malaybaku.github.io/VMagicMirror/en/docs/external_tracker_ifacialmocap#troubleshoot</sys:String>
+
+    <!-- NOTE: メインのdocとレポジトリが違い、かつローカライズしてない(JP only)ことに注意 -->
+    <sys:String x:Key="URL_docs_buddy_developer">https://malaybaku.github.io/VMagicMirrorBuddyDoc/</sys:String>
+
+    <sys:String x:Key="ModelLoad_Loading_Format">Cargando modelo: {0}</sys:String>
+    <sys:String x:Key="ModelLoad_Slow_Format">El modelo tarda más de lo habitual en cargar: {0}</sys:String>
+    <sys:String x:Key="ModelLoad_VerySlow">El modelo está tardando mucho en cargar. Si la carga no termina tras esperar un poco, prueba a reiniciar la aplicación.</sys:String>
+</ResourceDictionary>

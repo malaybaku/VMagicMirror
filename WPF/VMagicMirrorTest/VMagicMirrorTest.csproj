@@ -20,6 +20,13 @@
   <ItemGroup>
     <ProjectReference Include="..\VMagicMirrorConfig\VMagicMirrorConfig.csproj" />
     <Compile Include="..\..\VMagicMirror\Assets\Baku\VMagicMirror\Scripts\AvatarControl\FaceContol\PerfectSyncExpressionNames.cs" Link="Shared/PerfectSyncExpressionNames.cs" />
+    <EmbeddedResource Include="..\VMagicMirrorConfig\Resources\English.xaml;
+                               ..\VMagicMirrorConfig\Resources\Japanese.xaml;
+                               ..\VMagicMirrorConfig\Resources\Chinese_Simplified.xaml;
+                               ..\VMagicMirrorConfig\Resources\Chinese_Traditional.xaml;
+                               ..\VMagicMirrorConfig\Resources\Korean.xaml;
+                               ..\VMagicMirrorConfig\Resources\Spanish.xaml"
+                      LogicalName="LocalizationDictionaries.%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

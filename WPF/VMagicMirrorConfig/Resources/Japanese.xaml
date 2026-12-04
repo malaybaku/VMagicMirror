@@ -60,6 +60,10 @@
     <sys:String x:Key="Home_LoadPrevSetting">旧バージョンの設定をロード</sys:String>
         
     <sys:String x:Key="Home_OtherSettings_Header">その他の設定</sys:String>
+    <!-- 日本語の文言は人が目視でレビューするため、注記は空にしています。
+    <sys:String x:Key="Home_TranslationNotice">翻訳は一部不正確な場合があります。必要に応じて英語に切り替えて確認してください。</sys:String>
+    -->
+    <x:Static x:Key="Home_TranslationNotice" Member="sys:String.Empty" />
     <sys:String x:Key="Home_ActivateOnStartupHeader">Windowsの起動後にスタート</sys:String>
     <sys:String x:Key="Home_MinimizeOnLaunch">起動直後はこのウィンドウを最小化する</sys:String>
     
@@ -867,7 +871,7 @@ VMCPを使わない場合、「設定タブをメインウィンドウから非�
     <sys:String x:Key="DialogMessage_ResetCategorySetting">選択したカテゴリの設定をリセットしますか？</sys:String>
     <sys:String x:Key="DialogTitle_LoadSettingFileError">ロード失敗</sys:String>
     <sys:String x:Key="DialogMessage_LoadSettingFileError">設定ファイルのロードに失敗しました。エラー: </sys:String>
-    <sys:String x:Key="DialogTitle_DeleteWtMItem">モーションの削除</sys:String>
+    <sys:String x:Key="DialogTitle_DeleteWtmItem">モーションの削除</sys:String>
     <sys:String x:Key="DialogMessage_DeleteWtmItem">このモーション'{0}'を削除しますか？</sys:String>
     <sys:String x:Key="DialogTitle_ForgetBlendShapeInfo">ブレンドシェイプ情報のクリア</sys:String>
     <sys:String x:Key="DialogMessage_ForgetBlendShapeInfo">このブレンドシェイプ'{0}'の設定を削除しますか？</sys:String>

@@ -55,7 +55,7 @@ Unity 6.3系でUnityプロジェクト(本レポジトリの`VMagicMirror`フォ
 メンテナの開発環境は以下の通りです。
 
 * Unity 6.3.13f1 Personal
-* Visual Studio Community 2022 (17.14.29)
+* Visual Studio Community 2022 (17.14.45)
     * 「.NET Desktop」コンポーネントがインストール済みであること
     * 「C++によるデスクトップ開発」コンポーネントがインストール済みであること
         - UnityのBurstコンパイラ向けに必要なセットアップです。

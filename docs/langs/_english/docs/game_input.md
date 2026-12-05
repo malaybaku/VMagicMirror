@@ -6,8 +6,6 @@ lang: en
 
 # Game Input
 
-This page is about Game Input feature, available in v3.1.0 and later version.
-
 #### What is Game Input Feature?
 {: .doc-sec2 }
 
@@ -26,9 +24,7 @@ Game Input feature provides another option to move avatar moves rather like in-g
 
 **NOTE**
 
-v3.2.0 has known issue about Game Locomotion with custom motion.
-
-In Game Locomotion mode, there are some cases that avatar keeps standing pose and pose will not change. In this case, see `Streaming` tab > `Motion` > `Body Motion Style` and choose `Default` or `Standing Only`, and then re-choose `Game Locomotion` to recover the avatar's pose.
+If your avatar gets stuck in a standing pose after you play a custom motion in Game Input mode, open the `Streaming` tab and go to `Motion` > `Body Motion Style`. Select `Default` or `Standing Only`, then select `Game Input` again to restore the avatar's pose.
 
 </div>
 
@@ -111,11 +107,11 @@ Keyboard / Mouse:
 #### Use Custom Motion in Game Input
 {: .doc-sec2 }
 
-v3.5.0 and later version supports custom motion based on [VRM Animation](../../tips/use_vrma) (.vrma) file. See detail at [VRM Animation](../../tips/use_vrma) page.
+You can use a [VRM Animation](../../tips/use_vrma) file (`.vrma`) as a custom motion.
 
 This feature supports one shot motion like punch or jump, which acts some single action and return to default pose.
 
-Note that v3.5.0 and current version does not support to replace move motion, or playing some motion with loop.
+Game Input does not support replacing movement animations or looping a custom motion.
 
 
 #### Load and Save Game Input Setting

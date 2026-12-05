@@ -61,7 +61,6 @@ Also please check following restrictions.
 
 - It does not track quick movement.
 - Precision will decrease when the hand does not face to the camera.
-- App v3.9.1 and older version does not recognize cross hands.
 - Hand detection area is small, in compare to tracking specialized device (like Leap Motion).
 
 </div>
@@ -110,7 +109,7 @@ There are several options available.
 - Please put away the objects behind you whose colors are similar to your skin color.
 - For the clothing, please avoid to expose your shoulders and elbows. 
 - Be aware of the distance between your hands and camera. Too far is NG of course, and detection also fails when the hand is too close to camera.
-- In v4.0.0 and later version, single hand tracking is more stable than tracking two hands.
+- Tracking is more stable when only one hand is visible to the camera.
 
 </div>
 

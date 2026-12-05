@@ -6,8 +6,6 @@ lang: en
 
 # Accessory
 
-This page is about accessory feature, in VMagicMirror v2.0.0 or later version.
-
 <div class="row">
 {% include docimg.html file="./images/docs/accessory_header.png" customclass="col s12 m6 l6" imgclass="fit-doc-img" %}
 </div>
@@ -23,7 +21,7 @@ Accessory feature supports loading images and 3D models to attach to avatar's bo
 
 - Supported image format is png.
 - Supported 3D model format is glb and glTF.
-- v2.0.1 and later versions support numbered png for animated accessory.
+- You can use a numbered sequence of PNG images for an animated accessory.
 
 </div>
 

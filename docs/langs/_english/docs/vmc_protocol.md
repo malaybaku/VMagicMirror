@@ -96,8 +96,6 @@ Advanced Settings support detailed option. In most cases you should use default 
 ### Send Data
 {: .doc-sec1 }
 
-In v4.0.0 and later version, VMagicMirror supports to send data with VMC Protocol.
-
 Check `Enable VMC Protocol Data Send` to enable data send.
 
 

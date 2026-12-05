@@ -34,7 +34,7 @@ The software distributed in binary style includes non-open source resources, lik
 
 - Paid Assets on Unity Asset Store
 - VRoid SDK
-- Comission based Assets for Buddy function (image and VRM files), in v4.0.0 and later
+- Commissioned assets for the Buddy feature (images and VRM files)
 
 </div>
 
@@ -45,7 +45,7 @@ Also note that, you should not redistribute binaries available on BOOTH or Fanbo
 #### 2. Notice about Full Version
 {: .doc-sec2 }
 
-There are full edition (paid version) software at v1.8.0 and later, which has different binary from free conventional free distribution (standard edition).
+The paid Full Edition is distributed separately from the free Standard Edition.
 
 Please see [Download](../download) page for the detail about full edition.
 
@@ -63,7 +63,7 @@ About full edition:
 #### 3. Assets for Built-in Buddy
 {: .doc-sec2 }
 
-The software distributed in binary style includes non-open source assets image and VRM files, which are for built-in Buddy in v4.0.0 and later.
+The distributed application includes non-open-source images and VRM files for built-in buddies.
 
 Copyright of those assets are as following.
 

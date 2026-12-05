@@ -6,8 +6,6 @@ lang: en
 
 # Tips: Use Custom Motion in VMagicMirror
 
-This feature is available in v1.6.0 and later.
-
 Following steps enable to use non-built-in motions in VMagicMirror.
 
 1. On Unity Editor, export motion files available on VMagicMirror.
@@ -19,7 +17,7 @@ Following steps enable to use non-built-in motions in VMagicMirror.
 
 **NOTE**
 
-`VRM Animation` file is supported from VMagicMirror v3.4.0, and it has different setup steps and different restrictions.
+You can also use VRM Animation files, which have different setup steps and restrictions.
 
 See detail at [Use VRM Animation](../use_vrma) page.
 
@@ -104,12 +102,7 @@ At this step you can check the file export is actually successful, by following 
 #### 2. Put the Exported Motion File
 {: .doc-sec2 }
 
-Move exported motion file (`.vmm_motion`) into VMagicMirror's folder. 
-
-Check VMagicMirror's version to place files correctly.
-
-- v1.9.0 or later: `(My Documents)\VMagicMirror_Files\Motions`
-- v1.8.2 or older: `(VMagicMirror.exe folder)\Motions`
+Place the exported `.vmm_motion` file in `(My Documents)\VMagicMirror_Files\Motions`.
 
 If the folder does not exist, please create new one.
 

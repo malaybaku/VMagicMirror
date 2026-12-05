@@ -6,7 +6,7 @@ lang: en
 
 # Tips: Use VRoid Hub Avatar
 
-VMagicMirror supports VRoid Hub model load from v1.0.0.
+You can load avatars from VRoid Hub into VMagicMirror.
 
 This feature makes easy to use several avatars, but you should be careful to some points.
 

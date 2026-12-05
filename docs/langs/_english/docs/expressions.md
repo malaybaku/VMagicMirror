@@ -57,8 +57,8 @@ In custom window you can take 4 actions.
 
 1. Set the word to start this item. If you do not use `Keyboard (word)` mode, then this work just for the name label.
 2. Select motion type for this item. 
-    * In v1.5.0 and older version only supports 3 built-in motions. If you do not need any motions and only need facial expression, then select `None` motion.
-    * v1.6.0 and later version supports custom motion import feature. See detail at [Use Custom Motion](../../tips/use_custom_motion) tips.
+    * If you only need a facial expression, select `None` as the motion.
+    * You can also import a custom motion. See [Use Custom Motion](../../tips/use_custom_motion) for details.
 3. Face expression setting.
     * Turn on `Enable Face Expression` check to play some face expression in this item.
     * `Duration when Body Motion is None [sec]` defines how long the avatar keep the face.
@@ -73,7 +73,7 @@ In custom window you can take 4 actions.
 
 **NOTE**
 
-v2.0.2 and later version supports [accessory](../accessory) visibility control during the item is played in item edit window.
+In the item editor, you can choose which [accessories](../accessory) to show while the item is playing.
 
 The accessory is visible during specified motion or facial expression is active.
 

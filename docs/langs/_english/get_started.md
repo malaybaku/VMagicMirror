@@ -212,9 +212,9 @@ When you use this feature turn off `Transparent Window` first. Then, check `Free
 
 - `Middle wheel`: Move camera forward or backword.
 - `Right Click + Drag`: Rotate eyesight.
-    - In v2.0.1 or later `Alt Key + Left Click + Drag` also rotates eyesight.
+    - `Alt Key + Left Click + Drag` also rotates the view.
 - `Middle Click + Drag`: Translate camera position.
-    - In v2.0.1 or later `Shift Key + Left Click + Drag` also translates camera.
+    - `Shift Key + Left Click + Drag` also pans the camera.
 
 </div>
 

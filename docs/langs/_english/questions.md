@@ -49,9 +49,7 @@ Setting file might be broken in this case. Try following steps to reset settings
 1. Press `Reset` on the control panel `Home` tab, and then press `OK` on the confirmation dialog to reset settings.
     + If it recovers the situation, please follow [2: Get Started](../en_get_started.html) to setup.
 2. If the problem still remains, exit VMagicMirror.
-3. Delete auto save file. There are two ways according to the version of VMagicMirror.
-    + (v2.0.7 or later) Open `(My Documents)\VMagicMirror_Files\Saves` folder and then delete `_autosave`, and `_preferences` file.
-    + (v1.9.2 or later) Open `(My Documents)\VMagicMirror_Files\Saves` folder and then delete `_autosave` file.
+3. Open `(My Documents)\VMagicMirror_Files\Saves` and delete the `_autosave` and `_preferences` files.
 4.  Restart VMagicMirror.
 
 </div>
@@ -215,16 +213,9 @@ Following situations are the case.
 #### How to uninstall VMagicMirror?
 {: .doc-sec2 }
 
-Uninstall process depends on version.
+Open `Apps and Features` in Windows Settings, search for VMagicMirror, and uninstall it.
 
-<div class="doc-ul" markdown="1">
-
-- v1.9.0 or later: Open Windows setting's `Apps and Features`, and search VMagicMirror to remove it.
-- v1.8.2 or older: Delete unzipped VMagicMirror folder.
-
-</div>
-
-If you are using v1.9.0 or later and you also want to remove settings files, then remove `(My Documents)\VMagicMirror_Files` folder.
+To remove your settings as well, delete the `(My Documents)\VMagicMirror_Files` folder.
 
 
 #### Cannot connect to iFacialMocap
@@ -256,9 +247,7 @@ For other troubles, please see [Troubleshoot section of the page about iFacialMo
 #### Is VRM 1.0 supported?
 {: .doc-sec2 }
 
-VRM 1.0 is supported since VMagicMirror v3.0.0.
-
-Note that newer version also supports conventional VRM 0.x models.
+Yes. VMagicMirror can load both VRM 1.0 and VRM 0.x avatars.
 
 
 #### I have request / question not referred in this page

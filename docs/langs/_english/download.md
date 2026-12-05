@@ -51,7 +51,7 @@ Full Edition does not have those restriction, so that you can use hand tracking 
 {% include docimg.html file="./images/docs/hand_tracking_edition_difference.png" customclass="col s12 m6 l6" imgclass="fit-doc-img" %}
 </div>
 
-In v4.0.0 and later version, there are some additional differences in Standard Edition.
+The following restrictions also apply to the Standard Edition.
 
 <div class="doc-ul" markdown="1">
 

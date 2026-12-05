@@ -6,8 +6,6 @@ title: パーフェクトシンク
 # Tips: パーフェクトシンク
 {: .no_toc }
 
-パーフェクトシンクはVMagicMirror v1.3.0で追加された機能です。
-
 <div class="toc-area" markdown="1">
 
 #### 目次

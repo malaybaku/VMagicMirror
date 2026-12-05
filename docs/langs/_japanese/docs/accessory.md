@@ -5,8 +5,6 @@ title: アクセサリー
 
 # アクセサリー
 
-このページでは、`VMagicMirror` v2.0.0以降で実装されているアクセサリー機能を紹介します。
-
 <div class="row">
 {% include docimg.html file="./images/docs/accessory_header.png" customclass="col s12 m6 l6" imgclass="fit-doc-img" %}
 </div>
@@ -22,7 +20,7 @@ title: アクセサリー
 
 - 画像はpng形式のみに対応しています。
 - 3Dモデルはglb、またはglTFファイルに対応しています。
-- v2.0.1以降ではアニメーションするアクセサリとして、連番のpng画像も読み込めます。
+- アニメーションするアクセサリーとして、連番のpng画像も読み込めます。
 
 </div>
 

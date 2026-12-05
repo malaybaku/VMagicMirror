@@ -6,7 +6,7 @@ title: 顔トラッキング
 # 顔トラッキング
 {: .no_toc }
 
-`VMagicMirror` v4.0.0以降では「顔トラッキング」タブから顔トラッキングの種類を選択し、基本的なセットアップを行うことができます。
+「顔トラッキング」タブから顔トラッキングの種類を選択し、基本的なセットアップを行うことができます。
 
 <div class="row">
 {% include docimg.html file="/images/docs/face_tracker_top.png" customclass="col s12 m6 l6" imgclass="fit-doc-img" %}

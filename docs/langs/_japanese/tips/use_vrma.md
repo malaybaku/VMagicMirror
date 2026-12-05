@@ -5,8 +5,6 @@ title: VRM AnimationをVMagicMirrorで使用する
 
 # Tips: VRM AnimationをVMagicMirrorで使用する
 
-この機能はv3.4.0およびそれ以降のVMagicMirrorで利用できます。
-
 従来のカスタムモーション機能(「[カスタムモーションをVMagicMirrorで使用する](../use_custom_motion)」)に加え、VRMの標準定義となったVRM Animation形式のモーション(以下、VRMA)を適用できます。
 
 <div class="note-area" markdown="1">
@@ -25,9 +23,9 @@ title: VRM AnimationをVMagicMirrorで使用する
 
 <div class="doc-ul" markdown="1">
 
-- v3.4.0時点では、VRMAを[表情/モーション](../../docs/expressions)のカスタムモーションとして使用できます。
-- v3.5.0およびそれ以降では、[ゲーム入力機能](../../docs/game_input)にもVRMAを使用できます。
-- v3.7.0およびそれ以降では、モーションのループ再生に対応しています。
+- VRMAを[表情/モーション](../../docs/expressions)のカスタムモーションとして使用できます。
+- [ゲーム入力機能](../../docs/game_input)にもVRMAを使用できます。
+- モーションのループ再生に対応しています。
 
 </div>
 
@@ -125,7 +123,7 @@ VMagicMirrorを起動し、[表情/モーション](../../docs/expressions)に�
 
 とくに、ループするモーションを停止するには他のモーションを呼び出す必要があることに注意してください。
 
-v3.7.0以降では、この用途で用いるためにビルトインモーションの`Reset`が追加されています。
+ループ再生を停止するには、ビルトインモーションの`Reset`を使用できます。
 
 
 <div class="note-area" markdown="1">

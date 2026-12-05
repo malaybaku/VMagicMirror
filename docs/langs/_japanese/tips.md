@@ -19,8 +19,6 @@ title: Tips
 
 [デスクトップマスコット化する](./desktop_mascot)
 
-[前バージョンの設定を引き継ぐ](./load_prev_setting)
-
 [キーボードやタッチパッドの見た目を変更する](./change_textures)
 
 [MacでVMagicMirrorを使う](./use_on_mac)

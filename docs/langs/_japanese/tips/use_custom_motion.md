@@ -5,8 +5,6 @@ title: カスタムモーションをVMagicMirrorで使用する
 
 # Tips: カスタムモーションをVMagicMirrorで使用する
 
-この機能はv1.6.0で追加されました。
-
 次の手順によって、ビルトインモーション以外のモーションをVMagicMirrorで使用できます。
 
 1. Unity Editor上での操作により、使いたいモーションをVMagicMirror向けのファイルとしてエクスポートします。
@@ -18,7 +16,7 @@ title: カスタムモーションをVMagicMirrorで使用する
 
 **NOTE**
 
-VRMの標準定義ファイルであるVRM AnimationファイルはVMagicMirro v3.4.0からサポートしていますが、準備の方法や制限事項が異なります。
+VRM Animationファイルも使用できますが、準備の方法や制限事項が異なります。
 
 詳しくは[VRM AnimationをVMagicMirrorで使用する](../use_vrma)を参照ください。
 
@@ -105,16 +103,7 @@ Note:
 #### 2. エクスポートしたモーションの配置
 {: .doc-sec2 }
 
-上記の手順でエクスポートしたモーション(`.vmm_motion`ファイル)をVMagicMirror用のフォルダに配置します。
-
-配置場所はVMagicMirrorのバージョンによって異なります。
-
-<div class="doc-ul" markdown="1">
-
-- v1.9.0以降: `(マイドキュメント)\VMagicMirror_Files\Motions`
-- v1.8.2またはそれ以前: `(VMagicMirror.exeのフォルダ)/Motions`
-
-</div>
+上記の手順でエクスポートしたモーション(`.vmm_motion`ファイル)を`(マイドキュメント)\VMagicMirror_Files\Motions`フォルダに配置します。
 
 もしフォルダがない場合、フォルダを新規作成して下さい。
 

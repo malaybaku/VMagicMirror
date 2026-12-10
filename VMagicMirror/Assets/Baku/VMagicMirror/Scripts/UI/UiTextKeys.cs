@@ -14,6 +14,38 @@ namespace Baku.VMagicMirror
             public const string GamepadScale = "Layout.GamepadScale";
         }
 
+        public static class Vrm0
+        {
+            public const string ModelDetails = "Vrm0.ModelDetails";
+            public const string ModelName = "Vrm0.ModelName";
+            public const string Version = "Vrm0.Version";
+            public const string Author = "Vrm0.Author";
+            public const string Contact = "Vrm0.Contact";
+            public const string References = "Vrm0.References";
+            public const string AvatarUsers = "Vrm0.AvatarUsers";
+            public const string ViolentExpressions = "Vrm0.ViolentExpressions";
+            public const string SexualExpressions = "Vrm0.SexualExpressions";
+            public const string CommercialUse = "Vrm0.CommercialUse";
+            public const string OtherPermissions = "Vrm0.OtherPermissions";
+            public const string DistributionLicense = "Vrm0.DistributionLicense";
+            public const string OtherLicenseConditions = "Vrm0.OtherLicenseConditions";
+            public const string OpenUrl = "Vrm0.OpenUrl";
+            public const string OnlyAuthor = "Vrm0.OnlyAuthor";
+            public const string LicensedUsers = "Vrm0.LicensedUsers";
+            public const string Everyone = "Vrm0.Everyone";
+            public const string Prohibited = "Vrm0.Prohibited";
+            public const string Permitted = "Vrm0.Permitted";
+            public const string RedistributionProhibited = "Vrm0.RedistributionProhibited";
+            public const string CC0 = "Vrm0.CC0";
+            public const string CC_BY = "Vrm0.CC_BY";
+            public const string CC_BY_NC = "Vrm0.CC_BY_NC";
+            public const string CC_BY_SA = "Vrm0.CC_BY_SA";
+            public const string CC_BY_NC_SA = "Vrm0.CC_BY_NC_SA";
+            public const string CC_BY_ND = "Vrm0.CC_BY_ND";
+            public const string CC_BY_NC_ND = "Vrm0.CC_BY_NC_ND";
+            public const string OtherLicense = "Vrm0.OtherLicense";
+        }
+
         public static class Vrm10
         {
             public const string Title = "Vrm10.Title";

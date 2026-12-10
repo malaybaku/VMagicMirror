@@ -1,0 +1,10 @@
+{
+  "Layout.ControlMode": "操作モード",
+  "Layout.Position": "位置",
+  "Layout.Rotation": "回転",
+  "Layout.Scale": "拡大縮小",
+  "Layout.Coordinate": "座標系",
+  "Layout.Local": "ローカル",
+  "Layout.World": "ワールド",
+  "Layout.GamepadScale": "ゲームパッド倍率\n(0.1 ~ 3.0)"
+}

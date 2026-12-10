@@ -1,0 +1,10 @@
+{
+  "Layout.ControlMode": "Control Mode",
+  "Layout.Position": "Position",
+  "Layout.Rotation": "Rotation",
+  "Layout.Scale": "Scale",
+  "Layout.Coordinate": "Coordinate",
+  "Layout.Local": "Local",
+  "Layout.World": "World",
+  "Layout.GamepadScale": "Gamepad Scale\n(0.1 ~ 3.0)"
+}

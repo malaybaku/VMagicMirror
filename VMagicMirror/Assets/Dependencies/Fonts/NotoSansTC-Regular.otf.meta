@@ -10,7 +10,9 @@ TrueTypeFontImporter:
   includeFontData: 1
   fontNames:
   - Noto Sans TC
-  fallbackFontReferences: []
+  - Noto Sans CJK SC
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: f16c7b28520a21b4aa248b426d4021e5, type: 3}
   customCharacters: 
   fontRenderingMode: 0
   ascentCalculationMode: 1

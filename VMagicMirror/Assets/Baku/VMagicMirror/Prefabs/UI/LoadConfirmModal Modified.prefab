@@ -2119,6 +2119,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dictionaries: {fileID: 11400000, guid: c558570f7c4f4b0989178ec1fbedb85e, type: 2}
+  fonts: {fileID: 11400000, guid: a14d3324e3cb450f83ee10493ca24bc3, type: 2}
   headlineLabel: {fileID: 404585410189939964}
   modelNameLabel: {fileID: 404833588612092892}
   versionLabel: {fileID: 405070116017915280}

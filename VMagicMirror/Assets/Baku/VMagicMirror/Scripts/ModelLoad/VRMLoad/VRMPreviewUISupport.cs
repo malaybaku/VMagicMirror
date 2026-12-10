@@ -7,6 +7,7 @@ namespace Baku.VMagicMirror
     public class VRMPreviewUISupport : MonoBehaviour
     {
         [SerializeField] private UiTextDictionarySet dictionaries;
+        [SerializeField] private UiFontSet fonts;
         [SerializeField] private Text headlineLabel;
         [SerializeField] private Text modelNameLabel;
         [SerializeField] private Text versionLabel;
@@ -37,6 +38,12 @@ namespace Baku.VMagicMirror
 
         public void ApplyLanguage(string name, VRMPreviewUI preview)
         {
+            var font = fonts.GetLegacyFont(name);
+            foreach (var label in GetComponentsInChildren<Text>(true))
+            {
+                label.font = font;
+            }
+
             var texts = dictionaries.ForLanguage(name);
             headlineLabel.text = texts[UiTextKeys.Vrm0.ModelDetails];
             modelNameLabel.text = texts[UiTextKeys.Vrm0.ModelName];

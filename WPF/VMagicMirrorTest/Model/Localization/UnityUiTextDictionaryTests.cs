@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json;
@@ -24,11 +25,16 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(constants, Is.EquivalentTo(ReadKeys(Prefix + "English.json")));
         }
 
-        private static IEnumerable<string> Dictionaries() =>
-            typeof(UnityUiTextDictionaryTests).Assembly.GetManifestResourceNames()
-                .Where(name => name.StartsWith(Prefix, StringComparison.Ordinal))
-                .Append(Prefix + "Japanese.json")
-                .Distinct(StringComparer.Ordinal);
+        private static IEnumerable<string> Dictionaries()
+        {
+            var resources = typeof(UnityUiTextDictionaryTests).Assembly.GetManifestResourceNames();
+            const string wpfPrefix = "LocalizationDictionaries.";
+            var required = resources.Where(name => name.StartsWith(wpfPrefix, StringComparison.Ordinal))
+                .Select(name => name.Substring(wpfPrefix.Length))
+                .Select(file => Prefix + Path.ChangeExtension(file, ".json"));
+            return required.Union(resources.Where(name => name.StartsWith(Prefix, StringComparison.Ordinal)),
+                StringComparer.Ordinal);
+        }
 
         [TestCaseSource(nameof(Dictionaries))]
         public void DictionaryKeysMatchEnglish(string name) =>

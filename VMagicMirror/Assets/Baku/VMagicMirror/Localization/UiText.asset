@@ -15,3 +15,7 @@ MonoBehaviour:
   dictionaries:
   - {fileID: 4900000, guid: a7781f970f7b4a87ba5856dd1b64cc90, type: 3}
   - {fileID: 4900000, guid: 642ec1d902984ee2a87836ed141425ad, type: 3}
+  - {fileID: 4900000, guid: 451e10d1caa847aa900f7d5bfadb5306, type: 3}
+  - {fileID: 4900000, guid: 8827a0ad8bc74f50a5e1fed0a6a19800, type: 3}
+  - {fileID: 4900000, guid: 0878f4e3d254485b85265392c133d8f8, type: 3}
+  - {fileID: 4900000, guid: 593878c2908f4b6787778e2dc4b6d866, type: 3}

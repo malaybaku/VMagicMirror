@@ -1,8 +1,8 @@
 {
   "Layout.ControlMode": "Modo de control",
-  "Layout.Position": "Posición",
-  "Layout.Rotation": "Rotación",
-  "Layout.Scale": "Escala",
+  "Layout.Position": "Mover",
+  "Layout.Rotation": "Rotar",
+  "Layout.Scale": "Escalar",
   "Layout.Coordinate": "Coordenadas",
   "Layout.Local": "Locales",
   "Layout.World": "Globales",

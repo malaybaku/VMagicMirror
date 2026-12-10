@@ -19,6 +19,7 @@
     <None Remove="Images\vmmc_logo.png" />
   </ItemGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="VMagicMirrorTest" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\..\VMagicMirror\Assets\Baku\VMagicMirror\Scripts\Interprocess\MemoryMappedFile\*.cs" Link="Shared/MemoryMappedFile/%(Filename)%(Extension)" />

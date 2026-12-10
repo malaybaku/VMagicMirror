@@ -152,11 +152,9 @@ namespace Baku.VMagicMirror
                 return;
             }
 
-            // フォルダ: VRMLoaderUI, MediaPipeTrackerだけがruntimeで必要
             foreach (var dir in Directory.GetDirectories(streamingAssetDir))
             {
-                if (Path.GetFileName(dir) != StreamingAssetFileNames.LoaderUiFolder &&
-                    Path.GetFileName(dir) != StreamingAssetFileNames.MediaPipeTrackerFolder &&
+                if (Path.GetFileName(dir) != StreamingAssetFileNames.MediaPipeTrackerFolder &&
                     Path.GetFileName(dir) != StreamingAssetFileNames.DefaultBuddyFolder)
                 {
                     Directory.Delete(dir, true);

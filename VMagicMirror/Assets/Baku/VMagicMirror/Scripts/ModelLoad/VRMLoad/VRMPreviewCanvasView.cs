@@ -7,11 +7,9 @@ namespace Baku.VMagicMirror
     public class VRMPreviewCanvasView : MonoBehaviour
     {
         [SerializeField] private VRMPreviewUI _previewUi = null;
-        [SerializeField] private VRMPreviewLocale _locale = null;
         [SerializeField] private VRMPreviewUISupport _previewUiSupport = null;
 
         public VRMPreviewUI PreviewUI => _previewUi;
-        public VRMPreviewLocale Locale => _locale;
         public VRMPreviewUISupport UISupport => _previewUiSupport;
     }
 }

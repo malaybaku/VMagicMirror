@@ -14,7 +14,8 @@ Requirement
 
 Limitations
 
-- You cannot localize What shown in Character Window. VRM loading confirmation UI and VRoid Hub UI only support Japanese and English.
+- A custom XAML file translates the settings window. When you select a custom language, the character window displays its built-in labels in English.
+- The character window has built-in translations for Japanese, English, Simplified Chinese, Traditional Chinese, Korean, and Spanish. These cover the free layout controls, VRM loading confirmation dialogs, and VRoid Hub UI. Model names and author names are displayed as supplied by the model.
 
 
 ## How to create and test Localization
@@ -98,6 +99,8 @@ To apply your localization to distributed app, you have some options.
 2. Issue based
 
 For a pull request targeting the `develop` branch, place the dictionary under `WPF/VMagicMirrorConfig/Resources/`. The built-in Simplified Chinese dictionary is `Chinese_Simplified.xaml` in that folder. Register the new language in `LanguageSelector.cs` and include the dictionary in `WPF/VMagicMirrorTest/VMagicMirrorTest.csproj` so its keys are checked against English.
+
+When adding a built-in language, also translate the [English character window dictionary](VMagicMirror/Assets/Baku/VMagicMirror/Localization/English.json). Save the JSON alongside it using the same language name as the XAML file (for example, `German.json` for `German.xaml`). Register the JSON in the `dictionaries` list of `UiText.asset` so Unity can load it. The [Unity UI translation guide](.agents/skills/translate-unity-ui/SKILL.md) describes how to review translations and check each dictionary set.
 
 Second way is to create a new issue on this repository, with localization file attached and title like `localization proposal to (language name)`.
 

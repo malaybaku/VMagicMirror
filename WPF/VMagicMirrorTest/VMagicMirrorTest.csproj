@@ -18,6 +18,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\VMagicMirrorConfig\VMagicMirrorConfig.csproj" />
+    <Compile Include="..\..\VMagicMirror\Assets\Baku\VMagicMirror\Scripts\UI\UiTextKeys.cs" Link="Shared/UiTextKeys.cs" />
+    <EmbeddedResource Include="..\..\VMagicMirror\Assets\Baku\VMagicMirror\Localization\*.json"
+                      LogicalName="UnityUiText.%(Filename)%(Extension)" />
     <Compile Include="..\..\VMagicMirror\Assets\Baku\VMagicMirror\Scripts\AvatarControl\FaceContol\PerfectSyncExpressionNames.cs" Link="Shared/PerfectSyncExpressionNames.cs" />
     <EmbeddedResource Include="..\VMagicMirrorConfig\Resources\English.xaml;
                                ..\VMagicMirrorConfig\Resources\Japanese.xaml;

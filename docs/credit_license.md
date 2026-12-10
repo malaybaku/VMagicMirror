@@ -18,6 +18,13 @@ Car Steering: By Caske This, [Model Source on Sketchfab](https://sketchfab.com/3
 
 In VMagicMirror, the materials are replaced for the visual consistency.
 
+## Fonts
+
+VMagicMirror includes the following fonts under the [SIL Open Font License, Version 1.1](https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE).
+
+- Noto Sans JP Regular (`NotoSansJP-Regular.otf`). Copyright © 2014, 2015 Adobe Systems Incorporated (http://www.adobe.com/).
+- Noto Sans CJK SC Regular (`NotoSansCJKsc-Regular.otf`) and Noto Sans TC Regular (`NotoSansTC-Regular.otf`). © 2014-2021 Adobe (http://www.adobe.com/).
+
 ## Sources
 
 ### URL List

@@ -212,7 +212,7 @@ ref: (Add URL reference to doc web page, when preset buddy's license note is add
 
 OSS license is listed in control panel GUI, and the resource text is this file.
 
-https://github.com/malaybaku/VMagicMirror/blob/master/WPF/VMagicMirrorConfig/VMagicMirrorConfig/Resources/LicenseTextResource.xaml
+[LicenseTextResource.xaml](WPF/VMagicMirrorConfig/Resources/LicenseTextResource.xaml)
 
 This page is similar, but it also refers to the libraries which are used in past versions.
 

@@ -206,7 +206,7 @@ ref: (docページにサブキャラの取り扱いを追記次第、そのURL�
 
 GUI中でOSSライセンスを掲載しており、その文面は下記ファイルで管理しています。
 
-https://github.com/malaybaku/VMagicMirror/blob/master/WPF/VMagicMirrorConfig/VMagicMirrorConfig/Resources/LicenseTextResource.xaml
+[LicenseTextResource.xaml](WPF/VMagicMirrorConfig/Resources/LicenseTextResource.xaml)
 
 過去に使用したものも含むライセンス情報は以下に記載しています。
 

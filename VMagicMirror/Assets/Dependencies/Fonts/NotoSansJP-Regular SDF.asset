@@ -9808,7 +9808,8 @@ MonoBehaviour:
   m_FontFeatureTable:
     m_GlyphPairAdjustmentRecords: []
   fallbackFontAssets: []
-  m_FallbackFontAssetTable: []
+  m_FallbackFontAssetTable:
+  - {fileID: 11400000, guid: 35663c02434241adb09fec7f6519f7b3, type: 2}
   m_CreationSettings:
     sourceFontFileName: 
     sourceFontFileGUID: 0e064f2548e227c49824b0768334feb5

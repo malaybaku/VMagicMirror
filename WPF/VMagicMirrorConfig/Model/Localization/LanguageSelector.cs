@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Linq;
 using System.Windows;
 
@@ -16,15 +17,41 @@ namespace Baku.VMagicMirrorConfig
         private const string LangNameKorean = "Korean";
         private const string LangNameSpanish = "Spanish";
 
-        private static readonly Dictionary<string, string> BuiltInDictionaryPaths = new(StringComparer.Ordinal)
+        private static readonly Dictionary<string, string> BuiltInCultureTags = new(StringComparer.Ordinal)
         {
-            [LangNameJapanese] = "/VMagicMirrorConfig;component/Resources/Japanese.xaml",
-            [LangNameEnglish] = "/VMagicMirrorConfig;component/Resources/English.xaml",
-            [LangNameChineseSimplified] = "/VMagicMirrorConfig;component/Resources/Chinese_Simplified.xaml",
-            [LangNameChineseTraditional] = "/VMagicMirrorConfig;component/Resources/Chinese_Traditional.xaml",
-            [LangNameKorean] = "/VMagicMirrorConfig;component/Resources/Korean.xaml",
-            [LangNameSpanish] = "/VMagicMirrorConfig;component/Resources/Spanish.xaml",
+            [LangNameJapanese] = "ja",
+            [LangNameEnglish] = "en",
+            [LangNameChineseSimplified] = "zh-Hans",
+            [LangNameChineseTraditional] = "zh-Hant",
+            [LangNameKorean] = "ko",
+            [LangNameSpanish] = "es",
         };
+
+        internal static string GetDefaultLanguage(CultureInfo uiCulture)
+        {
+            for (var culture = uiCulture; culture.Name.Length > 0; culture = culture.Parent)
+            {
+                foreach (var (languageName, tag) in BuiltInCultureTags)
+                {
+                    if (string.Equals(culture.Name, tag, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return languageName;
+                    }
+                }
+
+                // 字体を特定できない中国語は簡体字を使う。
+                if (culture.Name == "zh")
+                {
+                    return LangNameChineseSimplified;
+                }
+            }
+            return LangNameEnglish;
+        }
+
+        public string ResolveStartupLanguage(string? savedLanguageName) =>
+            !string.IsNullOrEmpty(savedLanguageName) && IsValidLanguageName(savedLanguageName)
+                ? savedLanguageName
+                : GetDefaultLanguage(CultureInfo.CurrentUICulture);
 
         private static LanguageSelector? _instance;
         public static LanguageSelector Instance => _instance ??= new LanguageSelector();
@@ -44,10 +71,10 @@ namespace Baku.VMagicMirrorConfig
         /// </remarks>
         public event Action? LanguageChanged;
 
-        private readonly ObservableCollection<string> _availableLanguageNames = new(BuiltInDictionaryPaths.Keys);
+        private readonly ObservableCollection<string> _availableLanguageNames = new(BuiltInCultureTags.Keys);
         public ReadOnlyObservableCollection<string> AvailableLanguageNames { get; }
 
-        private string _languageName = nameof(LangNameJapanese);
+        private string _languageName = "";
         public string LanguageName
         {
             get => _languageName;
@@ -67,7 +94,7 @@ namespace Baku.VMagicMirrorConfig
         public void Initialize(IMessageSender sender)
         {
             _sender = sender;
-            _dictionaryLoader.LoadFromDefaultLocation(BuiltInDictionaryPaths.ContainsKey);
+            _dictionaryLoader.LoadFromDefaultLocation(BuiltInCultureTags.ContainsKey);
             ApplyFallbackLocalize();
 
             foreach (var langName in _dictionaryLoader
@@ -85,23 +112,23 @@ namespace Baku.VMagicMirrorConfig
         private bool IsValidLanguageName(string languageName)
         {
             return
-                BuiltInDictionaryPaths.ContainsKey(languageName) ||
+                BuiltInCultureTags.ContainsKey(languageName) ||
                 _dictionaryLoader.GetLoadedDictionaries().ContainsKey(languageName);
         }
 
         private void SetLanguage(string languageName)
         {
-            var dict = BuiltInDictionaryPaths.TryGetValue(languageName, out var path)
-                ? LoadBuiltInDictionary(path)
+            var dict = BuiltInCultureTags.ContainsKey(languageName)
+                ? LoadBuiltInDictionary(languageName)
                 : _dictionaryLoader.GetLoadedDictionaries()[languageName];
 
             Application.Current.Resources.MergedDictionaries[0] = dict;
             _sender?.SendMessage(MessageFactory.Language(languageName));
         }
 
-        private static ResourceDictionary LoadBuiltInDictionary(string path) => new()
+        private static ResourceDictionary LoadBuiltInDictionary(string languageName) => new()
         {
-            Source = new Uri(path, UriKind.Relative),
+            Source = new Uri($"/VMagicMirrorConfig;component/Resources/{languageName}.xaml", UriKind.Relative),
         };
 
         /// <summary>
@@ -115,7 +142,7 @@ namespace Baku.VMagicMirrorConfig
                 return;
             }
 
-            var englishDict = LoadBuiltInDictionary(BuiltInDictionaryPaths[LangNameEnglish]);
+            var englishDict = LoadBuiltInDictionary(LangNameEnglish);
             var englishDictKeys = englishDict.Keys.Cast<string>().ToHashSet();
 
             foreach (var pair in externalDictionaries)

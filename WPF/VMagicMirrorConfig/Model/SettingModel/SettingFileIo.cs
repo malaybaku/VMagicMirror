@@ -181,10 +181,7 @@ namespace Baku.VMagicMirrorConfig
                     _model.LastVrmLoadFilePath = saveData.LastLoadedVrmFilePath ?? "";
                     _model.LastLoadedVRoidModelId = saveData.LastLoadedVRoidModelId ?? "";
                     _model.AutoLoadLastLoadedVrm.Value = saveData.AutoLoadLastLoadedVrm;
-                    _model.LanguageName.Value =
-                        LanguageSelector.Instance.AvailableLanguageNames.Contains(saveData.PreferredLanguageName ?? "") ?
-                        (saveData.PreferredLanguageName ?? "") :
-                        "";
+                    _model.LanguageName.Value = LanguageSelector.Instance.ResolveStartupLanguage(saveData.PreferredLanguageName);
                     _model.LoadCharacterWhenLoadInternalFile.Value = saveData.LoadCharacterWhenLoad;
                     _model.LoadNonCharacterWhenLoadInternalFile.Value = saveData.LoadNonCharacterWhenLoad;
                 }

@@ -52,7 +52,6 @@ namespace Baku.VMagicMirrorConfig.ViewModel
                 LanguageSelector.Instance.Initialize(_messageIo.Sender);
 
                 _saveFileManager.LoadAutoSave();
-                //NOTE: 初回起動時だけカルチャベースで言語を設定する処理
                 _settingModel.InitializeLanguageIfNeeded();
 
                 //NOTE: 以下は他のモデルクラスでやるほうが良いのでは…？

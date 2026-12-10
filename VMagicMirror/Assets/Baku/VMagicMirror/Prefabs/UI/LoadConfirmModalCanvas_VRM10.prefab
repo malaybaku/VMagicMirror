@@ -915,6 +915,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dictionaries: {fileID: 11400000, guid: c558570f7c4f4b0989178ec1fbedb85e, type: 2}
+  fonts: {fileID: 11400000, guid: a14d3324e3cb450f83ee10493ca24bc3, type: 2}
   headers:
     title: {fileID: 1973062650235914768}
     version: {fileID: 3257262157888976350}

@@ -158,6 +158,7 @@ namespace Baku.VMagicMirror
         }
 
         [SerializeField] private UiTextDictionarySet dictionaries;
+        [SerializeField] private UiFontSet fonts;
         [SerializeField] private Headers headers;
         [SerializeField] private Inputs inputs;
         [SerializeField] private RawImage thumbnailImage;
@@ -182,6 +183,7 @@ namespace Baku.VMagicMirror
 
         public void SetLanguage(string languageName)
         {
+            fonts.Apply(this, languageName);
             _texts = dictionaries.ForLanguage(languageName);
             headers.SetLabels(_texts);
             if (_meta != null)

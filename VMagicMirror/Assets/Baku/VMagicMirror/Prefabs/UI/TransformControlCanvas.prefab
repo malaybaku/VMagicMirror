@@ -1529,6 +1529,7 @@ MonoBehaviour:
   localCoordinateToggle: {fileID: 6008389970819216880}
   worldCoordinateToggle: {fileID: 4790291795419272092}
   gamepadModelScaleSlider: {fileID: 8918121376556138050}
+  fonts: {fileID: 11400000, guid: a14d3324e3cb450f83ee10493ca24bc3, type: 2}
   dictionaries: {fileID: 11400000, guid: c558570f7c4f4b0989178ec1fbedb85e, type: 2}
   controlModeLabel: {fileID: 6265506512888056486}
   positionLabel: {fileID: 5609697249267078606}

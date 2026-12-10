@@ -17,6 +17,7 @@ namespace Baku.VMagicMirror
         [SerializeField] private Slider gamepadModelScaleSlider = null;
  
         [SerializeField] private UiTextDictionarySet dictionaries = null;
+        [SerializeField] private UiFontSet fonts = null;
         [SerializeField] private TMP_Text controlModeLabel = null;
         [SerializeField] private TMP_Text positionLabel = null;
         [SerializeField] private TMP_Text rotationLabel = null;
@@ -32,6 +33,7 @@ namespace Baku.VMagicMirror
             language.Language.Subscribe(name =>
             {
                 var texts = dictionaries.ForLanguage(name);
+                fonts.Apply(this, name);
                 controlModeLabel.text = texts[UiTextKeys.Layout.ControlMode];
                 positionLabel.text = texts[UiTextKeys.Layout.Position];
                 rotationLabel.text = texts[UiTextKeys.Layout.Rotation];

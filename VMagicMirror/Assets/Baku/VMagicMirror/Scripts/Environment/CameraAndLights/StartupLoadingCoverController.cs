@@ -49,15 +49,8 @@ namespace Baku.VMagicMirror
             {
                 _delayFadeout = true;
             }
-            _receiver.AssignCommandHandler(
-                VmmCommands.OpenVrm,
-                _ =>
-                {
-                    if (!_fadeOutCalled)
-                    {
-                        _delayFadeout = true;
-                    }
-                });
+            _receiver.AssignCommandHandler(VmmCommands.OpenVrm, _ => DelayFadeoutForModel());
+            _receiver.AssignCommandHandler(VmmCommands.OpenEmbeddedAvatar, _ => DelayFadeoutForModel());
 
             // 透過背景の場合は蓋絵が残るとかえって邪魔なため、早めに外す
             var settingReader = new DirectSettingFileReader();
@@ -66,6 +59,11 @@ namespace Baku.VMagicMirror
             {
                 FadeOutLoadingCoverImmediate();
             }
+        }
+
+        private void DelayFadeoutForModel()
+        {
+            if (!_fadeOutCalled) _delayFadeout = true;
         }
 
         private void FadeOutLoadingCover()

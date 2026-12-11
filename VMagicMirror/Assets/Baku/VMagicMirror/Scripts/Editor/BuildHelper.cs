@@ -171,6 +171,8 @@ namespace Baku.VMagicMirror
                 }
             }
 
+            WriteEmbeddedAvatarCatalog(streamingAssetDir);
+
             //ついでにログファイルも削除
             var logFile = Path.Combine(rootFolder, "log.txt");
             if (File.Exists(logFile))
@@ -183,6 +185,20 @@ namespace Baku.VMagicMirror
             {
                 File.Delete(logConfigFile);
             }
+        }
+
+        [InitializeOnEnterPlayMode]
+        private static void WriteEditorEmbeddedAvatarCatalog(EnterPlayModeOptions options)
+            => WriteEmbeddedAvatarCatalog(Application.streamingAssetsPath);
+
+        private static void WriteEmbeddedAvatarCatalog(string streamingAssetsDir)
+        {
+            var installer = AssetDatabase.LoadAssetAtPath<VMagicMirrorSettingsInstaller>(
+                "Assets/Baku/VMagicMirror/Settings/VMMSettingsInstaller.asset");
+            var entries = installer.EmbeddedAvatars.Available.Select(entry => entry.info).ToArray();
+            Directory.CreateDirectory(streamingAssetsDir);
+            File.WriteAllText(Path.Combine(streamingAssetsDir, "EmbeddedAvatars.json"),
+                Newtonsoft.Json.JsonConvert.SerializeObject(entries));
         }
 
         private static void RemoveBurstRelatedFolder(string savePath)

@@ -46,6 +46,10 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             _appQuitSetting = appQuitSetting;
             _preferenceSetting = preferenceSetting;
             
+            LoadEmbeddedAvatarCommand = new ActionCommand<EmbeddedAvatarInfo>(avatar =>
+            {
+                if (avatar != null) avatarLoader.LoadEmbeddedAvatar(avatar.Id);
+            });
             LoadVrmCommand = new ActionCommand(LoadVrmByFileOpenDialog);
             LoadVrmByFilePathCommand = new ActionCommand<string>(LoadVrmByFilePath);
             ConnectToVRoidHubCommand = new ActionCommand(async () => await _avatarLoader.ConnectToVRoidHubAsync());
@@ -114,6 +118,8 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             private set => SetValue(ref _otherVersionRegisteredOnStartup, value);
         }
 
+        public EmbeddedAvatarInfo[] EmbeddedAvatars => _avatarLoader.EmbeddedAvatars;
+        public ActionCommand<EmbeddedAvatarInfo> LoadEmbeddedAvatarCommand { get; }
         public ActionCommand LoadVrmCommand { get; }
         public ActionCommand<string> LoadVrmByFilePathCommand { get; }
         public ActionCommand ConnectToVRoidHubCommand { get; }

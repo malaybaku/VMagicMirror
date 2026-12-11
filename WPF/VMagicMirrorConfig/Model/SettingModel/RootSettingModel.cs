@@ -30,6 +30,7 @@
         //NOTE: 自動ロードがオフなのにロードしたVRMのファイルパスが残ったりするのはメモリ上ではOK。
         //SettingFileIoがセーブする時点において、自動ロードが無効だとファイルパスが転写されないようにガードがかかる。
         public string LastVrmLoadFilePath { get; set; } = "";
+        public string LastLoadedEmbeddedAvatarId { get; set; } = "";
         public string LastLoadedVRoidModelId { get; set; } = "";
         //NOTE: このモデル名は保存したデータの内訳を示すために用いる。
         //そのため、主にファイルセーブ + セーブしたファイルのプレビュー目的で使い、ロードでは読み込まない
@@ -71,14 +72,23 @@
             }
         }
 
+        public void OnEmbeddedAvatarLoaded(string id)
+        {
+            LastLoadedEmbeddedAvatarId = id;
+            LastVrmLoadFilePath = "";
+            LastLoadedVRoidModelId = "";
+        }
+
         public void OnVRoidModelLoaded(string modelId)
         {
             LastVrmLoadFilePath = "";
+            LastLoadedEmbeddedAvatarId = "";
             LastLoadedVRoidModelId = modelId;
         }
 
         public void OnLocalModelLoaded(string filePath)
         {
+            LastLoadedEmbeddedAvatarId = "";
             LastVrmLoadFilePath = filePath;
             LastLoadedVRoidModelId = "";
         }

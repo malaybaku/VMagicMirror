@@ -128,6 +128,12 @@ namespace Baku.VMagicMirrorConfig
                     SettingFileReadWriteModes.Internal => _model.LastVrmLoadFilePath,
                     _ => "",
                 },
+                LastLoadedEmbeddedAvatarId = mode switch
+                {
+                    SettingFileReadWriteModes.AutoSave when autoLoadEnabled => _model.LastLoadedEmbeddedAvatarId,
+                    SettingFileReadWriteModes.Internal => _model.LastLoadedEmbeddedAvatarId,
+                    _ => "",
+                },
                 LastLoadedVRoidModelId = mode switch
                 {
                     SettingFileReadWriteModes.AutoSave => autoLoadEnabled ? _model.LastLoadedVRoidModelId : "",
@@ -153,6 +159,7 @@ namespace Baku.VMagicMirrorConfig
 
             saveData.LastLoadedVrmName =
                 (!string.IsNullOrEmpty(saveData.LastLoadedVrmFilePath) ||
+                !string.IsNullOrEmpty(saveData.LastLoadedEmbeddedAvatarId) ||
                 !string.IsNullOrEmpty(saveData.LastLoadedVRoidModelId))
                 ? _model.LoadedModelName
                 : "";
@@ -180,6 +187,7 @@ namespace Baku.VMagicMirrorConfig
                     //NOTE: AutoSaveの場合、Content == Allのケースしかないため、いちいち調べない
                     _model.LastVrmLoadFilePath = saveData.LastLoadedVrmFilePath ?? "";
                     _model.LastLoadedVRoidModelId = saveData.LastLoadedVRoidModelId ?? "";
+                    _model.LastLoadedEmbeddedAvatarId = saveData.LastLoadedEmbeddedAvatarId ?? "";
                     _model.AutoLoadLastLoadedVrm.Value = saveData.AutoLoadLastLoadedVrm;
                     _model.LanguageName.Value = LanguageSelector.Instance.ResolveStartupLanguage(saveData.PreferredLanguageName);
                     _model.LoadCharacterWhenLoadInternalFile.Value = saveData.LoadCharacterWhenLoad;
@@ -195,6 +203,7 @@ namespace Baku.VMagicMirrorConfig
 
                     //このケースでは最後に使ったローカルVRMのデータは見に行ってもOKなのだが、
                     //存在しないVRMで上書きするのはちょっと問題あるので避けておく
+                    _model.LastLoadedEmbeddedAvatarId = saveData.LastLoadedEmbeddedAvatarId ?? "";
                     if (File.Exists(saveData.LastLoadedVrmFilePath))
                     {
                         _model.LastVrmLoadFilePath = saveData.LastLoadedVrmFilePath ?? "";

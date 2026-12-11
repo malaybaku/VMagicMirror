@@ -119,6 +119,27 @@
 
 
 
+                            <ItemsControl ItemsSource="{Binding EmbeddedAvatars}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" Margin="10,5">
+                                            <StackPanel.ToolTip>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Author}"/>
+                                                    <TextBlock Text="{Binding License}"/>
+                                                    <TextBlock Text="{Binding SourceUrl}"/>
+                                                </StackPanel>
+                                            </StackPanel.ToolTip>
+                                            <md:PackIcon Kind="Account" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding DisplayName}" Margin="5,0,10,0" VerticalAlignment="Center"/>
+                                            <Button Padding="8,3" Content="{DynamicResource SettingFile_Load}"
+                                                    Command="{Binding DataContext.LoadEmbeddedAvatarCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
                             <CheckBox Content="{DynamicResource Home_LoadVrmOnNextStartup}"
                                       Margin="10,10,5,0"
                                       IsChecked="{Binding AutoLoadLastLoadedVrm.Value, Mode=TwoWay}"

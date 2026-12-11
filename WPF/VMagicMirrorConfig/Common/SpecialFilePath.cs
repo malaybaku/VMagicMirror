@@ -33,6 +33,7 @@ namespace Baku.VMagicMirrorConfig
         /// NOTE: Editor実行の場合、この値は信用できないので代わりに <see cref="GetDefaultBuddyDirByUnityExePath(string)"/> を使う
         /// </summary>
         public static string DefaultBuddyDir { get; }
+        public static string UnityStreamingAssetsDir { get; }
         public static string UnityAppPath { get; }
         public static string AutoSaveSettingFilePath { get; }
         public static string UpdateCheckFilePath { get; }
@@ -80,7 +81,8 @@ namespace Baku.VMagicMirrorConfig
             BuddySettingsFilePath = Path.Combine(SaveFileDir, "_buddy");
 
             // NOTE: デフォルトのBuddyがUnity側でStreamingAssetsとして置いてある…という前提の処理。
-            DefaultBuddyDir = Path.Combine(unityAppDir, "VMagicMirror_Data", "StreamingAssets", "DefaultBuddy");
+            UnityStreamingAssetsDir = Path.Combine(unityAppDir, "VMagicMirror_Data", "StreamingAssets");
+            DefaultBuddyDir = Path.Combine(UnityStreamingAssetsDir, "DefaultBuddy");
 
             Directory.CreateDirectory(RootDirectory);
             Directory.CreateDirectory(SaveFileDir);

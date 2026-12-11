@@ -72,6 +72,10 @@ namespace Baku.VMagicMirrorConfig.ViewModel
                 {
                     _avatarLoader.LoadLastLoadedLocalVrm();                    
                 }
+                else if (_settingModel.AutoLoadLastLoadedVrm.Value && !string.IsNullOrEmpty(_settingModel.LastLoadedEmbeddedAvatarId))
+                {
+                    _avatarLoader.LoadEmbeddedAvatar(_settingModel.LastLoadedEmbeddedAvatarId);
+                }
                 else if (_settingModel.AutoLoadLastLoadedVrm.Value && !string.IsNullOrEmpty(_settingModel.LastLoadedVRoidModelId))
                 {
                     _runtimeHelper.SendStartupEnded();

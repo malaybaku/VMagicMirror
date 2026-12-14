@@ -19,7 +19,7 @@ namespace Baku.VMagicMirror.Installer
             container.BindInterfacesAndSelfTo<CameraUtilWrapper>().AsSingle();
             container.Bind<WindowStateRepository>().AsSingle();
 
-            container.BindInterfacesTo<AntiAliasSettingSetter>().AsSingle();
+            container.BindInterfacesAndSelfTo<AntiAliasSettingSetter>().AsSingle();
             container.BindInterfacesAndSelfTo<LanguageSettingRepository>().AsSingle();
             container.BindInterfacesAndSelfTo<CurrentFramerateChecker>().AsSingle();
 

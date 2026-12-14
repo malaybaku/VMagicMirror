@@ -589,6 +589,7 @@
     <sys:String x:Key="ImageQuality_AntiAlias_Low">低</sys:String>
     <sys:String x:Key="ImageQuality_AntiAlias_Mid">中</sys:String>
     <sys:String x:Key="ImageQuality_AntiAlias_High">高</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_VeryHigh">非常高</sys:String>
     <sys:String x:Key="ImageQuality_UseBoneFrameReduction">降低骨骼動作影格率</sys:String>
     <sys:String x:Key="ImageQuality_DisableHdrAlways">畫質為高或更高時也關閉 HDR</sys:String>
     <sys:String x:Key="ImageQuality_DisableHdrAlways_Notice">關閉 HDR 可降低效能負擔，但光影品質也會降低。</sys:String>

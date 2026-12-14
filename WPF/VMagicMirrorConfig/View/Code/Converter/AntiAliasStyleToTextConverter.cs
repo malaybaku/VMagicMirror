@@ -19,6 +19,7 @@ namespace Baku.VMagicMirrorConfig.View
                 AntiAliasStyles.Low => LocalizedString.GetString("ImageQuality_AntiAlias_Low"),
                 AntiAliasStyles.Mid => LocalizedString.GetString("ImageQuality_AntiAlias_Mid"),
                 AntiAliasStyles.High => LocalizedString.GetString("ImageQuality_AntiAlias_High"),
+                AntiAliasStyles.VeryHigh => LocalizedString.GetString("ImageQuality_AntiAlias_VeryHigh"),
                 _ => "",
             };
         }

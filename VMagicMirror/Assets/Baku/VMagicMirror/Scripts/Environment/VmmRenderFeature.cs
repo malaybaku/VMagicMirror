@@ -596,7 +596,9 @@ namespace Baku.VMagicMirror
 
                 if (used)
                 {
-                    renderGraph.AddCopyPass(source, resources.activeColorTexture, "Vmm PostProcessing CopyBack");
+                    // 一時バッファは常に 1x。サンプル数が異なる場合は CopyPass が使えない。
+                    renderGraph.AddBlitPass(source, resources.activeColorTexture, Vector2.one, Vector2.zero,
+                        passName: "Vmm PostProcessing CopyBack");
                 }
 
                 return;

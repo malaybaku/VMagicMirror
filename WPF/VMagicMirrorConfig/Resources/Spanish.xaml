@@ -592,6 +592,7 @@ Desplazar (dos opciones):
     <sys:String x:Key="ImageQuality_AntiAlias_Low">Bajo</sys:String>
     <sys:String x:Key="ImageQuality_AntiAlias_Mid">Medio</sys:String>
     <sys:String x:Key="ImageQuality_AntiAlias_High">Alto</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_VeryHigh">Muy alto</sys:String>
     <sys:String x:Key="ImageQuality_UseBoneFrameReduction">Reducir FPS de los huesos</sys:String>
     <sys:String x:Key="ImageQuality_DisableHdrAlways">Desactivar HDR incluso con calidad alta o superior</sys:String>
     <sys:String x:Key="ImageQuality_DisableHdrAlways_Notice">Desactivar HDR reduce la carga, pero empeora la calidad de la iluminación.</sys:String>

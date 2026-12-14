@@ -595,6 +595,7 @@ Translate (2 way):
     <sys:String x:Key="ImageQuality_AntiAlias_Low">Low</sys:String>
     <sys:String x:Key="ImageQuality_AntiAlias_Mid">Mid</sys:String>
     <sys:String x:Key="ImageQuality_AntiAlias_High">High</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_VeryHigh">Very High</sys:String>
     <sys:String x:Key="ImageQuality_UseBoneFrameReduction">Low FPS for Bone Motion</sys:String>
     <sys:String x:Key="ImageQuality_DisableHdrAlways">Disable HDR even when Quality is High or higher</sys:String>
     <sys:String x:Key="ImageQuality_DisableHdrAlways_Notice">Turning off HDR saves performance, while lighting effect quality becomes lower.</sys:String>

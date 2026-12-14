@@ -598,6 +598,7 @@ png画像やglb/gltfモデルが利用可能です。</sys:String>
     <sys:String x:Key="ImageQuality_AntiAlias_Low">Low</sys:String>
     <sys:String x:Key="ImageQuality_AntiAlias_Mid">Mid</sys:String>
     <sys:String x:Key="ImageQuality_AntiAlias_High">High</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_VeryHigh">Very High</sys:String>
     <sys:String x:Key="ImageQuality_UseBoneFrameReduction">ボーンのみ低FPS化</sys:String>
     <sys:String x:Key="ImageQuality_DisableHdrAlways">高画質 (High以上) のときもHDRをオフ</sys:String>
     <sys:String x:Key="ImageQuality_DisableHdrAlways_Notice">HDRをオフにすると低負荷になりますが、明暗の表現が低品質になります。</sys:String>

@@ -195,10 +195,34 @@ namespace Baku.VMagicMirror
         {
             var installer = AssetDatabase.LoadAssetAtPath<VMagicMirrorSettingsInstaller>(
                 "Assets/Baku/VMagicMirror/Settings/VMMSettingsInstaller.asset");
-            var entries = installer.EmbeddedAvatars.Available.Select(entry => entry.info).ToArray();
-            Directory.CreateDirectory(streamingAssetsDir);
-            File.WriteAllText(Path.Combine(streamingAssetsDir, "EmbeddedAvatars.json"),
-                Newtonsoft.Json.JsonConvert.SerializeObject(entries));
+            var entries = installer.EmbeddedAvatars.Available.ToArray();
+            var directory = Path.Combine(streamingAssetsDir, "EmbeddedAvatarMetadata");
+            Directory.CreateDirectory(directory);
+
+            // Editor exports can outlive catalog changes between Play Mode sessions.
+            var thumbnails = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var entry in entries)
+            {
+                if (!entry.thumbnail) continue;
+                var source = AssetDatabase.GetAssetPath(entry.thumbnail);
+                if (!string.Equals(Path.GetExtension(source), ".png", StringComparison.OrdinalIgnoreCase) ||
+                    entry.info.id.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+                {
+                    Debug.LogWarning($"Skipping invalid embedded avatar thumbnail: {entry.info.id}, {source}");
+                    continue;
+                }
+
+                var name = entry.info.id + ".png";
+                File.Copy(source, Path.Combine(directory, name), true);
+                thumbnails.Add(name);
+            }
+            foreach (var file in Directory.GetFiles(directory, "*.png"))
+            {
+                if (!thumbnails.Contains(Path.GetFileName(file))) File.Delete(file);
+            }
+
+            File.WriteAllText(Path.Combine(directory, "EmbeddedAvatars.json"),
+                Newtonsoft.Json.JsonConvert.SerializeObject(entries.Select(entry => entry.info)));
         }
 
         private static void RemoveBurstRelatedFolder(string savePath)

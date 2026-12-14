@@ -24,6 +24,10 @@ namespace Baku.VMagicMirror
         public EmbeddedAvatarInfo info;
         public TextAsset model;
         public bool isMouv;
+#if UNITY_EDITOR
+        [Tooltip("Optional PNG for the control panel. Exported as <id>.png.")]
+        public Texture2D thumbnail;
+#endif
     }
 
     // Only these fields are published to the control panel.

@@ -16,6 +16,7 @@
     Title="{x:Static vmm:AppConsts.AppFullNameWithEnvSuffix}" 
     ResizeMode="CanMinimize"
     TitleCharacterCasing="Normal"
+    OverlayFadeIn="{StaticResource InstantDialogOverlay}"
     WindowTransitionsEnabled="False"
     WindowTitleBrush="{StaticResource PrimaryHueMidBrush}"
     NonActiveWindowTitleBrush="{StaticResource PrimaryHueMidBrush}"

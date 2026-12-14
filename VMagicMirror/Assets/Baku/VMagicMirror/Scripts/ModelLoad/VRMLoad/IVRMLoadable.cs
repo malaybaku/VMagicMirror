@@ -1,5 +1,4 @@
 ﻿using System;
-using R3;
 
 namespace Baku.VMagicMirror
 {
@@ -19,8 +18,5 @@ namespace Baku.VMagicMirror
 
         /// <summary> ローカルファイルのVRMのロード処理について、成否によらず処理が終わると呼ばれます。 </summary>
         public event Action LocalVrmLoadEnded;
-        
-        /// <summary> 現在のモデルがVRM 0.xなのかVRM 1.0なのかが分かるプロパティ </summary>
-        ReadOnlyReactiveProperty<CurrentModelVersion> ModelVersion { get; }
     }
 }

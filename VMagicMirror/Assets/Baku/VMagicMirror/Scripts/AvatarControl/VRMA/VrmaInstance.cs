@@ -52,7 +52,7 @@ namespace Baku.VMagicMirror
 
         public void Stop()
         {
-            if (_disposed)
+            if (_disposed || Animation == null)
             {
                 return;
             }

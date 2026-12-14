@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using Baku.MaterialOverridableVrm;
+using Cysharp.Threading.Tasks;
 using UniGLTF;
 using UniVRM10;
 using UnityEngine;
@@ -83,15 +84,14 @@ namespace Baku.VMagicMirror
             _disposed = true;
             if (_lease) _lease.Dispose();
             _lease = null;
-            var data = Data;
             Data = null;
-            if (data)
-            {
-                if (Application.isPlaying) UnityEngine.Object.Destroy(data);
-                else UnityEngine.Object.DestroyImmediate(data);
-            }
-            // Unload(false) detached the assets from their bundle. Reclaim unused dependencies
-            // through Unity's reference tracking so assets still used by another model survive.
+            UnloadUnusedAssetsAfterDestroyAsync().Forget();
+        }
+
+        private static async UniTask UnloadUnusedAssetsAfterDestroyAsync()
+        {
+            // Destroy is deferred. Let the old model and its runtime materials release their textures first.
+            if (Application.isPlaying) await UniTask.NextFrame(PlayerLoopTiming.LastPostLateUpdate);
             Resources.UnloadUnusedAssets();
         }
     }

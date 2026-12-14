@@ -38,6 +38,8 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         public RProperty<bool> IsLocalModelLoading => _avatarLoader.IsLocalModelLoading;
         public RProperty<string> LocalModelLoadMessage => _avatarLoader.LocalModelLoadMessage;
 
+        public event Action? StartupCompleted;
+
         public async void Initialize()
         {
             if (IsInDesignMode)
@@ -107,6 +109,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
                 {
                     _runtimeHelper.SendStartupEnded();
                 }
+                if (!_isDisposed) StartupCompleted?.Invoke();
             }
         }
 

@@ -92,6 +92,7 @@
                         </StackPanel>
 
                         <CheckBox Style="{StaticResource SmallMarginCheckBox}"
+                                  x:Name="GuideTransparency"
                                   Content="{DynamicResource Window_Transparent}"
                                   IsChecked="{Binding IsTransparent.Value, Mode=TwoWay}"
                                   />
@@ -412,6 +413,7 @@
                                       Height="30"
                                       IsEnabled="{Binding EnableNoHandTrackMode.Value, 
                                                           Converter={StaticResource BooleanReverseConverter}}"
+                                      x:Name="GuideMotion"
                                       ItemsSource="{Binding KeyboardAndMouseMotions}"
                                       SelectedItem="{Binding KeyboardAndMouseMotionMode, Mode=TwoWay}"
                                       Padding="0"
@@ -469,6 +471,7 @@
                         </StackPanel>
 
                         <CheckBox Style="{StaticResource SmallMarginCheckBox}"
+                                  x:Name="GuideDevices"
                                   IsChecked="{Binding HidVisibility.Value}"
                                   Content="{DynamicResource Layout_Hid_Streaming}"
                                   />

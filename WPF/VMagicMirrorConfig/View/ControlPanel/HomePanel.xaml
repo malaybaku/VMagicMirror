@@ -83,7 +83,7 @@
                                     </DataTemplate>
                                 </StackPanel.Resources>
 
-                                <Button Command="{Binding LoadVrmCommand}">
+                                <Button x:Name="GuideFile" Command="{Binding LoadVrmCommand}">
                                     <Viewbox StretchDirection="DownOnly">
                                         <StackPanel Style="{StaticResource IconTextSetStackPanel}">
                                             <md:PackIcon Style="{StaticResource IconTextSetIcon}" Kind="Folder"/>
@@ -94,7 +94,7 @@
 
                                 <StackPanel Visibility="{Binding HasEmbeddedAvatars, Converter={StaticResource BooleanToVisibilityConverter}}">
                                     <ContentPresenter ContentTemplate="{StaticResource AvatarLoadSeparator}"/>
-                                    <Button Command="{Binding ChooseEmbeddedAvatarCommand}">
+                                    <Button x:Name="GuideEmbedded" Command="{Binding ChooseEmbeddedAvatarCommand}">
                                         <Viewbox StretchDirection="DownOnly">
                                             <StackPanel Style="{StaticResource IconTextSetStackPanel}">
                                                 <md:PackIcon Style="{StaticResource IconTextSetIcon}" Kind="AccountMultiple"/>
@@ -105,7 +105,7 @@
                                 </StackPanel>
 
                                 <ContentPresenter ContentTemplate="{StaticResource AvatarLoadSeparator}"/>
-                                <Button Command="{Binding ConnectToVRoidHubCommand}">
+                                <Button x:Name="GuideHub" Command="{Binding ConnectToVRoidHubCommand}">
                                     <Viewbox StretchDirection="DownOnly">
                                         <StackPanel Style="{StaticResource IconTextSetStackPanel}">
                                             <md:PackIcon Style="{StaticResource IconTextSetIcon}" Kind="TransitConnection"/>
@@ -122,6 +122,7 @@
                             </StackPanel>
 
                             <CheckBox Margin="10,10,5,0"
+                                      x:Name="GuideAutoLoad"
                                       IsChecked="{Binding AutoLoadLastLoadedVrm.Value, Mode=TwoWay}">
                                 <TextBlock Text="{DynamicResource Home_LoadVrmOnNextStartup}" TextWrapping="Wrap"/>
                             </CheckBox>
@@ -130,6 +131,7 @@
                                     VerticalAlignment="Top"
                                     Width="180"
                                     Margin="10,5,5,10"
+                                    x:Name="GuideFit"
                                     Command="{Binding AutoAdjustCommand}"
                                     >
                                 <StackPanel Style="{StaticResource IconTextSetStackPanel}">

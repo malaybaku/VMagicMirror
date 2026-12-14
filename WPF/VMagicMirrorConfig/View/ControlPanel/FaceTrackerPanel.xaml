@@ -77,6 +77,7 @@
 
                         <CheckBox Grid.Row="0" Grid.Column="0"
                                   Margin="0"
+                                  x:Name="GuideEnableCamera"
                                   IsChecked="{Binding EnableWebCamera.Value}"
                                   Content="{DynamicResource FaceTracker_EnableWebCamera}"
                                   />
@@ -84,6 +85,7 @@
                                 HorizontalAlignment="Stretch"
                                 Margin="5"
                                 IsEnabled="{Binding EnableWebCamera.Value}"
+                                x:Name="GuideCamera"
                                 ItemsSource="{Binding WebCameraNames}"
                                 SelectedItem="{Binding WebCameraDeviceName.Value, Converter={StaticResource WhiteSpaceStringToNullConverter}}"
                                 md:HintAssist.Hint="Camera"
@@ -207,6 +209,7 @@
                         <Button Width="NaN" 
                                 HorizontalAlignment="Left"
                                 Margin="25,10"
+                                x:Name="GuideCalibrate"
                                 Command="{Binding CalibrateWebCameraCommand}"
                                 >
                             <StackPanel Orientation="Horizontal">

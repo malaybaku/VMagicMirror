@@ -42,8 +42,8 @@
     <sys:String x:Key="Home_LoadVrm">アバターロード</sys:String>
     <sys:String x:Key="Home_LoadVrmFromFile">PC上のファイルをロード</sys:String>    
     <sys:String x:Key="Home_LoadVrm_Or">または</sys:String>
-    <sys:String x:Key="Home_ConnectToVRoidHub">VRoid Hubからロード</sys:String>    
-    <sys:String x:Key="Home_OpenVRoidHub">ブラウザでVRoid Hubを開く</sys:String>
+    <sys:String x:Key="Home_ConnectToVRoidHub">VRoid Hubで選択</sys:String>
+    <sys:String x:Key="Home_OpenVRoidHub">VRoid Hubをブラウザで開く</sys:String>
     <sys:String x:Key="Home_VrmDragDropInstruction">ドラッグ &amp; ドロップでVRMをロード</sys:String>
 
     <sys:String x:Key="Home_ChooseEmbeddedAvatar">内蔵アバターから選ぶ</sys:String>

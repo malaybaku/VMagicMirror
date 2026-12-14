@@ -42,7 +42,7 @@
     <sys:String x:Key="Home_LoadVrm">아바타 불러오기</sys:String>
     <sys:String x:Key="Home_LoadVrmFromFile">PC에서 파일 불러오기</sys:String>
     <sys:String x:Key="Home_LoadVrm_Or">또는</sys:String>
-    <sys:String x:Key="Home_ConnectToVRoidHub">VRoid Hub에서 불러오기</sys:String>
+    <sys:String x:Key="Home_ConnectToVRoidHub">VRoid Hub에서 선택</sys:String>
     <sys:String x:Key="Home_OpenVRoidHub">브라우저에서 VRoid Hub 열기</sys:String>
     <sys:String x:Key="Home_VrmDragDropInstruction">끌어다 놓아 VRM 불러오기</sys:String>
 

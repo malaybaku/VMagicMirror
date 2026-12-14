@@ -42,7 +42,7 @@
     <sys:String x:Key="Home_LoadVrm">加载虚拟形象</sys:String>
     <sys:String x:Key="Home_LoadVrmFromFile">读取PC上的文件</sys:String>
     <sys:String x:Key="Home_LoadVrm_Or">或者</sys:String>
-    <sys:String x:Key="Home_ConnectToVRoidHub">从VRoid Hub读取</sys:String>
+    <sys:String x:Key="Home_ConnectToVRoidHub">在VRoid Hub中选择</sys:String>
     <sys:String x:Key="Home_OpenVRoidHub">在浏览器中打开VRoid Hub</sys:String>
     <sys:String x:Key="Home_VrmDragDropInstruction">拖放 VRM 文件即可加载</sys:String>
 

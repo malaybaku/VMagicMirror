@@ -42,8 +42,8 @@
     <sys:String x:Key="Home_LoadVrm">Cargar avatar</sys:String>
     <sys:String x:Key="Home_LoadVrmFromFile">Cargar archivo local</sys:String>
     <sys:String x:Key="Home_LoadVrm_Or">o</sys:String>
-    <sys:String x:Key="Home_ConnectToVRoidHub">Cargar desde VRoid Hub</sys:String>
-    <sys:String x:Key="Home_OpenVRoidHub">Abrir VRoid Hub</sys:String>
+    <sys:String x:Key="Home_ConnectToVRoidHub">Elegir en VRoid Hub</sys:String>
+    <sys:String x:Key="Home_OpenVRoidHub">Abrir VRoid Hub en el navegador</sys:String>
     <sys:String x:Key="Home_VrmDragDropInstruction">Arrastra aquí el VRM</sys:String>
 
     <sys:String x:Key="Home_ChooseEmbeddedAvatar">Elegir un avatar incluido</sys:String>

@@ -138,8 +138,10 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             }
 
             var dialog = new EmbeddedAvatarDialog(window, _avatarLoader.EmbeddedAvatars);
+            // Skip the window overlay transition. The dialog itself still fades in.
             await window.ShowMetroDialogAsync(dialog, new MetroDialogSettings
             {
+                AnimateShow = false,
                 AnimateHide = false,
                 OwnerCanCloseWithDialog = true,
             });

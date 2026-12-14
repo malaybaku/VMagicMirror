@@ -48,9 +48,6 @@ namespace Baku.VMagicMirror
         private Vrm10Instance _instance = null;
         private MouvLoadSource _mouvSource;
         
-        private readonly ReactiveProperty<CurrentModelVersion> _modelVersion = new(CurrentModelVersion.Unloaded);
-        public ReadOnlyReactiveProperty<CurrentModelVersion> ModelVersion => _modelVersion;
-        
         [Inject]
         public VRM10LoadController(
             IMessageSender sender,
@@ -244,6 +241,7 @@ namespace Baku.VMagicMirror
         private async UniTask LoadModelFromBytesAsync(byte[] bytes, MouvLoadSource source = null, EmbeddedAvatarInfo embedded = null)
         {
             Vrm10Instance instance = null;
+            var modelVersion = CurrentModelVersion.Unloaded;
             try
             {
                 instance = await UniVrmLoader.LoadBytesAsync(bytes,
@@ -251,7 +249,8 @@ namespace Baku.VMagicMirror
                     controlRigGenerationOption: ControlRigGenerationOption.Generate,
                     showMeshes: source == null, // Keep .mouv hidden until its overrides have been applied.
                     materialGenerator: new VmmUrpVrm10MaterialDescriptorGenerator(),
-                    vrmMetaInformationCallback: OnMetaDetectedForModelLoad,
+                    vrmMetaInformationCallback: (_, meta, _) =>
+                        modelVersion = meta != null ? CurrentModelVersion.Vrm10 : CurrentModelVersion.Vrm0x,
                     ct: _cts.Token
                 );
 
@@ -264,7 +263,7 @@ namespace Baku.VMagicMirror
                     sr.updateWhenOffscreen = true;
                 }
                 
-                SetModel(instance, source);
+                SetModel(instance, modelVersion, source);
                 source = null;
                 _sender.SendCommand(MessageFactory.ModelNameConfirmedOnLoad(
                     embedded?.displayName ?? ("VRM File: " + instance.Vrm.Meta.Name)));
@@ -307,11 +306,6 @@ namespace Baku.VMagicMirror
             }
         }
 
-        private void OnMetaDetectedForModelLoad(Texture2D thumbnail, Meta vrm10meta, Vrm0Meta vrm0meta)
-        {
-            _modelVersion.Value = vrm10meta != null ? CurrentModelVersion.Vrm10 : CurrentModelVersion.Vrm0x;
-        }
-
         public void OnVrmLoadedFromVRoidHub(string modelId, Vrm10Instance instance, bool isVrm10)
         {
             try 
@@ -322,8 +316,7 @@ namespace Baku.VMagicMirror
                 {
                     sr.updateWhenOffscreen = true;
                 }
-                _modelVersion.Value = isVrm10 ? CurrentModelVersion.Vrm10 : CurrentModelVersion.Vrm0x;
-                SetModel(instance);
+                SetModel(instance, isVrm10 ? CurrentModelVersion.Vrm10 : CurrentModelVersion.Vrm0x);
             }
             catch (Exception ex)
             {    
@@ -353,10 +346,9 @@ namespace Baku.VMagicMirror
                 Object.Destroy(_instance.gameObject);
             }
             _instance = null;
-            _modelVersion.Value = CurrentModelVersion.Unloaded;
         }
 
-        private void SetModel(Vrm10Instance instance, MouvLoadSource source = null)
+        private void SetModel(Vrm10Instance instance, CurrentModelVersion modelVersion, MouvLoadSource source = null)
         {
             ReleaseCurrentVrm();
 
@@ -389,7 +381,7 @@ namespace Baku.VMagicMirror
             setupResult.Fbbik.solver.rightArmMapping.updatePlaneRotations = false;
 
             var info = new VrmLoadedInfo(
-                _modelVersion.Value,
+                modelVersion,
                 go.transform,
                 animator,
                 instance,

@@ -44,6 +44,8 @@ namespace Baku.VMagicMirror
 
         public override void Dispose()
         {
+            _vrmLoadable.VrmLoaded -= OnModelLoaded;
+            _vrmLoadable.VrmDisposing -= OnModelDisposed;
             base.Dispose();
             CancelCurrentPlay();
         }

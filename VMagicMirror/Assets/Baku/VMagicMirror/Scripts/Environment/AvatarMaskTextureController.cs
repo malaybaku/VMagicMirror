@@ -30,7 +30,18 @@ namespace Baku.VMagicMirror
         
         public float AvatarMaskOverscanFactor { get; } = 1.5f;
 
-        public bool IsReady => _useAvatarMask.Value && _hasRenderTexture;
+        public bool IsReady
+        {
+            get
+            {
+#if UNITY_EDITOR
+                return _useAvatarMask.Value &&
+                    AvatarMaskHandle?.rt != null && AvatarMaskDepthHandle?.rt != null;
+#else
+                return _useAvatarMask.Value && _hasRenderTexture;
+#endif
+            }
+        }
         
         public Renderer[] AvatarRenderers { get; private set; } = Array.Empty<Renderer>();
         public bool HasAvatar => _avatarRenderers.Length > 0;
@@ -89,6 +100,10 @@ namespace Baku.VMagicMirror
 
         public override void Dispose()
         {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
             base.Dispose();
             ReleaseMaskTextures();
         }
@@ -196,14 +211,14 @@ namespace Baku.VMagicMirror
             AvatarMaskHandle = null;
             AvatarMaskDepthHandle = null;
 
-            if (_avatarMaskTexture.IsCreated())
+            if (_avatarMaskTexture != null && _avatarMaskTexture.IsCreated())
             {
                 _avatarMaskTexture.Release();
             }
             UnityEngine.Object.Destroy(_avatarMaskTexture);
             _avatarMaskTexture = null;
 
-            if (_avatarMaskDepthTexture.IsCreated())
+            if (_avatarMaskDepthTexture != null && _avatarMaskDepthTexture.IsCreated())
             {
                 _avatarMaskDepthTexture.Release();
             }

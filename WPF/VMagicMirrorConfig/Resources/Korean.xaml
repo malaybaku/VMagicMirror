@@ -39,14 +39,18 @@
     <sys:String x:Key="TopBar_Setting_FileIo">파일</sys:String>
 
     <!-- Home -->
-    <sys:String x:Key="Home_LoadVrm">VRM 불러오기</sys:String>
+    <sys:String x:Key="Home_LoadVrm">아바타 불러오기</sys:String>
     <sys:String x:Key="Home_LoadVrmFromFile">PC에서 파일 불러오기</sys:String>
     <sys:String x:Key="Home_LoadVrm_Or">또는</sys:String>
-    <sys:String x:Key="Home_ConnectToVRoidHub">VRoid Hub에서 불러오기</sys:String>
+    <sys:String x:Key="Home_ConnectToVRoidHub">VRoid Hub에서 선택</sys:String>
     <sys:String x:Key="Home_OpenVRoidHub">브라우저에서 VRoid Hub 열기</sys:String>
     <sys:String x:Key="Home_VrmDragDropInstruction">끌어다 놓아 VRM 불러오기</sys:String>
 
-    <sys:String x:Key="Home_LoadVrmOnNextStartup">다음 실행 시 현재 VRM 불러오기</sys:String>
+    <sys:String x:Key="Home_ChooseEmbeddedAvatar">내장 아바타 선택</sys:String>
+    <sys:String x:Key="Home_EmbeddedAvatar_Instruction" xml:space="preserve">VMagicMirror에 포함된 아바타를 불러옵니다.
+오프라인에서도 사용할 수 있습니다.</sys:String>
+    <sys:String x:Key="Home_AvatarSource">배포 페이지</sys:String>
+    <sys:String x:Key="Home_LoadVrmOnNextStartup">다음 시작 시 같은 아바타 불러오기</sys:String>
     <sys:String x:Key="Home_AutoAdjust">아바타 체형에 맞게 조정</sys:String>
 
     <sys:String x:Key="Home_Manual_Header">사용 설명서</sys:String>

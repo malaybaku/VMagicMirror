@@ -39,6 +39,8 @@
         // Local file loading finished (including failure or ignored requests).
         LocalModelLoadEnded,
 
+        EmbeddedAvatarLoaded,
+
         // == LastCommandIdは常に最後尾に定義しておく ==
         LastCommandId,
     }

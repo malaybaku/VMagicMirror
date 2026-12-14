@@ -1,0 +1,73 @@
+<metro:BaseMetroDialog x:Class="Baku.VMagicMirrorConfig.View.EmbeddedAvatarDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:metro="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+    HorizontalContentAlignment="Stretch" DialogContentMargin="0" Padding="0" Margin="0">
+    <Grid Background="{StaticResource MaterialDesignBackground}" MaxHeight="510">
+        <Grid.Resources>
+            <BooleanToVisibilityConverter x:Key="HasSourceVisibility"/>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <DockPanel Margin="12,8,12,0">
+            <Button x:Name="CloseButton" DockPanel.Dock="Right"
+                    Style="{StaticResource MaterialDesignFlatButton}"
+                    Content="{DynamicResource Common_Close}" Click="CloseClicked"/>
+            <TextBlock Style="{StaticResource SectionHeaderText}" VerticalAlignment="Center"
+                       Margin="12,8" FontSize="20" Text="{DynamicResource Home_ChooseEmbeddedAvatar}" TextWrapping="Wrap"/>
+        </DockPanel>
+        <TextBlock Grid.Row="1" Margin="24,0,24,10" TextWrapping="Wrap"
+                   Text="{DynamicResource Home_EmbeddedAvatar_Instruction}"/>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      Margin="12,0,12,16">
+            <ItemsControl x:Name="Avatars">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="2"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="12,8" Padding="20,20,20,16" CornerRadius="8"
+                                BorderBrush="#DCDFE4" BorderThickness="1">
+                            <StackPanel>
+                                <Grid Height="{Binding ActualWidth, RelativeSource={RelativeSource Self}}" ClipToBounds="True">
+                                    <md:PackIcon Kind="Account" Width="72" Height="72" Opacity="0.4"
+                                                 HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <md:PackIcon.Style>
+                                            <Style TargetType="md:PackIcon">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Thumbnail}" Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </md:PackIcon.Style>
+                                    </md:PackIcon>
+                                    <Image Source="{Binding Thumbnail}" Stretch="UniformToFill"
+                                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                                </Grid>
+                                <TextBlock Text="{Binding DisplayName}" ToolTip="{Binding DisplayName}"
+                                           TextTrimming="CharacterEllipsis" TextAlignment="Center"
+                                           FontSize="16" FontWeight="SemiBold" Margin="0,10,0,4"/>
+                                <TextBlock TextAlignment="Center" Height="24" Margin="0"
+                                           Visibility="{Binding HasSource, Converter={StaticResource HasSourceVisibility}}">
+                                    <Hyperlink Click="SourceClicked" ToolTip="{Binding SourceUrl}">
+                                        <Run Text="{DynamicResource Home_AvatarSource}"/>
+                                    </Hyperlink>
+                                </TextBlock>
+                                <Button Content="{DynamicResource SettingFile_Load}" Margin="6,8,6,0" Width="150"
+                                        AutomationProperties.HelpText="{Binding DisplayName}" Click="LoadClicked"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</metro:BaseMetroDialog>

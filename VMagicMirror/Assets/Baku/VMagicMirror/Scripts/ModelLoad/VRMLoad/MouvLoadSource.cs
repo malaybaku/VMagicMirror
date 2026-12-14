@@ -22,10 +22,13 @@ namespace Baku.VMagicMirror
         public MaterialOverrideData Data { get; private set; }
 
         public MouvLoadSource(string path)
+            : this(AssetBundle.LoadFromFile(Path.GetFullPath(path))) { }
+
+        public MouvLoadSource(byte[] bytes) : this(AssetBundle.LoadFromMemory(bytes)) { }
+
+        private MouvLoadSource(AssetBundle bundle)
         {
-            var fullPath = Path.GetFullPath(path);
-            var bundle = AssetBundle.LoadFromFile(fullPath);
-            if (!bundle) throw new IOException($"Could not load MOUV AssetBundle: {fullPath}");
+            if (!bundle) throw new IOException("Could not load MOUV AssetBundle.");
             var loaded = false;
             try
             {

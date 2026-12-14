@@ -13,12 +13,16 @@ namespace Baku.VMagicMirror
         [SerializeField] private MediapipePoseSetterSettings poseSetterSettings;
         [SerializeField] private LandmarksVisualizer landmarksVisualizerPrefab;
         [SerializeField] private BuddyPresetResources buddyPresetResources;
+        [SerializeField] private EmbeddedAvatarCatalog embeddedAvatarCatalog;
+        public EmbeddedAvatarList EmbeddedAvatars => embeddedAvatarCatalog ? embeddedAvatarCatalog.avatars : new EmbeddedAvatarList();
+
         //NOTE: 本来ここでInstallするほうが良いものが他にもありそう
 
         public override void InstallBindings()
         {
             Container.BindInstance(locomotionSupportedAnimatorControllers);
             Container.BindInstance(webCamSettings);
+            Container.BindInstance(EmbeddedAvatars);
             Container.BindInstance(poseSetterSettings);
             Container.BindInstance(buddyPresetResources);
 

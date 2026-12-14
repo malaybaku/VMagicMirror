@@ -20,3 +20,4 @@ MonoBehaviour:
     type: 3}
   buddyPresetResources: {fileID: 11400000, guid: 623aead3c9b4b3f4ea255fba3f38428a,
     type: 2}
+  embeddedAvatarCatalog: {fileID: 11400000, guid: 73c03fa89b0a44ecb559502de4278db6, type: 2}

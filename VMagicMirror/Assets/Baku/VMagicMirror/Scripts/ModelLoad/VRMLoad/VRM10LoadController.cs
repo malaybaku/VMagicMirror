@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using Baku.VMagicMirror.IK;
 using Cysharp.Threading.Tasks;
@@ -29,6 +30,7 @@ namespace Baku.VMagicMirror
         public event Action VrmDisposing;
         public event Action LocalVrmLoadEnded;
         
+        private readonly EmbeddedAvatarList _embeddedAvatars;
         private readonly IMessageSender _sender;
         private readonly IMessageReceiver _receiver;
         
@@ -58,9 +60,11 @@ namespace Baku.VMagicMirror
             ErrorIndicateSender errorSender,
             ErrorInfoFactory errorInfoFactory,
             LocomotionSupportedAnimatorControllers animatorControllers,
-            VRMPreloadDataOverrider preloadData
+            VRMPreloadDataOverrider preloadData,
+            EmbeddedAvatarList embeddedAvatars
             )
         {
+            _embeddedAvatars = embeddedAvatars;
             _sender = sender;
             _receiver = receiver;
             _previewBroker = previewBroker;
@@ -97,6 +101,9 @@ namespace Baku.VMagicMirror
                     _previewBroker.RequestHide();
                     LoadModelFromFileAsync(message.GetStringValue()).Forget();
                 });
+            _receiver.AssignCommandHandler(
+                VmmCommands.OpenEmbeddedAvatar,
+                message => LoadEmbeddedAvatar(message.GetStringValue()));
             _receiver.AssignCommandHandler(
                 VmmCommands.CancelLoadVrm,
                 _ => _previewBroker.RequestHide()
@@ -211,7 +218,30 @@ namespace Baku.VMagicMirror
             await LoadModelFromBytesAsync(bytes, source);
         }
 
-        private async UniTask LoadModelFromBytesAsync(byte[] bytes, MouvLoadSource source = null)
+        private void LoadEmbeddedAvatar(string id)
+        {
+            var entry = _embeddedAvatars.Available.FirstOrDefault(e => e.info.id == id);
+            if (_preloadData.ShouldIgnoreNonPreloadData || entry == null)
+            {
+                NotifyLoadModelFromFileEnded();
+                return;
+            }
+
+            _previewBroker.RequestHide();
+            try
+            {
+                var bytes = entry.model.bytes;
+                var source = entry.isMouv ? new MouvLoadSource(bytes) : null;
+                LoadModelFromBytesAsync(source == null ? bytes : source.Data.VrmBytes, source, entry.info).Forget();
+            }
+            catch (Exception ex)
+            {
+                NotifyLoadModelFromFileEnded();
+                HandleLoadError(ex);
+            }
+        }
+
+        private async UniTask LoadModelFromBytesAsync(byte[] bytes, MouvLoadSource source = null, EmbeddedAvatarInfo embedded = null)
         {
             Vrm10Instance instance = null;
             try
@@ -234,11 +264,14 @@ namespace Baku.VMagicMirror
                     sr.updateWhenOffscreen = true;
                 }
                 
-                _sender.SendCommand(
-                    MessageFactory.ModelNameConfirmedOnLoad("VRM File: " + instance.Vrm.Meta.Name)
-                );
                 SetModel(instance, source);
                 source = null;
+                _sender.SendCommand(MessageFactory.ModelNameConfirmedOnLoad(
+                    embedded?.displayName ?? ("VRM File: " + instance.Vrm.Meta.Name)));
+                if (embedded != null)
+                {
+                    _sender.SendCommand(Message.String(VmmServerCommands.EmbeddedAvatarLoaded, embedded.id));
+                }
             }
             catch (Exception ex)
             {

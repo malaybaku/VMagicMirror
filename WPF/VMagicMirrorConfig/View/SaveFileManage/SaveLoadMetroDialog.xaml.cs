@@ -6,6 +6,8 @@ namespace Baku.VMagicMirrorConfig.View
     {
         public SaveLoadMetroDialog()
         {
+            // MahApps checks the dialog's own settings when Unity requests the main window to close.
+            DialogSettings.OwnerCanCloseWithDialog = true;
             InitializeComponent();
         }
     }

@@ -15,6 +15,7 @@
 
         public string? LastLoadedVrmFilePath { get; set; } = "";
 
+        public string? LastLoadedEmbeddedAvatarId { get; set; } = "";
         public string? LastLoadedVRoidModelId { get; set; } = "";
 
         //NOTE: ファイルでもVRoid Hubでもモデルの表示名を引っ張ってきて代入するような場所。

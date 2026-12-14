@@ -39,14 +39,18 @@
     <sys:String x:Key="TopBar_Setting_FileIo">文件</sys:String>
 
     <!-- Home -->
-    <sys:String x:Key="Home_LoadVrm">读取VRM</sys:String>
+    <sys:String x:Key="Home_LoadVrm">加载虚拟形象</sys:String>
     <sys:String x:Key="Home_LoadVrmFromFile">读取PC上的文件</sys:String>
     <sys:String x:Key="Home_LoadVrm_Or">或者</sys:String>
-    <sys:String x:Key="Home_ConnectToVRoidHub">从VRoid Hub读取</sys:String>
+    <sys:String x:Key="Home_ConnectToVRoidHub">在VRoid Hub中选择</sys:String>
     <sys:String x:Key="Home_OpenVRoidHub">在浏览器中打开VRoid Hub</sys:String>
     <sys:String x:Key="Home_VrmDragDropInstruction">拖放 VRM 文件即可加载</sys:String>
 
-    <sys:String x:Key="Home_LoadVrmOnNextStartup">下次启动时加载相同VRM模型</sys:String>
+    <sys:String x:Key="Home_ChooseEmbeddedAvatar">选择内置虚拟形象</sys:String>
+    <sys:String x:Key="Home_EmbeddedAvatar_Instruction" xml:space="preserve">加载 VMagicMirror 内置的虚拟形象。
+离线时也可以使用。</sys:String>
+    <sys:String x:Key="Home_AvatarSource">发布页面</sys:String>
+    <sys:String x:Key="Home_LoadVrmOnNextStartup">下次启动时加载相同的虚拟形象</sys:String>
     <sys:String x:Key="Home_AutoAdjust">按虚拟形象体型调整</sys:String>
 
     <sys:String x:Key="Home_Manual_Header">使用手册</sys:String>

@@ -46,6 +46,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             _appQuitSetting = appQuitSetting;
             _preferenceSetting = preferenceSetting;
             
+            ChooseEmbeddedAvatarCommand = new ActionCommand(ChooseEmbeddedAvatar);
             LoadVrmCommand = new ActionCommand(LoadVrmByFileOpenDialog);
             LoadVrmByFilePathCommand = new ActionCommand<string>(LoadVrmByFilePath);
             ConnectToVRoidHubCommand = new ActionCommand(async () => await _avatarLoader.ConnectToVRoidHubAsync());
@@ -114,6 +115,9 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             private set => SetValue(ref _otherVersionRegisteredOnStartup, value);
         }
 
+        public bool HasEmbeddedAvatars => _avatarLoader.EmbeddedAvatars.Length > 0;
+        public RProperty<bool> IsModelLoading => _avatarLoader.IsLocalModelLoading;
+        public ActionCommand ChooseEmbeddedAvatarCommand { get; }
         public ActionCommand LoadVrmCommand { get; }
         public ActionCommand<string> LoadVrmByFilePathCommand { get; }
         public ActionCommand ConnectToVRoidHubCommand { get; }
@@ -125,6 +129,28 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         public ActionCommand TakeScreenshotCommand { get; }
         public ActionCommand OpenScreenshotFolderCommand { get; }
+
+        private async void ChooseEmbeddedAvatar()
+        {
+            if (!HasEmbeddedAvatars || IsModelLoading.Value || Application.Current.MainWindow is not MetroWindow window)
+            {
+                return;
+            }
+
+            var dialog = new EmbeddedAvatarDialog(window, _avatarLoader.EmbeddedAvatars);
+            // Skip the window overlay transition. The dialog itself still fades in.
+            await window.ShowMetroDialogAsync(dialog, new MetroDialogSettings
+            {
+                AnimateShow = false,
+                AnimateHide = false,
+                OwnerCanCloseWithDialog = true,
+            });
+            await dialog.WaitUntilUnloadedAsync();
+            if (dialog.Selection != null)
+            {
+                _avatarLoader.LoadEmbeddedAvatar(dialog.Selection.Id);
+            }
+        }
 
         private async void LoadVrmByFileOpenDialog()
         {

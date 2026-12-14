@@ -56,73 +56,75 @@
                                            />
                             </StackPanel>
 
-                            <Button HorizontalAlignment="Left"
-                                    VerticalAlignment="Top"
-                                    Width="180"
-                                    Height="30"
-                                    Margin="10,10,10,5"
-                                    Padding="5"
-                                    Command="{Binding LoadVrmCommand}"
-                                    >
-                                <StackPanel Style="{StaticResource IconTextSetStackPanel}">
-                                    <md:PackIcon Style="{StaticResource IconTextSetIcon}"
-                                                    Kind="Folder"
-                                                    />
-                                    <TextBlock Style="{StaticResource IconSetSetText}"
-                                                Text="{DynamicResource Home_LoadVrmFromFile}"
-                                                />
+                            <StackPanel Width="180" HorizontalAlignment="Left" Margin="10,5,0,0">
+                                <StackPanel.Resources>
+                                    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                        <Setter Property="Width" Value="Auto"/>
+                                        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                        <Setter Property="Margin" Value="0,5"/>
+                                        <Setter Property="Padding" Value="5,0"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsModelLoading.Value}" Value="True">
+                                                <Setter Property="IsEnabled" Value="False"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                    <DataTemplate x:Key="AvatarLoadSeparator">
+                                        <Grid Height="20">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+                                            <Rectangle Height="1" Fill="#767676"/>
+                                            <TextBlock Grid.Column="1" Margin="5,0" Text="{DynamicResource Home_LoadVrm_Or}"/>
+                                            <Rectangle Grid.Column="2" Height="1" Fill="#767676"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </StackPanel.Resources>
+
+                                <Button Command="{Binding LoadVrmCommand}">
+                                    <Viewbox StretchDirection="DownOnly">
+                                        <StackPanel Style="{StaticResource IconTextSetStackPanel}">
+                                            <md:PackIcon Style="{StaticResource IconTextSetIcon}" Kind="Folder"/>
+                                            <TextBlock Style="{StaticResource IconSetSetText}" Text="{DynamicResource Home_LoadVrmFromFile}"/>
+                                        </StackPanel>
+                                    </Viewbox>
+                                </Button>
+
+                                <StackPanel Visibility="{Binding HasEmbeddedAvatars, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <ContentPresenter ContentTemplate="{StaticResource AvatarLoadSeparator}"/>
+                                    <Button Command="{Binding ChooseEmbeddedAvatarCommand}">
+                                        <Viewbox StretchDirection="DownOnly">
+                                            <StackPanel Style="{StaticResource IconTextSetStackPanel}">
+                                                <md:PackIcon Style="{StaticResource IconTextSetIcon}" Kind="AccountMultiple"/>
+                                                <TextBlock Style="{StaticResource IconSetSetText}" Text="{DynamicResource Home_ChooseEmbeddedAvatar}"/>
+                                            </StackPanel>
+                                        </Viewbox>
+                                    </Button>
                                 </StackPanel>
-                            </Button>
 
-                            <Grid Width="180" Height="20"
-                                    HorizontalAlignment="Left"
-                                    Margin="10,0">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition/>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition/>
-                                </Grid.ColumnDefinitions>
-                                <Rectangle Grid.Column="0" Height="1" Fill="#767676"/>
-                                <TextBlock Grid.Column="1"
-                                           HorizontalAlignment="Center"
-                                           Text="{DynamicResource Home_LoadVrm_Or}"
-                                           Margin="5,0"
-                                           />
-                                <Rectangle Grid.Column="2" Height="1" Fill="#767676"/>
-                            </Grid>
-                            
-                            <Button HorizontalAlignment="Left"
-                                    VerticalAlignment="Top"
-                                    Width="180"
-                                    Height="30"
-                                    Margin="10,5"
-                                    Padding="5"
-                                    Command="{Binding ConnectToVRoidHubCommand}"
-                                    >
-                                <StackPanel Style="{StaticResource IconTextSetStackPanel}">
-                                    <md:PackIcon Style="{StaticResource IconTextSetIcon}"
-                                                 Kind="TransitConnection"
-                                                 />
-                                    <!--Kind="TransitConnection"-->
-                                    <TextBlock Style="{StaticResource IconSetSetText}"
-                                                Text="{DynamicResource Home_ConnectToVRoidHub}"
-                                                />
-                                </StackPanel>
-                            </Button>
+                                <ContentPresenter ContentTemplate="{StaticResource AvatarLoadSeparator}"/>
+                                <Button Command="{Binding ConnectToVRoidHubCommand}">
+                                    <Viewbox StretchDirection="DownOnly">
+                                        <StackPanel Style="{StaticResource IconTextSetStackPanel}">
+                                            <md:PackIcon Style="{StaticResource IconTextSetIcon}" Kind="TransitConnection"/>
+                                            <TextBlock Style="{StaticResource IconSetSetText}" Text="{DynamicResource Home_ConnectToVRoidHub}"/>
+                                        </StackPanel>
+                                    </Viewbox>
+                                </Button>
 
-                            <TextBlock Margin="30,5,20,5">
-                                <Hyperlink Command="{Binding OpenVRoidHubCommand}"
-                                            ToolTip="https://hub.vroid.com/">
-                                    <Run Text="{DynamicResource Home_OpenVRoidHub}"/>
-                                </Hyperlink>
-                            </TextBlock>
+                                <TextBlock HorizontalAlignment="Center" Margin="0,5" TextWrapping="Wrap">
+                                    <Hyperlink Command="{Binding OpenVRoidHubCommand}" ToolTip="https://hub.vroid.com/">
+                                        <Run Text="{DynamicResource Home_OpenVRoidHub}"/>
+                                    </Hyperlink>
+                                </TextBlock>
+                            </StackPanel>
 
-
-
-                            <CheckBox Content="{DynamicResource Home_LoadVrmOnNextStartup}"
-                                      Margin="10,10,5,0"
-                                      IsChecked="{Binding AutoLoadLastLoadedVrm.Value, Mode=TwoWay}"
-                                      />
+                            <CheckBox Margin="10,10,5,0"
+                                      IsChecked="{Binding AutoLoadLastLoadedVrm.Value, Mode=TwoWay}">
+                                <TextBlock Text="{DynamicResource Home_LoadVrmOnNextStartup}" TextWrapping="Wrap"/>
+                            </CheckBox>
 
                             <Button HorizontalAlignment="Left"
                                     VerticalAlignment="Top"

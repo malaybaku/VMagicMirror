@@ -39,14 +39,18 @@
     <sys:String x:Key="TopBar_Setting_FileIo">ファイル</sys:String>
     
     <!-- Home -->
-    <sys:String x:Key="Home_LoadVrm">VRMロード</sys:String>
+    <sys:String x:Key="Home_LoadVrm">アバターロード</sys:String>
     <sys:String x:Key="Home_LoadVrmFromFile">PC上のファイルをロード</sys:String>    
     <sys:String x:Key="Home_LoadVrm_Or">または</sys:String>
-    <sys:String x:Key="Home_ConnectToVRoidHub">VRoid Hubからロード</sys:String>    
-    <sys:String x:Key="Home_OpenVRoidHub">ブラウザでVRoid Hubを開く</sys:String>
+    <sys:String x:Key="Home_ConnectToVRoidHub">VRoid Hubで選択</sys:String>
+    <sys:String x:Key="Home_OpenVRoidHub">VRoid Hubをブラウザで開く</sys:String>
     <sys:String x:Key="Home_VrmDragDropInstruction">ドラッグ &amp; ドロップでVRMをロード</sys:String>
 
-    <sys:String x:Key="Home_LoadVrmOnNextStartup">次回の起動時にも同じVRMを読み込む</sys:String>
+    <sys:String x:Key="Home_ChooseEmbeddedAvatar">内蔵アバターから選ぶ</sys:String>
+    <sys:String x:Key="Home_EmbeddedAvatar_Instruction" xml:space="preserve">VMagicMirrorに同梱されているアバターを読み込みます。
+オフラインでも利用できます。</sys:String>
+    <sys:String x:Key="Home_AvatarSource">配布ページ</sys:String>
+    <sys:String x:Key="Home_LoadVrmOnNextStartup">次回も同じアバターを読み込む</sys:String>
     <sys:String x:Key="Home_AutoAdjust">アバター体格で補正</sys:String>
 
     <sys:String x:Key="Home_Manual_Header">使い方</sys:String>

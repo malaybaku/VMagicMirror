@@ -589,6 +589,7 @@ PNG 이미지와 GLB/GLTF 3D 모델을 사용할 수 있습니다.</sys:String>
     <sys:String x:Key="ImageQuality_AntiAlias_Low">낮음</sys:String>
     <sys:String x:Key="ImageQuality_AntiAlias_Mid">중간</sys:String>
     <sys:String x:Key="ImageQuality_AntiAlias_High">높음</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_VeryHigh">매우 높음</sys:String>
     <sys:String x:Key="ImageQuality_UseBoneFrameReduction">본 모션에만 낮은 FPS 적용</sys:String>
     <sys:String x:Key="ImageQuality_DisableHdrAlways">높음 이상의 화질에서도 HDR 끄기</sys:String>
     <sys:String x:Key="ImageQuality_DisableHdrAlways_Notice">HDR을 끄면 부하는 줄지만 조명 표현 품질이 낮아집니다.</sys:String>

@@ -13,7 +13,7 @@ namespace Baku.VMagicMirrorConfig.View
         public EmbeddedAvatarInfo? Selection { get; private set; }
 
         public EmbeddedAvatarDialog(MetroWindow window, EmbeddedAvatarInfo[] avatars)
-            : base(window, new MetroDialogSettings { AnimateHide = false })
+            : base(window, new MetroDialogSettings { AnimateHide = false, OwnerCanCloseWithDialog = true })
         {
             InitializeComponent();
             _window = window;

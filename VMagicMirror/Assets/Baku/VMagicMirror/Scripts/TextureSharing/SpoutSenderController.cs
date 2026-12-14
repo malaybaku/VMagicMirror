@@ -29,6 +29,7 @@ namespace Baku.VMagicMirror
         private readonly Camera _mainCamera;
         private readonly SpoutSenderWrapperView _view;
         private readonly IMessageReceiver _messageReceiver;
+        private readonly AntiAliasSettingSetter _antiAlias;
 
         private readonly ReactiveProperty<bool> _isActive = new(false);
 
@@ -52,17 +53,23 @@ namespace Baku.VMagicMirror
         public SpoutSenderController(
             Camera mainCamera,
             SpoutSenderWrapperView view,
+            AntiAliasSettingSetter antiAlias,
             IMessageReceiver messageReceiver
             )
         {
             _mainCamera = mainCamera;
             _view = view;
             _messageReceiver = messageReceiver;
+            _antiAlias = antiAlias;
         }
 
         public override void Initialize()
         {
             _view.InitializeSpoutSender();
+            _antiAlias.MsaaSamples.Skip(1)
+                .Where(_ => _isActive.Value)
+                .Subscribe(_ => RefreshRenderTexture())
+                .AddTo(this);
 
             _messageReceiver.AssignCommandHandler(
                 VmmCommands.EnableSpoutOutput,
@@ -232,7 +239,13 @@ namespace Baku.VMagicMirror
         private void InitializeRenderTexture(int width, int height)
         {
             //alphaを保持する、影とかも込みで送信したいため
-            _renderTexture = new RenderTexture(width, height, 32, RenderTextureFormat.ARGB32);
+            var descriptor = new RenderTextureDescriptor(width, height, RenderTextureFormat.ARGB32, 32)
+            {
+                msaaSamples = _antiAlias.MsaaSamples.CurrentValue,
+                bindMS = false, // Spout と RawImage は resolve 済みの色と alpha を参照する
+            };
+            descriptor.msaaSamples = SystemInfo.GetRenderTextureSupportedMSAASampleCount(descriptor);
+            _renderTexture = new RenderTexture(descriptor);
             _mainCamera.targetTexture = _renderTexture;
             _view.SetTexture(_renderTexture);
         }

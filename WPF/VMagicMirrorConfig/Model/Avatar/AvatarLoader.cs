@@ -105,7 +105,11 @@ namespace Baku.VMagicMirrorConfig
                     _setting.OnEmbeddedAvatarLoaded(e.GetStringValue());
                     break;
                 case VmmServerCommands.LocalModelLoadEnded:
+                    if (!IsLocalModelLoading.Value) break;
+                    var elapsedMs = _loadElapsed.ElapsedMilliseconds;
+                    var modelName = _loadingFileName;
                     StopLoadStatus();
+                    LogOutput.Instance.Write($"Avatar load ended: {modelName} ({elapsedMs} ms)");
                     break;
                 case VmmServerCommands.VRoidModelLoadCompleted:
                     //WPF側のダイアログによるUIガードを終了: _isVRoidHubUiActiveフラグは別のとこで折るのでここでは無視でOK

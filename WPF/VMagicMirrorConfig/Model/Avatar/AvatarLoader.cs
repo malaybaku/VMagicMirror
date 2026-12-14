@@ -40,6 +40,7 @@ namespace Baku.VMagicMirrorConfig
         private readonly RootSettingModel _setting;
         private readonly IMessageSender _sender;
 
+        public event Action? AvatarLoaded;
         public RProperty<bool> IsLocalModelLoading { get; } = new(false);
         public RProperty<string> LocalModelLoadMessage { get; } = new("");
         private readonly DispatcherTimer _loadTimer = new() { Interval = TimeSpan.FromSeconds(1) };
@@ -132,6 +133,7 @@ namespace Baku.VMagicMirrorConfig
                 case VmmServerCommands.ModelNameConfirmedOnLoad:
                     //ともかくモデルがロードされているため、実態に合わせておく
                     _setting.LoadedModelName = e.GetStringValue();
+                    AvatarLoaded?.Invoke();
                     break;
             }
         }

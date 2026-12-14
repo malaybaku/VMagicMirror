@@ -983,4 +983,26 @@
     <sys:String x:Key="ModelLoad_Loading_Format">正在載入模型：{0}</sys:String>
     <sys:String x:Key="ModelLoad_Slow_Format">模型載入時間超出預期：{0}</sys:String>
     <sys:String x:Key="ModelLoad_VerySlow">載入模型所需時間較長。如果等待後仍未完成，請試著重新啟動程式。</sys:String>
+    <!-- Guide -->
+    <sys:String x:Key="Guide_Menu">查看操作指南</sys:String>
+    <sys:String x:Key="Guide_Exit">結束指南</sys:String>
+    <sys:String x:Key="Guide_Back">上一步</sys:String>
+    <sys:String x:Key="Guide_Next">下一步</sys:String>
+    <sys:String x:Key="Guide_Skip">略過</sys:String>
+    <sys:String x:Key="Guide_Welcome">歡迎使用 VMagicMirror！</sys:String>
+    <sys:String x:Key="Guide_Intro">本指南將介紹如何載入虛擬形象及基本操作。你可以隨時結束，透過右上角的「說明」→「查看操作指南」從頭開始。</sys:String>
+    <sys:String x:Key="Guide_OpenTab">請點選上方的「{0}」分頁。選擇略過會跳過此分頁的所有說明。</sys:String>
+    <sys:String x:Key="Guide_Choose">你想使用哪個虛擬形象？</sys:String>
+    <sys:String x:Key="Guide_File">開啟本機的 VRM 檔案</sys:String>
+    <sys:String x:Key="Guide_Hub">使用 pixiv 帳號存取 VRoid Hub</sys:String>
+    <sys:String x:Key="Guide_Embedded">試用內建虛擬形象</sys:String>
+    <sys:String x:Key="Guide_Load">請點選反白的按鈕載入虛擬形象。載入成功後會自動進入下一步。</sys:String>
+    <sys:String x:Key="Guide_AutoLoad">如果你經常使用同一個虛擬形象，可以開啟此選項，在啟動時自動載入上次使用的虛擬形象。自動載入時不會顯示 VRM 授權確認畫面。請先確認使用條款再開啟。</sys:String>
+    <sys:String x:Key="Guide_Fit">建議載入後點選此按鈕，依照虛擬形象的體型調整鍵盤和觸控板的位置。</sys:String>
+    <sys:String x:Key="Guide_Motion">試著移動滑鼠或按鍵。即使沒有攝影機，手也會動。切換到「簡報」模式，看看動作有何不同。</sys:String>
+    <sys:String x:Key="Guide_Devices">在這裡顯示或隱藏鍵盤和觸控板。上一步的設定控制手部動作。</sys:String>
+    <sys:String x:Key="Guide_Window">開啟後會隱藏背景，在桌面上顯示虛擬形象。關閉即可恢復背景。</sys:String>
+    <sys:String x:Key="Guide_Camera">若要追蹤臉部動作，請啟用攝影機並選擇裝置。選取後攝影機就會啟動。若要讓嘴型與聲音同步，可在「直播設定」分頁選擇麥克風。</sys:String>
+    <sys:String x:Key="Guide_Calibrate">請保持平常的姿勢，面向正前方，表情自然，然後點選此按鈕。</sys:String>
+    <sys:String x:Key="Guide_Done">基本操作指南到此結束。變更的設定會繼續生效。</sys:String>
 </ResourceDictionary>

@@ -983,4 +983,26 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="ModelLoad_Loading_Format">모델을 불러오는 중: {0}</sys:String>
     <sys:String x:Key="ModelLoad_Slow_Format">모델을 불러오는 데 평소보다 오래 걸립니다: {0}</sys:String>
     <sys:String x:Key="ModelLoad_VerySlow">모델을 불러오는 데 시간이 매우 오래 걸립니다. 잠시 기다려도 완료되지 않으면 앱을 다시 시작해 보세요.</sys:String>
+    <!-- Guide -->
+    <sys:String x:Key="Guide_Menu">사용 가이드 보기</sys:String>
+    <sys:String x:Key="Guide_Exit">가이드 종료</sys:String>
+    <sys:String x:Key="Guide_Back">이전</sys:String>
+    <sys:String x:Key="Guide_Next">다음</sys:String>
+    <sys:String x:Key="Guide_Skip">건너뛰기</sys:String>
+    <sys:String x:Key="Guide_Welcome">VMagicMirror에 오신 것을 환영합니다!</sys:String>
+    <sys:String x:Key="Guide_Intro">아바타를 불러오는 방법과 기본 조작을 안내합니다. 언제든지 종료하고 오른쪽 위의 ‘도움말’ → ‘사용 가이드 보기’에서 처음부터 다시 볼 수 있습니다.</sys:String>
+    <sys:String x:Key="Guide_OpenTab">위쪽의 ‘{0}’ 탭을 클릭하세요. 건너뛰면 이 탭의 안내를 모두 생략합니다.</sys:String>
+    <sys:String x:Key="Guide_Choose">어떤 아바타를 사용하시겠어요?</sys:String>
+    <sys:String x:Key="Guide_File">PC에 있는 VRM 파일 열기</sys:String>
+    <sys:String x:Key="Guide_Hub">pixiv 계정으로 VRoid Hub 사용</sys:String>
+    <sys:String x:Key="Guide_Embedded">내장 아바타 체험하기</sys:String>
+    <sys:String x:Key="Guide_Load">강조된 버튼을 눌러 아바타를 불러오세요. 불러오기에 성공하면 다음 단계로 넘어갑니다.</sys:String>
+    <sys:String x:Key="Guide_AutoLoad">같은 아바타를 자주 사용한다면 이 옵션을 켜서 시작할 때 마지막 아바타를 자동으로 불러올 수 있습니다. 자동으로 불러올 때는 VRM 라이선스 확인 화면이 표시되지 않습니다. 이용 조건을 확인한 후에 켜세요.</sys:String>
+    <sys:String x:Key="Guide_Fit">아바타를 불러온 후 이 버튼을 눌러 체격에 맞게 키보드와 터치패드 위치를 조정하는 것을 권장합니다.</sys:String>
+    <sys:String x:Key="Guide_Motion">마우스를 움직이거나 키를 눌러 보세요. 카메라 없이도 손이 움직입니다. ‘프레젠테이션’으로 전환해 동작의 차이도 확인해 보세요.</sys:String>
+    <sys:String x:Key="Guide_Devices">키보드와 터치패드를 표시하거나 숨길 수 있습니다. 손동작은 이전 단계의 설정으로 변경할 수 있습니다.</sys:String>
+    <sys:String x:Key="Guide_Window">켜면 배경이 사라지고 바탕 화면에 아바타가 표시됩니다. 배경을 복원하려면 끄세요.</sys:String>
+    <sys:String x:Key="Guide_Camera">얼굴 움직임을 반영하려면 웹캠을 켜고 카메라를 선택하세요. 선택하면 카메라가 작동합니다. 목소리에 맞춰 입을 움직이려면 ‘방송’ 탭에서 마이크를 선택하세요.</sys:String>
+    <sys:String x:Key="Guide_Calibrate">평소 자세로 정면을 바라보며 자연스러운 표정으로 이 버튼을 누르세요.</sys:String>
+    <sys:String x:Key="Guide_Done">기본 조작 안내가 끝났습니다. 변경한 설정은 그대로 유지됩니다.</sys:String>
 </ResourceDictionary>

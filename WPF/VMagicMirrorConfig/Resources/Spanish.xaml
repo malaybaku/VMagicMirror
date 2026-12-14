@@ -991,4 +991,26 @@ Los ajustes de envío y recepción se conservarán.</sys:String>
     <sys:String x:Key="ModelLoad_Loading_Format">Cargando modelo: {0}</sys:String>
     <sys:String x:Key="ModelLoad_Slow_Format">El modelo tarda más de lo habitual en cargar: {0}</sys:String>
     <sys:String x:Key="ModelLoad_VerySlow">El modelo está tardando mucho en cargar. Si la carga no termina tras esperar un poco, prueba a reiniciar la aplicación.</sys:String>
+    <!-- Guide -->
+    <sys:String x:Key="Guide_Menu">Ver guía de uso</sys:String>
+    <sys:String x:Key="Guide_Exit">Salir de la guía</sys:String>
+    <sys:String x:Key="Guide_Back">Atrás</sys:String>
+    <sys:String x:Key="Guide_Next">Siguiente</sys:String>
+    <sys:String x:Key="Guide_Skip">Omitir</sys:String>
+    <sys:String x:Key="Guide_Welcome">¡Te damos la bienvenida a VMagicMirror!</sys:String>
+    <sys:String x:Key="Guide_Intro">Aprende a cargar y controlar tu avatar. Puedes salir cuando quieras y volver a empezar desde Ayuda → Ver guía de uso, arriba a la derecha.</sys:String>
+    <sys:String x:Key="Guide_OpenTab">Haz clic en la pestaña {0} de arriba. Si eliges Omitir, te saltarás toda esta sección.</sys:String>
+    <sys:String x:Key="Guide_Choose">¿Qué avatar quieres usar?</sys:String>
+    <sys:String x:Key="Guide_File">Abrir un archivo VRM de este equipo</sys:String>
+    <sys:String x:Key="Guide_Hub">Usar VRoid Hub con una cuenta de pixiv</sys:String>
+    <sys:String x:Key="Guide_Embedded">Probar un avatar incluido</sys:String>
+    <sys:String x:Key="Guide_Load">Usa el botón resaltado para cargar el avatar. La guía avanzará cuando se haya cargado correctamente.</sys:String>
+    <sys:String x:Key="Guide_AutoLoad">Si sueles usar el mismo avatar, activa esta opción para cargar el último al iniciar. La carga automática omite la pantalla de licencia del VRM. Revisa las condiciones de uso antes de activarla.</sys:String>
+    <sys:String x:Key="Guide_Fit">Después de cargar un avatar, te recomendamos pulsar este botón para ajustar la posición del teclado y del panel táctil a sus proporciones.</sys:String>
+    <sys:String x:Key="Guide_Motion">Mueve el ratón o pulsa una tecla. Las manos se mueven incluso sin cámara. Prueba el modo Presentación para ver la diferencia.</sys:String>
+    <sys:String x:Key="Guide_Devices">Aquí puedes mostrar u ocultar el teclado y el panel táctil. El ajuste anterior controla el movimiento de las manos.</sys:String>
+    <sys:String x:Key="Guide_Window">Activa esta opción para ver el avatar en el escritorio sin fondo. Desactívala para recuperar el fondo.</sys:String>
+    <sys:String x:Key="Guide_Camera">Para seguir los movimientos de la cara, habilita la cámara web y elige un dispositivo. La cámara se iniciará al seleccionarla. Para sincronizar los labios con tu voz, elige un micrófono en la pestaña Transmisión.</sys:String>
+    <sys:String x:Key="Guide_Calibrate">Adopta tu postura habitual, mira al frente con una expresión natural y pulsa este botón.</sys:String>
+    <sys:String x:Key="Guide_Done">Has llegado al final de la guía. Los cambios que hiciste siguen activos.</sys:String>
 </ResourceDictionary>

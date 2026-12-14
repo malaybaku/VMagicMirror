@@ -117,33 +117,31 @@
                                 </Hyperlink>
                             </TextBlock>
 
+                            <StackPanel Visibility="{Binding HasEmbeddedAvatars, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <Separator Margin="10,5"/>
+                                <Button HorizontalAlignment="Left" Margin="10,0" Padding="6,0"
+                                        Command="{Binding ChooseEmbeddedAvatarCommand}">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsModelLoading.Value}" Value="True">
+                                                    <Setter Property="IsEnabled" Value="False"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                    <StackPanel Orientation="Horizontal">
+                                        <md:PackIcon Kind="AccountMultiple" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Home_ChooseEmbeddedAvatar}" Margin="6,0"/>
+                                        <md:PackIcon Kind="ChevronRight" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
 
-
-                            <ItemsControl ItemsSource="{Binding EmbeddedAvatars}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" Margin="10,5">
-                                            <StackPanel.ToolTip>
-                                                <StackPanel>
-                                                    <TextBlock Text="{Binding Author}"/>
-                                                    <TextBlock Text="{Binding License}"/>
-                                                    <TextBlock Text="{Binding SourceUrl}"/>
-                                                </StackPanel>
-                                            </StackPanel.ToolTip>
-                                            <md:PackIcon Kind="Account" VerticalAlignment="Center"/>
-                                            <TextBlock Text="{Binding DisplayName}" Margin="5,0,10,0" VerticalAlignment="Center"/>
-                                            <Button Padding="8,3" Content="{DynamicResource SettingFile_Load}"
-                                                    Command="{Binding DataContext.LoadEmbeddedAvatarCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                    CommandParameter="{Binding}"/>
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-
-                            <CheckBox Content="{DynamicResource Home_LoadVrmOnNextStartup}"
-                                      Margin="10,10,5,0"
-                                      IsChecked="{Binding AutoLoadLastLoadedVrm.Value, Mode=TwoWay}"
-                                      />
+                            <CheckBox Margin="10,10,5,0"
+                                      IsChecked="{Binding AutoLoadLastLoadedVrm.Value, Mode=TwoWay}">
+                                <TextBlock Text="{DynamicResource Home_LoadVrmOnNextStartup}" TextWrapping="Wrap"/>
+                            </CheckBox>
 
                             <Button HorizontalAlignment="Left"
                                     VerticalAlignment="Top"

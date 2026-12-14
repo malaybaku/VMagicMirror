@@ -39,14 +39,16 @@
     <sys:String x:Key="TopBar_Setting_FileIo">Archivos</sys:String>
 
     <!-- Home -->
-    <sys:String x:Key="Home_LoadVrm">Cargar VRM</sys:String>
+    <sys:String x:Key="Home_LoadVrm">Cargar avatar</sys:String>
     <sys:String x:Key="Home_LoadVrmFromFile">Cargar archivo local</sys:String>
     <sys:String x:Key="Home_LoadVrm_Or">o</sys:String>
     <sys:String x:Key="Home_ConnectToVRoidHub">Cargar desde VRoid Hub</sys:String>
     <sys:String x:Key="Home_OpenVRoidHub">Abrir VRoid Hub</sys:String>
     <sys:String x:Key="Home_VrmDragDropInstruction">Arrastra aquí el VRM</sys:String>
 
-    <sys:String x:Key="Home_LoadVrmOnNextStartup">Cargar el VRM actual al iniciar</sys:String>
+    <sys:String x:Key="Home_ChooseEmbeddedAvatar">Elegir un avatar incluido</sys:String>
+    <sys:String x:Key="Home_AvatarSource">Página del modelo</sys:String>
+    <sys:String x:Key="Home_LoadVrmOnNextStartup">Cargar este avatar al iniciar</sys:String>
     <sys:String x:Key="Home_AutoAdjust">Ajustar según el avatar</sys:String>
 
     <sys:String x:Key="Home_Manual_Header">Manual</sys:String>

@@ -39,14 +39,16 @@
     <sys:String x:Key="TopBar_Setting_FileIo">Files</sys:String>
         
     <!-- Home -->
-    <sys:String x:Key="Home_LoadVrm">Load VRM</sys:String>
+    <sys:String x:Key="Home_LoadVrm">Load Avatar</sys:String>
     <sys:String x:Key="Home_LoadVrmFromFile">Load File on PC</sys:String>    
     <sys:String x:Key="Home_LoadVrm_Or">or</sys:String>
     <sys:String x:Key="Home_ConnectToVRoidHub">Load from VRoid Hub</sys:String>    
     <sys:String x:Key="Home_OpenVRoidHub">Open VRoid Hub URL</sys:String>    
     <sys:String x:Key="Home_VrmDragDropInstruction">Load VRM by Drag &amp; Drop</sys:String>
 
-    <sys:String x:Key="Home_LoadVrmOnNextStartup">Load current VRM on next startup</sys:String>
+    <sys:String x:Key="Home_ChooseEmbeddedAvatar">Choose a Built-in Avatar</sys:String>
+    <sys:String x:Key="Home_AvatarSource">Model Page</sys:String>
+    <sys:String x:Key="Home_LoadVrmOnNextStartup">Load this avatar on startup</sys:String>
     <sys:String x:Key="Home_AutoAdjust">Fit to Avatar Size</sys:String>
 
     <sys:String x:Key="Home_Manual_Header">Manual</sys:String>

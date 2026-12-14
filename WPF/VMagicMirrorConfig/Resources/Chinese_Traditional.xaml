@@ -39,14 +39,16 @@
     <sys:String x:Key="TopBar_Setting_FileIo">檔案</sys:String>
 
     <!-- Home -->
-    <sys:String x:Key="Home_LoadVrm">載入 VRM</sys:String>
+    <sys:String x:Key="Home_LoadVrm">載入虛擬化身</sys:String>
     <sys:String x:Key="Home_LoadVrmFromFile">載入本機檔案</sys:String>
     <sys:String x:Key="Home_LoadVrm_Or">或</sys:String>
     <sys:String x:Key="Home_ConnectToVRoidHub">從 VRoid Hub 載入</sys:String>
     <sys:String x:Key="Home_OpenVRoidHub">在瀏覽器開啟 VRoid Hub</sys:String>
     <sys:String x:Key="Home_VrmDragDropInstruction">拖放 VRM 檔案即可載入</sys:String>
 
-    <sys:String x:Key="Home_LoadVrmOnNextStartup">下次啟動時載入目前的 VRM</sys:String>
+    <sys:String x:Key="Home_ChooseEmbeddedAvatar">選擇內建虛擬化身</sys:String>
+    <sys:String x:Key="Home_AvatarSource">發布頁面</sys:String>
+    <sys:String x:Key="Home_LoadVrmOnNextStartup">下次啟動時載入相同的虛擬化身</sys:String>
     <sys:String x:Key="Home_AutoAdjust">依虛擬角色體型調整</sys:String>
 
     <sys:String x:Key="Home_Manual_Header">使用手冊</sys:String>

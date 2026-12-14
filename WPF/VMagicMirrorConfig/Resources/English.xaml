@@ -47,6 +47,8 @@
     <sys:String x:Key="Home_VrmDragDropInstruction">Load VRM by Drag &amp; Drop</sys:String>
 
     <sys:String x:Key="Home_ChooseEmbeddedAvatar">Choose a Built-in Avatar</sys:String>
+    <sys:String x:Key="Home_EmbeddedAvatar_Instruction" xml:space="preserve">Load an avatar included with VMagicMirror.
+You can also use these avatars offline.</sys:String>
     <sys:String x:Key="Home_AvatarSource">Model Page</sys:String>
     <sys:String x:Key="Home_LoadVrmOnNextStartup">Load this avatar on startup</sys:String>
     <sys:String x:Key="Home_AutoAdjust">Fit to Avatar Size</sys:String>

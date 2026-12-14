@@ -47,6 +47,8 @@
     <sys:String x:Key="Home_VrmDragDropInstruction">끌어다 놓아 VRM 불러오기</sys:String>
 
     <sys:String x:Key="Home_ChooseEmbeddedAvatar">내장 아바타 선택</sys:String>
+    <sys:String x:Key="Home_EmbeddedAvatar_Instruction" xml:space="preserve">VMagicMirror에 포함된 아바타를 불러옵니다.
+오프라인에서도 사용할 수 있습니다.</sys:String>
     <sys:String x:Key="Home_AvatarSource">배포 페이지</sys:String>
     <sys:String x:Key="Home_LoadVrmOnNextStartup">다음 시작 시 같은 아바타 불러오기</sys:String>
     <sys:String x:Key="Home_AutoAdjust">아바타 체형에 맞게 조정</sys:String>

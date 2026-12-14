@@ -47,6 +47,8 @@
     <sys:String x:Key="Home_VrmDragDropInstruction">Arrastra aquí el VRM</sys:String>
 
     <sys:String x:Key="Home_ChooseEmbeddedAvatar">Elegir un avatar incluido</sys:String>
+    <sys:String x:Key="Home_EmbeddedAvatar_Instruction" xml:space="preserve">Carga un avatar incluido en VMagicMirror.
+También puedes usar estos avatares sin conexión.</sys:String>
     <sys:String x:Key="Home_AvatarSource">Página del modelo</sys:String>
     <sys:String x:Key="Home_LoadVrmOnNextStartup">Cargar este avatar al iniciar</sys:String>
     <sys:String x:Key="Home_AutoAdjust">Ajustar según el avatar</sys:String>

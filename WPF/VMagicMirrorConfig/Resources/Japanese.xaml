@@ -47,6 +47,8 @@
     <sys:String x:Key="Home_VrmDragDropInstruction">ドラッグ &amp; ドロップでVRMをロード</sys:String>
 
     <sys:String x:Key="Home_ChooseEmbeddedAvatar">内蔵アバターから選ぶ</sys:String>
+    <sys:String x:Key="Home_EmbeddedAvatar_Instruction" xml:space="preserve">VMagicMirrorに同梱されているアバターを読み込みます。
+オフラインでも利用できます。</sys:String>
     <sys:String x:Key="Home_AvatarSource">配布ページ</sys:String>
     <sys:String x:Key="Home_LoadVrmOnNextStartup">次回も同じアバターを読み込む</sys:String>
     <sys:String x:Key="Home_AutoAdjust">アバター体格で補正</sys:String>

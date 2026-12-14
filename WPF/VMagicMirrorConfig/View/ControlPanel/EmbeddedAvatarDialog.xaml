@@ -10,16 +10,19 @@
         </Grid.Resources>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <DockPanel Margin="12,8">
+        <DockPanel Margin="12,8,12,0">
             <Button x:Name="CloseButton" DockPanel.Dock="Right"
                     Style="{StaticResource MaterialDesignFlatButton}"
                     Content="{DynamicResource Common_Close}" Click="CloseClicked"/>
             <TextBlock Style="{StaticResource SectionHeaderText}" VerticalAlignment="Center"
-                       Margin="10,8" FontSize="20" Text="{DynamicResource Home_ChooseEmbeddedAvatar}" TextWrapping="Wrap"/>
+                       Margin="12,8" FontSize="20" Text="{DynamicResource Home_ChooseEmbeddedAvatar}" TextWrapping="Wrap"/>
         </DockPanel>
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+        <TextBlock Grid.Row="1" Margin="24,0,24,10" TextWrapping="Wrap"
+                   Text="{DynamicResource Home_EmbeddedAvatar_Instruction}"/>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                       Margin="12,0,12,16">
             <ItemsControl x:Name="Avatars">
                 <ItemsControl.ItemsPanel>
@@ -29,9 +32,10 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <md:Card Margin="12,8" Padding="12" md:ShadowAssist.ShadowDepth="Depth1">
+                        <Border Margin="12,8" Padding="20,20,20,16" CornerRadius="8"
+                                BorderBrush="#DCDFE4" BorderThickness="1">
                             <StackPanel>
-                                <Grid Width="192" Height="192">
+                                <Grid Height="{Binding ActualWidth, RelativeSource={RelativeSource Self}}" ClipToBounds="True">
                                     <md:PackIcon Kind="Account" Width="72" Height="72" Opacity="0.4"
                                                  HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <md:PackIcon.Style>
@@ -60,7 +64,7 @@
                                 <Button Content="{DynamicResource SettingFile_Load}" Margin="6,8,6,0" Width="150"
                                         AutomationProperties.HelpText="{Binding DisplayName}" Click="LoadClicked"/>
                             </StackPanel>
-                        </md:Card>
+                        </Border>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>

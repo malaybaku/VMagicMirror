@@ -1016,4 +1016,10 @@ Detailed settings about VMCP send and receive is kept after the tab is hidden.</
     <sys:String x:Key="Guide_Camera">To track your face, enable the webcam and select a camera. Selecting it starts the camera. For voice lip sync, select a microphone on the Streaming tab.</sys:String>
     <sys:String x:Key="Guide_Calibrate">Sit as usual, look straight ahead with a relaxed expression and click this button.</sys:String>
     <sys:String x:Key="Guide_Done">That’s the end of the guide. Your changes stay in effect.</sys:String>
+    <sys:String x:Key="Guide_AskTracker">External tracking is active. Switch to a webcam?</sys:String>
+    <sys:String x:Key="Guide_KeepTracker">Keep using external tracking</sys:String>
+    <sys:String x:Key="Guide_UseCamera">Switch to a webcam</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">Click Web Camera to switch from external tracking.</sys:String>
+    <sys:String x:Key="Guide_TrackerHelp">Learn about external tracking</sys:String>
+    <sys:String x:Key="Guide_Reminder">You can restart the guide anytime from Help → Show Guide at the top right.</sys:String>
 </ResourceDictionary>

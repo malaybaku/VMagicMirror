@@ -1022,4 +1022,10 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
     <sys:String x:Key="Guide_Camera">顔の動きを反映するには、webカメラをオンにして使用するカメラを選びます。選ぶとカメラが起動します。声に合わせて口を動かすマイクは「配信」タブで選べます。</sys:String>
     <sys:String x:Key="Guide_Calibrate">普段の姿勢で正面を向き、自然な表情でこのボタンを押してください。</sys:String>
     <sys:String x:Key="Guide_Done">これで基本操作の案内は終了です。変更した設定はそのまま使えます。</sys:String>
+    <sys:String x:Key="Guide_AskTracker">外部トラッキングを使用中です。webカメラに切り替えますか？</sys:String>
+    <sys:String x:Key="Guide_KeepTracker">外部トラッキングを使い続ける</sys:String>
+    <sys:String x:Key="Guide_UseCamera">webカメラに切り替える</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">「webカメラ」を押して外部トラッキングから切り替えてください。</sys:String>
+    <sys:String x:Key="Guide_TrackerHelp">外部トラッキングの使い方を見る</sys:String>
+    <sys:String x:Key="Guide_Reminder">右上の「ヘルプ」→「操作ガイドを見る」から、いつでもガイドを最初から見られます。</sys:String>
 </ResourceDictionary>

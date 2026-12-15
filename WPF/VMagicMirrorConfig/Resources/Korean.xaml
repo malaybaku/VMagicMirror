@@ -1005,4 +1005,10 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="Guide_Camera">얼굴 움직임을 반영하려면 웹캠을 켜고 카메라를 선택하세요. 선택하면 카메라가 작동합니다. 목소리에 맞춰 입을 움직이려면 ‘방송’ 탭에서 마이크를 선택하세요.</sys:String>
     <sys:String x:Key="Guide_Calibrate">평소 자세로 정면을 바라보며 자연스러운 표정으로 이 버튼을 누르세요.</sys:String>
     <sys:String x:Key="Guide_Done">기본 조작 안내가 끝났습니다. 변경한 설정은 그대로 유지됩니다.</sys:String>
+    <sys:String x:Key="Guide_AskTracker">외부 추적을 사용 중입니다. 웹캠으로 전환하시겠어요?</sys:String>
+    <sys:String x:Key="Guide_KeepTracker">외부 추적 계속 사용</sys:String>
+    <sys:String x:Key="Guide_UseCamera">웹캠으로 전환</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">‘웹캠’을 눌러 외부 추적에서 웹캠으로 전환하세요.</sys:String>
+    <sys:String x:Key="Guide_TrackerHelp">외부 추적 사용 방법 보기</sys:String>
+    <sys:String x:Key="Guide_Reminder">언제든지 오른쪽 위의 ‘도움말’ → ‘사용 가이드 보기’에서 가이드를 처음부터 다시 볼 수 있습니다.</sys:String>
 </ResourceDictionary>

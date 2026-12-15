@@ -1013,4 +1013,10 @@ Los ajustes de envío y recepción se conservarán.</sys:String>
     <sys:String x:Key="Guide_Camera">Para seguir los movimientos de la cara, habilita la cámara web y elige un dispositivo. La cámara se iniciará al seleccionarla. Para sincronizar los labios con tu voz, elige un micrófono en la pestaña Transmisión.</sys:String>
     <sys:String x:Key="Guide_Calibrate">Adopta tu postura habitual, mira al frente con una expresión natural y pulsa este botón.</sys:String>
     <sys:String x:Key="Guide_Done">Has llegado al final de la guía. Los cambios que hiciste siguen activos.</sys:String>
+    <sys:String x:Key="Guide_AskTracker">El seguimiento externo está activo. ¿Quieres cambiar a la cámara web?</sys:String>
+    <sys:String x:Key="Guide_KeepTracker">Seguir con el seguimiento externo</sys:String>
+    <sys:String x:Key="Guide_UseCamera">Cambiar a la cámara web</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">Haz clic en Cámara web para pasar del seguimiento externo a la cámara web.</sys:String>
+    <sys:String x:Key="Guide_TrackerHelp">Cómo usar el seguimiento externo</sys:String>
+    <sys:String x:Key="Guide_Reminder">Puedes volver a empezar la guía en cualquier momento desde Ayuda → Ver guía de uso, arriba a la derecha.</sys:String>
 </ResourceDictionary>

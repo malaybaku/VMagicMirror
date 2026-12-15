@@ -1005,4 +1005,10 @@
     <sys:String x:Key="Guide_Camera">要跟踪面部动作，请启用摄像头并选择设备。选中后摄像头就会启动。要让口型与声音同步，可以在“直播设置”选项卡中选择麦克风。</sys:String>
     <sys:String x:Key="Guide_Calibrate">请保持平时的姿势，面向正前方，表情自然，然后点击此按钮。</sys:String>
     <sys:String x:Key="Guide_Done">基本操作指南到此结束。更改的设置将继续生效。</sys:String>
+    <sys:String x:Key="Guide_AskTracker">正在使用外部追踪。要切换到摄像头吗？</sys:String>
+    <sys:String x:Key="Guide_KeepTracker">继续使用外部追踪</sys:String>
+    <sys:String x:Key="Guide_UseCamera">切换到摄像头</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">点击“摄像头”，从外部追踪切换到摄像头。</sys:String>
+    <sys:String x:Key="Guide_TrackerHelp">查看外部追踪的使用方法</sys:String>
+    <sys:String x:Key="Guide_Reminder">你可以随时通过右上角的“帮助”→“查看操作指南”从头开始查看指南。</sys:String>
 </ResourceDictionary>

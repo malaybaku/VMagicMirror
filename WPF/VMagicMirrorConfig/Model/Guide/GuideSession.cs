@@ -5,7 +5,7 @@ namespace Baku.VMagicMirrorConfig
     internal enum GuideStep
     {
         Welcome, Choose, File, Hub, Embedded, AutoLoad, Fit,
-        AskMotion, Motion, Devices, Window, AskTracker, SwitchCamera, KeepTracker,
+        AskMotion, Motion, Devices, FreeCamera, FreeLayout, Window, AskTracker, SwitchCamera, KeepTracker,
         Camera, Calibrate, Done, Reminder,
     }
 
@@ -31,18 +31,21 @@ namespace Baku.VMagicMirrorConfig
                 GuideStep.Fit => 4,
                 GuideStep.Motion => 5,
                 GuideStep.Devices => 6,
-                GuideStep.Window => 7,
-                GuideStep.Camera => 8,
-                GuideStep.Calibrate => 9,
+                GuideStep.FreeCamera => 7,
+                GuideStep.FreeLayout => 8,
+                GuideStep.Window => 9,
+                GuideStep.Camera => 10,
+                GuideStep.Calibrate => 11,
                 _ => 0,
             };
-            return current == 0 ? null : (current, hasCamera || current > 7 ? 9 : 7);
+            return current == 0 ? null : (current, hasCamera || current > 9 ? 11 : 9);
         }
 
         public GuideTab RequiredTab => Step switch
         {
             GuideStep.Welcome or GuideStep.Done or GuideStep.Reminder => GuideTab.None,
-            GuideStep.AskMotion or GuideStep.Motion or GuideStep.Devices or GuideStep.Window => GuideTab.Streaming,
+            GuideStep.AskMotion or GuideStep.Motion or GuideStep.Devices
+                or GuideStep.FreeCamera or GuideStep.FreeLayout or GuideStep.Window => GuideTab.Streaming,
             GuideStep.AskTracker or GuideStep.SwitchCamera or GuideStep.KeepTracker
                 or GuideStep.Camera or GuideStep.Calibrate => GuideTab.FaceTracker,
             _ => GuideTab.Home,
@@ -113,7 +116,9 @@ namespace Baku.VMagicMirrorConfig
                 GuideStep.AutoLoad => GuideStep.Fit,
                 GuideStep.Fit => GuideStep.Motion,
                 GuideStep.AskMotion or GuideStep.Motion => GuideStep.Devices,
-                GuideStep.Devices => GuideStep.Window,
+                GuideStep.Devices => GuideStep.FreeCamera,
+                GuideStep.FreeCamera => GuideStep.FreeLayout,
+                GuideStep.FreeLayout => GuideStep.Window,
                 GuideStep.Window => afterStreaming,
                 GuideStep.Camera => GuideStep.Calibrate,
                 _ => GuideStep.Done,

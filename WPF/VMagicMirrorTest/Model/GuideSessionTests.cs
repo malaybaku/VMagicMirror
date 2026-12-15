@@ -30,7 +30,8 @@ namespace Baku.VMagicMirrorConfig.Test
         {
             var guide = new GuideSession();
             foreach (var step in new[] { GuideStep.Welcome, GuideStep.Choose, GuideStep.AutoLoad,
-                         GuideStep.Fit, GuideStep.Motion, GuideStep.Devices, GuideStep.Window })
+                         GuideStep.Fit, GuideStep.Motion, GuideStep.Devices, GuideStep.FreeCamera,
+                         GuideStep.FreeLayout, GuideStep.Window })
             {
                 Assert.That(guide.Step, Is.EqualTo(step));
                 guide.Advance(camera);
@@ -61,18 +62,18 @@ namespace Baku.VMagicMirrorConfig.Test
 
             guide.Advance(true);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Devices));
-            Assert.That(guide.Progress(true), Is.EqualTo((6, 9)));
+            Assert.That(guide.Progress(true), Is.EqualTo((6, 11)));
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.AskMotion));
             guide.UpdateMotionStep(BodyMotionBaseMode.Default);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Motion));
-            Assert.That(guide.Progress(true), Is.EqualTo((5, 9)));
+            Assert.That(guide.Progress(true), Is.EqualTo((5, 11)));
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Choose));
         }
 
-        [TestCase(false, 7)]
-        [TestCase(true, 9)]
+        [TestCase(false, 9)]
+        [TestCase(true, 11)]
         public void ProgressCountsOnlyMainActions(bool camera, int total)
         {
             var guide = new GuideSession();
@@ -99,7 +100,7 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(guide.Progress(true), Is.Null);
             guide.SwitchedToCamera();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Camera));
-            Assert.That(guide.Progress(true), Is.EqualTo((8, 9)));
+            Assert.That(guide.Progress(true), Is.EqualTo((10, 11)));
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Motion));
         }

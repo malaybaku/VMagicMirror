@@ -184,6 +184,8 @@ namespace Baku.VMagicMirrorConfig.View
                 GuideStep.Fit => _host.Home.GuideFit,
                 GuideStep.Motion => _host.Streaming.GuideMotion,
                 GuideStep.Devices => _host.Streaming.GuideDevices,
+                GuideStep.FreeCamera => _host.Streaming.GuideFreeCamera,
+                GuideStep.FreeLayout => _host.Streaming.GuideFreeLayout,
                 GuideStep.Window => _host.Streaming.GuideTransparency,
                 GuideStep.SwitchCamera => _host.FaceTracker.GuideSwitchCamera,
                 GuideStep.Camera => _host.FaceTracker.GuideEnableCamera,

@@ -607,7 +607,7 @@
                             </Button>
                         </Grid>
                         
-                        <CheckBox Content="{DynamicResource Layout_EnableFreeCameraMode}" 
+                        <CheckBox x:Name="GuideFreeCamera" Content="{DynamicResource Layout_EnableFreeCameraMode}"
                                     IsChecked="{Binding EnableFreeCameraMode.Value}"
                                     Margin="10,0" Height="25"
                                     />
@@ -718,6 +718,7 @@
                         <CheckBox Grid.Row="2" Grid.Column="0"
                                     Grid.ColumnSpan="3"
                                     Margin="10,5" 
+                                    x:Name="GuideFreeLayout"
                                     Content="{DynamicResource Layout_DeviceFreeLayout}"
                                     IsChecked="{Binding EnableDeviceFreeLayout.Value}"
                                     />

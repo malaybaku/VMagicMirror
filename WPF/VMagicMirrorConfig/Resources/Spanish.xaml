@@ -1008,7 +1008,10 @@ Los ajustes de envío y recepción se conservarán.</sys:String>
     <sys:String x:Key="Guide_AutoLoad">Si sueles usar el mismo avatar, activa esta opción para cargar el último al iniciar. La carga automática omite la pantalla de licencia del VRM. Revisa las condiciones de uso antes de activarla.</sys:String>
     <sys:String x:Key="Guide_Fit">Después de cargar un avatar, te recomendamos pulsar este botón para ajustar la posición del teclado y del panel táctil a sus proporciones.</sys:String>
     <sys:String x:Key="Guide_Motion">Mueve el ratón o pulsa una tecla. Las manos se mueven incluso sin cámara. Prueba el modo Presentación para ver la diferencia.</sys:String>
-    <sys:String x:Key="Guide_Devices">Aquí puedes mostrar u ocultar el teclado y el panel táctil. El ajuste anterior controla el movimiento de las manos.</sys:String>
+    <sys:String x:Key="Guide_AskMotion">¿Quieres cambiar el Modo de movimiento a Por defecto para probar las Acciones de teclado y ratón?</sys:String>
+    <sys:String x:Key="Guide_DefaultMotion">Cambiar a Por defecto</sys:String>
+    <sys:String x:Key="Guide_KeepMotion">Continuar sin cambiar el modo</sys:String>
+    <sys:String x:Key="Guide_Devices">En Vista puedes activar o desactivar por separado los dispositivos, las sombras y otros efectos. Prueba a activar o desactivar Teclado y panel táctil.</sys:String>
     <sys:String x:Key="Guide_Window">Activa esta opción para ver el avatar en el escritorio sin fondo. Desactívala para recuperar el fondo.</sys:String>
     <sys:String x:Key="Guide_Camera">Para seguir los movimientos de la cara, habilita la cámara web y elige un dispositivo. La cámara se iniciará al seleccionarla. Para sincronizar los labios con tu voz, elige un micrófono en la pestaña Transmisión.</sys:String>
     <sys:String x:Key="Guide_Calibrate">Adopta tu postura habitual, mira al frente con una expresión natural y pulsa este botón.</sys:String>

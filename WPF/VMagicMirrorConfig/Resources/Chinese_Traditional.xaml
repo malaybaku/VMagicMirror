@@ -1000,7 +1000,10 @@
     <sys:String x:Key="Guide_AutoLoad">如果你經常使用同一個虛擬形象，可以開啟此選項，在啟動時自動載入上次使用的虛擬形象。自動載入時不會顯示 VRM 授權確認畫面。請先確認使用條款再開啟。</sys:String>
     <sys:String x:Key="Guide_Fit">建議載入後點選此按鈕，依照虛擬形象的體型調整鍵盤和觸控板的位置。</sys:String>
     <sys:String x:Key="Guide_Motion">試著移動滑鼠或按鍵。即使沒有攝影機，手也會動。切換到「簡報」模式，看看動作有何不同。</sys:String>
-    <sys:String x:Key="Guide_Devices">在這裡顯示或隱藏鍵盤和觸控板。上一步的設定控制手部動作。</sys:String>
+    <sys:String x:Key="Guide_AskMotion">要將「全身動作模式」切換為「預設」，試試「鍵鼠動作」嗎？</sys:String>
+    <sys:String x:Key="Guide_DefaultMotion">切換為預設</sys:String>
+    <sys:String x:Key="Guide_KeepMotion">維持原設定並繼續</sys:String>
+    <sys:String x:Key="Guide_Devices">在「顯示」中，你可以個別開關裝置、陰影等。先試著切換「鍵盤與觸控板」的顯示狀態吧。</sys:String>
     <sys:String x:Key="Guide_Window">開啟後會隱藏背景，在桌面上顯示虛擬形象。關閉即可恢復背景。</sys:String>
     <sys:String x:Key="Guide_Camera">若要追蹤臉部動作，請啟用攝影機並選擇裝置。選取後攝影機就會啟動。若要讓嘴型與聲音同步，可在「直播設定」分頁選擇麥克風。</sys:String>
     <sys:String x:Key="Guide_Calibrate">請保持平常的姿勢，面向正前方，表情自然，然後點選此按鈕。</sys:String>

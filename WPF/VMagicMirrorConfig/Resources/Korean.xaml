@@ -1000,7 +1000,10 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="Guide_AutoLoad">같은 아바타를 자주 사용한다면 이 옵션을 켜서 시작할 때 마지막 아바타를 자동으로 불러올 수 있습니다. 자동으로 불러올 때는 VRM 라이선스 확인 화면이 표시되지 않습니다. 이용 조건을 확인한 후에 켜세요.</sys:String>
     <sys:String x:Key="Guide_Fit">아바타를 불러온 후 이 버튼을 눌러 체격에 맞게 키보드와 터치패드 위치를 조정하는 것을 권장합니다.</sys:String>
     <sys:String x:Key="Guide_Motion">마우스를 움직이거나 키를 눌러 보세요. 카메라 없이도 손이 움직입니다. ‘프레젠테이션’으로 전환해 동작의 차이도 확인해 보세요.</sys:String>
-    <sys:String x:Key="Guide_Devices">키보드와 터치패드를 표시하거나 숨길 수 있습니다. 손동작은 이전 단계의 설정으로 변경할 수 있습니다.</sys:String>
+    <sys:String x:Key="Guide_AskMotion">‘키보드·마우스 모션’을 체험하려면 ‘몸동작 모드’를 ‘기본’으로 변경해야 합니다. 변경하시겠어요?</sys:String>
+    <sys:String x:Key="Guide_DefaultMotion">기본으로 변경</sys:String>
+    <sys:String x:Key="Guide_KeepMotion">변경하지 않고 계속</sys:String>
+    <sys:String x:Key="Guide_Devices">‘표시’에서 장치와 그림자 등을 개별적으로 켜거나 끌 수 있습니다. 먼저 ‘키보드·터치패드’를 켜거나 꺼 보세요.</sys:String>
     <sys:String x:Key="Guide_Window">켜면 배경이 사라지고 바탕 화면에 아바타가 표시됩니다. 배경을 복원하려면 끄세요.</sys:String>
     <sys:String x:Key="Guide_Camera">얼굴 움직임을 반영하려면 웹캠을 켜고 카메라를 선택하세요. 선택하면 카메라가 작동합니다. 목소리에 맞춰 입을 움직이려면 ‘방송’ 탭에서 마이크를 선택하세요.</sys:String>
     <sys:String x:Key="Guide_Calibrate">평소 자세로 정면을 바라보며 자연스러운 표정으로 이 버튼을 누르세요.</sys:String>

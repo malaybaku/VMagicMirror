@@ -1017,7 +1017,10 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
     <sys:String x:Key="Guide_AutoLoad">毎回同じアバターを使うなら、オンにすると次回から最後のアバターを自動で読み込めます。自動読み込み時はVRMのライセンス確認画面が出ません。利用条件を確認してからオンにしてください。</sys:String>
     <sys:String x:Key="Guide_Fit">アバターの体格に合わせてキーボードやタッチパッドの位置を調整します。読み込み後はこのボタンを押すのがおすすめです。</sys:String>
     <sys:String x:Key="Guide_Motion">マウスを動かしたりキーを押したりしてみましょう。カメラなしでも手が動きます。「プレゼンテーション」に切り替えて、動きの違いも試せます。</sys:String>
-    <sys:String x:Key="Guide_Devices">キーボードとタッチパッドの表示を切り替えられます。手の動きは先ほどの設定で変更できます。</sys:String>
+    <sys:String x:Key="Guide_AskMotion">「キー/マウスでの動作」を試すために、「動きかた」を「デフォルト」に変更しますか？</sys:String>
+    <sys:String x:Key="Guide_DefaultMotion">デフォルトに変更する</sys:String>
+    <sys:String x:Key="Guide_KeepMotion">変更せずに次へ</sys:String>
+    <sys:String x:Key="Guide_Devices">「表示」では、デバイスや影などを個別にオン・オフできます。まずは「キーボード・パッド」を切り替えてみましょう。</sys:String>
     <sys:String x:Key="Guide_Window">オンにすると背景が消え、デスクトップにアバターを表示できます。背景を戻すにはオフにします。</sys:String>
     <sys:String x:Key="Guide_Camera">顔の動きを反映するには、webカメラをオンにして使用するカメラを選びます。選ぶとカメラが起動します。声に合わせて口を動かすマイクは「配信」タブで選べます。</sys:String>
     <sys:String x:Key="Guide_Calibrate">普段の姿勢で正面を向き、自然な表情でこのボタンを押してください。</sys:String>

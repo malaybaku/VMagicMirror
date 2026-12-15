@@ -1030,6 +1030,16 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
     <sys:String x:Key="Guide_DefaultMotion">デフォルトに変更する</sys:String>
     <sys:String x:Key="Guide_KeepMotion">変更せずに次へ</sys:String>
     <sys:String x:Key="Guide_Devices">「表示」では、デバイスや影などを個別にオン・オフできます。</sys:String>
+    <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">フリーカメラモードをオンにして、アバター画面上でマウスを操作します。
+
+上下左右に移動：中ボタンでドラッグ、またはShift＋左ドラッグ
+前後に移動：マウスホイールを回す
+回転：右ドラッグ
+
+調整が終わったらオフにします。</sys:String>
+    <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">フリーレイアウトモードをオンにすると、アバター画面上でキーボードなどの位置を調整できます。
+
+調整が終わったらオフにします。</sys:String>
     <sys:String x:Key="Guide_Window" xml:space="preserve">背景を透過することでデスクトップマスコットとして画面上に配置できます。
 
 通常のウィンドウに戻すにはこの項目をオフにします。</sys:String>

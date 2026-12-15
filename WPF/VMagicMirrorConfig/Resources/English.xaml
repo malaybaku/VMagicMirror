@@ -1001,28 +1001,55 @@ Detailed settings about VMCP send and receive is kept after the tab is hidden.</
     <sys:String x:Key="Guide_Next">Next</sys:String>
     <sys:String x:Key="Guide_Skip">Skip</sys:String>
     <sys:String x:Key="Guide_Welcome">Welcome to VMagicMirror!</sys:String>
-    <sys:String x:Key="Guide_Intro">Learn how to load and control your avatar. You can exit anytime and start over from Help → Show Guide at the top right.</sys:String>
-    <sys:String x:Key="Guide_OpenTab">Click the {0} tab at the top. Skip to leave out this section.</sys:String>
-    <sys:String x:Key="Guide_Choose">Which avatar would you like to use?</sys:String>
+    <sys:String x:Key="Guide_Intro" xml:space="preserve">This guide walks you through loading an avatar and using the basic controls.
+
+Even if you exit early, you can reopen the guide anytime from Help → Show Guide at the top right.</sys:String>
+    <sys:String x:Key="Guide_OpenTab">Switch to the {0} tab. If you skip this step, the guide will skip several controls.</sys:String>
+    <sys:String x:Key="Guide_Choose">Let’s get your avatar on screen.</sys:String>
     <sys:String x:Key="Guide_File">Open a VRM file on this PC</sys:String>
     <sys:String x:Key="Guide_Hub">Use VRoid Hub with a pixiv account</sys:String>
-    <sys:String x:Key="Guide_Embedded">Try a built-in avatar</sys:String>
-    <sys:String x:Key="Guide_Load">Use the highlighted button to load an avatar. The guide will continue when it loads.</sys:String>
-    <sys:String x:Key="Guide_AutoLoad">If you often use the same avatar, turn this on to load the last avatar at startup. Automatic loading skips the VRM license screen. Check the terms of use before enabling it.</sys:String>
-    <sys:String x:Key="Guide_Fit">Click this button after loading an avatar to fit the keyboard and touchpad positions to its proportions.</sys:String>
-    <sys:String x:Key="Guide_Motion">Move the mouse or press a key to see the hands move without a camera. Try Presentation to see how the motion changes.</sys:String>
+    <sys:String x:Key="Guide_Embedded">Try a built-in VMagicMirror avatar</sys:String>
+    <sys:String x:Key="Guide_Load">Load your avatar. The guide will continue once it loads.</sys:String>
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">If you often use the same avatar, turn this on to load your last avatar automatically at startup.
+
+Automatic loading skips the VRM license screen.
+Only enable this if you fully understand the avatar’s terms of use.</sys:String>
+    <sys:String x:Key="Guide_Fit" xml:space="preserve">If the pose or framing looks off, click Fit to Avatar Size to readjust the camera and other positions.
+
+You can fine-tune these adjustments later.</sys:String>
+    <sys:String x:Key="Guide_Motion" xml:space="preserve">Move your mouse or press a key.
+
+Your avatar responds even without a webcam. You can choose from several motion styles.</sys:String>
     <sys:String x:Key="Guide_AskMotion">Switch Body Motion Style to Default to try Key/Mouse Motion?</sys:String>
     <sys:String x:Key="Guide_DefaultMotion">Switch to Default</sys:String>
     <sys:String x:Key="Guide_KeepMotion">Keep current style and continue</sys:String>
-    <sys:String x:Key="Guide_Devices">In View, you can toggle devices, shadows and other effects individually. Try switching Keyboard and Pad on or off.</sys:String>
-    <sys:String x:Key="Guide_Window">Turn this on to show your avatar on the desktop without a background. Turn it off to restore the background.</sys:String>
-    <sys:String x:Key="Guide_Camera">To track your face, enable the webcam and select a camera. Selecting it starts the camera. For voice lip sync, select a microphone on the Streaming tab.</sys:String>
-    <sys:String x:Key="Guide_Calibrate">Sit as usual, look straight ahead with a relaxed expression and click this button.</sys:String>
-    <sys:String x:Key="Guide_Done">That’s the end of the guide. Your changes stay in effect.</sys:String>
-    <sys:String x:Key="Guide_AskTracker">External tracking is active. Switch to a webcam?</sys:String>
+    <sys:String x:Key="Guide_Devices">In View, you can toggle devices, shadows and other effects individually.</sys:String>
+    <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">Turn on Free Camera Mode and use the mouse in the avatar window.
+
+Pan up, down or sideways: middle-drag or Shift + left-drag
+Move closer or farther away: scroll the wheel
+Rotate: right-drag
+
+Turn it off when you’re done.</sys:String>
+    <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">Turn on Free Layout to reposition the keyboard and other devices in the avatar window.
+
+Turn it off when you’re done.</sys:String>
+    <sys:String x:Key="Guide_Window" xml:space="preserve">Make the background transparent to place your avatar on the desktop as a mascot.
+
+Turn this off to return to a regular window.</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">To have your avatar mirror your facial movements, enable the webcam and choose a camera.
+
+*For lip sync, select a microphone on the Streaming tab.</sys:String>
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Look straight ahead and run calibration.
+
+This adjusts how your avatar follows the direction you face.</sys:String>
+    <sys:String x:Key="Guide_Done">That’s it for the basic controls!</sys:String>
+    <sys:String x:Key="Guide_AskTracker" xml:space="preserve">The next steps cover webcam face tracking. External tracking is currently selected.
+
+Would you like to switch to webcam tracking?</sys:String>
     <sys:String x:Key="Guide_KeepTracker">Keep using external tracking</sys:String>
     <sys:String x:Key="Guide_UseCamera">Switch to a webcam</sys:String>
-    <sys:String x:Key="Guide_SwitchCamera">Click Web Camera to switch from external tracking.</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">Select Web Camera to change how your face is tracked.</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">Learn about external tracking</sys:String>
     <sys:String x:Key="Guide_Reminder">You can restart the guide anytime from Help → Show Guide at the top right.</sys:String>
 </ResourceDictionary>

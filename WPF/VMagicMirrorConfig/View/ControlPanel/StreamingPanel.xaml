@@ -338,7 +338,7 @@
 
                 <Border Style="{StaticResource StreamingSectionBorder}">
                     <Border.DataContext>
-                        <vm:MotionViewModel />
+                        <vm:MotionViewModel x:Name="GuideMotionSettings" />
                     </Border.DataContext>
                     
                     <StackPanel>
@@ -455,7 +455,7 @@
             </StackPanel>
 
             <StackPanel Grid.Column="1">
-                <Border Style="{StaticResource StreamingSectionBorder}">
+                <Border x:Name="GuideDevices" Style="{StaticResource StreamingSectionBorder}">
                     <Border.DataContext>
                         <vm:VisibilityViewModel />
                     </Border.DataContext>
@@ -471,7 +471,6 @@
                         </StackPanel>
 
                         <CheckBox Style="{StaticResource SmallMarginCheckBox}"
-                                  x:Name="GuideDevices"
                                   IsChecked="{Binding HidVisibility.Value}"
                                   Content="{DynamicResource Layout_Hid_Streaming}"
                                   />

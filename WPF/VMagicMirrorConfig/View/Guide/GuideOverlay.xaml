@@ -37,6 +37,12 @@
                 <Button x:Name="Embedded" Content="{DynamicResource Guide_Embedded}"
                         Tag="{x:Static local:GuideStep.Embedded}" Click="OnChoose"/>
             </StackPanel>
+            <StackPanel x:Name="MotionChoices" Margin="0,0,0,12">
+                <Button Style="{StaticResource ChoiceButton}" Content="{DynamicResource Guide_DefaultMotion}"
+                        Click="OnUseDefaultMotion"/>
+                <Button x:Name="KeepMotion" Style="{StaticResource ChoiceButton}"
+                        Content="{DynamicResource Guide_KeepMotion}" Click="OnForward"/>
+            </StackPanel>
             <StackPanel x:Name="TrackerChoices" Margin="0,0,0,12">
                 <Button Style="{StaticResource ChoiceButton}" Content="{DynamicResource Guide_KeepTracker}" Click="OnChooseTracker"/>
                 <Button x:Name="UseCamera" Style="{StaticResource ChoiceButton}"

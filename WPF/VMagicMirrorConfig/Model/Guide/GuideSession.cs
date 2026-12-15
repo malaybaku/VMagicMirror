@@ -5,7 +5,7 @@ namespace Baku.VMagicMirrorConfig
     internal enum GuideStep
     {
         Welcome, Choose, File, Hub, Embedded, AutoLoad, Fit,
-        Motion, Devices, Window, AskTracker, SwitchCamera, KeepTracker,
+        AskMotion, Motion, Devices, Window, AskTracker, SwitchCamera, KeepTracker,
         Camera, Calibrate, Done, Reminder,
     }
 
@@ -42,7 +42,7 @@ namespace Baku.VMagicMirrorConfig
         public GuideTab RequiredTab => Step switch
         {
             GuideStep.Welcome or GuideStep.Done or GuideStep.Reminder => GuideTab.None,
-            GuideStep.Motion or GuideStep.Devices or GuideStep.Window => GuideTab.Streaming,
+            GuideStep.AskMotion or GuideStep.Motion or GuideStep.Devices or GuideStep.Window => GuideTab.Streaming,
             GuideStep.AskTracker or GuideStep.SwitchCamera or GuideStep.KeepTracker
                 or GuideStep.Camera or GuideStep.Calibrate => GuideTab.FaceTracker,
             _ => GuideTab.Home,
@@ -67,6 +67,14 @@ namespace Baku.VMagicMirrorConfig
         }
 
         public void RequestExit() => Step = GuideStep.Reminder;
+
+        // Use the current setting also when navigating back. Switching to Default
+        // replaces the question so it won't reappear in the history.
+        public void UpdateMotionStep(BodyMotionBaseMode mode)
+        {
+            if (Step is GuideStep.Motion or GuideStep.AskMotion)
+                Step = mode == BodyMotionBaseMode.Default ? GuideStep.Motion : GuideStep.AskMotion;
+        }
 
         public void ChooseTracker(bool useCamera)
         {
@@ -104,7 +112,7 @@ namespace Baku.VMagicMirrorConfig
                 GuideStep.Choose or GuideStep.File or GuideStep.Hub or GuideStep.Embedded => GuideStep.AutoLoad,
                 GuideStep.AutoLoad => GuideStep.Fit,
                 GuideStep.Fit => GuideStep.Motion,
-                GuideStep.Motion => GuideStep.Devices,
+                GuideStep.AskMotion or GuideStep.Motion => GuideStep.Devices,
                 GuideStep.Devices => GuideStep.Window,
                 GuideStep.Window => afterStreaming,
                 GuideStep.Camera => GuideStep.Calibrate,

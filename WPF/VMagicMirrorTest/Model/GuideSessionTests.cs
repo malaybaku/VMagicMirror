@@ -47,6 +47,30 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
         }
 
+        [TestCase(BodyMotionBaseMode.NoHandTracking)]
+        [TestCase(BodyMotionBaseMode.GameInputLocomotion)]
+        public void NonDefaultMotionCanBeKeptOrChangedWithoutAddingAStep(BodyMotionBaseMode mode)
+        {
+            var guide = new GuideSession();
+            guide.Advance(true);
+            guide.Advance(true, skipTab: true);
+            guide.UpdateMotionStep(mode);
+            Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.Streaming));
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.AskMotion));
+            Assert.That(guide.Progress(true), Is.Null);
+
+            guide.Advance(true);
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Devices));
+            Assert.That(guide.Progress(true), Is.EqualTo((6, 9)));
+            guide.Back();
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.AskMotion));
+            guide.UpdateMotionStep(BodyMotionBaseMode.Default);
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Motion));
+            Assert.That(guide.Progress(true), Is.EqualTo((5, 9)));
+            guide.Back();
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Choose));
+        }
+
         [TestCase(false, 7)]
         [TestCase(true, 9)]
         public void ProgressCountsOnlyMainActions(bool camera, int total)

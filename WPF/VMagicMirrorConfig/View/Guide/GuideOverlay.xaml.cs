@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Linq;
 using Baku.VMagicMirrorConfig.ViewModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -117,6 +118,13 @@ namespace Baku.VMagicMirrorConfig.View
             ShowStep();
         }
 
+        private void OnUseDefaultMotion(object sender, RoutedEventArgs e)
+        {
+            var motion = _host.Streaming.GuideMotionSettings;
+            motion.BodyMotionMode = motion.BodyMotionAvailableModes.First(m => m.Mode == BodyMotionBaseMode.Default);
+            ShowStep();
+        }
+
         private void OnChooseTracker(object sender, RoutedEventArgs e)
         {
             _session?.ChooseTracker(sender == UseCamera);
@@ -156,6 +164,8 @@ namespace Baku.VMagicMirrorConfig.View
         private void ShowStep()
         {
             if (_session is not { } guide) return;
+            if (_host.Streaming.GuideMotionSettings.BodyMotionMode is { } motion)
+                guide.UpdateMotionStep(motion.Mode);
             var step = guide.Step;
             var tab = guide.RequiredTab switch
             {
@@ -201,6 +211,9 @@ namespace Baku.VMagicMirrorConfig.View
             _host.HelpButton.IsEnabled = !guide.IsFinal;
             Exit.Visibility = guide.IsFinal ? Visibility.Collapsed : Visibility.Visible;
             Choices.Visibility = !_waitingForTab && step == GuideStep.Choose ? Visibility.Visible : Visibility.Collapsed;
+            var askMotion = !_waitingForTab && step == GuideStep.AskMotion;
+            MotionChoices.Visibility = askMotion ? Visibility.Visible : Visibility.Collapsed;
+            Forward.Visibility = askMotion ? Visibility.Collapsed : Visibility.Visible;
             TrackerChoices.Visibility = !_waitingForTab && step == GuideStep.AskTracker ? Visibility.Visible : Visibility.Collapsed;
             TrackerHelp.Visibility = !_waitingForTab && step == GuideStep.KeepTracker ? Visibility.Visible : Visibility.Collapsed;
             Embedded.Visibility = _loader.EmbeddedAvatars.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -223,7 +236,8 @@ namespace Baku.VMagicMirrorConfig.View
             {
                 if (_session != guide || guide.Step != step) return;
                 if (!_waitingForTab) _target?.BringIntoView();
-                Forward.Focus();
+                if (askMotion) KeepMotion.Focus();
+                else Forward.Focus();
             }, DispatcherPriority.Loaded);
         }
 

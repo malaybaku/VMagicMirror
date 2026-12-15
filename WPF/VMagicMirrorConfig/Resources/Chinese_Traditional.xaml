@@ -990,28 +990,55 @@
     <sys:String x:Key="Guide_Next">下一步</sys:String>
     <sys:String x:Key="Guide_Skip">略過</sys:String>
     <sys:String x:Key="Guide_Welcome">歡迎使用 VMagicMirror！</sys:String>
-    <sys:String x:Key="Guide_Intro">本指南將介紹如何載入虛擬形象及基本操作。你可以隨時結束，透過右上角的「說明」→「查看操作指南」從頭開始。</sys:String>
-    <sys:String x:Key="Guide_OpenTab">請點選上方的「{0}」分頁。選擇略過會跳過此分頁的所有說明。</sys:String>
-    <sys:String x:Key="Guide_Choose">你想使用哪個虛擬形象？</sys:String>
+    <sys:String x:Key="Guide_Intro" xml:space="preserve">本指南會帶你載入虛擬角色並熟悉基本操作。
+
+即使中途結束，也可以隨時透過右上角的「說明」→「查看操作指南」重新開啟本指南。</sys:String>
+    <sys:String x:Key="Guide_OpenTab">請切換到「{0}」分頁。略過此步驟會跳過幾項操作的說明。</sys:String>
+    <sys:String x:Key="Guide_Choose">讓虛擬角色出現在畫面上吧！</sys:String>
     <sys:String x:Key="Guide_File">開啟本機的 VRM 檔案</sys:String>
     <sys:String x:Key="Guide_Hub">使用 pixiv 帳號存取 VRoid Hub</sys:String>
-    <sys:String x:Key="Guide_Embedded">試用內建虛擬形象</sys:String>
-    <sys:String x:Key="Guide_Load">請點選反白的按鈕載入虛擬形象。載入成功後會自動進入下一步。</sys:String>
-    <sys:String x:Key="Guide_AutoLoad">如果你經常使用同一個虛擬形象，可以開啟此選項，在啟動時自動載入上次使用的虛擬形象。自動載入時不會顯示 VRM 授權確認畫面。請先確認使用條款再開啟。</sys:String>
-    <sys:String x:Key="Guide_Fit">建議載入後點選此按鈕，依照虛擬形象的體型調整鍵盤和觸控板的位置。</sys:String>
-    <sys:String x:Key="Guide_Motion">試著移動滑鼠或按鍵。即使沒有攝影機，手也會動。切換到「簡報」模式，看看動作有何不同。</sys:String>
+    <sys:String x:Key="Guide_Embedded">試用 VMagicMirror 的內建虛擬角色</sys:String>
+    <sys:String x:Key="Guide_Load">請載入虛擬角色。載入成功後會自動進入下一步。</sys:String>
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">如果經常使用同一個虛擬角色，開啟此選項後，啟動時會自動載入上次使用的虛擬角色。
+
+自動載入時會略過 VRM 授權確認畫面。
+請僅在充分瞭解虛擬角色的使用條款後開啟此選項。</sys:String>
+    <sys:String x:Key="Guide_Fit" xml:space="preserve">如果虛擬角色的姿勢或取景不自然，請點選「依虛擬角色體型調整」，重新調整相機等的位置。
+
+之後還可以進一步微調。</sys:String>
+    <sys:String x:Key="Guide_Motion" xml:space="preserve">試著移動滑鼠或按下按鍵。
+
+即使不使用攝影機，虛擬角色也會隨你的操作而動。你可以選擇不同的動作模式。</sys:String>
     <sys:String x:Key="Guide_AskMotion">要將「全身動作模式」切換為「預設」，試試「鍵鼠動作」嗎？</sys:String>
     <sys:String x:Key="Guide_DefaultMotion">切換為預設</sys:String>
     <sys:String x:Key="Guide_KeepMotion">維持原設定並繼續</sys:String>
-    <sys:String x:Key="Guide_Devices">在「顯示」中，你可以個別開關裝置、陰影等。先試著切換「鍵盤與觸控板」的顯示狀態吧。</sys:String>
-    <sys:String x:Key="Guide_Window">開啟後會隱藏背景，在桌面上顯示虛擬形象。關閉即可恢復背景。</sys:String>
-    <sys:String x:Key="Guide_Camera">若要追蹤臉部動作，請啟用攝影機並選擇裝置。選取後攝影機就會啟動。若要讓嘴型與聲音同步，可在「直播設定」分頁選擇麥克風。</sys:String>
-    <sys:String x:Key="Guide_Calibrate">請保持平常的姿勢，面向正前方，表情自然，然後點選此按鈕。</sys:String>
-    <sys:String x:Key="Guide_Done">基本操作指南到此結束。變更的設定會繼續生效。</sys:String>
-    <sys:String x:Key="Guide_AskTracker">正在使用外部追蹤。要切換到攝影機嗎？</sys:String>
+    <sys:String x:Key="Guide_Devices">在「顯示」中，可以個別開關裝置、陰影等。</sys:String>
+    <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">開啟「自由相機模式」，在虛擬角色視窗中操作滑鼠。
+
+上下左右移動：按住中鍵拖曳，或按住 Shift 和左鍵拖曳
+前後移動：捲動滑鼠滾輪
+旋轉：按住右鍵拖曳
+
+調整完畢後請關閉此模式。</sys:String>
+    <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">開啟「自由配置模式」後，可以在虛擬角色視窗中調整鍵盤等裝置的位置。
+
+調整完畢後請關閉此模式。</sys:String>
+    <sys:String x:Key="Guide_Window" xml:space="preserve">將背景設為透明，就能把虛擬角色當成桌面吉祥物放在螢幕上。
+
+關閉此選項即可恢復一般視窗。</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">若要讓虛擬角色跟隨你的臉部動作，請啟用攝影機並選擇要使用的攝影機。
+
+*若要讓虛擬角色的嘴型與聲音同步，可以在「直播設定」分頁選擇麥克風。</sys:String>
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">請面向正前方進行校正。
+
+這樣可以調整虛擬角色跟隨你轉頭的方式。</sys:String>
+    <sys:String x:Key="Guide_Done">基本操作指南到此結束！</sys:String>
+    <sys:String x:Key="Guide_AskTracker" xml:space="preserve">接下來將介紹如何用攝影機追蹤臉部動作。目前選擇的是外部追蹤。
+
+要切換到攝影機追蹤嗎？</sys:String>
     <sys:String x:Key="Guide_KeepTracker">繼續使用外部追蹤</sys:String>
     <sys:String x:Key="Guide_UseCamera">切換到攝影機</sys:String>
-    <sys:String x:Key="Guide_SwitchCamera">點選「攝影機」，從外部追蹤切換到攝影機。</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">選擇「攝影機」以切換臉部追蹤方式。</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">查看外部追蹤的使用方式</sys:String>
     <sys:String x:Key="Guide_Reminder">你可以隨時透過右上角的「說明」→「查看操作指南」從頭開始查看指南。</sys:String>
 </ResourceDictionary>

@@ -990,28 +990,55 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="Guide_Next">다음</sys:String>
     <sys:String x:Key="Guide_Skip">건너뛰기</sys:String>
     <sys:String x:Key="Guide_Welcome">VMagicMirror에 오신 것을 환영합니다!</sys:String>
-    <sys:String x:Key="Guide_Intro">아바타를 불러오는 방법과 기본 조작을 안내합니다. 언제든지 종료하고 오른쪽 위의 ‘도움말’ → ‘사용 가이드 보기’에서 처음부터 다시 볼 수 있습니다.</sys:String>
-    <sys:String x:Key="Guide_OpenTab">위쪽의 ‘{0}’ 탭을 클릭하세요. 건너뛰면 이 탭의 안내를 모두 생략합니다.</sys:String>
-    <sys:String x:Key="Guide_Choose">어떤 아바타를 사용하시겠어요?</sys:String>
+    <sys:String x:Key="Guide_Intro" xml:space="preserve">이 가이드에서는 아바타를 불러오고 기본 조작 방법을 알아봅니다.
+
+중간에 종료해도 오른쪽 위의 ‘도움말’ → ‘사용 가이드 보기’에서 언제든지 다시 볼 수 있습니다.</sys:String>
+    <sys:String x:Key="Guide_OpenTab">‘{0}’ 탭으로 전환하세요. 이 단계를 건너뛰면 일부 조작에 대한 안내가 생략됩니다.</sys:String>
+    <sys:String x:Key="Guide_Choose">아바타를 화면에 표시해 봅시다.</sys:String>
     <sys:String x:Key="Guide_File">PC에 있는 VRM 파일 열기</sys:String>
     <sys:String x:Key="Guide_Hub">pixiv 계정으로 VRoid Hub 사용</sys:String>
-    <sys:String x:Key="Guide_Embedded">내장 아바타 체험하기</sys:String>
-    <sys:String x:Key="Guide_Load">강조된 버튼을 눌러 아바타를 불러오세요. 불러오기에 성공하면 다음 단계로 넘어갑니다.</sys:String>
-    <sys:String x:Key="Guide_AutoLoad">같은 아바타를 자주 사용한다면 이 옵션을 켜서 시작할 때 마지막 아바타를 자동으로 불러올 수 있습니다. 자동으로 불러올 때는 VRM 라이선스 확인 화면이 표시되지 않습니다. 이용 조건을 확인한 후에 켜세요.</sys:String>
-    <sys:String x:Key="Guide_Fit">아바타를 불러온 후 이 버튼을 눌러 체격에 맞게 키보드와 터치패드 위치를 조정하는 것을 권장합니다.</sys:String>
-    <sys:String x:Key="Guide_Motion">마우스를 움직이거나 키를 눌러 보세요. 카메라 없이도 손이 움직입니다. ‘프레젠테이션’으로 전환해 동작의 차이도 확인해 보세요.</sys:String>
+    <sys:String x:Key="Guide_Embedded">VMagicMirror 내장 아바타 체험하기</sys:String>
+    <sys:String x:Key="Guide_Load">아바타를 불러오세요. 불러오기에 성공하면 다음 단계로 넘어갑니다.</sys:String>
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">같은 아바타를 자주 사용한다면 이 옵션을 켜서 시작할 때 마지막으로 사용한 아바타를 자동으로 불러올 수 있습니다.
+
+자동으로 불러올 때는 VRM 라이선스 확인 화면이 생략됩니다.
+아바타의 이용 조건을 충분히 이해한 경우에만 이 옵션을 켜세요.</sys:String>
+    <sys:String x:Key="Guide_Fit" xml:space="preserve">아바타의 자세나 구도가 어색하면 ‘아바타 체형에 맞게 조정’을 눌러 카메라 등의 위치를 다시 조정하세요.
+
+나중에 더 세밀하게 조정할 수 있습니다.</sys:String>
+    <sys:String x:Key="Guide_Motion" xml:space="preserve">마우스를 움직이거나 키를 눌러 보세요.
+
+웹캠 없이도 입력에 맞춰 아바타가 움직입니다. 여러 가지 동작을 선택할 수 있습니다.</sys:String>
     <sys:String x:Key="Guide_AskMotion">‘키보드·마우스 모션’을 체험하려면 ‘몸동작 모드’를 ‘기본’으로 변경해야 합니다. 변경하시겠어요?</sys:String>
     <sys:String x:Key="Guide_DefaultMotion">기본으로 변경</sys:String>
     <sys:String x:Key="Guide_KeepMotion">변경하지 않고 계속</sys:String>
-    <sys:String x:Key="Guide_Devices">‘표시’에서 장치와 그림자 등을 개별적으로 켜거나 끌 수 있습니다. 먼저 ‘키보드·터치패드’를 켜거나 꺼 보세요.</sys:String>
-    <sys:String x:Key="Guide_Window">켜면 배경이 사라지고 바탕 화면에 아바타가 표시됩니다. 배경을 복원하려면 끄세요.</sys:String>
-    <sys:String x:Key="Guide_Camera">얼굴 움직임을 반영하려면 웹캠을 켜고 카메라를 선택하세요. 선택하면 카메라가 작동합니다. 목소리에 맞춰 입을 움직이려면 ‘방송’ 탭에서 마이크를 선택하세요.</sys:String>
-    <sys:String x:Key="Guide_Calibrate">평소 자세로 정면을 바라보며 자연스러운 표정으로 이 버튼을 누르세요.</sys:String>
-    <sys:String x:Key="Guide_Done">기본 조작 안내가 끝났습니다. 변경한 설정은 그대로 유지됩니다.</sys:String>
-    <sys:String x:Key="Guide_AskTracker">외부 추적을 사용 중입니다. 웹캠으로 전환하시겠어요?</sys:String>
+    <sys:String x:Key="Guide_Devices">‘표시’에서 장치와 그림자 등을 개별적으로 켜거나 끌 수 있습니다.</sys:String>
+    <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">‘자유 카메라 모드’를 켜고 아바타 창에서 마우스를 조작하세요.
+
+상하좌우 이동: 가운데 버튼 드래그 또는 Shift + 왼쪽 버튼 드래그
+앞뒤 이동: 마우스 휠 돌리기
+회전: 오른쪽 버튼 드래그
+
+조정이 끝나면 모드를 끄세요.</sys:String>
+    <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">‘자유 배치 모드’를 켜면 아바타 창에서 키보드 등 장치의 위치를 조정할 수 있습니다.
+
+조정이 끝나면 모드를 끄세요.</sys:String>
+    <sys:String x:Key="Guide_Window" xml:space="preserve">배경을 투명하게 만들면 아바타를 바탕 화면에 마스코트로 배치할 수 있습니다.
+
+일반 창으로 돌아가려면 이 옵션을 끄세요.</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">내 얼굴의 움직임을 아바타에 반영하려면 웹캠을 켜고 사용할 카메라를 선택하세요.
+
+*목소리에 맞춰 아바타의 입을 움직이려면(립싱크) ‘방송’ 탭에서 마이크를 선택할 수 있습니다.</sys:String>
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">정면을 바라보며 캘리브레이션을 실행하세요.
+
+이렇게 하면 얼굴의 방향이 아바타에 반영되는 방식을 조정할 수 있습니다.</sys:String>
+    <sys:String x:Key="Guide_Done">기본 조작 안내가 끝났습니다!</sys:String>
+    <sys:String x:Key="Guide_AskTracker" xml:space="preserve">다음 단계에서는 웹캠을 사용한 얼굴 추적을 안내합니다. 현재는 외부 추적이 선택되어 있습니다.
+
+웹캠 추적으로 전환하시겠어요?</sys:String>
     <sys:String x:Key="Guide_KeepTracker">외부 추적 계속 사용</sys:String>
     <sys:String x:Key="Guide_UseCamera">웹캠으로 전환</sys:String>
-    <sys:String x:Key="Guide_SwitchCamera">‘웹캠’을 눌러 외부 추적에서 웹캠으로 전환하세요.</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">‘웹캠’을 선택해 얼굴 추적 방식을 전환하세요.</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">외부 추적 사용 방법 보기</sys:String>
     <sys:String x:Key="Guide_Reminder">언제든지 오른쪽 위의 ‘도움말’ → ‘사용 가이드 보기’에서 가이드를 처음부터 다시 볼 수 있습니다.</sys:String>
 </ResourceDictionary>

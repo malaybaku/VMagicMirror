@@ -47,6 +47,72 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
         }
 
+        [TestCase(false, 7)]
+        [TestCase(true, 9)]
+        public void ProgressCountsOnlyMainActions(bool camera, int total)
+        {
+            var guide = new GuideSession();
+            Assert.That(guide.Progress(camera), Is.Null);
+            guide.Advance(camera);
+            for (var i = 1; i <= total; i++)
+            {
+                Assert.That(guide.Progress(camera), Is.EqualTo((i, total)));
+                if (i == 1) guide.Choose(GuideStep.Hub);
+                else guide.Advance(camera);
+            }
+            Assert.That(guide.IsFinal, Is.True);
+            Assert.That(guide.Progress(camera), Is.Null);
+        }
+
+        [Test]
+        public void SwitchRequiresActualSettingChangeAndBackSkipsObsoleteQuestion()
+        {
+            var guide = ReachExternalTracker(true);
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.AskTracker));
+            Assert.That(guide.Progress(true), Is.Null);
+            guide.ChooseTracker(true);
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.SwitchCamera));
+            Assert.That(guide.Progress(true), Is.Null);
+            guide.SwitchedToCamera();
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Camera));
+            Assert.That(guide.Progress(true), Is.EqualTo((8, 9)));
+            guide.Back();
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Motion));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void KeepingTrackerOffersHelpWithoutCameraInstructions(bool camera)
+        {
+            var guide = ReachExternalTracker(camera);
+            if (camera) guide.ChooseTracker(false);
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.KeepTracker));
+            Assert.That(guide.Progress(camera), Is.Null);
+            guide.Advance(camera);
+            Assert.That(guide.IsFinal, Is.True);
+        }
+
+        private static GuideSession ReachExternalTracker(bool camera)
+        {
+            var guide = new GuideSession();
+            guide.Advance(camera);
+            guide.Advance(camera, skipTab: true);
+            guide.Advance(camera, skipTab: true, externalTracking: true);
+            return guide;
+        }
+
+        [Test]
+        public void EarlyExitShowsOnlyReminder()
+        {
+            var guide = new GuideSession();
+            guide.Advance(true);
+            guide.RequestExit();
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Reminder));
+            Assert.That(guide.IsFinal, Is.True);
+            Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.None));
+            Assert.That(guide.Progress(true), Is.Null);
+        }
+
         [Test]
         public void SkippingTabBypassesItsEntireSection()
         {

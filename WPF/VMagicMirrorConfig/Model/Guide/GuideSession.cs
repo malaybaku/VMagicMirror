@@ -5,7 +5,8 @@ namespace Baku.VMagicMirrorConfig
     internal enum GuideStep
     {
         Welcome, Choose, File, Hub, Embedded, AutoLoad, Fit,
-        Motion, Devices, Window, Camera, Calibrate, Done,
+        Motion, Devices, Window, AskTracker, SwitchCamera, KeepTracker,
+        Camera, Calibrate, Done, Reminder,
     }
 
     internal enum GuideTab { None, Home, Streaming, FaceTracker }
@@ -17,12 +18,33 @@ namespace Baku.VMagicMirrorConfig
         public GuideStep Step { get; private set; } = GuideStep.Welcome;
         public bool CanGoBack => _history.Count > 0;
         public bool IsLoadingStep => Step is GuideStep.File or GuideStep.Hub or GuideStep.Embedded;
+        public bool IsFinal => Step is GuideStep.Done or GuideStep.Reminder;
+
+        // Count the main actions only. Skipping a section jumps to the next action's number.
+        public (int Current, int Total)? Progress(bool hasCamera)
+        {
+            var current = Step switch
+            {
+                GuideStep.Choose => 1,
+                _ when IsLoadingStep => 2,
+                GuideStep.AutoLoad => 3,
+                GuideStep.Fit => 4,
+                GuideStep.Motion => 5,
+                GuideStep.Devices => 6,
+                GuideStep.Window => 7,
+                GuideStep.Camera => 8,
+                GuideStep.Calibrate => 9,
+                _ => 0,
+            };
+            return current == 0 ? null : (current, hasCamera || current > 7 ? 9 : 7);
+        }
 
         public GuideTab RequiredTab => Step switch
         {
-            GuideStep.Welcome or GuideStep.Done => GuideTab.None,
+            GuideStep.Welcome or GuideStep.Done or GuideStep.Reminder => GuideTab.None,
             GuideStep.Motion or GuideStep.Devices or GuideStep.Window => GuideTab.Streaming,
-            GuideStep.Camera or GuideStep.Calibrate => GuideTab.FaceTracker,
+            GuideStep.AskTracker or GuideStep.SwitchCamera or GuideStep.KeepTracker
+                or GuideStep.Camera or GuideStep.Calibrate => GuideTab.FaceTracker,
             _ => GuideTab.Home,
         };
 
@@ -44,9 +66,27 @@ namespace Baku.VMagicMirrorConfig
             if (IsLoadingStep) Move(GuideStep.AutoLoad);
         }
 
-        public void Advance(bool hasCamera, bool skipTab = false)
+        public void RequestExit() => Step = GuideStep.Reminder;
+
+        public void ChooseTracker(bool useCamera)
         {
-            var afterStreaming = hasCamera ? GuideStep.Camera : GuideStep.Done;
+            if (Step == GuideStep.AskTracker)
+                Move(useCamera ? GuideStep.SwitchCamera : GuideStep.KeepTracker);
+        }
+
+        public void SwitchedToCamera()
+        {
+            if (Step != GuideStep.SwitchCamera) return;
+            // Back should not ask to switch again once the actual setting has changed.
+            _history.Pop();
+            Step = GuideStep.Camera;
+        }
+
+        public void Advance(bool hasCamera, bool skipTab = false, bool externalTracking = false)
+        {
+            var afterStreaming = externalTracking
+                ? (hasCamera ? GuideStep.AskTracker : GuideStep.KeepTracker)
+                : (hasCamera ? GuideStep.Camera : GuideStep.Done);
             if (skipTab)
             {
                 Move(RequiredTab switch

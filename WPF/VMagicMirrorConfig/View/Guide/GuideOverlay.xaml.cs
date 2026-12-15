@@ -1,4 +1,6 @@
 using System;
+using System.ComponentModel;
+using Baku.VMagicMirrorConfig.ViewModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -12,6 +14,7 @@ namespace Baku.VMagicMirrorConfig.View
         private MainWindow _host = null!;
         private AvatarLoader _loader = null!;
         private DeviceListSource _devices = null!;
+        private FaceTrackerViewModel _tracker = null!;
         private GuideSession? _session;
         private FrameworkElement? _target;
         private FrameworkElement? _secondTarget;
@@ -25,6 +28,8 @@ namespace Baku.VMagicMirrorConfig.View
             _host = host;
             _loader = ModelResolver.Instance.Resolve<AvatarLoader>();
             _devices = ModelResolver.Instance.Resolve<DeviceListSource>();
+            _tracker = (FaceTrackerViewModel)host.FaceTracker.DataContext;
+            TrackerLink.Command = _tracker.OpenInstructionUrlCommand;
         }
 
         internal void Start()
@@ -32,6 +37,7 @@ namespace Baku.VMagicMirrorConfig.View
             Stop();
             _session = new GuideSession();
             _loader.AvatarLoaded += OnAvatarLoaded;
+            _tracker.EnableExternalTracking.PropertyChanged += OnTrackingChanged;
             _host.MainTabControl.SelectionChanged += OnTabChanged;
             _host.MainTabControl.PreviewMouseWheel += BlockScrolling;
             _host.PreviewKeyDown += OnKeyDown;
@@ -45,6 +51,8 @@ namespace Baku.VMagicMirrorConfig.View
             if (_session == null) return;
             _session = null;
             _loader.AvatarLoaded -= OnAvatarLoaded;
+            _tracker.EnableExternalTracking.PropertyChanged -= OnTrackingChanged;
+            _host.HelpButton.IsEnabled = true;
             _host.MainTabControl.SelectionChanged -= OnTabChanged;
             _host.MainTabControl.PreviewMouseWheel -= BlockScrolling;
             _host.PreviewKeyDown -= OnKeyDown;
@@ -63,7 +71,7 @@ namespace Baku.VMagicMirrorConfig.View
 
             if (e.Key == Key.Escape)
             {
-                Stop();
+                RequestExit();
                 e.Handled = true;
             }
             else if (e.Key == Key.Tab && (Keyboard.Modifiers.HasFlag(ModifierKeys.Control) ||
@@ -95,7 +103,32 @@ namespace Baku.VMagicMirrorConfig.View
             });
         }
 
-        private void OnExit(object sender, RoutedEventArgs e) => Stop();
+        private void OnExit(object sender, RoutedEventArgs e) => RequestExit();
+
+        private void RequestExit()
+        {
+            if (_session == null || _session.IsFinal) return;
+            if (_session.Step == GuideStep.Welcome)
+            {
+                Stop();
+                return;
+            }
+            _session.RequestExit();
+            ShowStep();
+        }
+
+        private void OnChooseTracker(object sender, RoutedEventArgs e)
+        {
+            _session?.ChooseTracker(sender == UseCamera);
+            ShowStep();
+        }
+
+        private void OnTrackingChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (_session?.Step != GuideStep.SwitchCamera || _tracker.EnableExternalTracking.Value) return;
+            _session.SwitchedToCamera();
+            ShowStep();
+        }
 
         private void OnChoose(object sender, RoutedEventArgs e)
         {
@@ -111,7 +144,12 @@ namespace Baku.VMagicMirrorConfig.View
 
         private void OnForward(object sender, RoutedEventArgs e)
         {
-            _session?.Advance(_devices.CameraNames.Count > 0, _waitingForTab);
+            if (_session?.IsFinal == true)
+            {
+                Stop();
+                return;
+            }
+            _session?.Advance(_devices.CameraNames.Count > 0, _waitingForTab, _tracker.EnableExternalTracking.Value);
             ShowStep();
         }
 
@@ -137,6 +175,7 @@ namespace Baku.VMagicMirrorConfig.View
                 GuideStep.Motion => _host.Streaming.GuideMotion,
                 GuideStep.Devices => _host.Streaming.GuideDevices,
                 GuideStep.Window => _host.Streaming.GuideTransparency,
+                GuideStep.SwitchCamera => _host.FaceTracker.GuideSwitchCamera,
                 GuideStep.Camera => _host.FaceTracker.GuideEnableCamera,
                 GuideStep.Calibrate => _host.FaceTracker.GuideCalibrate,
                 _ => null,
@@ -146,7 +185,7 @@ namespace Baku.VMagicMirrorConfig.View
             Heading.Text = LocalizedString.GetString(step switch
             {
                 GuideStep.Welcome => "Guide_Welcome",
-                GuideStep.Done => "Guide_Menu",
+                GuideStep.Done or GuideStep.Reminder => "Guide_Menu",
                 _ => "TopBar_" + guide.RequiredTab,
             });
             Message.Text = _waitingForTab
@@ -157,12 +196,26 @@ namespace Baku.VMagicMirrorConfig.View
                     _ when guide.IsLoadingStep => "Guide_Load",
                     _ => "Guide_" + step,
                 });
+            if (step == GuideStep.Done) Message.Text += "\n\n" + LocalizedString.GetString("Guide_Reminder");
+
+            _host.HelpButton.IsEnabled = !guide.IsFinal;
+            Exit.Visibility = guide.IsFinal ? Visibility.Collapsed : Visibility.Visible;
             Choices.Visibility = !_waitingForTab && step == GuideStep.Choose ? Visibility.Visible : Visibility.Collapsed;
+            TrackerChoices.Visibility = !_waitingForTab && step == GuideStep.AskTracker ? Visibility.Visible : Visibility.Collapsed;
+            TrackerHelp.Visibility = !_waitingForTab && step == GuideStep.KeepTracker ? Visibility.Visible : Visibility.Collapsed;
             Embedded.Visibility = _loader.EmbeddedAvatars.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-            Back.Visibility = guide.CanGoBack ? Visibility.Visible : Visibility.Collapsed;
-            Forward.Visibility = step == GuideStep.Done ? Visibility.Collapsed : Visibility.Visible;
-            Forward.Content = LocalizedString.GetString(_waitingForTab || guide.IsLoadingStep || step == GuideStep.Choose
-                ? "Guide_Skip" : "Guide_Next");
+            Back.Visibility = guide.CanGoBack && !guide.IsFinal ? Visibility.Visible : Visibility.Collapsed;
+            var skip = _waitingForTab || guide.IsLoadingStep ||
+                step is GuideStep.Choose or GuideStep.AskTracker or GuideStep.SwitchCamera;
+            Forward.Content = guide.IsFinal ? "OK" : LocalizedString.GetString(skip ? "Guide_Skip" : "Guide_Next");
+            Progress.Visibility = Visibility.Collapsed;
+            if (guide.Progress(_devices.CameraNames.Count > 0) is { } progress)
+            {
+                Progress.Visibility = Visibility.Visible;
+                Counter.Text = $"{progress.Current}/{progress.Total}";
+                ProgressBar.Maximum = progress.Total;
+                ProgressBar.Value = progress.Current;
+            }
 
             _lastLayout = null;
             // Dragablz attaches the new content after SelectionChanged.
@@ -170,8 +223,7 @@ namespace Baku.VMagicMirrorConfig.View
             {
                 if (_session != guide || guide.Step != step) return;
                 if (!_waitingForTab) _target?.BringIntoView();
-                if (step == GuideStep.Done) Exit.Focus();
-                else Forward.Focus();
+                Forward.Focus();
             }, DispatcherPriority.Loaded);
         }
 
@@ -205,6 +257,15 @@ namespace Baku.VMagicMirrorConfig.View
                 hole.Intersect(new Rect(RenderSize));
             }
 
+            // The Help button sits above this canvas, in the title bar. Point at it without
+            // opening an input hole in the tab strip below it.
+            var pointToHelp = _session?.IsFinal == true;
+            if (pointToHelp)
+            {
+                var help = Bounds(_host.HelpButton);
+                if (!help.IsEmpty) hole = new Rect(help.Left, 0, help.Width, 0);
+            }
+
             // Setting Canvas coordinates triggers another layout pass.
             var layout = (RenderSize, Card.RenderSize, hole);
             if (_lastLayout == layout) return;
@@ -221,8 +282,8 @@ namespace Baku.VMagicMirrorConfig.View
             }
 
             var cutout = new RectangleGeometry(hole, 6, 6);
-            Mask.Data = new CombinedGeometry(GeometryCombineMode.Exclude, area, cutout);
-            Ring.Data = cutout;
+            Mask.Data = pointToHelp ? area : new CombinedGeometry(GeometryCombineMode.Exclude, area, cutout);
+            Ring.Data = pointToHelp ? null : cutout;
             var center = hole.Left + hole.Width / 2;
             var margin = Math.Min(16, (ActualWidth - Card.ActualWidth) / 2);
             var left = Math.Clamp(center - Card.ActualWidth / 2, margin, ActualWidth - Card.ActualWidth - margin);

@@ -34,7 +34,7 @@
                                Margin="5"/>
                     <StackPanel Orientation="Horizontal" 
                             Margin="25,5,5,5">
-                        <Button Content="{DynamicResource FaceTracker_SelectType_WebCam}"
+                        <Button x:Name="GuideSwitchCamera" Content="{DynamicResource FaceTracker_SelectType_WebCam}"
                             Width="NaN"
                             Margin="4,0,8,0"
                             Command="{Binding SelectWebCamCommand}"/>

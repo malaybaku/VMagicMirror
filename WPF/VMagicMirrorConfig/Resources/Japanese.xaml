@@ -1007,28 +1007,45 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
     <sys:String x:Key="Guide_Next">次へ</sys:String>
     <sys:String x:Key="Guide_Skip">スキップ</sys:String>
     <sys:String x:Key="Guide_Welcome">VMagicMirrorへようこそ！</sys:String>
-    <sys:String x:Key="Guide_Intro">アバターの読み込みと基本操作を案内します。ガイドは途中で終了しても、右上の「ヘルプ」→「操作ガイドを見る」からいつでも最初から見られます。</sys:String>
-    <sys:String x:Key="Guide_OpenTab">上部の「{0}」タブを押してください。スキップすると、このタブの案内を省略します。</sys:String>
-    <sys:String x:Key="Guide_Choose">どのアバターを使いますか？</sys:String>
-    <sys:String x:Key="Guide_File">手元のVRMファイルを開く</sys:String>
+    <sys:String x:Key="Guide_Intro" xml:space="preserve">この操作ガイドではアバターを読み込んで基本操作を案内します。
+
+このガイドは途中で終了しても、右上の「ヘルプ」→「操作ガイドを見る」からいつでも見られます。</sys:String>
+    <sys:String x:Key="Guide_OpenTab">タブを「{0}」に切り替えます。この操作をスキップした場合、いくつかの操作の案内を省略します。</sys:String>
+    <sys:String x:Key="Guide_Choose">アバターを表示しましょう</sys:String>
+    <sys:String x:Key="Guide_File">PC上にあるVRMファイルを開く</sys:String>
     <sys:String x:Key="Guide_Hub">pixivアカウントでVRoid Hubを使う</sys:String>
-    <sys:String x:Key="Guide_Embedded">内蔵アバターで試す</sys:String>
-    <sys:String x:Key="Guide_Load">光っているボタンからアバターを読み込んでください。読み込みに成功すると次に進みます。</sys:String>
-    <sys:String x:Key="Guide_AutoLoad">毎回同じアバターを使うなら、オンにすると次回から最後のアバターを自動で読み込めます。自動読み込み時はVRMのライセンス確認画面が出ません。利用条件を確認してからオンにしてください。</sys:String>
-    <sys:String x:Key="Guide_Fit">アバターの体格に合わせてキーボードやタッチパッドの位置を調整します。読み込み後はこのボタンを押すのがおすすめです。</sys:String>
-    <sys:String x:Key="Guide_Motion">マウスを動かしたりキーを押したりしてみましょう。カメラなしでも手が動きます。「プレゼンテーション」に切り替えて、動きの違いも試せます。</sys:String>
+    <sys:String x:Key="Guide_Embedded">VMagicMirrorの内蔵アバターで試す</sys:String>
+    <sys:String x:Key="Guide_Load">アバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">繰り返し同じアバターを使う場合、この項目をオンにすると前回使っていたアバターを自動で読み込めます。
+
+この方法でアバターを読み込む場合はVRMのライセンス確認画面が省略されるため、
+アバターの利用条件を十分把握している場合だけオンにしてください。</sys:String>
+    <sys:String x:Key="Guide_Fit" xml:space="preserve">アバターの姿勢や映り込みが崩れる場合、「アバター体格で補正」をするとカメラなどの配置を再調整します。
+
+この補正結果は後でより細かく調整できます。</sys:String>
+    <sys:String x:Key="Guide_Motion" xml:space="preserve">マウスを動かしたりキーを押したりしてみましょう。
+
+カメラを使わない場合も入力に合わせてアバターが動きます。動き方にはいくつかのバリエーションがあります。</sys:String>
     <sys:String x:Key="Guide_AskMotion">「キー/マウスでの動作」を試すために、「動きかた」を「デフォルト」に変更しますか？</sys:String>
     <sys:String x:Key="Guide_DefaultMotion">デフォルトに変更する</sys:String>
     <sys:String x:Key="Guide_KeepMotion">変更せずに次へ</sys:String>
-    <sys:String x:Key="Guide_Devices">「表示」では、デバイスや影などを個別にオン・オフできます。まずは「キーボード・パッド」を切り替えてみましょう。</sys:String>
-    <sys:String x:Key="Guide_Window">オンにすると背景が消え、デスクトップにアバターを表示できます。背景を戻すにはオフにします。</sys:String>
-    <sys:String x:Key="Guide_Camera">顔の動きを反映するには、webカメラをオンにして使用するカメラを選びます。選ぶとカメラが起動します。声に合わせて口を動かすマイクは「配信」タブで選べます。</sys:String>
-    <sys:String x:Key="Guide_Calibrate">普段の姿勢で正面を向き、自然な表情でこのボタンを押してください。</sys:String>
-    <sys:String x:Key="Guide_Done">これで基本操作の案内は終了です。変更した設定はそのまま使えます。</sys:String>
-    <sys:String x:Key="Guide_AskTracker">外部トラッキングを使用中です。webカメラに切り替えますか？</sys:String>
+    <sys:String x:Key="Guide_Devices">「表示」では、デバイスや影などを個別にオン・オフできます。</sys:String>
+    <sys:String x:Key="Guide_Window" xml:space="preserve">背景を透過することでデスクトップマスコットとして画面上に配置できます。
+
+通常のウィンドウに戻すにはこの項目をオフにします。</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">あなた自身の顔の動きをアバターに反映するには、webカメラを有効にし、使用するカメラを選びます。
+
+*声に合わせてアバターの口を動かす(リップシンクを行う)場合、「配信」タブでマイクを選択できます。</sys:String>
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">あなた自身が正面を向いた姿勢でキャリブレーションを実行することで、
+
+アバターへの向きの反映させ方を調整します。</sys:String>
+    <sys:String x:Key="Guide_Done">これで基本操作の案内は終了です！</sys:String>
+    <sys:String x:Key="Guide_AskTracker" xml:space="preserve">次の操作ガイドはwebカメラを用いた顔トラッキングに関するものですが、現在は外部トラッキング機能が選択されています。
+        
+webカメラによるトラッキング切り替えますか？</sys:String>
     <sys:String x:Key="Guide_KeepTracker">外部トラッキングを使い続ける</sys:String>
     <sys:String x:Key="Guide_UseCamera">webカメラに切り替える</sys:String>
-    <sys:String x:Key="Guide_SwitchCamera">「webカメラ」を押して外部トラッキングから切り替えてください。</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">「webカメラ」を選択して顔トラッキングの方法を切り替えます。</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">外部トラッキングの使い方を見る</sys:String>
     <sys:String x:Key="Guide_Reminder">右上の「ヘルプ」→「操作ガイドを見る」から、いつでもガイドを最初から見られます。</sys:String>
 </ResourceDictionary>

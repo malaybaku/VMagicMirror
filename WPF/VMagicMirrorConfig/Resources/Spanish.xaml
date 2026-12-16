@@ -992,54 +992,57 @@ Los ajustes de envío y recepción se conservarán.</sys:String>
     <sys:String x:Key="ModelLoad_Slow_Format">El modelo tarda más de lo habitual en cargar: {0}</sys:String>
     <sys:String x:Key="ModelLoad_VerySlow">El modelo está tardando mucho en cargar. Si la carga no termina tras esperar un poco, prueba a reiniciar la aplicación.</sys:String>
     <!-- Guide -->
-    <sys:String x:Key="Guide_Menu">Ver guía de uso</sys:String>
-    <sys:String x:Key="Guide_Exit">Salir de la guía</sys:String>
+    <sys:String x:Key="Guide_Menu">Iniciar visita guiada</sys:String>
+    <sys:String x:Key="Guide_Exit">Salir de la visita</sys:String>
     <sys:String x:Key="Guide_Back">Atrás</sys:String>
     <sys:String x:Key="Guide_Next">Siguiente</sys:String>
     <sys:String x:Key="Guide_Skip">Omitir</sys:String>
     <sys:String x:Key="Guide_Welcome">¡Te damos la bienvenida a VMagicMirror!</sys:String>
-    <sys:String x:Key="Guide_Intro" xml:space="preserve">Esta guía te enseñará a cargar un avatar y a usar los controles básicos.
+    <sys:String x:Key="Guide_Intro" xml:space="preserve">Esta visita guiada te presenta los controles básicos de VMagicMirror.
 
-Aunque salgas antes de terminar, puedes volver a abrirla desde Ayuda → Ver guía de uso, arriba a la derecha.</sys:String>
-    <sys:String x:Key="Guide_OpenTab">Cambia a la pestaña {0}. Si omites este paso, se saltarán varias explicaciones.</sys:String>
-    <sys:String x:Key="Guide_Choose">¡Vamos a mostrar tu avatar en pantalla!</sys:String>
+Puedes salir en cualquier momento.
+Para repetir la visita, elige Ayuda → Iniciar visita guiada en la esquina superior derecha de la ventana.</sys:String>
+    <sys:String x:Key="Guide_OpenTab">Cambia a la pestaña {0} para continuar. También puedes omitir esta sección.</sys:String>
+    <sys:String x:Key="Guide_Choose" xml:space="preserve">Vamos a cargar un avatar.
+
+Hay varias formas de hacerlo.</sys:String>
     <sys:String x:Key="Guide_File">Abrir un archivo VRM de este equipo</sys:String>
     <sys:String x:Key="Guide_Hub">Usar VRoid Hub con una cuenta de pixiv</sys:String>
     <sys:String x:Key="Guide_Embedded">Probar un avatar incluido en VMagicMirror</sys:String>
-    <sys:String x:Key="Guide_Load">Carga tu avatar. La guía continuará cuando se haya cargado correctamente.</sys:String>
-    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">Si sueles usar el mismo avatar, activa esta opción para cargar automáticamente el último que usaste al iniciar la aplicación.
+    <sys:String x:Key="Guide_Load">Carga tu avatar. La visita continuará cuando se haya cargado correctamente.</sys:String>
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">Activa esta opción para cargar tu avatar automáticamente cada vez que inicies VMagicMirror.
 
-La carga automática omite la pantalla de licencia del VRM.
+Con la carga automática no se te pedirá que revises la licencia del VRM.
 Actívala solo si conoces bien las condiciones de uso del avatar.</sys:String>
-    <sys:String x:Key="Guide_Fit" xml:space="preserve">Si la postura o el encuadre no se ven bien, pulsa Ajustar según el avatar para reajustar la posición de la cámara y otros elementos.
+    <sys:String x:Key="Guide_Fit" xml:space="preserve">Si la postura o el encuadre no se ven bien, pulsa Ajustar según el avatar para recolocar la cámara, el teclado y otros dispositivos.
 
 Podrás afinar estos ajustes más adelante.</sys:String>
-    <sys:String x:Key="Guide_Motion" xml:space="preserve">Mueve el ratón o pulsa una tecla.
+    <sys:String x:Key="Guide_Motion" xml:space="preserve">Tu avatar reacciona cuando mueves el ratón o pulsas una tecla.
 
-El avatar responde incluso sin cámara web. Puedes elegir entre varios estilos de movimiento.</sys:String>
+Puedes elegir entre varios estilos de movimiento.</sys:String>
     <sys:String x:Key="Guide_AskMotion">¿Quieres cambiar el Modo de movimiento a Por defecto para probar las Acciones de teclado y ratón?</sys:String>
     <sys:String x:Key="Guide_DefaultMotion">Cambiar a Por defecto</sys:String>
     <sys:String x:Key="Guide_KeepMotion">Continuar sin cambiar el modo</sys:String>
-    <sys:String x:Key="Guide_Devices">En Vista puedes activar o desactivar por separado los dispositivos, las sombras y otros efectos.</sys:String>
-    <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">Activa Cámara libre y usa el ratón en la ventana del avatar.
+    <sys:String x:Key="Guide_Devices">En Vista puedes mostrar u ocultar los dispositivos, las sombras y otros efectos.</sys:String>
+    <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">Activa Cámara libre para ajustar la vista en la ventana del avatar.
+Desactiva el modo al terminar.
 
-Mover en vertical u horizontal: arrastra con el botón central o con Mayús y el botón izquierdo
-Avanzar o retroceder: gira la rueda del ratón
+Mover en vertical u horizontal: arrastra con el botón central
 Girar: arrastra con el botón derecho
-
-Desactiva el modo al terminar.</sys:String>
+Avanzar o retroceder: gira la rueda del ratón
+</sys:String>
     <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">Activa Diseño libre para cambiar la posición del teclado y otros dispositivos en la ventana del avatar.
 
 Desactiva el modo al terminar.</sys:String>
-    <sys:String x:Key="Guide_Window" xml:space="preserve">Con el fondo transparente puedes colocar tu avatar en la pantalla como mascota de escritorio.
+    <sys:String x:Key="Guide_Window" xml:space="preserve">Activa esta opción para mostrar tu avatar directamente en el escritorio con el fondo transparente.
 
-Desactiva esta opción para volver a la ventana normal.</sys:String>
-    <sys:String x:Key="Guide_Camera" xml:space="preserve">Para que el avatar imite tus movimientos faciales, habilita la cámara web y elige la que quieras usar.
+Desactívala para volver a la ventana normal.</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">Si quieres que el avatar imite tus movimientos faciales, habilita la cámara web y elige la que quieras usar.
 
 *Para sincronizar los labios del avatar con tu voz, elige un micrófono en la pestaña Transmisión.</sys:String>
-    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Mira al frente y ejecuta la calibración.
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Ponte de frente y pulsa Calibrar el rostro.
 
-Así se ajusta cómo sigue el avatar la orientación de tu cara.</sys:String>
+Así, cuando estés de frente, tu avatar también lo estará.</sys:String>
     <sys:String x:Key="Guide_Done">¡Eso es todo sobre los controles básicos!</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">Los siguientes pasos explican el seguimiento facial con cámara web. Ahora está seleccionado el seguimiento externo.
 
@@ -1048,17 +1051,23 @@ Así se ajusta cómo sigue el avatar la orientación de tu cara.</sys:String>
     <sys:String x:Key="Guide_UseCamera">Cambiar a la cámara web</sys:String>
     <sys:String x:Key="Guide_SwitchCamera">Selecciona Cámara web para cambiar el método de seguimiento facial.</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">Cómo usar el seguimiento externo</sys:String>
-    <sys:String x:Key="Guide_Reminder">Puedes volver a empezar la guía en cualquier momento desde Ayuda → Ver guía de uso, arriba a la derecha.</sys:String>
+    <sys:String x:Key="Guide_Reminder">Para repetir la visita, elige Ayuda → Iniciar visita guiada.</sys:String>
 
-    <sys:String x:Key="Guide_MoreFeatures">También puedes usar el seguimiento de manos para que tu avatar imite tus gestos o añadirle accesorios. Prueba las funciones que te interesen o consulta las instrucciones en el sitio oficial.</sys:String>
-    <sys:String x:Key="Guide_OpenHelp">Ver la ayuda de VMagicMirror</sys:String>
+    <sys:String x:Key="Guide_MoreFeatures" xml:space="preserve">Estas son tres de las muchas otras cosas que puedes hacer en VMagicMirror.
+
+- Añadir un accesorio a tu avatar con un archivo de imagen
+- Afinar los ajustes en la ventana de configuración
+- Usar el seguimiento de manos para que las manos del avatar imiten las tuyas
+
+Visita el sitio oficial para ver las instrucciones detalladas.</sys:String>
+    <sys:String x:Key="Guide_OpenHelp">Visitar el sitio oficial</sys:String>
     <!-- Guide step titles -->
     <sys:String x:Key="Guide_Title_Choose">Elige cómo cargar el avatar</sys:String>
     <sys:String x:Key="Guide_Title_File">Abre un archivo VRM</sys:String>
     <sys:String x:Key="Guide_Title_Hub">Carga desde VRoid Hub</sys:String>
     <sys:String x:Key="Guide_Title_Embedded">Elige un avatar incluido</sys:String>
     <sys:String x:Key="Guide_Title_AutoLoad">Configura la carga automática</sys:String>
-    <sys:String x:Key="Guide_Title_Fit">Ajusta la escena al avatar</sys:String>
+    <sys:String x:Key="Guide_Title_Fit">Ajusta al tamaño del avatar</sys:String>
     <sys:String x:Key="Guide_Title_AskMotion">Elige el modo de movimiento</sys:String>
     <sys:String x:Key="Guide_Title_Motion">Prueba el teclado y el ratón</sys:String>
     <sys:String x:Key="Guide_Title_Devices">Elige qué mostrar</sys:String>
@@ -1070,6 +1079,6 @@ Así se ajusta cómo sigue el avatar la orientación de tu cara.</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">Conoce el seguimiento externo</sys:String>
     <sys:String x:Key="Guide_Title_Camera">Activa el seguimiento facial</sys:String>
     <sys:String x:Key="Guide_Title_Calibrate">Calibra la orientación facial</sys:String>
-    <sys:String x:Key="Guide_Title_Done">Guía completada</sys:String>
-    <sys:String x:Key="Guide_Title_Reminder">Vuelve a abrir la guía</sys:String>
+    <sys:String x:Key="Guide_Title_Done">Visita guiada completada</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">Repite la visita guiada</sys:String>
 </ResourceDictionary>

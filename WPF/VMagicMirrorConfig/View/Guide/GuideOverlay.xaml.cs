@@ -194,14 +194,10 @@ namespace Baku.VMagicMirrorConfig.View
             };
             _secondTarget = !_waitingForTab && step == GuideStep.Camera ? _host.FaceTracker.GuideCamera : null;
 
-            Heading.Text = LocalizedString.GetString(step switch
-            {
-                GuideStep.Welcome => "Guide_Welcome",
-                GuideStep.Done or GuideStep.Reminder => "Guide_Menu",
-                _ => "TopBar_" + guide.RequiredTab,
-            });
+            Heading.Text = LocalizedString.GetString(step == GuideStep.Welcome ? "Guide_Welcome" : "Guide_Title_" + step);
             Message.Text = _waitingForTab
-                ? string.Format(LocalizedString.GetString("Guide_OpenTab"), Heading.Text)
+                ? string.Format(LocalizedString.GetString("Guide_OpenTab"),
+                    LocalizedString.GetString("TopBar_" + guide.RequiredTab))
                 : LocalizedString.GetString(step switch
                 {
                     GuideStep.Welcome => "Guide_Intro",

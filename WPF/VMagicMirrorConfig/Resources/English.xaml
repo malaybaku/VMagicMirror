@@ -1001,43 +1001,46 @@ Detailed settings about VMCP send and receive is kept after the tab is hidden.</
     <sys:String x:Key="Guide_Next">Next</sys:String>
     <sys:String x:Key="Guide_Skip">Skip</sys:String>
     <sys:String x:Key="Guide_Welcome">Welcome to VMagicMirror!</sys:String>
-    <sys:String x:Key="Guide_Intro" xml:space="preserve">This guide walks you through loading an avatar and using the basic controls.
+    <sys:String x:Key="Guide_Intro" xml:space="preserve">This guide covers the basics of using VMagicMirror.
 
-Even if you exit early, you can reopen the guide anytime from Help → Show Guide at the top right.</sys:String>
+You can exit the guide at any time.
+To open it again, select Help → Show Guide at the top right of the window.</sys:String>
     <sys:String x:Key="Guide_OpenTab">Switch to the {0} tab. If you skip this step, the guide will skip several controls.</sys:String>
-    <sys:String x:Key="Guide_Choose">Let’s get your avatar on screen.</sys:String>
+    <sys:String x:Key="Guide_Choose" xml:space="preserve">Let’s load an avatar.
+
+There are several ways to do this.</sys:String>
     <sys:String x:Key="Guide_File">Open a VRM file on this PC</sys:String>
     <sys:String x:Key="Guide_Hub">Use VRoid Hub with a pixiv account</sys:String>
     <sys:String x:Key="Guide_Embedded">Try a built-in VMagicMirror avatar</sys:String>
     <sys:String x:Key="Guide_Load">Load your avatar. The guide will continue once it loads.</sys:String>
-    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">If you often use the same avatar, turn this on to load your last avatar automatically at startup.
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">Turn this on to load your avatar automatically each time you start VMagicMirror.
 
-Automatic loading skips the VRM license screen.
+Automatic loading skips the VRM license check.
 Only enable this if you fully understand the avatar’s terms of use.</sys:String>
     <sys:String x:Key="Guide_Fit" xml:space="preserve">If the pose or framing looks off, click Fit to Avatar Size to readjust the camera and other positions.
 
 You can fine-tune these adjustments later.</sys:String>
-    <sys:String x:Key="Guide_Motion" xml:space="preserve">Move your mouse or press a key.
+    <sys:String x:Key="Guide_Motion" xml:space="preserve">Your avatar responds when you move the mouse or press a key.
 
-Your avatar responds even without a webcam. You can choose from several motion styles.</sys:String>
+You can choose from several motion styles.</sys:String>
     <sys:String x:Key="Guide_AskMotion">Switch Body Motion Style to Default to try Key/Mouse Motion?</sys:String>
     <sys:String x:Key="Guide_DefaultMotion">Switch to Default</sys:String>
     <sys:String x:Key="Guide_KeepMotion">Keep current style and continue</sys:String>
-    <sys:String x:Key="Guide_Devices">In View, you can toggle devices, shadows and other effects individually.</sys:String>
-    <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">Turn on Free Camera Mode and use the mouse in the avatar window.
+    <sys:String x:Key="Guide_Devices">In View, you can show or hide devices, shadows and other effects.</sys:String>
+    <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">Turn on Free Camera Mode to adjust the view in the avatar window.
+Turn it off when you’re done.
 
-Pan up, down or sideways: middle-drag or Shift + left-drag
-Move closer or farther away: scroll the wheel
-Rotate: right-drag
-
-Turn it off when you’re done.</sys:String>
+Pan up, down or sideways: drag with the middle mouse button
+Rotate: drag with the right mouse button
+Move forward or backward: scroll the mouse wheel
+</sys:String>
     <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">Turn on Free Layout to reposition the keyboard and other devices in the avatar window.
 
-Turn it off when you’re done.</sys:String>
-    <sys:String x:Key="Guide_Window" xml:space="preserve">Make the background transparent to place your avatar on the desktop as a mascot.
+Turn off Free Layout when you’re done.</sys:String>
+    <sys:String x:Key="Guide_Window" xml:space="preserve">A transparent background lets you use your avatar as a desktop mascot.
 
-Turn this off to return to a regular window.</sys:String>
-    <sys:String x:Key="Guide_Camera" xml:space="preserve">To have your avatar mirror your facial movements, enable the webcam and choose a camera.
+Turn it off to return to a regular window.</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">If you want your avatar to mirror your facial movements, enable the webcam and select the camera you want to use.
 
 *For lip sync, select a microphone on the Streaming tab.</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Look straight ahead and run calibration.
@@ -1051,10 +1054,16 @@ Would you like to switch to webcam tracking?</sys:String>
     <sys:String x:Key="Guide_UseCamera">Switch to a webcam</sys:String>
     <sys:String x:Key="Guide_SwitchCamera">Select Web Camera to change how your face is tracked.</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">Learn about external tracking</sys:String>
-    <sys:String x:Key="Guide_Reminder">You can restart the guide anytime from Help → Show Guide at the top right.</sys:String>
+    <sys:String x:Key="Guide_Reminder">You can open this guide from Help → Show Guide.</sys:String>
 
-    <sys:String x:Key="Guide_MoreFeatures">You can also use hand tracking to mirror your hand movements or add accessories to your avatar. Try the features that interest you, or visit the official site for instructions.</sys:String>
-    <sys:String x:Key="Guide_OpenHelp">Open VMagicMirror Help</sys:String>
+    <sys:String x:Key="Guide_MoreFeatures" xml:space="preserve">Here are a few more things you can do in VMagicMirror.
+
+- Use an image file to add an accessory to your avatar
+- Fine-tune your setup in the settings window
+- Use hand tracking to make your avatar’s hands follow yours
+
+Visit the official website for detailed instructions.</sys:String>
+    <sys:String x:Key="Guide_OpenHelp">Visit the official website</sys:String>
     <!-- Guide step titles -->
     <sys:String x:Key="Guide_Title_Choose">Choose how to load an avatar</sys:String>
     <sys:String x:Key="Guide_Title_File">Open a VRM file</sys:String>

@@ -158,6 +158,19 @@ namespace Baku.VMagicMirrorConfig.View
                 Stop();
                 return;
             }
+            if (!_waitingForTab)
+            {
+                // Only Next ends editing. Back and early exit leave the current mode alone.
+                switch (_session?.Step)
+                {
+                    case GuideStep.FreeCamera:
+                        _host.Streaming.GuideCameraSettings.EnableFreeCameraMode.Value = false;
+                        break;
+                    case GuideStep.FreeLayout:
+                        _host.Streaming.GuideLayoutSettings.EnableDeviceFreeLayout.Value = false;
+                        break;
+                }
+            }
             _session?.Advance(_devices.CameraNames.Count > 0, _waitingForTab, _tracker.EnableExternalTracking.Value);
             ShowStep();
         }
@@ -202,7 +215,7 @@ namespace Baku.VMagicMirrorConfig.View
                 : LocalizedString.GetString(step switch
                 {
                     GuideStep.Welcome => "Guide_Intro",
-                    _ when guide.IsLoadingStep => "Guide_Load",
+                    _ when guide.IsLoadingStep => "Guide_Load_" + step,
                     _ => "Guide_" + step,
                 });
             if (step == GuideStep.Done) Message.Text += "\n\n" + LocalizedString.GetString("Guide_MoreFeatures");

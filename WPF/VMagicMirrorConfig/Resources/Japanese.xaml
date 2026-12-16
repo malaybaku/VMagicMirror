@@ -1018,7 +1018,9 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
     <sys:String x:Key="Guide_File">PC上にあるVRMファイルを開く</sys:String>
     <sys:String x:Key="Guide_Hub">pixivアカウントでVRoid Hubを使う</sys:String>
     <sys:String x:Key="Guide_Embedded">VMagicMirrorの内蔵アバターで試す</sys:String>
-    <sys:String x:Key="Guide_Load">アバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
+    <sys:String x:Key="Guide_Load_File">アバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">アバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">アバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
     <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">この項目をオンにすると、次回以降の起動時にアバターを自動で読み込めます。
 
 この方法でアバターを読み込む場合はVRMのライセンス確認が省略されます。

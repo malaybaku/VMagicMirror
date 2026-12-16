@@ -573,7 +573,7 @@
 
                 <Border Style="{StaticResource StreamingSectionBorder}">
                     <Border.DataContext>
-                        <vm:CameraViewModel />
+                        <vm:CameraViewModel x:Name="GuideCameraSettings" />
                     </Border.DataContext>
 
                     <StackPanel>
@@ -696,7 +696,7 @@
 
                 <Border Style="{StaticResource StreamingSectionBorder}">
                     <Border.DataContext>
-                        <vm:DeviceLayoutViewModel />
+                        <vm:DeviceLayoutViewModel x:Name="GuideLayoutSettings" />
                     </Border.DataContext>
 
                     <StackPanel>

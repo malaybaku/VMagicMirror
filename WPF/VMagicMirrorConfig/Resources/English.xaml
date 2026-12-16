@@ -1012,7 +1012,9 @@ There are several ways to do this.</sys:String>
     <sys:String x:Key="Guide_File">Open a VRM file on this PC</sys:String>
     <sys:String x:Key="Guide_Hub">Use VRoid Hub with a pixiv account</sys:String>
     <sys:String x:Key="Guide_Embedded">Try a built-in VMagicMirror avatar</sys:String>
-    <sys:String x:Key="Guide_Load">Load your avatar. The tour will continue once it loads.</sys:String>
+    <sys:String x:Key="Guide_Load_File">Load your avatar. The tour will continue once it loads.</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">Load your avatar. The tour will continue once it loads.</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">Load your avatar. The tour will continue once it loads.</sys:String>
     <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">Turn this on to load your avatar automatically each time you start VMagicMirror.
 
 When an avatar loads automatically, you won’t be asked to review its VRM license.

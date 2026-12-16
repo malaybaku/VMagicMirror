@@ -4,14 +4,14 @@ namespace Baku.VMagicMirrorConfig
 {
     internal enum GuideStep
     {
-        Welcome, Choose, File, Hub, Embedded, AutoLoad, Fit,
+        Welcome, Choose, File, Embedded, Hub, Fit, AutoLoad,
         AskMotion, Motion, Devices, FreeCamera, FreeLayout, Window, AskTracker, SwitchCamera, KeepTracker,
         Camera, Calibrate, Done, Reminder,
     }
 
     internal enum GuideTab { None, Home, Streaming, FaceTracker }
 
-    // A session is discarded on exit. Only the controls themselves change app settings.
+    // A session is discarded on exit. The overlay handles changes to app settings.
     internal sealed class GuideSession
     {
         private readonly Stack<GuideStep> _history = new();
@@ -27,8 +27,8 @@ namespace Baku.VMagicMirrorConfig
             {
                 GuideStep.Choose => 1,
                 _ when IsLoadingStep => 2,
-                GuideStep.AutoLoad => 3,
-                GuideStep.Fit => 4,
+                GuideStep.Fit => 3,
+                GuideStep.AutoLoad => 4,
                 GuideStep.Motion => 5,
                 GuideStep.Devices => 6,
                 GuideStep.FreeCamera => 7,
@@ -66,7 +66,7 @@ namespace Baku.VMagicMirrorConfig
 
         public void AvatarLoaded()
         {
-            if (IsLoadingStep) Move(GuideStep.AutoLoad);
+            if (IsLoadingStep) Move(GuideStep.Fit);
         }
 
         public void RequestExit() => Step = GuideStep.Reminder;
@@ -119,9 +119,9 @@ namespace Baku.VMagicMirrorConfig
             Move(Step switch
             {
                 GuideStep.Welcome => GuideStep.Choose,
-                GuideStep.Choose or GuideStep.File or GuideStep.Hub or GuideStep.Embedded => GuideStep.AutoLoad,
-                GuideStep.AutoLoad => GuideStep.Fit,
-                GuideStep.Fit => GuideStep.Motion,
+                GuideStep.Choose or GuideStep.File or GuideStep.Hub or GuideStep.Embedded => GuideStep.Fit,
+                GuideStep.Fit => GuideStep.AutoLoad,
+                GuideStep.AutoLoad => GuideStep.Motion,
                 GuideStep.AskMotion or GuideStep.Motion => GuideStep.Devices,
                 GuideStep.Devices => GuideStep.FreeCamera,
                 GuideStep.FreeCamera => GuideStep.FreeLayout,

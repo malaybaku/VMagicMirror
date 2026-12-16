@@ -7,30 +7,43 @@ namespace Baku.VMagicMirrorConfig.Test
         [TestCase(GuideStep.File)]
         [TestCase(GuideStep.Hub)]
         [TestCase(GuideStep.Embedded)]
-        public void LoadSuccessLeadsToOptionalAutoLoadThenFit(GuideStep source)
+        public void LoadSuccessLeadsToFitThenOptionalAutoLoad(GuideStep source)
         {
             var guide = new GuideSession();
             guide.Advance(false);
             guide.Choose(source);
             Assert.That(guide.Step, Is.EqualTo(source));
             guide.AvatarLoaded();
-            Assert.That(guide.Step, Is.EqualTo(GuideStep.AutoLoad));
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Fit));
             guide.Advance(false);
             guide.AvatarLoaded();
-            Assert.That(guide.Step, Is.EqualTo(GuideStep.Fit));
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.AutoLoad));
             Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.Home));
             guide.Back();
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(source));
         }
 
-        [TestCase(true)]
-        [TestCase(false)]
-        public void CanSkipEveryActionWithoutChangingAnySettings(bool camera)
+        [TestCase(GuideStep.File)]
+        [TestCase(GuideStep.Embedded)]
+        [TestCase(GuideStep.Hub)]
+        public void SkippingLoadAlsoLeadsToFit(GuideStep source)
         {
             var guide = new GuideSession();
-            foreach (var step in new[] { GuideStep.Welcome, GuideStep.Choose, GuideStep.AutoLoad,
-                         GuideStep.Fit, GuideStep.Motion, GuideStep.Devices, GuideStep.FreeCamera,
+            guide.Advance(false);
+            guide.Choose(source);
+            guide.Advance(false);
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Fit));
+            Assert.That(guide.Progress(false), Is.EqualTo((3, 9)));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void CanSkipEveryAction(bool camera)
+        {
+            var guide = new GuideSession();
+            foreach (var step in new[] { GuideStep.Welcome, GuideStep.Choose, GuideStep.Fit,
+                         GuideStep.AutoLoad, GuideStep.Motion, GuideStep.Devices, GuideStep.FreeCamera,
                          GuideStep.FreeLayout, GuideStep.Window })
             {
                 Assert.That(guide.Step, Is.EqualTo(step));

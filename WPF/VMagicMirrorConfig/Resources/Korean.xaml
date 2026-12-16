@@ -1042,6 +1042,8 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="Guide_TrackerHelp">외부 추적 사용 방법 보기</sys:String>
     <sys:String x:Key="Guide_Reminder">언제든지 오른쪽 위의 ‘도움말’ → ‘사용 가이드 보기’에서 가이드를 처음부터 다시 볼 수 있습니다.</sys:String>
 
+    <sys:String x:Key="Guide_MoreFeatures">손 추적으로 아바타에 손동작을 반영하거나 액세서리를 추가할 수도 있습니다. 관심 있는 기능을 사용해 보세요. 자세한 사용법은 공식 사이트에서 확인할 수 있습니다.</sys:String>
+    <sys:String x:Key="Guide_OpenHelp">VMagicMirror 도움말 보기</sys:String>
     <!-- Guide step titles -->
     <sys:String x:Key="Guide_Title_Choose">불러오기 방법 선택</sys:String>
     <sys:String x:Key="Guide_Title_File">VRM 파일 열기</sys:String>

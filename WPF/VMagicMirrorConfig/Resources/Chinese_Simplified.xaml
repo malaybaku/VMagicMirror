@@ -1042,6 +1042,8 @@
     <sys:String x:Key="Guide_TrackerHelp">查看外部追踪的使用方法</sys:String>
     <sys:String x:Key="Guide_Reminder">你可以随时通过右上角的“帮助”→“查看操作指南”从头开始查看指南。</sys:String>
 
+    <sys:String x:Key="Guide_MoreFeatures">你还可以使用手部追踪，让虚拟形象跟随你的手部动作，或为虚拟形象添加饰品。试试感兴趣的功能吧！详细用法请参阅官方网站。</sys:String>
+    <sys:String x:Key="Guide_OpenHelp">查看 VMagicMirror 帮助</sys:String>
     <!-- Guide step titles -->
     <sys:String x:Key="Guide_Title_Choose">选择加载方式</sys:String>
     <sys:String x:Key="Guide_Title_File">打开 VRM 文件</sys:String>

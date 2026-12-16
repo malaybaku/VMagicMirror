@@ -1050,6 +1050,8 @@ Así se ajusta cómo sigue el avatar la orientación de tu cara.</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">Cómo usar el seguimiento externo</sys:String>
     <sys:String x:Key="Guide_Reminder">Puedes volver a empezar la guía en cualquier momento desde Ayuda → Ver guía de uso, arriba a la derecha.</sys:String>
 
+    <sys:String x:Key="Guide_MoreFeatures">También puedes usar el seguimiento de manos para que tu avatar imite tus gestos o añadirle accesorios. Prueba las funciones que te interesen o consulta las instrucciones en el sitio oficial.</sys:String>
+    <sys:String x:Key="Guide_OpenHelp">Ver la ayuda de VMagicMirror</sys:String>
     <!-- Guide step titles -->
     <sys:String x:Key="Guide_Title_Choose">Elige cómo cargar el avatar</sys:String>
     <sys:String x:Key="Guide_Title_File">Abre un archivo VRM</sys:String>

@@ -997,13 +997,13 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="Guide_OpenTab">계속하려면 ‘{0}’ 탭으로 전환하세요. 이 부분은 건너뛸 수도 있습니다.</sys:String>
     <sys:String x:Key="Guide_Choose" xml:space="preserve">아바타를 불러와 봅시다.
 
-아바타를 불러오는 방법은 여러 가지가 있습니다.</sys:String>
+아바타를 불러올 방법을 선택하세요.</sys:String>
     <sys:String x:Key="Guide_File">PC에 있는 VRM 파일 열기</sys:String>
     <sys:String x:Key="Guide_Hub">pixiv 계정으로 VRoid Hub 사용</sys:String>
     <sys:String x:Key="Guide_Embedded">VMagicMirror 내장 아바타 체험하기</sys:String>
-    <sys:String x:Key="Guide_Load_File">아바타를 불러오세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
-    <sys:String x:Key="Guide_Load_Embedded">아바타를 불러오세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
-    <sys:String x:Key="Guide_Load_Hub">아바타를 불러오세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
+    <sys:String x:Key="Guide_Load_File">VRM 파일을 선택해 아바타를 불러오세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">불러올 내장 아바타를 선택하세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">VRoid Hub에 접속해 아바타를 불러오세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
     <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">이 옵션을 켜면 VMagicMirror를 시작할 때마다 아바타를 자동으로 불러옵니다.
 
 자동으로 불러올 때는 VRM 라이선스 확인을 요청하지 않습니다.
@@ -1056,11 +1056,11 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
 자세한 사용법은 공식 사이트에서 확인하세요.</sys:String>
     <sys:String x:Key="Guide_OpenHelp">공식 사이트 방문</sys:String>
     <!-- Guide step titles -->
-    <sys:String x:Key="Guide_Title_Choose">불러오기 방법 선택</sys:String>
-    <sys:String x:Key="Guide_Title_File">VRM 파일 열기</sys:String>
-    <sys:String x:Key="Guide_Title_Hub">VRoid Hub에서 불러오기</sys:String>
-    <sys:String x:Key="Guide_Title_Embedded">내장 아바타 선택</sys:String>
-    <sys:String x:Key="Guide_Title_AutoLoad">자동 불러오기 설정</sys:String>
+    <sys:String x:Key="Guide_Title_Choose">아바타 불러오기</sys:String>
+    <sys:String x:Key="Guide_Title_File">아바타 불러오기</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">아바타 불러오기</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">아바타 불러오기</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">(선택 사항) 자동 불러오기 설정</sys:String>
     <sys:String x:Key="Guide_Title_Fit">아바타 체형에 맞게 조정</sys:String>
     <sys:String x:Key="Guide_Title_AskMotion">몸동작 모드 선택</sys:String>
     <sys:String x:Key="Guide_Title_Motion">키보드와 마우스 조작 체험하기</sys:String>
@@ -1074,5 +1074,5 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="Guide_Title_Camera">얼굴 움직임 반영하기</sys:String>
     <sys:String x:Key="Guide_Title_Calibrate">얼굴 방향 보정하기</sys:String>
     <sys:String x:Key="Guide_Title_Done">사용 가이드 완료</sys:String>
-    <sys:String x:Key="Guide_Title_Reminder">가이드 다시 보기</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">이 가이드를 다시 보는 방법</sys:String>
 </ResourceDictionary>

@@ -1005,13 +1005,13 @@ Para repetir la visita, elige Ayuda → Iniciar visita guiada en la esquina supe
     <sys:String x:Key="Guide_OpenTab">Cambia a la pestaña {0} para continuar. También puedes omitir esta sección.</sys:String>
     <sys:String x:Key="Guide_Choose" xml:space="preserve">Vamos a cargar un avatar.
 
-Hay varias formas de hacerlo.</sys:String>
+Elige cómo quieres cargarlo.</sys:String>
     <sys:String x:Key="Guide_File">Abrir un archivo VRM de este equipo</sys:String>
     <sys:String x:Key="Guide_Hub">Usar VRoid Hub con una cuenta de pixiv</sys:String>
     <sys:String x:Key="Guide_Embedded">Probar un avatar incluido en VMagicMirror</sys:String>
-    <sys:String x:Key="Guide_Load_File">Carga tu avatar. La visita continuará cuando se haya cargado correctamente.</sys:String>
-    <sys:String x:Key="Guide_Load_Embedded">Carga tu avatar. La visita continuará cuando se haya cargado correctamente.</sys:String>
-    <sys:String x:Key="Guide_Load_Hub">Carga tu avatar. La visita continuará cuando se haya cargado correctamente.</sys:String>
+    <sys:String x:Key="Guide_Load_File">Selecciona un archivo VRM para cargar tu avatar. La visita continuará cuando se haya cargado correctamente.</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">Elige uno de los avatares incluidos en VMagicMirror para cargarlo. La visita continuará cuando se haya cargado correctamente.</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">Accede a VRoid Hub para cargar tu avatar. La visita continuará cuando se haya cargado correctamente.</sys:String>
     <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">Activa esta opción para cargar tu avatar automáticamente cada vez que inicies VMagicMirror.
 
 Con la carga automática no se te pedirá que revises la licencia del VRM.
@@ -1064,11 +1064,11 @@ Así, cuando estés de frente, tu avatar también lo estará.</sys:String>
 Visita el sitio oficial para ver las instrucciones detalladas.</sys:String>
     <sys:String x:Key="Guide_OpenHelp">Visitar el sitio oficial</sys:String>
     <!-- Guide step titles -->
-    <sys:String x:Key="Guide_Title_Choose">Elige cómo cargar el avatar</sys:String>
-    <sys:String x:Key="Guide_Title_File">Abre un archivo VRM</sys:String>
-    <sys:String x:Key="Guide_Title_Hub">Carga desde VRoid Hub</sys:String>
-    <sys:String x:Key="Guide_Title_Embedded">Elige un avatar incluido</sys:String>
-    <sys:String x:Key="Guide_Title_AutoLoad">Configura la carga automática</sys:String>
+    <sys:String x:Key="Guide_Title_Choose">Carga un avatar</sys:String>
+    <sys:String x:Key="Guide_Title_File">Carga un avatar</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">Carga un avatar</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">Carga un avatar</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">(Opcional) Configura la carga automática</sys:String>
     <sys:String x:Key="Guide_Title_Fit">Ajusta al tamaño del avatar</sys:String>
     <sys:String x:Key="Guide_Title_AskMotion">Elige el modo de movimiento</sys:String>
     <sys:String x:Key="Guide_Title_Motion">Prueba el teclado y el ratón</sys:String>
@@ -1082,5 +1082,5 @@ Visita el sitio oficial para ver las instrucciones detalladas.</sys:String>
     <sys:String x:Key="Guide_Title_Camera">Activa el seguimiento facial</sys:String>
     <sys:String x:Key="Guide_Title_Calibrate">Calibra la orientación facial</sys:String>
     <sys:String x:Key="Guide_Title_Done">Visita guiada completada</sys:String>
-    <sys:String x:Key="Guide_Title_Reminder">Repite la visita guiada</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">Cómo repetir esta visita guiada</sys:String>
 </ResourceDictionary>

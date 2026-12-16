@@ -1001,7 +1001,9 @@
     <sys:String x:Key="Guide_File">開啟本機的 VRM 檔案</sys:String>
     <sys:String x:Key="Guide_Hub">使用 pixiv 帳號存取 VRoid Hub</sys:String>
     <sys:String x:Key="Guide_Embedded">試用 VMagicMirror 的內建虛擬角色</sys:String>
-    <sys:String x:Key="Guide_Load">請載入虛擬角色。載入成功後，導覽會自動繼續。</sys:String>
+    <sys:String x:Key="Guide_Load_File">請載入虛擬角色。載入成功後，導覽會自動繼續。</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">請載入虛擬角色。載入成功後，導覽會自動繼續。</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">請載入虛擬角色。載入成功後，導覽會自動繼續。</sys:String>
     <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">開啟此選項後，每次啟動 VMagicMirror 時都會自動載入虛擬角色。
 
 自動載入時，系統不會提示你查看 VRM 授權條款。

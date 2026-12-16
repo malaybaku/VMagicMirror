@@ -1009,7 +1009,9 @@ Hay varias formas de hacerlo.</sys:String>
     <sys:String x:Key="Guide_File">Abrir un archivo VRM de este equipo</sys:String>
     <sys:String x:Key="Guide_Hub">Usar VRoid Hub con una cuenta de pixiv</sys:String>
     <sys:String x:Key="Guide_Embedded">Probar un avatar incluido en VMagicMirror</sys:String>
-    <sys:String x:Key="Guide_Load">Carga tu avatar. La visita continuará cuando se haya cargado correctamente.</sys:String>
+    <sys:String x:Key="Guide_Load_File">Carga tu avatar. La visita continuará cuando se haya cargado correctamente.</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">Carga tu avatar. La visita continuará cuando se haya cargado correctamente.</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">Carga tu avatar. La visita continuará cuando se haya cargado correctamente.</sys:String>
     <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">Activa esta opción para cargar tu avatar automáticamente cada vez que inicies VMagicMirror.
 
 Con la carga automática no se te pedirá que revises la licencia del VRM.

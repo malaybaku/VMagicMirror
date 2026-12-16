@@ -1001,7 +1001,9 @@
     <sys:String x:Key="Guide_File">打开本机的 VRM 文件</sys:String>
     <sys:String x:Key="Guide_Hub">使用 pixiv 账号访问 VRoid Hub</sys:String>
     <sys:String x:Key="Guide_Embedded">试用 VMagicMirror 的内置虚拟形象</sys:String>
-    <sys:String x:Key="Guide_Load">请加载虚拟形象。加载成功后，引导会自动继续。</sys:String>
+    <sys:String x:Key="Guide_Load_File">请加载虚拟形象。加载成功后，引导会自动继续。</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">请加载虚拟形象。加载成功后，引导会自动继续。</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">请加载虚拟形象。加载成功后，引导会自动继续。</sys:String>
     <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">开启此选项后，每次启动 VMagicMirror 时都会自动加载虚拟形象。
 
 自动加载时，系统不会提示你查看 VRM 许可。

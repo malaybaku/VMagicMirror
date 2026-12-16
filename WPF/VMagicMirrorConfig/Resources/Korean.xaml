@@ -1001,7 +1001,9 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="Guide_File">PC에 있는 VRM 파일 열기</sys:String>
     <sys:String x:Key="Guide_Hub">pixiv 계정으로 VRoid Hub 사용</sys:String>
     <sys:String x:Key="Guide_Embedded">VMagicMirror 내장 아바타 체험하기</sys:String>
-    <sys:String x:Key="Guide_Load">아바타를 불러오세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
+    <sys:String x:Key="Guide_Load_File">아바타를 불러오세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">아바타를 불러오세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">아바타를 불러오세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
     <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">이 옵션을 켜면 VMagicMirror를 시작할 때마다 아바타를 자동으로 불러옵니다.
 
 자동으로 불러올 때는 VRM 라이선스 확인을 요청하지 않습니다.

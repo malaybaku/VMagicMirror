@@ -1059,6 +1059,8 @@ webカメラによるトラッキング切り替えますか？</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">外部トラッキングの使い方を見る</sys:String>
     <sys:String x:Key="Guide_Reminder">右上の「ヘルプ」→「操作ガイドを見る」から、いつでもガイドを最初から見られます。</sys:String>
 
+    <sys:String x:Key="Guide_MoreFeatures">ハンドトラッキングで手の動きをアバターに反映したり、アクセサリーを付けたりすることもできます。気になる機能を試してみてください。詳しい使い方は公式サイトで紹介しています。</sys:String>
+    <sys:String x:Key="Guide_OpenHelp">VMagicMirrorのヘルプを見る</sys:String>
     <!-- Guide step titles -->
     <sys:String x:Key="Guide_Title_Choose">読み込み方法を選ぶ</sys:String>
     <sys:String x:Key="Guide_Title_File">VRMファイルを開く</sys:String>

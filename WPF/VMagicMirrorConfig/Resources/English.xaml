@@ -1053,6 +1053,8 @@ Would you like to switch to webcam tracking?</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">Learn about external tracking</sys:String>
     <sys:String x:Key="Guide_Reminder">You can restart the guide anytime from Help → Show Guide at the top right.</sys:String>
 
+    <sys:String x:Key="Guide_MoreFeatures">You can also use hand tracking to mirror your hand movements or add accessories to your avatar. Try the features that interest you, or visit the official site for instructions.</sys:String>
+    <sys:String x:Key="Guide_OpenHelp">Open VMagicMirror Help</sys:String>
     <!-- Guide step titles -->
     <sys:String x:Key="Guide_Title_Choose">Choose how to load an avatar</sys:String>
     <sys:String x:Key="Guide_Title_File">Open a VRM file</sys:String>

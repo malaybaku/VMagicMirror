@@ -1056,7 +1056,7 @@ Would you like to switch to webcam tracking?</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">Learn about external tracking</sys:String>
     <sys:String x:Key="Guide_Reminder">To take the tour again, select Help → Start Guided Tour.</sys:String>
 
-    <sys:String x:Key="Guide_MoreFeatures" xml:space="preserve">Here are a few more things you can do in VMagicMirror.
+    <sys:String x:Key="Guide_MoreFeatures" xml:space="preserve">Here are three of the many other things you can do in VMagicMirror.
 
 - Use an image file to add an accessory to your avatar
 - Fine-tune your setup in the settings window

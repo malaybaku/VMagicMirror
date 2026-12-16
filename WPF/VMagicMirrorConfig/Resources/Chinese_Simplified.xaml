@@ -1041,4 +1041,25 @@
     <sys:String x:Key="Guide_SwitchCamera">选择“摄像头”以切换面部追踪方式。</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">查看外部追踪的使用方法</sys:String>
     <sys:String x:Key="Guide_Reminder">你可以随时通过右上角的“帮助”→“查看操作指南”从头开始查看指南。</sys:String>
+
+    <!-- Guide step titles -->
+    <sys:String x:Key="Guide_Title_Choose">选择加载方式</sys:String>
+    <sys:String x:Key="Guide_Title_File">打开 VRM 文件</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">从 VRoid Hub 加载</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">选择内置虚拟形象</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">设置自动加载</sys:String>
+    <sys:String x:Key="Guide_Title_Fit">按虚拟形象体型调整</sys:String>
+    <sys:String x:Key="Guide_Title_AskMotion">选择动作模式</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">用键盘和鼠标控制动作</sys:String>
+    <sys:String x:Key="Guide_Title_Devices">选择显示内容</sys:String>
+    <sys:String x:Key="Guide_Title_FreeCamera">移动相机</sys:String>
+    <sys:String x:Key="Guide_Title_FreeLayout">调整设备位置</sys:String>
+    <sys:String x:Key="Guide_Title_Window">让背景透明</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">选择面部追踪方式</sys:String>
+    <sys:String x:Key="Guide_Title_SwitchCamera">切换到摄像头</sys:String>
+    <sys:String x:Key="Guide_Title_KeepTracker">了解外部追踪的用法</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">追踪面部动作</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">校准面部朝向</sys:String>
+    <sys:String x:Key="Guide_Title_Done">基本操作指南已完成</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">重新打开指南</sys:String>
 </ResourceDictionary>

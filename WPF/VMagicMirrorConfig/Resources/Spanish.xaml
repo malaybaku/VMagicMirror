@@ -1049,4 +1049,25 @@ Así se ajusta cómo sigue el avatar la orientación de tu cara.</sys:String>
     <sys:String x:Key="Guide_SwitchCamera">Selecciona Cámara web para cambiar el método de seguimiento facial.</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">Cómo usar el seguimiento externo</sys:String>
     <sys:String x:Key="Guide_Reminder">Puedes volver a empezar la guía en cualquier momento desde Ayuda → Ver guía de uso, arriba a la derecha.</sys:String>
+
+    <!-- Guide step titles -->
+    <sys:String x:Key="Guide_Title_Choose">Elige cómo cargar el avatar</sys:String>
+    <sys:String x:Key="Guide_Title_File">Abre un archivo VRM</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">Carga desde VRoid Hub</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">Elige un avatar incluido</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">Configura la carga automática</sys:String>
+    <sys:String x:Key="Guide_Title_Fit">Ajusta la escena al avatar</sys:String>
+    <sys:String x:Key="Guide_Title_AskMotion">Elige el modo de movimiento</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">Prueba el teclado y el ratón</sys:String>
+    <sys:String x:Key="Guide_Title_Devices">Elige qué mostrar</sys:String>
+    <sys:String x:Key="Guide_Title_FreeCamera">Mueve la cámara</sys:String>
+    <sys:String x:Key="Guide_Title_FreeLayout">Coloca los dispositivos</sys:String>
+    <sys:String x:Key="Guide_Title_Window">Haz transparente el fondo</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">Elige el tipo de seguimiento facial</sys:String>
+    <sys:String x:Key="Guide_Title_SwitchCamera">Cambia a la cámara web</sys:String>
+    <sys:String x:Key="Guide_Title_KeepTracker">Conoce el seguimiento externo</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">Activa el seguimiento facial</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">Calibra la orientación facial</sys:String>
+    <sys:String x:Key="Guide_Title_Done">Guía completada</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">Vuelve a abrir la guía</sys:String>
 </ResourceDictionary>

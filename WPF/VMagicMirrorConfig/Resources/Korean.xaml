@@ -1041,4 +1041,25 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="Guide_SwitchCamera">‘웹캠’을 선택해 얼굴 추적 방식을 전환하세요.</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">외부 추적 사용 방법 보기</sys:String>
     <sys:String x:Key="Guide_Reminder">언제든지 오른쪽 위의 ‘도움말’ → ‘사용 가이드 보기’에서 가이드를 처음부터 다시 볼 수 있습니다.</sys:String>
+
+    <!-- Guide step titles -->
+    <sys:String x:Key="Guide_Title_Choose">불러오기 방법 선택</sys:String>
+    <sys:String x:Key="Guide_Title_File">VRM 파일 열기</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">VRoid Hub에서 불러오기</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">내장 아바타 선택</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">자동 불러오기 설정</sys:String>
+    <sys:String x:Key="Guide_Title_Fit">아바타 체형에 맞게 조정</sys:String>
+    <sys:String x:Key="Guide_Title_AskMotion">몸동작 모드 선택</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">키보드와 마우스로 움직이기</sys:String>
+    <sys:String x:Key="Guide_Title_Devices">표시할 항목 선택</sys:String>
+    <sys:String x:Key="Guide_Title_FreeCamera">카메라 움직이기</sys:String>
+    <sys:String x:Key="Guide_Title_FreeLayout">장치 배치하기</sys:String>
+    <sys:String x:Key="Guide_Title_Window">배경을 투명하게 만들기</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">얼굴 추적 방식 선택</sys:String>
+    <sys:String x:Key="Guide_Title_SwitchCamera">웹캠으로 전환</sys:String>
+    <sys:String x:Key="Guide_Title_KeepTracker">외부 추적 사용법 확인</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">얼굴 움직임 반영하기</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">얼굴 방향 보정하기</sys:String>
+    <sys:String x:Key="Guide_Title_Done">기본 조작 가이드 완료</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">가이드 다시 보기</sys:String>
 </ResourceDictionary>

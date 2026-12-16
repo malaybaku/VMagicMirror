@@ -1014,13 +1014,13 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
     <sys:String x:Key="Guide_OpenTab">タブを「{0}」に切り替えます。この操作をスキップした場合、いくつかの操作の案内を省略します。</sys:String>
     <sys:String x:Key="Guide_Choose" xml:space="preserve">アバターをロードします。
 
-複数のロード手段をサポートしています。</sys:String>
+ロード方法を選択してください。</sys:String>
     <sys:String x:Key="Guide_File">PC上にあるVRMファイルを開く</sys:String>
     <sys:String x:Key="Guide_Hub">pixivアカウントでVRoid Hubを使う</sys:String>
     <sys:String x:Key="Guide_Embedded">VMagicMirrorの内蔵アバターで試す</sys:String>
-    <sys:String x:Key="Guide_Load_File">アバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
-    <sys:String x:Key="Guide_Load_Embedded">アバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
-    <sys:String x:Key="Guide_Load_Hub">アバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
+    <sys:String x:Key="Guide_Load_File">ファイルを選択してアバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">内蔵アバターを選択して読み込みます。読み込みに成功すると次に進みます。</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">VRoid Hubにアクセスしてアバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
     <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">この項目をオンにすると、次回以降の起動時にアバターを自動で読み込めます。
 
 この方法でアバターを読み込む場合はVRMのライセンス確認が省略されます。
@@ -1073,11 +1073,11 @@ webカメラによるトラッキング切り替えますか？</sys:String>
 詳しい使い方は公式サイトで紹介しています。</sys:String>
     <sys:String x:Key="Guide_OpenHelp">公式サイトを見る</sys:String>
     <!-- Guide step titles -->
-    <sys:String x:Key="Guide_Title_Choose">読み込み方法を選ぶ</sys:String>
-    <sys:String x:Key="Guide_Title_File">VRMファイルを開く</sys:String>
-    <sys:String x:Key="Guide_Title_Hub">VRoid Hubから読み込む</sys:String>
-    <sys:String x:Key="Guide_Title_Embedded">内蔵アバターを選ぶ</sys:String>
-    <sys:String x:Key="Guide_Title_AutoLoad">自動読み込みを設定する</sys:String>
+    <sys:String x:Key="Guide_Title_Choose">アバターを読み込む</sys:String>
+    <sys:String x:Key="Guide_Title_File">アバターを読み込む</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">アバターを読み込む</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">アバターを読み込む</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">(任意) 自動読み込みを設定する</sys:String>
     <sys:String x:Key="Guide_Title_Fit">体格に合わせて補正する</sys:String>
     <sys:String x:Key="Guide_Title_AskMotion">動きかたを選ぶ</sys:String>
     <sys:String x:Key="Guide_Title_Motion">キーやマウスで動かす</sys:String>
@@ -1091,5 +1091,5 @@ webカメラによるトラッキング切り替えますか？</sys:String>
     <sys:String x:Key="Guide_Title_Camera">顔の動きを反映する</sys:String>
     <sys:String x:Key="Guide_Title_Calibrate">顔の向きを補正する</sys:String>
     <sys:String x:Key="Guide_Title_Done">基本操作ガイド完了</sys:String>
-    <sys:String x:Key="Guide_Title_Reminder">ガイドをもう一度見る</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">このガイドをもう一度見るには</sys:String>
 </ResourceDictionary>

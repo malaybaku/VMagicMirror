@@ -1058,4 +1058,25 @@ webカメラによるトラッキング切り替えますか？</sys:String>
     <sys:String x:Key="Guide_SwitchCamera">「webカメラ」を選択して顔トラッキングの方法を切り替えます。</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">外部トラッキングの使い方を見る</sys:String>
     <sys:String x:Key="Guide_Reminder">右上の「ヘルプ」→「操作ガイドを見る」から、いつでもガイドを最初から見られます。</sys:String>
+
+    <!-- Guide step titles -->
+    <sys:String x:Key="Guide_Title_Choose">読み込み方法を選ぶ</sys:String>
+    <sys:String x:Key="Guide_Title_File">VRMファイルを開く</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">VRoid Hubから読み込む</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">内蔵アバターを選ぶ</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">自動読み込みを設定する</sys:String>
+    <sys:String x:Key="Guide_Title_Fit">体格に合わせて補正する</sys:String>
+    <sys:String x:Key="Guide_Title_AskMotion">動きかたを選ぶ</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">キーやマウスで動かす</sys:String>
+    <sys:String x:Key="Guide_Title_Devices">表示するものを選ぶ</sys:String>
+    <sys:String x:Key="Guide_Title_FreeCamera">カメラを動かす</sys:String>
+    <sys:String x:Key="Guide_Title_FreeLayout">デバイスを配置する</sys:String>
+    <sys:String x:Key="Guide_Title_Window">背景を透過する</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">顔の追跡方法を選ぶ</sys:String>
+    <sys:String x:Key="Guide_Title_SwitchCamera">webカメラに切り替える</sys:String>
+    <sys:String x:Key="Guide_Title_KeepTracker">外部トラッキングの使い方を確認する</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">顔の動きを反映する</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">顔の向きを補正する</sys:String>
+    <sys:String x:Key="Guide_Title_Done">基本操作ガイド完了</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">ガイドをもう一度見る</sys:String>
 </ResourceDictionary>

@@ -1052,4 +1052,25 @@ Would you like to switch to webcam tracking?</sys:String>
     <sys:String x:Key="Guide_SwitchCamera">Select Web Camera to change how your face is tracked.</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">Learn about external tracking</sys:String>
     <sys:String x:Key="Guide_Reminder">You can restart the guide anytime from Help → Show Guide at the top right.</sys:String>
+
+    <!-- Guide step titles -->
+    <sys:String x:Key="Guide_Title_Choose">Choose how to load an avatar</sys:String>
+    <sys:String x:Key="Guide_Title_File">Open a VRM file</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">Load from VRoid Hub</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">Choose a built-in avatar</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">Set up automatic loading</sys:String>
+    <sys:String x:Key="Guide_Title_Fit">Fit the scene to your avatar</sys:String>
+    <sys:String x:Key="Guide_Title_AskMotion">Choose a motion style</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">Try the keyboard and mouse</sys:String>
+    <sys:String x:Key="Guide_Title_Devices">Choose what to show</sys:String>
+    <sys:String x:Key="Guide_Title_FreeCamera">Move the camera</sys:String>
+    <sys:String x:Key="Guide_Title_FreeLayout">Position your devices</sys:String>
+    <sys:String x:Key="Guide_Title_Window">Make the background transparent</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">Choose how to track your face</sys:String>
+    <sys:String x:Key="Guide_Title_SwitchCamera">Switch to a webcam</sys:String>
+    <sys:String x:Key="Guide_Title_KeepTracker">Learn about external tracking</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">Track your face</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">Calibrate head direction</sys:String>
+    <sys:String x:Key="Guide_Title_Done">Guide complete</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">Reopen the guide</sys:String>
 </ResourceDictionary>

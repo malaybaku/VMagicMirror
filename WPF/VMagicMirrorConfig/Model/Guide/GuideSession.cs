@@ -18,7 +18,7 @@ namespace Baku.VMagicMirrorConfig
         public GuideStep Step { get; private set; } = GuideStep.Welcome;
         public bool CanGoBack => _history.Count > 0;
         public bool IsLoadingStep => Step is GuideStep.File or GuideStep.Hub or GuideStep.Embedded;
-        public bool IsFinal => Step is GuideStep.Done or GuideStep.Reminder;
+        public bool IsFinal => Step == GuideStep.Reminder;
 
         // Count the main actions only. Skipping a section jumps to the next action's number.
         public (int Current, int Total)? Progress(bool hasCamera)
@@ -95,6 +95,13 @@ namespace Baku.VMagicMirrorConfig
 
         public void Advance(bool hasCamera, bool skipTab = false, bool externalTracking = false)
         {
+            if (IsFinal) return;
+            if (Step == GuideStep.Done)
+            {
+                RequestExit();
+                return;
+            }
+
             var afterStreaming = externalTracking
                 ? (hasCamera ? GuideStep.AskTracker : GuideStep.KeepTracker)
                 : (hasCamera ? GuideStep.Camera : GuideStep.Done);

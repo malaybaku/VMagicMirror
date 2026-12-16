@@ -85,6 +85,12 @@ namespace Baku.VMagicMirrorConfig.Test
                 if (i == 1) guide.Choose(GuideStep.Hub);
                 else guide.Advance(camera);
             }
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
+            Assert.That(guide.IsFinal, Is.False);
+            Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.None));
+            Assert.That(guide.Progress(camera), Is.Null);
+            guide.Advance(camera);
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Reminder));
             Assert.That(guide.IsFinal, Is.True);
             Assert.That(guide.Progress(camera), Is.Null);
         }
@@ -113,6 +119,8 @@ namespace Baku.VMagicMirrorConfig.Test
             if (camera) guide.ChooseTracker(false);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.KeepTracker));
             Assert.That(guide.Progress(camera), Is.Null);
+            guide.Advance(camera);
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
             guide.Advance(camera);
             Assert.That(guide.IsFinal, Is.True);
         }

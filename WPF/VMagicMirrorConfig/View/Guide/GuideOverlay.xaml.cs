@@ -31,6 +31,7 @@ namespace Baku.VMagicMirrorConfig.View
             _devices = ModelResolver.Instance.Resolve<DeviceListSource>();
             _tracker = (FaceTrackerViewModel)host.FaceTracker.DataContext;
             TrackerLink.Command = _tracker.OpenInstructionUrlCommand;
+            GuideHelpLink.Command = host.HelpCommands.OpenManualUrlCommand;
         }
 
         internal void Start()
@@ -204,7 +205,8 @@ namespace Baku.VMagicMirrorConfig.View
                     _ when guide.IsLoadingStep => "Guide_Load",
                     _ => "Guide_" + step,
                 });
-            if (step == GuideStep.Done) Message.Text += "\n\n" + LocalizedString.GetString("Guide_Reminder");
+            if (step == GuideStep.Done) Message.Text += "\n\n" + LocalizedString.GetString("Guide_MoreFeatures");
+            GuideHelp.Visibility = step == GuideStep.Done ? Visibility.Visible : Visibility.Collapsed;
 
             _host.HelpButton.IsEnabled = !guide.IsFinal;
             Exit.Visibility = guide.IsFinal ? Visibility.Collapsed : Visibility.Visible;

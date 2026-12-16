@@ -53,6 +53,11 @@
                     <Run Text="{DynamicResource Guide_TrackerHelp}"/>
                 </Hyperlink>
             </TextBlock>
+            <TextBlock x:Name="GuideHelp" Margin="0,0,0,16" FontSize="14" TextWrapping="Wrap">
+                <Hyperlink x:Name="GuideHelpLink" Foreground="{StaticResource PrimaryHueMidBrush}">
+                    <Run Text="{DynamicResource Guide_OpenHelp}"/>
+                </Hyperlink>
+            </TextBlock>
             <DockPanel>
                 <Button x:Name="Back" Style="{StaticResource MaterialDesignFlatButton}"
                         Content="{DynamicResource Guide_Back}" Click="OnBack"/>

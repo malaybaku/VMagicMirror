@@ -45,7 +45,7 @@
     <metro:MetroWindow.RightWindowCommands>
         <metro:WindowCommands ShowLastSeparator="False">
             <metro:WindowCommands.DataContext>
-                <vm:HelpViewModel />
+                <vm:HelpViewModel x:Name="HelpCommands" />
             </metro:WindowCommands.DataContext>
             <metro:DropDownButton x:Name="HelpButton" Content="{DynamicResource TitleBar_Help}"
                                   Style="{StaticResource MahApps.Styles.DropDownButton.WindowCommands}"                                  

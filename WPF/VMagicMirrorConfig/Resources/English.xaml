@@ -995,29 +995,29 @@ Detailed settings about VMCP send and receive is kept after the tab is hidden.</
     <sys:String x:Key="ModelLoad_Slow_Format">The model is taking longer than usual to load: {0}</sys:String>
     <sys:String x:Key="ModelLoad_VerySlow">The model is taking a very long time to load. If loading does not finish after waiting a while, try restarting the application.</sys:String>
     <!-- Guide -->
-    <sys:String x:Key="Guide_Menu">Show Guide</sys:String>
-    <sys:String x:Key="Guide_Exit">Exit Guide</sys:String>
+    <sys:String x:Key="Guide_Menu">Start Guided Tour</sys:String>
+    <sys:String x:Key="Guide_Exit">Exit Guided Tour</sys:String>
     <sys:String x:Key="Guide_Back">Back</sys:String>
     <sys:String x:Key="Guide_Next">Next</sys:String>
     <sys:String x:Key="Guide_Skip">Skip</sys:String>
     <sys:String x:Key="Guide_Welcome">Welcome to VMagicMirror!</sys:String>
-    <sys:String x:Key="Guide_Intro" xml:space="preserve">This guide covers the basics of using VMagicMirror.
+    <sys:String x:Key="Guide_Intro" xml:space="preserve">This guided tour covers the basics of using VMagicMirror.
 
-You can exit the guide at any time.
-To open it again, select Help → Show Guide at the top right of the window.</sys:String>
-    <sys:String x:Key="Guide_OpenTab">Switch to the {0} tab. If you skip this step, the guide will skip several controls.</sys:String>
+You can exit the tour at any time.
+To take it again, select Help → Start Guided Tour at the top right of the window.</sys:String>
+    <sys:String x:Key="Guide_OpenTab">Switch to the {0} tab to continue. You can also skip this section.</sys:String>
     <sys:String x:Key="Guide_Choose" xml:space="preserve">Let’s load an avatar.
 
 There are several ways to do this.</sys:String>
     <sys:String x:Key="Guide_File">Open a VRM file on this PC</sys:String>
     <sys:String x:Key="Guide_Hub">Use VRoid Hub with a pixiv account</sys:String>
     <sys:String x:Key="Guide_Embedded">Try a built-in VMagicMirror avatar</sys:String>
-    <sys:String x:Key="Guide_Load">Load your avatar. The guide will continue once it loads.</sys:String>
+    <sys:String x:Key="Guide_Load">Load your avatar. The tour will continue once it loads.</sys:String>
     <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">Turn this on to load your avatar automatically each time you start VMagicMirror.
 
-Automatic loading skips the VRM license check.
+When an avatar loads automatically, you won’t be asked to review its VRM license.
 Only enable this if you fully understand the avatar’s terms of use.</sys:String>
-    <sys:String x:Key="Guide_Fit" xml:space="preserve">If the pose or framing looks off, click Fit to Avatar Size to readjust the camera and other positions.
+    <sys:String x:Key="Guide_Fit" xml:space="preserve">If your avatar’s pose or framing looks off, click Fit to Avatar Size to adjust the positions of the camera, keyboard and other devices.
 
 You can fine-tune these adjustments later.</sys:String>
     <sys:String x:Key="Guide_Motion" xml:space="preserve">Your avatar responds when you move the mouse or press a key.
@@ -1030,22 +1030,22 @@ You can choose from several motion styles.</sys:String>
     <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">Turn on Free Camera Mode to adjust the view in the avatar window.
 Turn it off when you’re done.
 
-Pan up, down or sideways: drag with the middle mouse button
-Rotate: drag with the right mouse button
+Move vertically or horizontally: middle-click and drag
+Rotate: right-click and drag
 Move forward or backward: scroll the mouse wheel
 </sys:String>
     <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">Turn on Free Layout to reposition the keyboard and other devices in the avatar window.
 
 Turn off Free Layout when you’re done.</sys:String>
-    <sys:String x:Key="Guide_Window" xml:space="preserve">A transparent background lets you use your avatar as a desktop mascot.
+    <sys:String x:Key="Guide_Window" xml:space="preserve">Turn this on to display your avatar directly on your desktop with a transparent background.
 
 Turn it off to return to a regular window.</sys:String>
     <sys:String x:Key="Guide_Camera" xml:space="preserve">If you want your avatar to mirror your facial movements, enable the webcam and select the camera you want to use.
 
 *For lip sync, select a microphone on the Streaming tab.</sys:String>
-    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Look straight ahead and run calibration.
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Face forward and click Calibrate Face Pose.
 
-This adjusts how your avatar follows the direction you face.</sys:String>
+This helps your avatar face forward when you do.</sys:String>
     <sys:String x:Key="Guide_Done">That’s it for the basic controls!</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">The next steps cover webcam face tracking. External tracking is currently selected.
 
@@ -1054,7 +1054,7 @@ Would you like to switch to webcam tracking?</sys:String>
     <sys:String x:Key="Guide_UseCamera">Switch to a webcam</sys:String>
     <sys:String x:Key="Guide_SwitchCamera">Select Web Camera to change how your face is tracked.</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">Learn about external tracking</sys:String>
-    <sys:String x:Key="Guide_Reminder">You can open this guide from Help → Show Guide.</sys:String>
+    <sys:String x:Key="Guide_Reminder">To take the tour again, select Help → Start Guided Tour.</sys:String>
 
     <sys:String x:Key="Guide_MoreFeatures" xml:space="preserve">Here are a few more things you can do in VMagicMirror.
 
@@ -1070,9 +1070,9 @@ Visit the official website for detailed instructions.</sys:String>
     <sys:String x:Key="Guide_Title_Hub">Load from VRoid Hub</sys:String>
     <sys:String x:Key="Guide_Title_Embedded">Choose a built-in avatar</sys:String>
     <sys:String x:Key="Guide_Title_AutoLoad">Set up automatic loading</sys:String>
-    <sys:String x:Key="Guide_Title_Fit">Fit the scene to your avatar</sys:String>
+    <sys:String x:Key="Guide_Title_Fit">Adjust for your avatar’s size</sys:String>
     <sys:String x:Key="Guide_Title_AskMotion">Choose a motion style</sys:String>
-    <sys:String x:Key="Guide_Title_Motion">Try the keyboard and mouse</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">Try keyboard and mouse controls</sys:String>
     <sys:String x:Key="Guide_Title_Devices">Choose what to show</sys:String>
     <sys:String x:Key="Guide_Title_FreeCamera">Move the camera</sys:String>
     <sys:String x:Key="Guide_Title_FreeLayout">Position your devices</sys:String>
@@ -1082,6 +1082,6 @@ Visit the official website for detailed instructions.</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">Learn about external tracking</sys:String>
     <sys:String x:Key="Guide_Title_Camera">Track your face</sys:String>
     <sys:String x:Key="Guide_Title_Calibrate">Calibrate head direction</sys:String>
-    <sys:String x:Key="Guide_Title_Done">Guide complete</sys:String>
-    <sys:String x:Key="Guide_Title_Reminder">Reopen the guide</sys:String>
+    <sys:String x:Key="Guide_Title_Done">Guided tour complete</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">Take the tour again</sys:String>
 </ResourceDictionary>

@@ -1008,13 +1008,13 @@ To take it again, select Help → Start Guided Tour at the top right of the wind
     <sys:String x:Key="Guide_OpenTab">Switch to the {0} tab to continue. You can also skip this section.</sys:String>
     <sys:String x:Key="Guide_Choose" xml:space="preserve">Let’s load an avatar.
 
-There are several ways to do this.</sys:String>
+Choose how you want to load it.</sys:String>
     <sys:String x:Key="Guide_File">Open a VRM file on this PC</sys:String>
     <sys:String x:Key="Guide_Hub">Use VRoid Hub with a pixiv account</sys:String>
     <sys:String x:Key="Guide_Embedded">Try a built-in VMagicMirror avatar</sys:String>
-    <sys:String x:Key="Guide_Load_File">Load your avatar. The tour will continue once it loads.</sys:String>
-    <sys:String x:Key="Guide_Load_Embedded">Load your avatar. The tour will continue once it loads.</sys:String>
-    <sys:String x:Key="Guide_Load_Hub">Load your avatar. The tour will continue once it loads.</sys:String>
+    <sys:String x:Key="Guide_Load_File">Select a VRM file to load your avatar. The tour will continue once it loads.</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">Choose a built-in avatar to load. The tour will continue once it loads.</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">Connect to VRoid Hub to load your avatar. The tour will continue once it loads.</sys:String>
     <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">Turn this on to load your avatar automatically each time you start VMagicMirror.
 
 When an avatar loads automatically, you won’t be asked to review its VRM license.
@@ -1067,11 +1067,11 @@ Would you like to switch to webcam tracking?</sys:String>
 Visit the official website for detailed instructions.</sys:String>
     <sys:String x:Key="Guide_OpenHelp">Visit the official website</sys:String>
     <!-- Guide step titles -->
-    <sys:String x:Key="Guide_Title_Choose">Choose how to load an avatar</sys:String>
-    <sys:String x:Key="Guide_Title_File">Open a VRM file</sys:String>
-    <sys:String x:Key="Guide_Title_Hub">Load from VRoid Hub</sys:String>
-    <sys:String x:Key="Guide_Title_Embedded">Choose a built-in avatar</sys:String>
-    <sys:String x:Key="Guide_Title_AutoLoad">Set up automatic loading</sys:String>
+    <sys:String x:Key="Guide_Title_Choose">Load an avatar</sys:String>
+    <sys:String x:Key="Guide_Title_File">Load an avatar</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">Load an avatar</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">Load an avatar</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">(Optional) Set up automatic loading</sys:String>
     <sys:String x:Key="Guide_Title_Fit">Adjust for your avatar’s size</sys:String>
     <sys:String x:Key="Guide_Title_AskMotion">Choose a motion style</sys:String>
     <sys:String x:Key="Guide_Title_Motion">Try keyboard and mouse controls</sys:String>
@@ -1085,5 +1085,5 @@ Visit the official website for detailed instructions.</sys:String>
     <sys:String x:Key="Guide_Title_Camera">Track your face</sys:String>
     <sys:String x:Key="Guide_Title_Calibrate">Calibrate head direction</sys:String>
     <sys:String x:Key="Guide_Title_Done">Guided tour complete</sys:String>
-    <sys:String x:Key="Guide_Title_Reminder">Take the tour again</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">How to take this tour again</sys:String>
 </ResourceDictionary>

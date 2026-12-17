@@ -23,6 +23,14 @@ namespace Baku.VMagicMirror
         public Ray ScreenPointToRay(Vector3 point) => _camera.ScreenPointToRay(point);
         public bool PixelRectContains(Vector3 point) => _camera.pixelRect.Contains(point);
 
+        // カメラ前方にdepthだけ離れた平面で、画面上の1pxに対応する長さを返す。
+        public float GetWorldUnitsPerPixel(float depth)
+        {
+            var pixelHeight = _camera.pixelHeight;
+            var viewHeight = 2f * depth * Mathf.Tan(_camera.fieldOfView * Mathf.Deg2Rad * 0.5f);
+            return pixelHeight > 0 && viewHeight > 0f ? viewHeight / pixelHeight : 0f;
+        }
+
         public override void Initialize()
         {
             //NOTE: TransformControlとVMM本体の独立性ということで一応こういう渡し方にしておく

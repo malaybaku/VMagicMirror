@@ -1046,9 +1046,13 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
     <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">フリーレイアウトモードをオンにすると、アバター画面上でキーボードなどの位置を調整できます。
 
 調整後はオフにします。</sys:String>
-    <sys:String x:Key="Guide_Window" xml:space="preserve">背景を透過することで、デスクトップマスコットとして画面上に配置できます。
+    <sys:String x:Key="Guide_Window" xml:space="preserve">背景を透過すると、デスクトップマスコットとして画面上に配置できます。
+背景を透過している間は、アバターをクリック + ドラッグして移動させられます。
+
 通常のウィンドウに戻すときはオフにします。</sys:String>
-    <sys:String x:Key="Guide_Camera" xml:space="preserve">あなた自身の顔の動きをアバターに反映させたい場合はwebカメラを有効にし、使用するカメラを選びます。</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">webカメラを有効にして選択することで、あなたの顔の動作を反映します。
+
+カメラをオフにしておくと、アバターがマウスポインターのほうを見る動作を行います。</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">あなた自身が正面を向いた姿勢でキャリブレーションを実行することで、アバターの姿勢を調整できます。</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">次の操作ガイドはwebカメラを用いた顔トラッキングに関するものですが、現在は外部トラッキング機能が選択されています。
         

@@ -325,6 +325,7 @@ MonoBehaviour:
   wheelSpeed: 0.25
   moveSpeed: 0.3
   rotateSpeed: 0.3
+  motionSettings: {fileID: 11400000, guid: 258ad376d4db46a98cbc76827e62fe07, type: 2}
 --- !u!114 &1574337991341618295
 MonoBehaviour:
   m_ObjectHideFlags: 0

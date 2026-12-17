@@ -119,6 +119,7 @@ namespace Baku.VMagicMirror
         private void AdjustCameraPosition(VRMAvatarBones avatarBones)
         {
             var head = avatarBones.Head;
+            _mainCam.GetComponent<CameraTransformController>().CancelPendingMotion();
             _mainCam.position = new Vector3(0, head.position.y, 1.3f);
             _mainCam.rotation = Quaternion.Euler(0, 180, 0);
         }

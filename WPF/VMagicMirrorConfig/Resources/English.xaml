@@ -1024,9 +1024,9 @@ You can fine-tune these adjustments later.</sys:String>
 
 You can choose from several motion styles.</sys:String>
     <sys:String x:Key="Guide_TryStanding">How can I keep my avatar’s hands down while I type or use the mouse?</sys:String>
-    <sys:String x:Key="Guide_Standing" xml:space="preserve">Set Body Motion Style to Standing Only to keep your avatar’s hands down while you type or use the mouse.
+    <sys:String x:Key="Guide_Standing" xml:space="preserve">Change Body Motion Style to Standing Only to keep your avatar’s hands down even when you type or use the mouse.
 
-Next and Back both switch the style back to Default for the rest of the tour. You can change it here again after the tour.</sys:String>
+Note: Clicking Next or Back resets Body Motion Style to Default for the rest of the tour. If you want to use Standing Only, select it again after the tour.</sys:String>
     <sys:String x:Key="Guide_AskMotion">Switch Body Motion Style to Default to try Key/Mouse Motion?</sys:String>
     <sys:String x:Key="Guide_DefaultMotion">Switch to Default</sys:String>
     <sys:String x:Key="Guide_KeepMotion">Keep current style and continue</sys:String>
@@ -1036,8 +1036,7 @@ Turn it off when you’re done.
 
 Move vertically or horizontally: drag with the middle mouse button
 Rotate: drag with the right mouse button
-Move forward or backward: scroll the mouse wheel
-</sys:String>
+Move forward or backward: scroll the mouse wheel</sys:String>
     <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">Turn on Free Layout to reposition the keyboard and other devices in the avatar window.
 
 Turn off Free Layout when you’re done.</sys:String>
@@ -1072,13 +1071,13 @@ Visit the official website for detailed instructions.</sys:String>
     <sys:String x:Key="Guide_Title_AutoLoad">(Optional) Set up automatic loading</sys:String>
     <sys:String x:Key="Guide_Title_Fit">Adjust for your avatar’s size</sys:String>
     <sys:String x:Key="Guide_Title_AskMotion">Choose a motion style</sys:String>
-    <sys:String x:Key="Guide_Title_Motion">Try keyboard and mouse controls</sys:String>
-    <sys:String x:Key="Guide_Title_Standing">Try Standing Only</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">Try moving your avatar</sys:String>
+    <sys:String x:Key="Guide_Title_Standing">Change Body Motion Style</sys:String>
     <sys:String x:Key="Guide_Title_Devices">Choose what to show</sys:String>
     <sys:String x:Key="Guide_Title_FreeCamera">Move the camera</sys:String>
     <sys:String x:Key="Guide_Title_FreeLayout">Position your devices</sys:String>
     <sys:String x:Key="Guide_Title_Window">Make the background transparent</sys:String>
-    <sys:String x:Key="Guide_Title_AskTracker">Choose how to track your face</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">Face Tracking</sys:String>
     <sys:String x:Key="Guide_Title_SwitchCamera">Switch to a webcam</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">Learn about external tracking</sys:String>
     <sys:String x:Key="Guide_Title_Camera">Track your face</sys:String>

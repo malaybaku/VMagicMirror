@@ -35,22 +35,24 @@ namespace Baku.VMagicMirrorConfig
         // Count the main actions only. Skipping a section jumps to the next action's number.
         public (int Current, int Total)? Progress(bool hasCamera)
         {
+            const int totalWithoutCamera = 8;
+            const int totalWithCamera = 10;
             var current = Step switch
             {
-                GuideStep.Choose => 1,
-                _ when IsLoadingStep => 2,
-                GuideStep.Fit => 3,
-                GuideStep.AutoLoad => 4,
-                GuideStep.Motion => 5,
-                GuideStep.Devices => 6,
-                GuideStep.FreeCamera => 7,
-                GuideStep.FreeLayout => 8,
-                GuideStep.Window => 9,
-                GuideStep.Camera => 10,
-                GuideStep.Calibrate => 11,
+                GuideStep.Choose or GuideStep.File or GuideStep.Embedded or GuideStep.Hub => 1,
+                GuideStep.Fit => 2,
+                GuideStep.AutoLoad => 3,
+                GuideStep.Motion or GuideStep.Standing => 4,
+                GuideStep.Devices => 5,
+                GuideStep.FreeCamera => 6,
+                GuideStep.FreeLayout => 7,
+                GuideStep.Window => totalWithoutCamera,
+                GuideStep.Camera => 9,
+                GuideStep.Calibrate => totalWithCamera,
                 _ => 0,
             };
-            return current == 0 ? null : (current, hasCamera || current > 9 ? 11 : 9);
+            var total = hasCamera || current > totalWithoutCamera ? totalWithCamera : totalWithoutCamera;
+            return current == 0 ? null : (current, total);
         }
 
         public GuideTab RequiredTab => Step switch

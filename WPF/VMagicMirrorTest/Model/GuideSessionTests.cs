@@ -15,10 +15,13 @@ namespace Baku.VMagicMirrorConfig.Test
         {
             var guide = new GuideSession();
             guide.Advance(NoCamera);
+            Assert.That(guide.Progress(false), Is.EqualTo((1, 8)));
             guide.Choose(source);
             Assert.That(guide.Step, Is.EqualTo(source));
+            Assert.That(guide.Progress(false), Is.EqualTo((1, 8)));
             guide.AvatarLoaded();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Fit));
+            Assert.That(guide.Progress(false), Is.EqualTo((2, 8)));
             guide.Advance(NoCamera);
             guide.AvatarLoaded();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.AutoLoad));
@@ -38,7 +41,7 @@ namespace Baku.VMagicMirrorConfig.Test
             guide.Choose(source);
             guide.Advance(NoCamera);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Fit));
-            Assert.That(guide.Progress(false), Is.EqualTo((3, 9)));
+            Assert.That(guide.Progress(false), Is.EqualTo((2, 8)));
         }
 
         [TestCase(true)]
@@ -103,12 +106,12 @@ namespace Baku.VMagicMirrorConfig.Test
 
             guide.Advance(ActiveCamera);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Devices));
-            Assert.That(guide.Progress(true), Is.EqualTo((6, 11)));
+            Assert.That(guide.Progress(true), Is.EqualTo((5, 10)));
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.AskMotion));
             guide.UpdateMotionStep(BodyMotionBaseMode.Default);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Motion));
-            Assert.That(guide.Progress(true), Is.EqualTo((5, 11)));
+            Assert.That(guide.Progress(true), Is.EqualTo((4, 10)));
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Choose));
         }
@@ -125,19 +128,19 @@ namespace Baku.VMagicMirrorConfig.Test
             guide.UpdateMotionStep(mode);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Standing));
             Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.Streaming));
-            Assert.That(guide.Progress(true), Is.Null);
+            Assert.That(guide.Progress(true), Is.EqualTo((4, 10)));
 
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Motion));
-            Assert.That(guide.Progress(true), Is.EqualTo((5, 11)));
+            Assert.That(guide.Progress(true), Is.EqualTo((4, 10)));
             guide.TryStanding();
             guide.Advance(ActiveCamera);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Devices));
-            Assert.That(guide.Progress(true), Is.EqualTo((6, 11)));
+            Assert.That(guide.Progress(true), Is.EqualTo((5, 10)));
         }
 
-        [TestCase(false, 9)]
-        [TestCase(true, 11)]
+        [TestCase(false, 8)]
+        [TestCase(true, 10)]
         public void ProgressCountsOnlyMainActions(bool camera, int total)
         {
             var tracking = camera ? ActiveCamera : NoCamera;
@@ -147,8 +150,12 @@ namespace Baku.VMagicMirrorConfig.Test
             for (var i = 1; i <= total; i++)
             {
                 Assert.That(guide.Progress(camera), Is.EqualTo((i, total)));
-                if (i == 1) guide.Choose(GuideStep.Hub);
-                else guide.Advance(tracking);
+                if (i == 1)
+                {
+                    guide.Choose(GuideStep.Hub);
+                    Assert.That(guide.Progress(camera), Is.EqualTo((i, total)));
+                }
+                guide.Advance(tracking);
             }
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
             Assert.That(guide.IsFinal, Is.False);
@@ -171,7 +178,7 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(guide.Progress(true), Is.Null);
             guide.SwitchedToCamera();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Camera));
-            Assert.That(guide.Progress(true), Is.EqualTo((10, 11)));
+            Assert.That(guide.Progress(true), Is.EqualTo((9, 10)));
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Motion));
         }

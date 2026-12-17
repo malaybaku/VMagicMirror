@@ -1054,15 +1054,14 @@ Desactívala para volver a la ventana normal.</sys:String>
     <sys:String x:Key="Guide_Reminder">Para repetir la visita, elige Ayuda → Iniciar visita guiada.</sys:String>
 
     <sys:String x:Key="Guide_Done" xml:space="preserve">¡Eso es todo sobre los controles básicos!
-Estas son tres de las muchas otras cosas que puedes hacer en VMagicMirror.
+Estas son algunas de las muchas cosas que puedes hacer en VMagicMirror.
 
+- Seleccionar un micrófono en la pestaña Transmisión para sincronizar los labios del avatar con tu voz
 - Añadir un accesorio a tu avatar con un archivo de imagen
 - Afinar los ajustes en la ventana de configuración
-- {0}
+- Usar el seguimiento de manos para que las manos del avatar imiten las tuyas
 
 Visita el sitio oficial para ver las instrucciones detalladas.</sys:String>
-    <sys:String x:Key="Guide_Done_HandTracking">Usar el seguimiento de manos para que las manos del avatar imiten las tuyas</sys:String>
-    <sys:String x:Key="Guide_Done_LipSync">Seleccionar un micrófono en la pestaña Transmisión para sincronizar los labios del avatar con tu voz</sys:String>
     <sys:String x:Key="Guide_OpenHelp">Visitar el sitio oficial</sys:String>
     <!-- Guide step titles -->
     <sys:String x:Key="Guide_Title_Choose">Carga un avatar</sys:String>

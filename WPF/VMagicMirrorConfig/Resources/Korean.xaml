@@ -1046,15 +1046,14 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="Guide_Reminder">가이드를 다시 보려면 ‘도움말’ → ‘사용 가이드 시작’을 선택하세요.</sys:String>
 
     <sys:String x:Key="Guide_Done" xml:space="preserve">기본 조작 안내가 끝났습니다!
-VMagicMirror에는 이 밖에도 다양한 기능이 있습니다. 그중 세 가지를 소개합니다.
+VMagicMirror의 다양한 기능 중 몇 가지를 소개합니다.
 
+- ‘방송’ 탭에서 마이크를 선택해 목소리에 맞춰 아바타의 입 움직이기
 - 이미지 파일로 아바타에 액세서리 달기
 - 설정 창에서 세부 설정 조정하기
-- {0}
+- 손 추적으로 아바타의 손이 내 손을 따라 움직이게 하기
 
 자세한 사용법은 공식 사이트에서 확인하세요.</sys:String>
-    <sys:String x:Key="Guide_Done_HandTracking">손 추적으로 아바타의 손이 내 손을 따라 움직이게 하기</sys:String>
-    <sys:String x:Key="Guide_Done_LipSync">‘방송’ 탭에서 마이크를 선택해 목소리에 맞춰 아바타의 입 움직이기</sys:String>
     <sys:String x:Key="Guide_OpenHelp">공식 사이트 방문</sys:String>
     <!-- Guide step titles -->
     <sys:String x:Key="Guide_Title_Choose">아바타 불러오기</sys:String>

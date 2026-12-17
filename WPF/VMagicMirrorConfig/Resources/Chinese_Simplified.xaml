@@ -1046,15 +1046,14 @@
     <sys:String x:Key="Guide_Reminder">要重新开始引导，请选择“帮助”→“开始操作引导”。</sys:String>
 
     <sys:String x:Key="Guide_Done" xml:space="preserve">基本操作引导到此结束！
-VMagicMirror 还有许多其他功能，以下是其中三个例子。
+VMagicMirror 有许多功能，以下是其中的一些例子。
 
+- 在“直播设置”选项卡中选择麦克风，让虚拟形象的口型与你的声音同步
 - 用图片文件为虚拟形象添加饰品
 - 在详细设定窗口中微调各项设置
-- {0}
+- 使用手部追踪，让虚拟形象的手跟随你的手移动
 
 详细用法请参阅官方网站。</sys:String>
-    <sys:String x:Key="Guide_Done_HandTracking">使用手部追踪，让虚拟形象的手跟随你的手移动</sys:String>
-    <sys:String x:Key="Guide_Done_LipSync">在“直播设置”选项卡中选择麦克风，让虚拟形象的口型与你的声音同步</sys:String>
     <sys:String x:Key="Guide_OpenHelp">访问官方网站</sys:String>
     <!-- Guide step titles -->
     <sys:String x:Key="Guide_Title_Choose">加载虚拟形象</sys:String>

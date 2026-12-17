@@ -1043,9 +1043,7 @@ Move forward or backward: scroll the mouse wheel
 Turn off Free Layout when you’re done.</sys:String>
     <sys:String x:Key="Guide_Window" xml:space="preserve">Turn this on to display your avatar directly on your desktop with a transparent background.
 Turn it off to return to a regular window.</sys:String>
-    <sys:String x:Key="Guide_Camera" xml:space="preserve">If you want your avatar to mirror your facial movements, enable the webcam and select the camera you want to use.
-
-*For lip sync, select a microphone on the Streaming tab.</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">If you want your avatar to mirror your facial movements, enable the webcam and select the camera you want to use.</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Face forward and click Calibrate Face Pose to adjust your avatar’s posture.</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">The next steps cover webcam face tracking. External tracking is currently selected.
 

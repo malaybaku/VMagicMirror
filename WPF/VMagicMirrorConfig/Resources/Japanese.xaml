@@ -1013,7 +1013,6 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
 また、ウィンドウ右上の「ヘルプ」→「操作ガイドを見る」から開けます。</sys:String>
     <sys:String x:Key="Guide_OpenTab">タブを「{0}」に切り替えます。この操作をスキップした場合、いくつかの操作の案内を省略します。</sys:String>
     <sys:String x:Key="Guide_Choose" xml:space="preserve">アバターをロードします。
-
 ロード方法を選択してください。</sys:String>
     <sys:String x:Key="Guide_File">PC上にあるVRMファイルを開く</sys:String>
     <sys:String x:Key="Guide_Hub">pixivアカウントでVRoid Hubを使う</sys:String>
@@ -1021,10 +1020,9 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
     <sys:String x:Key="Guide_Load_File">ファイルを選択してアバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
     <sys:String x:Key="Guide_Load_Embedded">内蔵アバターを選択して読み込みます。読み込みに成功すると次に進みます。</sys:String>
     <sys:String x:Key="Guide_Load_Hub">VRoid Hubにアクセスしてアバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
-    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">この項目をオンにすると、次回以降の起動時にアバターを自動で読み込めます。
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">この項目をオンにすると、次回以降の起動時に自動でアバターを読み込みます。
 
-この方法でアバターを読み込む場合はVRMのライセンス確認が省略されます。
-アバターの利用条件を十分把握している場合だけオンにしてください。</sys:String>
+※この方法でPC上のVRMファイルを読み込む場合はライセンス確認が省略されます。アバターの利用条件を十分把握している場合だけオンにしてください。</sys:String>
     <sys:String x:Key="Guide_Fit" xml:space="preserve">アバターの姿勢や映り込みが崩れる場合、「アバター体格で補正」をするとカメラなどの配置を再調整します。
 
 この補正結果は後でより細かく調整できます。</sys:String>
@@ -1038,23 +1036,20 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
     <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">フリーカメラモードをオンにすると、アバター画面上で視点を調整できます。
 調整後はオフにします。
 
-上下左右に移動：中ボタン + ドラッグ
-回転：右クリック + ドラッグ
+上下左右に移動：マウス中クリック + ドラッグ
+回転：マウス右クリック + ドラッグ
 前後に移動：マウスホイール
 </sys:String>
     <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">フリーレイアウトモードをオンにすると、アバター画面上でキーボードなどの位置を調整できます。
 
 調整後はオフにします。</sys:String>
     <sys:String x:Key="Guide_Window" xml:space="preserve">背景を透過することで、デスクトップマスコットとして画面上に配置できます。
-
 通常のウィンドウに戻すときはオフにします。</sys:String>
     <sys:String x:Key="Guide_Camera" xml:space="preserve">あなた自身の顔の動きをアバターに反映させたい場合はwebカメラを有効にし、使用するカメラを選びます。
 
 *声に合わせてアバターの口を動かす(リップシンクを行う)場合、「配信」タブでマイクを選択できます。</sys:String>
-    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">あなた自身が正面を向いた姿勢でキャリブレーションを実行することで、
-
-アバターへの向きの反映させ方を調整します。</sys:String>
-    <sys:String x:Key="Guide_Done">これで基本操作の案内は終了です！</sys:String>
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">あなた自身が正面を向いた姿勢でキャリブレーションを実行することで、アバターの姿勢を調整できます。</sys:String>
+    <sys:String x:Key="Guide_Done">基本操作の案内は以上です！</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">次の操作ガイドはwebカメラを用いた顔トラッキングに関するものですが、現在は外部トラッキング機能が選択されています。
         
 webカメラによるトラッキング切り替えますか？</sys:String>

@@ -5,8 +5,14 @@ namespace Baku.VMagicMirror
     [CreateAssetMenu(menuName = "VMagicMirror/Free Camera Motion Settings", fileName = "FreeCameraMotionSettings")]
     public sealed class FreeCameraMotionSettings : ScriptableObject
     {
+        public const float DefaultPanScreenSensitivity = 0.6f;
+
         [Tooltip("オフにすると、操作量をすべてそのフレームで反映します。")]
         [SerializeField] private bool enableSmoothing = true;
+
+        [Header("パンの感度")]
+        [Tooltip("ドラッグ量に対する画面上の移動倍率。ウィンドウを掴んで動かす操作と区別できるよう、1より小さくしています。")]
+        [SerializeField, Range(0.1f, 1f)] private float panScreenSensitivity = DefaultPanScreenSensitivity;
 
         [Header("後続フレームに繰り越す割合（0で即時反映）")]
         [SerializeField, Range(0f, 1f)] private float rotationCarry = 0.5f;
@@ -26,6 +32,7 @@ namespace Baku.VMagicMirror
         [SerializeField, Min(1f)] private float settleTimeMs = 100f;
 
         public bool EnableSmoothing => enableSmoothing;
+        public float PanScreenSensitivity => panScreenSensitivity;
         public float RotationCarry => rotationCarry;
         public float PanCarry => panCarry;
         public float WheelCarry => wheelCarry;

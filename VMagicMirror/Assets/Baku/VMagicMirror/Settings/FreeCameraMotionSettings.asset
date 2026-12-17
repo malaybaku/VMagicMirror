@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: FreeCameraMotionSettings
   m_EditorClassIdentifier: 
   enableSmoothing: 1
+  panScreenSensitivity: 0.6
   rotationCarry: 0.5
   panCarry: 0.4
   wheelCarry: 0.35

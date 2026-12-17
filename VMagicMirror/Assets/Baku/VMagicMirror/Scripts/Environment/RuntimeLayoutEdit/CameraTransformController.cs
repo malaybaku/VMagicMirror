@@ -13,7 +13,12 @@ namespace Baku.VMagicMirror
         private const int RightMouseButton = 1;
         private const int MiddleMouseButton = 2;
 
+        private const float DefaultPanDepth = 1.3f;
+        // 身長10cmを画面の縦2160pxいっぱいに映すと、感度0.6で約0.028mm/px。その場合も下限にかからない値。
+        private const float MinPanUnitsPerPixel = 0.00001f;
+
         [SerializeField, Range(0.1f, 10f)] private float wheelSpeed = 1f;
+        [Tooltip("従来の60fps時のパン移動量を上限として使用します。")]
         [SerializeField, Range(0.1f, 10f)] private float moveSpeed = 0.3f;
         [SerializeField, Range(0.1f, 10f)] private float rotateSpeed = 0.3f;
         [SerializeField] private FreeCameraMotionSettings motionSettings;
@@ -22,6 +27,8 @@ namespace Baku.VMagicMirror
         private Vector3 _preMousePos;
         private Vector3 _rotateCenterInThisAngleMove;
         private bool _wasRotating;
+        private bool _wasTranslating;
+        private float _panUnitsPerPixel;
         private Vector3 _pendingMove;
         private Vector2 _pendingAngle;
         private float _idleTime;
@@ -29,6 +36,9 @@ namespace Baku.VMagicMirror
         //NOTE: ビルドではRawInputによる妨害があるため、Input.GetKeyDownはまともに動作しない
         private bool _alt;
         private bool _shift;
+
+        // 頭のモーションで感度が変動しないよう、ロード時の位置を使う。
+        internal Vector3? AvatarHeadPosition { private get; set; }
         
         [Inject]
         public void Inject(CameraUtilWrapper cameraUtilWrapper, IKeyMouseEventSource keySource)
@@ -81,6 +91,7 @@ namespace Baku.VMagicMirror
             ClearPendingMotion();
             // ドラッグ中に視点が切り替わった場合も、次の操作は新しい姿勢を基準にする。
             _wasRotating = false;
+            _wasTranslating = false;
             _preMousePos = Input.mousePosition;
         }
 
@@ -124,9 +135,28 @@ namespace Baku.VMagicMirror
             }
             _wasRotating = rotating;
 
-            var pan = translating ? -diff * (Time.deltaTime * moveSpeed) : Vector2.zero;
+            // ドラッグ中にズームやウィンドウサイズの変更があっても感度は固定する。
+            if (translating && !_wasTranslating)
+            {
+                _panUnitsPerPixel = GetPanUnitsPerPixel();
+            }
+            _wasTranslating = translating;
+
+            var pan = translating ? -diff * _panUnitsPerPixel : Vector2.zero;
             var angle = rotating ? new Vector2(-diff.y, diff.x) * rotateSpeed : Vector2.zero;
             UpdateMotion(new Vector3(pan.x, pan.y, wheel), angle, Time.unscaledDeltaTime);
+        }
+
+        private float GetPanUnitsPerPixel()
+        {
+            var depth = AvatarHeadPosition is Vector3 head
+                ? Vector3.Dot(head - transform.position, transform.forward)
+                : DefaultPanDepth;
+            var sensitivity = motionSettings != null
+                ? motionSettings.PanScreenSensitivity
+                : FreeCameraMotionSettings.DefaultPanScreenSensitivity;
+            var unitsPerPixel = _camera.GetWorldUnitsPerPixel(depth) * sensitivity;
+            return Mathf.Clamp(unitsPerPixel, MinPanUnitsPerPixel, moveSpeed / 60f);
         }
 
         private static bool CheckMousePositionIsInsideWindow(Vector3 mousePos)

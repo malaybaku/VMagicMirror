@@ -33,6 +33,7 @@ namespace Baku.VMagicMirror
             vrmLoadable.VrmLoaded += info =>
             {
                 _headPosition = info.AvatarBones.Head.position;
+                transformController.AvatarHeadPosition = _headPosition;
                 _hasModel = true;
                 AdjustCameraPoseOnVrmLoaded();
                 ApplyReferenceHeadPositionIfAvailable();
@@ -45,6 +46,7 @@ namespace Baku.VMagicMirror
             {
                 _hasModel = false;
                 _headPosition = Vector3.zero;
+                transformController.AvatarHeadPosition = null;
             };
 
             receiver.AssignCommandHandler(

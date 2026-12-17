@@ -1013,9 +1013,9 @@
 
 你可以選擇不同的動作模式。</sys:String>
     <sys:String x:Key="Guide_TryStanding">如何讓虛擬角色在我打字或使用滑鼠時也能放下雙手站立？</sys:String>
-    <sys:String x:Key="Guide_Standing" xml:space="preserve">在「全身動作模式」中選擇「站立（雙手放下）」，這樣即使你打字或使用滑鼠，虛擬角色也會保持雙手自然下垂的姿勢。
+    <sys:String x:Key="Guide_Standing" xml:space="preserve">將「全身動作模式」改為「站立（雙手放下）」後，即使你打字或使用滑鼠，虛擬角色也會保持雙手自然下垂的姿勢。
 
-點選「下一步」或「上一步」時，模式會切回「預設」，以便繼續導覽。導覽結束後，你可以在這裡再次變更模式。</sys:String>
+注意：為了繼續導覽，點選「下一步」或「上一步」時，模式會切回「預設」。如果想使用「站立（雙手放下）」，請在導覽結束後重新選擇此模式。</sys:String>
     <sys:String x:Key="Guide_AskMotion">要將「全身動作模式」切換為「預設」，試試「鍵鼠動作」嗎？</sys:String>
     <sys:String x:Key="Guide_DefaultMotion">切換為預設</sys:String>
     <sys:String x:Key="Guide_KeepMotion">維持原設定並繼續</sys:String>
@@ -1025,8 +1025,7 @@
 
 上下左右移動：按住滑鼠中鍵拖曳
 旋轉：按住滑鼠右鍵拖曳
-前後移動：捲動滑鼠滾輪
-</sys:String>
+前後移動：捲動滑鼠滾輪</sys:String>
     <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">開啟「自由配置模式」後，可以在虛擬角色視窗中調整鍵盤等裝置的位置。
 
 調整完畢後請關閉此模式。</sys:String>
@@ -1061,13 +1060,13 @@ VMagicMirror 有許多功能，以下是其中的一些例子。
     <sys:String x:Key="Guide_Title_AutoLoad">（選用）設定自動載入</sys:String>
     <sys:String x:Key="Guide_Title_Fit">依虛擬角色體型調整</sys:String>
     <sys:String x:Key="Guide_Title_AskMotion">選擇動作模式</sys:String>
-    <sys:String x:Key="Guide_Title_Motion">試用鍵盤和滑鼠控制</sys:String>
-    <sys:String x:Key="Guide_Title_Standing">試試「站立（雙手放下）」</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">試著讓虛擬角色動起來</sys:String>
+    <sys:String x:Key="Guide_Title_Standing">變更全身動作模式</sys:String>
     <sys:String x:Key="Guide_Title_Devices">選擇顯示內容</sys:String>
     <sys:String x:Key="Guide_Title_FreeCamera">移動相機</sys:String>
     <sys:String x:Key="Guide_Title_FreeLayout">調整裝置位置</sys:String>
     <sys:String x:Key="Guide_Title_Window">讓背景透明</sys:String>
-    <sys:String x:Key="Guide_Title_AskTracker">選擇臉部追蹤方式</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">臉部追蹤</sys:String>
     <sys:String x:Key="Guide_Title_SwitchCamera">切換到攝影機</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">瞭解外部追蹤的使用方式</sys:String>
     <sys:String x:Key="Guide_Title_Camera">追蹤臉部動作</sys:String>

@@ -1013,9 +1013,9 @@
 
 你可以选择不同的动作模式。</sys:String>
     <sys:String x:Key="Guide_TryStanding">怎样让虚拟形象在我打字或使用鼠标时也垂手站立？</sys:String>
-    <sys:String x:Key="Guide_Standing" xml:space="preserve">在“全身动作模式”中选择“仅站立”，这样即使你打字或使用鼠标，虚拟形象也会保持双手自然下垂的姿势。
+    <sys:String x:Key="Guide_Standing" xml:space="preserve">将“全身动作模式”改为“仅站立”后，即使你打字或使用鼠标，虚拟形象也会保持双手自然下垂的姿势。
 
-点击“下一步”或“上一步”时，模式会切回“默认”，以便继续引导。引导结束后，你可以在这里再次更改模式。</sys:String>
+注意：为了继续引导，点击“下一步”或“上一步”时，模式会切回“默认”。如果想使用“仅站立”，请在引导结束后重新选择此模式。</sys:String>
     <sys:String x:Key="Guide_AskMotion">要将“全身动作模式”切换为“默认”，试试“键鼠动作”吗？</sys:String>
     <sys:String x:Key="Guide_DefaultMotion">切换为默认</sys:String>
     <sys:String x:Key="Guide_KeepMotion">保持原设置并继续</sys:String>
@@ -1025,8 +1025,7 @@
 
 上下左右移动：按住鼠标中键拖动
 旋转：按住鼠标右键拖动
-前后移动：滚动鼠标滚轮
-</sys:String>
+前后移动：滚动鼠标滚轮</sys:String>
     <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">开启“自由布局模式”后，可以在虚拟形象窗口中调整键盘等设备的位置。
 
 调整完毕后请关闭此模式。</sys:String>
@@ -1061,13 +1060,13 @@ VMagicMirror 有许多功能，以下是其中的一些例子。
     <sys:String x:Key="Guide_Title_AutoLoad">（可选）设置自动加载</sys:String>
     <sys:String x:Key="Guide_Title_Fit">按虚拟形象体型调整</sys:String>
     <sys:String x:Key="Guide_Title_AskMotion">选择动作模式</sys:String>
-    <sys:String x:Key="Guide_Title_Motion">试用键盘和鼠标控制</sys:String>
-    <sys:String x:Key="Guide_Title_Standing">试试“仅站立”</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">试着让虚拟形象动起来</sys:String>
+    <sys:String x:Key="Guide_Title_Standing">更改全身动作模式</sys:String>
     <sys:String x:Key="Guide_Title_Devices">选择显示内容</sys:String>
     <sys:String x:Key="Guide_Title_FreeCamera">移动相机</sys:String>
     <sys:String x:Key="Guide_Title_FreeLayout">调整设备位置</sys:String>
     <sys:String x:Key="Guide_Title_Window">让背景透明</sys:String>
-    <sys:String x:Key="Guide_Title_AskTracker">选择面部追踪方式</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">面部追踪</sys:String>
     <sys:String x:Key="Guide_Title_SwitchCamera">切换到摄像头</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">了解外部追踪的用法</sys:String>
     <sys:String x:Key="Guide_Title_Camera">追踪面部动作</sys:String>

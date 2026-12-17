@@ -1021,9 +1021,9 @@ Podrás afinar estos ajustes más adelante.</sys:String>
 
 Puedes elegir entre varios estilos de movimiento.</sys:String>
     <sys:String x:Key="Guide_TryStanding">¿Cómo hago que mi avatar mantenga los brazos bajos al usar el teclado o el ratón?</sys:String>
-    <sys:String x:Key="Guide_Standing" xml:space="preserve">En «Modo de movimiento», selecciona «Solo de pie» para que tu avatar mantenga los brazos bajos al usar el teclado o el ratón.
+    <sys:String x:Key="Guide_Standing" xml:space="preserve">Cambia el «Modo de movimiento» a «Solo de pie» para que tu avatar mantenga los brazos bajos incluso cuando uses el teclado o el ratón.
 
-Al pulsar «Siguiente» o «Atrás», el modo vuelve a «Por defecto» para continuar la visita. Cuando termine, podrás cambiarlo aquí de nuevo.</sys:String>
+Nota: Al pulsar «Siguiente» o «Atrás», el modo vuelve a «Por defecto» para continuar la visita. Si quieres usar «Solo de pie», vuelve a seleccionarlo cuando termine la visita.</sys:String>
     <sys:String x:Key="Guide_AskMotion">¿Quieres cambiar el Modo de movimiento a Por defecto para probar las Acciones de teclado y ratón?</sys:String>
     <sys:String x:Key="Guide_DefaultMotion">Cambiar a Por defecto</sys:String>
     <sys:String x:Key="Guide_KeepMotion">Continuar sin cambiar el modo</sys:String>
@@ -1033,8 +1033,7 @@ Desactiva el modo al terminar.
 
 Mover en vertical u horizontal: arrastra con el botón central del ratón
 Girar: arrastra con el botón derecho del ratón
-Avanzar o retroceder: gira la rueda del ratón
-</sys:String>
+Avanzar o retroceder: gira la rueda del ratón</sys:String>
     <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">Activa Diseño libre para cambiar la posición del teclado y otros dispositivos en la ventana del avatar.
 
 Desactiva el modo al terminar.</sys:String>
@@ -1069,13 +1068,13 @@ Visita el sitio oficial para ver las instrucciones detalladas.</sys:String>
     <sys:String x:Key="Guide_Title_AutoLoad">(Opcional) Configura la carga automática</sys:String>
     <sys:String x:Key="Guide_Title_Fit">Ajusta al tamaño del avatar</sys:String>
     <sys:String x:Key="Guide_Title_AskMotion">Elige el modo de movimiento</sys:String>
-    <sys:String x:Key="Guide_Title_Motion">Prueba el teclado y el ratón</sys:String>
-    <sys:String x:Key="Guide_Title_Standing">Prueba «Solo de pie»</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">Prueba a mover tu avatar</sys:String>
+    <sys:String x:Key="Guide_Title_Standing">Cambia el modo de movimiento</sys:String>
     <sys:String x:Key="Guide_Title_Devices">Elige qué mostrar</sys:String>
     <sys:String x:Key="Guide_Title_FreeCamera">Mueve la cámara</sys:String>
     <sys:String x:Key="Guide_Title_FreeLayout">Coloca los dispositivos</sys:String>
     <sys:String x:Key="Guide_Title_Window">Haz transparente el fondo</sys:String>
-    <sys:String x:Key="Guide_Title_AskTracker">Elige el tipo de seguimiento facial</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">Seguimiento facial</sys:String>
     <sys:String x:Key="Guide_Title_SwitchCamera">Cambia a la cámara web</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">Conoce el seguimiento externo</sys:String>
     <sys:String x:Key="Guide_Title_Camera">Activa el seguimiento facial</sys:String>

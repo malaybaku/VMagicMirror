@@ -1036,8 +1036,9 @@
     <sys:String x:Key="Guide_Camera" xml:space="preserve">启用并选择摄像头后，虚拟形象会跟随你的面部动作。
 
 如果不开启摄像头，虚拟形象会看向鼠标指针。</sys:String>
-    <sys:String x:Key="Guide_Microphone" xml:space="preserve">勾选“使用麦克风”，然后选择要使用的麦克风。
-试着说说话，虚拟形象的口型会与你的声音同步。</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">勾选“使用麦克风”并选择要使用的麦克风后，虚拟形象的口型会与你的声音同步。
+
+※如果只使用麦克风，不使用摄像头，虚拟形象的脸部也会随着你的声音轻微移动。</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">面向正前方，点击“在当前位置校准脸部”即可调整虚拟形象的姿势。</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">接下来将介绍如何用摄像头进行面部追踪。当前选择的是外部追踪。
 

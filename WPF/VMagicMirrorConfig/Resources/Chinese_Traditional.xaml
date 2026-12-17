@@ -1036,8 +1036,9 @@
     <sys:String x:Key="Guide_Camera" xml:space="preserve">啟用並選擇攝影機後，虛擬角色會跟著你做出臉部動作。
 
 如果不開啟攝影機，虛擬角色會看向滑鼠游標。</sys:String>
-    <sys:String x:Key="Guide_Microphone" xml:space="preserve">勾選「使用麥克風」，再選擇要使用的麥克風。
-試著說說話，虛擬角色的嘴型會與你的聲音同步。</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">勾選「使用麥克風」並選擇要使用的麥克風後，虛擬角色的嘴型會與你的聲音同步。
+
+※如果只使用麥克風，不使用攝影機，虛擬角色的臉部也會隨著你的聲音微微移動。</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">面向正前方，點選「校準目前的臉部姿勢」即可調整虛擬角色的姿勢。</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">接下來將介紹如何用攝影機追蹤臉部動作。目前選擇的是外部追蹤。
 

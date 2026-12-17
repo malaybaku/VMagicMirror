@@ -1044,8 +1044,9 @@ Desactívala para volver a la ventana normal.</sys:String>
     <sys:String x:Key="Guide_Camera" xml:space="preserve">Activa la cámara web y elige la que quieras usar para que tu avatar imite tus movimientos faciales.
 
 Si dejas la cámara apagada, tu avatar mirará hacia el puntero del ratón.</sys:String>
-    <sys:String x:Key="Guide_Microphone" xml:space="preserve">Marca «Usar micrófono» y elige tu micrófono.
-Al hablar, los labios del avatar se moverán al ritmo de tu voz.</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">Marca «Usar micrófono» y elige tu micrófono para sincronizar los labios de tu avatar con tu voz.
+
+Si usas solo el micrófono, sin la cámara web, el rostro de tu avatar también se moverá un poco al hablar.</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Mira al frente y pulsa Calibrar el rostro para ajustar la postura de tu avatar.</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">Los siguientes pasos explican el seguimiento facial con cámara web. Ahora está seleccionado el seguimiento externo.
 

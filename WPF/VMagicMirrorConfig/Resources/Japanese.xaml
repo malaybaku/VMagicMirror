@@ -1030,9 +1030,9 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
 
 動き方にはいくつかのバリエーションがあります。</sys:String>
     <sys:String x:Key="Guide_TryStanding">キーやマウスに反応せず、手を下げて立たせるには？</sys:String>
-    <sys:String x:Key="Guide_Standing" xml:space="preserve">「動きかた」で「つねに手下げ」を選ぶと、キーやマウスを操作してもアバターは手を下げたままになります。
+    <sys:String x:Key="Guide_Standing" xml:space="preserve">「動きかた」を変更し、「つねに手下げ」を選ぶと、キーやマウスを操作してもアバターは手を下げたままになります。
 
-「次へ」または「戻る」を押すと、ガイドを続けるために「デフォルト」に戻ります。ガイド終了後もここで変更できます。</sys:String>
+※操作ガイドの都合上、「次へ」または「戻る」を実行すると動きかたは「デフォルト」に戻ります。「つねに手下げ」を使用したい場合、操作ガイド終了後にもう一度変更してください。</sys:String>
     <sys:String x:Key="Guide_AskMotion">「キー/マウスでの動作」を試すために、「動きかた」を「デフォルト」に変更しますか？</sys:String>
     <sys:String x:Key="Guide_DefaultMotion">デフォルトに変更する</sys:String>
     <sys:String x:Key="Guide_KeepMotion">変更せずに次へ</sys:String>
@@ -1042,8 +1042,7 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
 
 上下左右に移動：マウス中クリック + ドラッグ
 回転：マウス右クリック + ドラッグ
-前後に移動：マウスホイール
-</sys:String>
+前後に移動：マウスホイール</sys:String>
     <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">フリーレイアウトモードをオンにすると、アバター画面上でキーボードなどの位置を調整できます。
 
 調整後はオフにします。</sys:String>
@@ -1078,13 +1077,13 @@ VMagicMirrorの様々な機能から、いくつか紹介します。
     <sys:String x:Key="Guide_Title_AutoLoad">(任意) 自動読み込みを設定する</sys:String>
     <sys:String x:Key="Guide_Title_Fit">体格に合わせて補正する</sys:String>
     <sys:String x:Key="Guide_Title_AskMotion">動きかたを選ぶ</sys:String>
-    <sys:String x:Key="Guide_Title_Motion">キーやマウスで動かす</sys:String>
-    <sys:String x:Key="Guide_Title_Standing">つねに手下げを試す</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">アバターを動かしてみる</sys:String>
+    <sys:String x:Key="Guide_Title_Standing">動きかたを変更する</sys:String>
     <sys:String x:Key="Guide_Title_Devices">表示するものを選ぶ</sys:String>
     <sys:String x:Key="Guide_Title_FreeCamera">カメラを動かす</sys:String>
     <sys:String x:Key="Guide_Title_FreeLayout">デバイスを配置する</sys:String>
     <sys:String x:Key="Guide_Title_Window">背景を透過する</sys:String>
-    <sys:String x:Key="Guide_Title_AskTracker">顔の追跡方法を選ぶ</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">顔トラッキング</sys:String>
     <sys:String x:Key="Guide_Title_SwitchCamera">webカメラに切り替える</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">外部トラッキングの使い方を確認する</sys:String>
     <sys:String x:Key="Guide_Title_Camera">顔の動きを反映する</sys:String>

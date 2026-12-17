@@ -218,7 +218,6 @@ namespace Baku.VMagicMirrorConfig.View
                     _ when guide.IsLoadingStep => "Guide_Load_" + step,
                     _ => "Guide_" + step,
                 });
-            if (step == GuideStep.Done) Message.Text += "\n\n" + LocalizedString.GetString("Guide_MoreFeatures");
             GuideHelp.Visibility = step == GuideStep.Done ? Visibility.Visible : Visibility.Collapsed;
 
             _host.HelpButton.IsEnabled = !guide.IsFinal;

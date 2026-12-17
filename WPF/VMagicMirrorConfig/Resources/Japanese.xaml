@@ -1049,7 +1049,6 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
 
 *声に合わせてアバターの口を動かす(リップシンクを行う)場合、「配信」タブでマイクを選択できます。</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">あなた自身が正面を向いた姿勢でキャリブレーションを実行することで、アバターの姿勢を調整できます。</sys:String>
-    <sys:String x:Key="Guide_Done">基本操作の案内は以上です！</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">次の操作ガイドはwebカメラを用いた顔トラッキングに関するものですが、現在は外部トラッキング機能が選択されています。
         
 webカメラによるトラッキング切り替えますか？</sys:String>
@@ -1059,7 +1058,8 @@ webカメラによるトラッキング切り替えますか？</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">外部トラッキングの使い方を見る</sys:String>
     <sys:String x:Key="Guide_Reminder">このガイドは「ヘルプ」→「操作ガイドを見る」から見られます。</sys:String>
 
-    <sys:String x:Key="Guide_MoreFeatures" xml:space="preserve">ガイドで紹介した他にも様々な機能が利用できます。
+    <sys:String x:Key="Guide_Done" xml:space="preserve">基本操作の案内は以上です！
+ガイドで紹介した他にも様々な機能が利用できます。
 
 - 画像ファイルを用意して、アバターにアクセサリーを装着する
 - 詳細設定ウィンドウから、より細かいセットアップを行う

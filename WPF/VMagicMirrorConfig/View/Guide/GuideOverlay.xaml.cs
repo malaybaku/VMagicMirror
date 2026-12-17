@@ -34,7 +34,7 @@ namespace Baku.VMagicMirrorConfig.View
 
         internal void Start()
         {
-            Stop();
+            if (_session != null) return;
             _session = new GuideSession();
             _loader.AvatarLoaded += OnAvatarLoaded;
             _tracker.EnableExternalTracking.PropertyChanged += OnTrackingChanged;
@@ -68,6 +68,15 @@ namespace Baku.VMagicMirrorConfig.View
             if (!IsKeyboardFocusWithin && !_host.MainTabControl.IsKeyboardFocusWithin) return;
             if (_target is ComboBox { IsDropDownOpen: true } ||
                 _secondTarget is ComboBox { IsDropDownOpen: true }) return;
+
+            // Users may press Space or Enter to try the avatar's keyboard reactions.
+            if (Forward.IsKeyboardFocused && !_waitingForTab &&
+                _session?.Step is GuideStep.Motion or GuideStep.Standing &&
+                e.Key is Key.Space or Key.Enter)
+            {
+                e.Handled = true;
+                return;
+            }
 
             if (e.Key == Key.Escape)
             {

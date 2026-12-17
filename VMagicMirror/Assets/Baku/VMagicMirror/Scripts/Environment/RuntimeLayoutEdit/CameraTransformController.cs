@@ -16,20 +16,20 @@ namespace Baku.VMagicMirror
         [SerializeField, Range(0.1f, 10f)] private float wheelSpeed = 1f;
         [SerializeField, Range(0.1f, 10f)] private float moveSpeed = 0.3f;
         [SerializeField, Range(0.1f, 10f)] private float rotateSpeed = 0.3f;
+        [SerializeField] private FreeCameraMotionSettings motionSettings;
 
         private CameraUtilWrapper _camera;
         private Vector3 _preMousePos;
         private Vector3 _rotateCenterInThisAngleMove;
+        private bool _wasRotating;
+        private Vector3 _pendingMove;
+        private Vector2 _pendingAngle;
+        private float _idleTime;
 
         //NOTE: ビルドではRawInputによる妨害があるため、Input.GetKeyDownはまともに動作しない
         private bool _alt;
         private bool _shift;
         
-        //Input.GetKeyDownの値に似ているが、Update()の冒頭でtrueになり、Update()が終わる時点でfalseになる。trueの期間が短い
-        private bool _altDown;
-        private bool _altDownHandled;
-        private bool _shiftDownHandled;
-
         [Inject]
         public void Inject(CameraUtilWrapper cameraUtilWrapper, IKeyMouseEventSource keySource)
         {
@@ -57,88 +57,148 @@ namespace Baku.VMagicMirror
                     if (key == nameof(Keys.RMenu) || key == nameof(Keys.LMenu))
                     {
                         _alt = false;
-                        _altDownHandled = false;
                     }
                     else if (key == nameof(Keys.LShiftKey) || key == nameof(Keys.RShiftKey))
                     {
                         _shift = false;
-                        _shiftDownHandled = false;
                     }
                 })
                 .AddTo(this);
         }
 
-        private void Update()
+        private void OnEnable() => _preMousePos = Input.mousePosition;
+
+        private void OnDisable() => FlushPendingMotion();
+
+        public void FlushPendingMotion()
         {
-            if (_shift && !_shiftDownHandled)
-            {
-                _shiftDownHandled = true;
-            }
-            if (_alt && !_altDownHandled)
-            {
-                _altDown = true;
-                _altDownHandled = true;
-            }
-            
-            float scrollWheel = Input.mouseScrollDelta.y * 0.1f;
-            if (scrollWheel != 0.0f && CheckMousePositionIsInsideWindow())
-            {
-                MouseWheel(scrollWheel);
-            }
-
-            if (Input.GetMouseButtonDown(LeftMouseButton) ||
-               Input.GetMouseButtonDown(RightMouseButton) ||
-               Input.GetMouseButtonDown(MiddleMouseButton))
-            {
-                _preMousePos = Input.mousePosition;
-            }
-
-            if (CheckRotateStart())
-            {
-                _rotateCenterInThisAngleMove = CheckRotateCenter(Input.mousePosition);
-            }
-
-            MouseDrag(Input.mousePosition);
+            ApplyMotion(_pendingMove, _pendingAngle);
+            CancelPendingMotion();
         }
 
-        private bool CheckMousePositionIsInsideWindow()
+        public void CancelPendingMotion()
+        {
+            ClearPendingMotion();
+            // ドラッグ中に視点が切り替わった場合も、次の操作は新しい姿勢を基準にする。
+            _wasRotating = false;
+            _preMousePos = Input.mousePosition;
+        }
+
+        private void ClearPendingMotion()
+        {
+            _pendingMove = Vector3.zero;
+            _pendingAngle = Vector2.zero;
+            _idleTime = 0f;
+        }
+
+        private void Update()
         {
             var mousePos = Input.mousePosition;
+            if (Input.GetMouseButtonDown(LeftMouseButton) ||
+                Input.GetMouseButtonDown(RightMouseButton) ||
+                Input.GetMouseButtonDown(MiddleMouseButton))
+            {
+                _preMousePos = mousePos;
+            }
+
+            var diff = (Vector2)(mousePos - _preMousePos);
+            _preMousePos = mousePos;
+            var translating = IsTranslating();
+            var rotating = !translating && IsRotating();
+            var wheel = Input.mouseScrollDelta.y * 0.1f * wheelSpeed;
+            if (wheel != 0f && !CheckMousePositionIsInsideWindow(mousePos))
+            {
+                wheel = 0f;
+            }
+
+            if (rotating && !_wasRotating)
+            {
+                // 前の中心での回転と、このフレームのホイール移動を確定してからRayを取る。
+                FlushPendingMotion();
+                if (wheel != 0f)
+                {
+                    transform.position += transform.forward * wheel;
+                    wheel = 0f;
+                }
+                _rotateCenterInThisAngleMove = CheckRotateCenter(mousePos);
+            }
+            _wasRotating = rotating;
+
+            var pan = translating ? -diff * (Time.deltaTime * moveSpeed) : Vector2.zero;
+            var angle = rotating ? new Vector2(-diff.y, diff.x) * rotateSpeed : Vector2.zero;
+            UpdateMotion(new Vector3(pan.x, pan.y, wheel), angle, Time.unscaledDeltaTime);
+        }
+
+        private static bool CheckMousePositionIsInsideWindow(Vector3 mousePos)
+        {
             return
                 mousePos.x > 0 && mousePos.x < Screen.width &&
                 mousePos.y > 0 && mousePos.y < Screen.height;
         }
 
-        private void MouseWheel(float delta) 
-            => transform.position += transform.forward * (delta * wheelSpeed);
-
-        private void MouseDrag(Vector3 mousePos)
+        private void UpdateMotion(Vector3 move, Vector2 angle, float deltaTime)
         {
-            Vector3 diff = mousePos - _preMousePos;
-            if (diff.magnitude < Vector3.kEpsilon)
+            if (move.sqrMagnitude == 0f && angle.sqrMagnitude == 0f)
             {
+                if (_pendingMove.sqrMagnitude == 0f && _pendingAngle.sqrMagnitude == 0f)
+                {
+                    return;
+                }
+                _idleTime += deltaTime;
+            }
+            else
+            {
+                _idleTime = 0f;
+            }
+
+            // 再生中に補間をオフにしても、ドラッグの回転中心は変えずに残量を確定する。
+            if (motionSettings == null || !motionSettings.EnableSmoothing || _idleTime >= motionSettings.SettleTime)
+            {
+                ApplyMotion(move + _pendingMove, angle + _pendingAngle);
+                ClearPendingMotion();
                 return;
             }
 
-            if (IsTranslating())
-            {
-                transform.Translate(-diff * (Time.deltaTime * moveSpeed));
-            }
-            else if (IsRotating())
-            {
-                CameraRotateAround(
-                    new Vector2(-diff.y, diff.x) * rotateSpeed,
-                    _rotateCenterInThisAngleMove
-                    );
-            }
+            var decay = Mathf.Exp(-deltaTime / motionSettings.DecayTime);
+            var nextMove = new Vector3(
+                CarryOver(_pendingMove.x, move.x, motionSettings.PanCarry, decay),
+                CarryOver(_pendingMove.y, move.y, motionSettings.PanCarry, decay),
+                CarryOver(_pendingMove.z, move.z, motionSettings.WheelCarry, decay)
+            );
+            var fineAngle = motionSettings.FineRotationPixels * rotateSpeed;
+            var carry = Mathf.Max(Mathf.Abs(angle.x), Mathf.Abs(angle.y)) <= fineAngle ? 0f : motionSettings.RotationCarry;
+            var nextAngle = Vector2.ClampMagnitude(new Vector2(
+                CarryOver(_pendingAngle.x, angle.x, carry, decay),
+                CarryOver(_pendingAngle.y, angle.y, carry, decay)
+            ), motionSettings.MaxPendingAngle);
 
-            _preMousePos = mousePos;
+            // 繰り越した分を差し引くことで、収束後の総移動量を元の入力と一致させる。
+            ApplyMotion(move + _pendingMove - nextMove, angle + _pendingAngle - nextAngle);
+            _pendingMove = nextMove;
+            _pendingAngle = nextAngle;
         }
 
-        private void CameraRotateAround(Vector2 angle, Vector3 rotateCenter)
+        private static float CarryOver(float pending, float input, float carry, float decay)
         {
-            transform.RotateAround(rotateCenter, transform.right, angle.x);
-            transform.RotateAround(rotateCenter, Vector3.up, angle.y);
+            // 切り返しでは先に逆向きの入力を相殺し、行き過ぎてから戻るのを防ぐ。
+            if (pending * input < 0f)
+            {
+                return (pending + input) * (Mathf.Abs(input) >= Mathf.Abs(pending) ? carry : decay);
+            }
+            return pending * decay + input * carry;
+        }
+
+        private void ApplyMotion(Vector3 move, Vector2 angle)
+        {
+            if (move.sqrMagnitude > 0f)
+            {
+                transform.Translate(move);
+            }
+            if (angle.sqrMagnitude > 0f)
+            {
+                transform.RotateAround(_rotateCenterInThisAngleMove, transform.right, angle.x);
+                transform.RotateAround(_rotateCenterInThisAngleMove, Vector3.up, angle.y);
+            }
         }
 
         private Vector3 CheckRotateCenter(Vector3 mousePosition)
@@ -171,22 +231,6 @@ namespace Baku.VMagicMirror
                 float t1 = (d1 - d2 * dv) / (1 - dv * dv);
                 return p1 + t1 * v1;
             }
-        }
-
-        private bool CheckRotateStart()
-        {
-            if (Input.GetMouseButtonDown(RightMouseButton))
-            {
-                return true;
-            }
-            
-            if (Input.GetMouseButtonDown(LeftMouseButton) && GetAltKey() || 
-                Input.GetMouseButton(LeftMouseButton) && GetAltKeyDown())
-            {
-                return true;
-            }
-
-            return false;
         }
 
         private bool IsTranslating()
@@ -224,18 +268,6 @@ namespace Baku.VMagicMirror
             else
             {
                 return _alt;
-            }
-        }
-
-        private bool GetAltKeyDown()
-        {
-            if (Application.isEditor)
-            {
-                return Input.GetKeyDown(KeyCode.LeftAlt) || Input.GetKeyDown(KeyCode.RightAlt);
-            }
-            else
-            {
-                return _altDown;
             }
         }
     }

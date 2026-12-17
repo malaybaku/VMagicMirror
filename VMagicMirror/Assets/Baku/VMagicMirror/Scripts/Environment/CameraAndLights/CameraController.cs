@@ -140,6 +140,8 @@ namespace Baku.VMagicMirror
 
         private void UpdateCameraPose()
         {
+            transformController.CancelPendingMotion();
+
             // NOTE: WPF側がきちんと設定を持ってないと6DoF=0,0,0,0,0,0を指定したようになるため、そのときに入力を無視する
             if (!(_customCameraPosition.magnitude > Mathf.Epsilon ||
                 _customCameraRotationEuler.magnitude > Mathf.Epsilon
@@ -174,6 +176,8 @@ namespace Baku.VMagicMirror
 
         private void AdjustCameraPoseOnVrmLoaded()
         {
+            transformController.FlushPendingMotion();
+
             if (_hasPrevModelHeadPosition)
             {
                 // アプリ起動後、2体目以降のアバターロードで通過

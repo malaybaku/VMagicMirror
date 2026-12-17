@@ -36,12 +36,8 @@ namespace Baku.VMagicMirrorConfig
         // Count the main actions only. Skipping a section jumps to the next action's number.
         public (int Current, int Total)? Progress(GuideTrackingState tracking)
         {
-            // Keep steps already shown in the count if a device is unplugged.
-            var camera = tracking.HasCamera || Step == GuideStep.Camera || _history.Contains(GuideStep.Camera);
-            var microphone = (tracking.HasMicrophone && (camera || !tracking.ExternalTracking)) ||
-                Step == GuideStep.Microphone || _history.Contains(GuideStep.Microphone);
             const int baseTotal = 8;
-            var total = baseTotal + (camera ? 2 : 0) + (microphone ? 1 : 0);
+            const int faceTracking = baseTotal + 1;
             var current = Step switch
             {
                 GuideStep.Choose or GuideStep.File or GuideStep.Embedded or GuideStep.Hub => 1,
@@ -52,12 +48,15 @@ namespace Baku.VMagicMirrorConfig
                 GuideStep.FreeCamera => 6,
                 GuideStep.FreeLayout => 7,
                 GuideStep.Window => baseTotal,
-                GuideStep.Camera => baseTotal + 1,
-                GuideStep.Microphone => baseTotal + (camera ? 2 : 1),
-                GuideStep.Calibrate => total,
+                GuideStep.Camera or GuideStep.Microphone or GuideStep.Calibrate => faceTracking,
                 _ => 0,
             };
-            return current == 0 ? null : (current, total);
+            if (current == 0) return null;
+
+            // Keep the last step at 9/9 even if the device is unplugged during setup.
+            var includesFaceTracking = current == faceTracking || tracking.HasCamera ||
+                (tracking.HasMicrophone && !tracking.ExternalTracking);
+            return (current, includesFaceTracking ? faceTracking : baseTotal);
         }
 
         public GuideTab RequiredTab => Step switch

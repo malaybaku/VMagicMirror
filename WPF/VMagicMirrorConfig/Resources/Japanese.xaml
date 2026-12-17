@@ -1050,10 +1050,10 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
 背景を透過している間は、アバターをクリック + ドラッグして移動させられます。
 
 通常のウィンドウに戻すときはオフにします。</sys:String>
-    <sys:String x:Key="Guide_Camera" xml:space="preserve">webカメラを有効にして選択することで、あなたの顔の動作を反映します。
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">「webカメラをオン」にチェックを入れてカメラを選ぶことで、あなたの顔の動作を反映します。
 
 カメラをオフにしておくと、アバターがマウスポインターのほうを見る動作を行います。</sys:String>
-    <sys:String x:Key="Guide_Microphone" xml:space="preserve">「マイクをオン」にチェックを入れ、マイクを選ぶことで、声に合わせてアバターの口が動きます。
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">「マイクをオン」にチェックを入れてマイクを選ぶことで、声に合わせてアバターの口が動きます。
 
 ※カメラ無しでマイクのみを使う場合、音声に合わせてアバターの顔も少し動きます。</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">あなた自身が正面を向いた姿勢でキャリブレーションを実行することで、アバターの姿勢を調整できます。</sys:String>
@@ -1067,11 +1067,13 @@ webカメラによるトラッキング切り替えますか？</sys:String>
     <sys:String x:Key="Guide_Reminder">このガイドは「ヘルプ」→「操作ガイドを見る」から見られます。</sys:String>
 
     <sys:String x:Key="Guide_Done" xml:space="preserve">基本操作の案内は以上です！
-VMagicMirrorの様々な機能から、いくつか紹介します。
+VMagicMirrorでは他にも様々な機能をサポートしています。
 
 - 画像ファイルを用意して、アバターにアクセサリーを装着する
-- 詳細設定ウィンドウから、より細かいセットアップを行う
 - ハンドトラッキングで手の動きをアバターに反映する
+- iPhoneアプリ (iFacialMocap) と連携して高精度なトラッキングを行う
+- 詳細設定ウィンドウから、より細かいセットアップを行う
+- ...
 
 詳しい使い方は公式サイトで紹介しています。</sys:String>
     <sys:String x:Key="Guide_OpenHelp">公式サイトを見る</sys:String>
@@ -1089,12 +1091,12 @@ VMagicMirrorの様々な機能から、いくつか紹介します。
     <sys:String x:Key="Guide_Title_FreeCamera">カメラを動かす</sys:String>
     <sys:String x:Key="Guide_Title_FreeLayout">デバイスを配置する</sys:String>
     <sys:String x:Key="Guide_Title_Window">背景を透過する</sys:String>
-    <sys:String x:Key="Guide_Title_AskTracker">顔トラッキング</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">顔トラッキングをする</sys:String>
     <sys:String x:Key="Guide_Title_SwitchCamera">webカメラに切り替える</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">外部トラッキングの使い方を確認する</sys:String>
-    <sys:String x:Key="Guide_Title_Camera">顔の動きを反映する</sys:String>
-    <sys:String x:Key="Guide_Title_Microphone">声に合わせて口を動かす</sys:String>
-    <sys:String x:Key="Guide_Title_Calibrate">顔の向きを補正する</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">顔トラッキングをする</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">顔トラッキングをする</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">顔トラッキングをする</sys:String>
     <sys:String x:Key="Guide_Title_Done">基本操作ガイド完了</sys:String>
     <sys:String x:Key="Guide_Title_Reminder">このガイドをもう一度見るには</sys:String>
 </ResourceDictionary>

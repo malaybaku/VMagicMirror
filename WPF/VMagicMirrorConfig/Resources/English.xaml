@@ -1044,7 +1044,7 @@ Turn off Free Layout when you’re done.</sys:String>
 While the background is transparent, click and drag your avatar to move it.
 
 Turn it off to return to a regular window.</sys:String>
-    <sys:String x:Key="Guide_Camera" xml:space="preserve">Enable the webcam and select a camera to have your avatar mirror your facial movements.
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">Check “Use Web Camera” and select your camera to have your avatar mirror your facial movements.
 
 If you leave the webcam off, your avatar will look toward the mouse pointer.</sys:String>
     <sys:String x:Key="Guide_Microphone" xml:space="preserve">Check “Use microphone” and select your microphone to sync your avatar’s lips with your voice.
@@ -1061,11 +1061,13 @@ Would you like to switch to webcam tracking?</sys:String>
     <sys:String x:Key="Guide_Reminder">To take the tour again, select Help → Start Guided Tour.</sys:String>
 
     <sys:String x:Key="Guide_Done" xml:space="preserve">That’s it for the basic controls!
-Here are some of the many things you can do in VMagicMirror.
+VMagicMirror has many other features to explore.
 
 - Use an image file to add an accessory to your avatar
-- Fine-tune your setup in the settings window
 - Use hand tracking to make your avatar’s hands follow yours
+- Connect to the iFacialMocap app on your iPhone for precise face tracking
+- Fine-tune your setup in the settings window
+- ...
 
 Visit the official website for detailed instructions.</sys:String>
     <sys:String x:Key="Guide_OpenHelp">Visit the official website</sys:String>
@@ -1083,12 +1085,12 @@ Visit the official website for detailed instructions.</sys:String>
     <sys:String x:Key="Guide_Title_FreeCamera">Move the camera</sys:String>
     <sys:String x:Key="Guide_Title_FreeLayout">Position your devices</sys:String>
     <sys:String x:Key="Guide_Title_Window">Make the background transparent</sys:String>
-    <sys:String x:Key="Guide_Title_AskTracker">Face Tracking</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">Set up face tracking</sys:String>
     <sys:String x:Key="Guide_Title_SwitchCamera">Switch to a webcam</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">Learn about external tracking</sys:String>
-    <sys:String x:Key="Guide_Title_Camera">Track your face</sys:String>
-    <sys:String x:Key="Guide_Title_Microphone">Set up lip sync</sys:String>
-    <sys:String x:Key="Guide_Title_Calibrate">Calibrate head direction</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">Set up face tracking</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">Set up face tracking</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">Set up face tracking</sys:String>
     <sys:String x:Key="Guide_Title_Done">Guided tour complete</sys:String>
     <sys:String x:Key="Guide_Title_Reminder">How to take this tour again</sys:String>
 </ResourceDictionary>

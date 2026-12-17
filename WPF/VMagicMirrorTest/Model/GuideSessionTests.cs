@@ -106,12 +106,12 @@ namespace Baku.VMagicMirrorConfig.Test
 
             guide.Advance(ActiveCamera);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Devices));
-            Assert.That(guide.Progress(ActiveCamera), Is.EqualTo((5, 10)));
+            Assert.That(guide.Progress(ActiveCamera), Is.EqualTo((5, 9)));
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.AskMotion));
             guide.UpdateMotionStep(BodyMotionBaseMode.Default);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Motion));
-            Assert.That(guide.Progress(ActiveCamera), Is.EqualTo((4, 10)));
+            Assert.That(guide.Progress(ActiveCamera), Is.EqualTo((4, 9)));
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Choose));
         }
@@ -128,28 +128,28 @@ namespace Baku.VMagicMirrorConfig.Test
             guide.UpdateMotionStep(mode);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Standing));
             Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.Streaming));
-            Assert.That(guide.Progress(ActiveCamera), Is.EqualTo((4, 10)));
+            Assert.That(guide.Progress(ActiveCamera), Is.EqualTo((4, 9)));
 
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Motion));
-            Assert.That(guide.Progress(ActiveCamera), Is.EqualTo((4, 10)));
+            Assert.That(guide.Progress(ActiveCamera), Is.EqualTo((4, 9)));
             guide.TryStanding();
             guide.Advance(ActiveCamera);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Devices));
-            Assert.That(guide.Progress(ActiveCamera), Is.EqualTo((5, 10)));
+            Assert.That(guide.Progress(ActiveCamera), Is.EqualTo((5, 9)));
         }
 
         [TestCase(false, false, 8)]
         [TestCase(false, true, 9)]
-        [TestCase(true, false, 10)]
-        [TestCase(true, true, 11)]
+        [TestCase(true, false, 9)]
+        [TestCase(true, true, 9)]
         public void ProgressCountsOnlyMainActions(bool camera, bool microphone, int total)
         {
             var tracking = (camera ? ActiveCamera : NoCamera) with { HasMicrophone = microphone };
             var guide = new GuideSession();
             Assert.That(guide.Progress(tracking), Is.Null);
             guide.Advance(tracking);
-            for (var i = 1; i <= total; i++)
+            for (var i = 1; i <= 8; i++)
             {
                 Assert.That(guide.Progress(tracking), Is.EqualTo((i, total)));
                 if (i == 1)
@@ -159,6 +159,9 @@ namespace Baku.VMagicMirrorConfig.Test
                 }
                 guide.Advance(tracking);
             }
+            if (camera) CheckFaceTrackingStep(GuideStep.Camera);
+            if (microphone) CheckFaceTrackingStep(GuideStep.Microphone);
+            if (camera) CheckFaceTrackingStep(GuideStep.Calibrate);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
             Assert.That(guide.IsFinal, Is.False);
             Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.None));
@@ -167,6 +170,13 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Reminder));
             Assert.That(guide.IsFinal, Is.True);
             Assert.That(guide.Progress(tracking), Is.Null);
+
+            void CheckFaceTrackingStep(GuideStep step)
+            {
+                Assert.That(guide.Step, Is.EqualTo(step));
+                Assert.That(guide.Progress(tracking), Is.EqualTo((9, 9)));
+                guide.Advance(tracking);
+            }
         }
 
         [Test]
@@ -181,17 +191,19 @@ namespace Baku.VMagicMirrorConfig.Test
             guide.Advance(tracking);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Microphone));
             Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.FaceTracker));
-            Assert.That(guide.Progress(tracking), Is.EqualTo((10, 11)));
+            Assert.That(guide.Progress(tracking), Is.EqualTo((9, 9)));
             guide.Advance(tracking);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Calibrate));
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Microphone));
+            Assert.That(guide.Progress(tracking), Is.EqualTo((9, 9)));
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Camera));
 
             var disabled = tracking with { WebcamEnabled = false };
             guide.Advance(disabled);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Microphone));
+            Assert.That(guide.Progress(disabled), Is.EqualTo((9, 9)));
             guide.Advance(disabled);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
         }
@@ -207,6 +219,7 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Microphone));
             Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.FaceTracker));
             Assert.That(guide.Progress(tracking), Is.EqualTo((9, 9)));
+            Assert.That(guide.Progress(NoCamera), Is.EqualTo((9, 9)));
             guide.Advance(tracking, skipTab: true);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
         }
@@ -224,7 +237,7 @@ namespace Baku.VMagicMirrorConfig.Test
             tracking = tracking with { ExternalTracking = false };
             guide.SwitchedToCamera();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Camera));
-            Assert.That(guide.Progress(tracking), Is.EqualTo((9, 11)));
+            Assert.That(guide.Progress(tracking), Is.EqualTo((9, 9)));
             guide.Advance(tracking);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Microphone));
             guide.Back();

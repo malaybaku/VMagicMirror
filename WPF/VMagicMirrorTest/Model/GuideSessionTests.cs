@@ -64,7 +64,6 @@ namespace Baku.VMagicMirrorConfig.Test
                 guide.Advance(tracking);
             }
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
-            Assert.That(guide.ShowLipSyncTip, Is.EqualTo(!camera));
         }
 
         [TestCase(false, "Webcam")]
@@ -81,7 +80,6 @@ namespace Baku.VMagicMirrorConfig.Test
 
             guide.Advance(tracking);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
-            Assert.That(guide.ShowLipSyncTip, Is.True);
 
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Camera));
@@ -89,7 +87,6 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Calibrate));
             guide.Advance(ActiveCamera);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
-            Assert.That(guide.ShowLipSyncTip, Is.False);
         }
 
         [TestCase(BodyMotionBaseMode.NoHandTracking)]
@@ -190,7 +187,6 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(guide.Progress(camera), Is.Null);
             guide.Advance(tracking);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
-            Assert.That(guide.ShowLipSyncTip, Is.True);
             guide.Advance(tracking);
             Assert.That(guide.IsFinal, Is.True);
         }
@@ -228,7 +224,6 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.FaceTracker));
             guide.Advance(ActiveCamera, skipTab: true);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
-            Assert.That(guide.ShowLipSyncTip, Is.True);
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Camera));
         }

@@ -1057,15 +1057,14 @@ Would you like to switch to webcam tracking?</sys:String>
     <sys:String x:Key="Guide_Reminder">To take the tour again, select Help → Start Guided Tour.</sys:String>
 
     <sys:String x:Key="Guide_Done" xml:space="preserve">That’s it for the basic controls!
-Here are three of the many other things you can do in VMagicMirror.
+Here are some of the many things you can do in VMagicMirror.
 
+- Select a microphone on the Streaming tab to sync your avatar’s lips with your voice
 - Use an image file to add an accessory to your avatar
 - Fine-tune your setup in the settings window
-- {0}
+- Use hand tracking to make your avatar’s hands follow yours
 
 Visit the official website for detailed instructions.</sys:String>
-    <sys:String x:Key="Guide_Done_HandTracking">Use hand tracking to make your avatar’s hands follow yours</sys:String>
-    <sys:String x:Key="Guide_Done_LipSync">Select a microphone on the Streaming tab to sync your avatar’s lips with your voice</sys:String>
     <sys:String x:Key="Guide_OpenHelp">Visit the official website</sys:String>
     <!-- Guide step titles -->
     <sys:String x:Key="Guide_Title_Choose">Load an avatar</sys:String>

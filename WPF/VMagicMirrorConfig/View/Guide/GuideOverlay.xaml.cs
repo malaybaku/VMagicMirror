@@ -228,14 +228,12 @@ namespace Baku.VMagicMirrorConfig.View
             Message.Text = _waitingForTab
                 ? string.Format(LocalizedString.GetString("Guide_OpenTab"),
                     LocalizedString.GetString("TopBar_" + guide.RequiredTab))
-                : step switch
+                : LocalizedString.GetString(step switch
                 {
-                    GuideStep.Welcome => LocalizedString.GetString("Guide_Intro"),
-                    GuideStep.Done => string.Format(LocalizedString.GetString("Guide_Done"),
-                        LocalizedString.GetString(guide.ShowLipSyncTip ? "Guide_Done_LipSync" : "Guide_Done_HandTracking")),
-                    _ when guide.IsLoadingStep => LocalizedString.GetString("Guide_Load_" + step),
-                    _ => LocalizedString.GetString("Guide_" + step),
-                };
+                    GuideStep.Welcome => "Guide_Intro",
+                    _ when guide.IsLoadingStep => "Guide_Load_" + step,
+                    _ => "Guide_" + step,
+                });
             GuideHelp.Visibility = step == GuideStep.Done ? Visibility.Visible : Visibility.Collapsed;
 
             _host.HelpButton.IsEnabled = !guide.IsFinal;

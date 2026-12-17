@@ -31,7 +31,6 @@ namespace Baku.VMagicMirrorConfig
         public bool CanGoBack => _history.Count > 0;
         public bool IsLoadingStep => Step is GuideStep.File or GuideStep.Hub or GuideStep.Embedded;
         public bool IsFinal => Step == GuideStep.Reminder;
-        public bool ShowLipSyncTip => Step == GuideStep.Done && !_history.Contains(GuideStep.Calibrate);
 
         // Count the main actions only. Skipping a section jumps to the next action's number.
         public (int Current, int Total)? Progress(bool hasCamera)

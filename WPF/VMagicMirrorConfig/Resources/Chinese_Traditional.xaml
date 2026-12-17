@@ -1030,8 +1030,14 @@
 
 調整完畢後請關閉此模式。</sys:String>
     <sys:String x:Key="Guide_Window" xml:space="preserve">開啟此選項後，背景會變成透明，虛擬角色會直接顯示在桌面上。
+背景透明時，按住滑鼠左鍵拖曳虛擬角色即可移動位置。
+
 關閉此選項即可恢復一般視窗。</sys:String>
-    <sys:String x:Key="Guide_Camera" xml:space="preserve">若想讓虛擬角色跟隨你的臉部動作，請啟用攝影機並選擇要使用的攝影機。</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">啟用並選擇攝影機後，虛擬角色會跟著你做出臉部動作。
+
+如果不開啟攝影機，虛擬角色會看向滑鼠游標。</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">勾選「使用麥克風」，再選擇要使用的麥克風。
+試著說說話，虛擬角色的嘴型會與你的聲音同步。</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">面向正前方，點選「校準目前的臉部姿勢」即可調整虛擬角色的姿勢。</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">接下來將介紹如何用攝影機追蹤臉部動作。目前選擇的是外部追蹤。
 
@@ -1070,6 +1076,7 @@ VMagicMirror 有許多功能，以下是其中的一些例子。
     <sys:String x:Key="Guide_Title_SwitchCamera">切換到攝影機</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">瞭解外部追蹤的使用方式</sys:String>
     <sys:String x:Key="Guide_Title_Camera">追蹤臉部動作</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">設定嘴型同步</sys:String>
     <sys:String x:Key="Guide_Title_Calibrate">校正臉部朝向</sys:String>
     <sys:String x:Key="Guide_Title_Done">操作導覽已完成</sys:String>
     <sys:String x:Key="Guide_Title_Reminder">如何再次查看此導覽</sys:String>

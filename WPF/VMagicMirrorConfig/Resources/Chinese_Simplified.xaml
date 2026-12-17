@@ -1030,8 +1030,14 @@
 
 调整完毕后请关闭此模式。</sys:String>
     <sys:String x:Key="Guide_Window" xml:space="preserve">开启此选项后，背景会变为透明，虚拟形象会直接显示在桌面上。
+背景透明时，按住鼠标左键拖动虚拟形象即可移动它。
+
 关闭此选项即可恢复普通窗口。</sys:String>
-    <sys:String x:Key="Guide_Camera" xml:space="preserve">如果想让虚拟形象跟随你的面部动作，请启用摄像头并选择要使用的摄像头。</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">启用并选择摄像头后，虚拟形象会跟随你的面部动作。
+
+如果不开启摄像头，虚拟形象会看向鼠标指针。</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">勾选“使用麦克风”，然后选择要使用的麦克风。
+试着说说话，虚拟形象的口型会与你的声音同步。</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">面向正前方，点击“在当前位置校准脸部”即可调整虚拟形象的姿势。</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">接下来将介绍如何用摄像头进行面部追踪。当前选择的是外部追踪。
 
@@ -1070,6 +1076,7 @@ VMagicMirror 有许多功能，以下是其中的一些例子。
     <sys:String x:Key="Guide_Title_SwitchCamera">切换到摄像头</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">了解外部追踪的用法</sys:String>
     <sys:String x:Key="Guide_Title_Camera">追踪面部动作</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">设置口型同步</sys:String>
     <sys:String x:Key="Guide_Title_Calibrate">校准面部朝向</sys:String>
     <sys:String x:Key="Guide_Title_Done">操作引导已完成</sys:String>
     <sys:String x:Key="Guide_Title_Reminder">如何再次查看此引导</sys:String>

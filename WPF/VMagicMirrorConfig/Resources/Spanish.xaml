@@ -1038,8 +1038,14 @@ Avanzar o retroceder: gira la rueda del ratón</sys:String>
 
 Desactiva el modo al terminar.</sys:String>
     <sys:String x:Key="Guide_Window" xml:space="preserve">Activa esta opción para mostrar tu avatar directamente en el escritorio con el fondo transparente.
+Mientras el fondo sea transparente, haz clic en tu avatar y arrástralo para moverlo.
+
 Desactívala para volver a la ventana normal.</sys:String>
-    <sys:String x:Key="Guide_Camera" xml:space="preserve">Si quieres que el avatar imite tus movimientos faciales, habilita la cámara web y elige la que quieras usar.</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">Activa la cámara web y elige la que quieras usar para que tu avatar imite tus movimientos faciales.
+
+Si dejas la cámara apagada, tu avatar mirará hacia el puntero del ratón.</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">Marca «Usar micrófono» y elige tu micrófono.
+Al hablar, los labios del avatar se moverán al ritmo de tu voz.</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Mira al frente y pulsa Calibrar el rostro para ajustar la postura de tu avatar.</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">Los siguientes pasos explican el seguimiento facial con cámara web. Ahora está seleccionado el seguimiento externo.
 
@@ -1078,6 +1084,7 @@ Visita el sitio oficial para ver las instrucciones detalladas.</sys:String>
     <sys:String x:Key="Guide_Title_SwitchCamera">Cambia a la cámara web</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">Conoce el seguimiento externo</sys:String>
     <sys:String x:Key="Guide_Title_Camera">Activa el seguimiento facial</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">Sincroniza los labios</sys:String>
     <sys:String x:Key="Guide_Title_Calibrate">Calibra la orientación facial</sys:String>
     <sys:String x:Key="Guide_Title_Done">Visita guiada completada</sys:String>
     <sys:String x:Key="Guide_Title_Reminder">Cómo repetir esta visita guiada</sys:String>

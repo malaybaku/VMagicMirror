@@ -1030,8 +1030,14 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
 
 조정이 끝나면 모드를 끄세요.</sys:String>
     <sys:String x:Key="Guide_Window" xml:space="preserve">이 옵션을 켜면 배경이 투명해져 아바타가 바탕 화면에 바로 표시됩니다.
+배경이 투명할 때는 아바타를 클릭한 채로 드래그해 위치를 옮길 수 있습니다.
+
 일반 창으로 돌아가려면 이 옵션을 끄세요.</sys:String>
-    <sys:String x:Key="Guide_Camera" xml:space="preserve">내 얼굴의 움직임을 아바타에 반영하려면 웹캠을 켜고 사용할 카메라를 선택하세요.</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">웹캠을 켜고 사용할 카메라를 선택하면 내 얼굴의 움직임이 아바타에 반영됩니다.
+
+웹캠을 꺼 두면 아바타가 마우스 포인터를 바라봅니다.</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">‘마이크 사용’에 체크하고 사용할 마이크를 선택하세요.
+말을 하면 목소리에 맞춰 아바타의 입이 움직입니다.</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">정면을 향한 상태에서 ‘현재 얼굴 자세로 보정’을 누르면 아바타의 자세를 조정할 수 있습니다.</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">다음 단계에서는 웹캠을 사용한 얼굴 추적을 안내합니다. 현재는 외부 추적이 선택되어 있습니다.
 
@@ -1070,6 +1076,7 @@ VMagicMirror의 다양한 기능 중 몇 가지를 소개합니다.
     <sys:String x:Key="Guide_Title_SwitchCamera">웹캠으로 전환</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">외부 추적 사용법 확인</sys:String>
     <sys:String x:Key="Guide_Title_Camera">얼굴 움직임 반영하기</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">립싱크 설정하기</sys:String>
     <sys:String x:Key="Guide_Title_Calibrate">얼굴 방향 보정하기</sys:String>
     <sys:String x:Key="Guide_Title_Done">사용 가이드 완료</sys:String>
     <sys:String x:Key="Guide_Title_Reminder">이 가이드를 다시 보는 방법</sys:String>

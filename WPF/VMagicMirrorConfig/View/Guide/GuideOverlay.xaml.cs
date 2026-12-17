@@ -184,13 +184,16 @@ namespace Baku.VMagicMirrorConfig.View
                         break;
                 }
             }
-            _session?.Advance(new GuideTrackingState(
-                _tracker.WebCameraNames,
-                _tracker.EnableExternalTracking.Value,
-                _tracker.EnableWebCamera.Value,
-                _tracker.WebCameraDeviceName.Value), _waitingForTab);
+            _session?.Advance(GetTrackingState(), _waitingForTab);
             ShowStep();
         }
+
+        private GuideTrackingState GetTrackingState() => new(
+            _tracker.WebCameraNames,
+            _tracker.EnableExternalTracking.Value,
+            _tracker.EnableWebCamera.Value,
+            _tracker.WebCameraDeviceName.Value,
+            HasMicrophone: _tracker.MicrophoneNames.Count > 0);
 
         private void ShowStep()
         {
@@ -221,10 +224,16 @@ namespace Baku.VMagicMirrorConfig.View
                 GuideStep.Window => _host.Streaming.GuideTransparency,
                 GuideStep.SwitchCamera => _host.FaceTracker.GuideSwitchCamera,
                 GuideStep.Camera => _host.FaceTracker.GuideEnableCamera,
+                GuideStep.Microphone => _host.FaceTracker.GuideEnableMicrophone,
                 GuideStep.Calibrate => _host.FaceTracker.GuideCalibrate,
                 _ => null,
             };
-            _secondTarget = !_waitingForTab && step == GuideStep.Camera ? _host.FaceTracker.GuideCamera : null;
+            _secondTarget = _waitingForTab ? null : step switch
+            {
+                GuideStep.Camera => _host.FaceTracker.GuideCamera,
+                GuideStep.Microphone => _host.FaceTracker.GuideMicrophone,
+                _ => null,
+            };
 
             Heading.Text = LocalizedString.GetString(step == GuideStep.Welcome ? "Guide_Welcome" : "Guide_Title_" + step);
             Message.Text = _waitingForTab
@@ -253,7 +262,7 @@ namespace Baku.VMagicMirrorConfig.View
                 step is GuideStep.Choose or GuideStep.AskTracker or GuideStep.SwitchCamera;
             Forward.Content = guide.IsFinal ? "OK" : LocalizedString.GetString(skip ? "Guide_Skip" : "Guide_Next");
             Progress.Visibility = Visibility.Collapsed;
-            if (guide.Progress(_tracker.WebCameraNames.Count > 0) is { } progress)
+            if (guide.Progress(GetTrackingState()) is { } progress)
             {
                 Progress.Visibility = Visibility.Visible;
                 Counter.Text = $"{progress.Current}/{progress.Total}";

@@ -1053,6 +1053,8 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
     <sys:String x:Key="Guide_Camera" xml:space="preserve">webカメラを有効にして選択することで、あなたの顔の動作を反映します。
 
 カメラをオフにしておくと、アバターがマウスポインターのほうを見る動作を行います。</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">「マイクをオン」にチェックを入れ、マイクを選びます。
+話してみると、声に合わせてアバターの口が動きます。</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">あなた自身が正面を向いた姿勢でキャリブレーションを実行することで、アバターの姿勢を調整できます。</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">次の操作ガイドはwebカメラを用いた顔トラッキングに関するものですが、現在は外部トラッキング機能が選択されています。
         
@@ -1091,6 +1093,7 @@ VMagicMirrorの様々な機能から、いくつか紹介します。
     <sys:String x:Key="Guide_Title_SwitchCamera">webカメラに切り替える</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">外部トラッキングの使い方を確認する</sys:String>
     <sys:String x:Key="Guide_Title_Camera">顔の動きを反映する</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">声に合わせて口を動かす</sys:String>
     <sys:String x:Key="Guide_Title_Calibrate">顔の向きを補正する</sys:String>
     <sys:String x:Key="Guide_Title_Done">基本操作ガイド完了</sys:String>
     <sys:String x:Key="Guide_Title_Reminder">このガイドをもう一度見るには</sys:String>

@@ -7,7 +7,7 @@ namespace Baku.VMagicMirrorConfig
     {
         Welcome, Choose, File, Embedded, Hub, Fit, AutoLoad,
         AskMotion, Motion, Standing, Devices, FreeCamera, FreeLayout, Window, AskTracker, SwitchCamera, KeepTracker,
-        Camera, Calibrate, Done, Reminder,
+        Camera, Microphone, Calibrate, Done, Reminder,
     }
 
     internal enum GuideTab { None, Home, Streaming, FaceTracker }
@@ -16,7 +16,8 @@ namespace Baku.VMagicMirrorConfig
         IReadOnlyCollection<string> Cameras,
         bool ExternalTracking = false,
         bool WebcamEnabled = false,
-        string SelectedCamera = "")
+        string SelectedCamera = "",
+        bool HasMicrophone = false)
     {
         public bool HasCamera => Cameras.Count > 0;
         public bool CanCalibrate => !ExternalTracking && WebcamEnabled &&
@@ -33,10 +34,14 @@ namespace Baku.VMagicMirrorConfig
         public bool IsFinal => Step == GuideStep.Reminder;
 
         // Count the main actions only. Skipping a section jumps to the next action's number.
-        public (int Current, int Total)? Progress(bool hasCamera)
+        public (int Current, int Total)? Progress(GuideTrackingState tracking)
         {
-            const int totalWithoutCamera = 8;
-            const int totalWithCamera = 10;
+            // Keep steps already shown in the count if a device is unplugged.
+            var camera = tracking.HasCamera || Step == GuideStep.Camera || _history.Contains(GuideStep.Camera);
+            var microphone = (tracking.HasMicrophone && (camera || !tracking.ExternalTracking)) ||
+                Step == GuideStep.Microphone || _history.Contains(GuideStep.Microphone);
+            const int baseTotal = 8;
+            var total = baseTotal + (camera ? 2 : 0) + (microphone ? 1 : 0);
             var current = Step switch
             {
                 GuideStep.Choose or GuideStep.File or GuideStep.Embedded or GuideStep.Hub => 1,
@@ -46,12 +51,12 @@ namespace Baku.VMagicMirrorConfig
                 GuideStep.Devices => 5,
                 GuideStep.FreeCamera => 6,
                 GuideStep.FreeLayout => 7,
-                GuideStep.Window => totalWithoutCamera,
-                GuideStep.Camera => 9,
-                GuideStep.Calibrate => totalWithCamera,
+                GuideStep.Window => baseTotal,
+                GuideStep.Camera => baseTotal + 1,
+                GuideStep.Microphone => baseTotal + (camera ? 2 : 1),
+                GuideStep.Calibrate => total,
                 _ => 0,
             };
-            var total = hasCamera || current > totalWithoutCamera ? totalWithCamera : totalWithoutCamera;
             return current == 0 ? null : (current, total);
         }
 
@@ -61,7 +66,7 @@ namespace Baku.VMagicMirrorConfig
             GuideStep.AskMotion or GuideStep.Motion or GuideStep.Standing or GuideStep.Devices
                 or GuideStep.FreeCamera or GuideStep.FreeLayout or GuideStep.Window => GuideTab.Streaming,
             GuideStep.AskTracker or GuideStep.SwitchCamera or GuideStep.KeepTracker
-                or GuideStep.Camera or GuideStep.Calibrate => GuideTab.FaceTracker,
+                or GuideStep.Camera or GuideStep.Microphone or GuideStep.Calibrate => GuideTab.FaceTracker,
             _ => GuideTab.Home,
         };
 
@@ -121,9 +126,13 @@ namespace Baku.VMagicMirrorConfig
                 return;
             }
 
-            var afterStreaming = tracking.ExternalTracking
-                ? (tracking.HasCamera ? GuideStep.AskTracker : GuideStep.KeepTracker)
-                : (tracking.HasCamera ? GuideStep.Camera : GuideStep.Done);
+            var afterStreaming = tracking switch
+            {
+                { ExternalTracking: true } => tracking.HasCamera ? GuideStep.AskTracker : GuideStep.KeepTracker,
+                { HasCamera: true } => GuideStep.Camera,
+                { HasMicrophone: true } => GuideStep.Microphone,
+                _ => GuideStep.Done,
+            };
             if (skipTab)
             {
                 Move(RequiredTab switch
@@ -146,7 +155,8 @@ namespace Baku.VMagicMirrorConfig
                 GuideStep.FreeCamera => GuideStep.FreeLayout,
                 GuideStep.FreeLayout => GuideStep.Window,
                 GuideStep.Window => afterStreaming,
-                GuideStep.Camera => tracking.CanCalibrate ? GuideStep.Calibrate : GuideStep.Done,
+                GuideStep.Camera when tracking.HasMicrophone && !tracking.ExternalTracking => GuideStep.Microphone,
+                GuideStep.Camera or GuideStep.Microphone when tracking.CanCalibrate => GuideStep.Calibrate,
                 _ => GuideStep.Done,
             });
         }

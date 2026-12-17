@@ -93,6 +93,7 @@
 
                         <CheckBox Grid.Row="1" Grid.Column="0"
                                   Margin="0"
+                                  x:Name="GuideEnableMicrophone"
                                   IsChecked="{Binding EnableLipSync.Value}"
                                   Content="{DynamicResource FaceTracker_EnableMicrophone}"
                                   />
@@ -100,6 +101,7 @@
                                   HorizontalAlignment="Stretch"
                                   Margin="5"
                                   IsEnabled="{Binding EnableLipSync.Value}"
+                                  x:Name="GuideMicrophone"
                                   ItemsSource="{Binding MicrophoneNames}"
                                   SelectedItem="{Binding LipSyncMicrophoneDeviceName.Value, Converter={StaticResource WhiteSpaceStringToNullConverter}}"
                                   md:HintAssist.Hint="{DynamicResource FaceTracker_LipSyncMicrophoneName}"

@@ -1012,6 +1012,10 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="Guide_Motion" xml:space="preserve">마우스를 움직이거나 키를 누르면 아바타가 그에 맞춰 움직입니다.
 
 여러 가지 동작을 선택할 수 있습니다.</sys:String>
+    <sys:String x:Key="Guide_TryStanding">키보드나 마우스를 사용해도 아바타가 손을 내리고 서 있게 하려면?</sys:String>
+    <sys:String x:Key="Guide_Standing" xml:space="preserve">‘몸동작 모드’에서 ‘항상 손 내리기’를 선택하면 키보드나 마우스를 사용해도 아바타가 손을 내린 자세를 유지합니다.
+
+‘다음’이나 ‘이전’을 누르면 가이드를 계속 진행할 수 있도록 모드가 ‘기본’으로 돌아갑니다. 가이드가 끝난 후 여기서 다시 변경할 수 있습니다.</sys:String>
     <sys:String x:Key="Guide_AskMotion">‘키보드·마우스 모션’을 체험하려면 ‘몸동작 모드’를 ‘기본’으로 변경해야 합니다. 변경하시겠어요?</sys:String>
     <sys:String x:Key="Guide_DefaultMotion">기본으로 변경</sys:String>
     <sys:String x:Key="Guide_KeepMotion">변경하지 않고 계속</sys:String>
@@ -1059,6 +1063,7 @@ VMagicMirror에는 이 밖에도 다양한 기능이 있습니다. 그중 세 �
     <sys:String x:Key="Guide_Title_Fit">아바타 체형에 맞게 조정</sys:String>
     <sys:String x:Key="Guide_Title_AskMotion">몸동작 모드 선택</sys:String>
     <sys:String x:Key="Guide_Title_Motion">키보드와 마우스 조작 체험하기</sys:String>
+    <sys:String x:Key="Guide_Title_Standing">‘항상 손 내리기’ 체험하기</sys:String>
     <sys:String x:Key="Guide_Title_Devices">표시할 항목 선택</sys:String>
     <sys:String x:Key="Guide_Title_FreeCamera">카메라 움직이기</sys:String>
     <sys:String x:Key="Guide_Title_FreeLayout">장치 배치하기</sys:String>

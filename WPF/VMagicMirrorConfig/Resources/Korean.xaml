@@ -1033,7 +1033,7 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
 배경이 투명할 때는 아바타를 클릭한 채로 드래그해 위치를 옮길 수 있습니다.
 
 일반 창으로 돌아가려면 이 옵션을 끄세요.</sys:String>
-    <sys:String x:Key="Guide_Camera" xml:space="preserve">웹캠을 켜고 사용할 카메라를 선택하면 내 얼굴의 움직임이 아바타에 반영됩니다.
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">‘웹캠 사용’에 체크하고 사용할 카메라를 선택하면 내 얼굴의 움직임이 아바타에 반영됩니다.
 
 웹캠을 꺼 두면 아바타가 마우스 포인터를 바라봅니다.</sys:String>
     <sys:String x:Key="Guide_Microphone" xml:space="preserve">‘마이크 사용’에 체크하고 사용할 마이크를 선택하면 목소리에 맞춰 아바타의 입이 움직입니다.
@@ -1050,11 +1050,13 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="Guide_Reminder">가이드를 다시 보려면 ‘도움말’ → ‘사용 가이드 시작’을 선택하세요.</sys:String>
 
     <sys:String x:Key="Guide_Done" xml:space="preserve">기본 조작 안내가 끝났습니다!
-VMagicMirror의 다양한 기능 중 몇 가지를 소개합니다.
+VMagicMirror는 이 밖에도 다양한 기능을 지원합니다.
 
 - 이미지 파일로 아바타에 액세서리 달기
-- 설정 창에서 세부 설정 조정하기
 - 손 추적으로 아바타의 손이 내 손을 따라 움직이게 하기
+- iPhone 앱 iFacialMocap과 연동해 얼굴 움직임을 정밀하게 추적하기
+- 설정 창에서 세부 설정 조정하기
+- ...
 
 자세한 사용법은 공식 사이트에서 확인하세요.</sys:String>
     <sys:String x:Key="Guide_OpenHelp">공식 사이트 방문</sys:String>
@@ -1072,12 +1074,12 @@ VMagicMirror의 다양한 기능 중 몇 가지를 소개합니다.
     <sys:String x:Key="Guide_Title_FreeCamera">카메라 움직이기</sys:String>
     <sys:String x:Key="Guide_Title_FreeLayout">장치 배치하기</sys:String>
     <sys:String x:Key="Guide_Title_Window">배경을 투명하게 만들기</sys:String>
-    <sys:String x:Key="Guide_Title_AskTracker">얼굴 추적</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">얼굴 추적 설정하기</sys:String>
     <sys:String x:Key="Guide_Title_SwitchCamera">웹캠으로 전환</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">외부 추적 사용법 확인</sys:String>
-    <sys:String x:Key="Guide_Title_Camera">얼굴 움직임 반영하기</sys:String>
-    <sys:String x:Key="Guide_Title_Microphone">립싱크 설정하기</sys:String>
-    <sys:String x:Key="Guide_Title_Calibrate">얼굴 방향 보정하기</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">얼굴 추적 설정하기</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">얼굴 추적 설정하기</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">얼굴 추적 설정하기</sys:String>
     <sys:String x:Key="Guide_Title_Done">사용 가이드 완료</sys:String>
     <sys:String x:Key="Guide_Title_Reminder">이 가이드를 다시 보는 방법</sys:String>
 </ResourceDictionary>

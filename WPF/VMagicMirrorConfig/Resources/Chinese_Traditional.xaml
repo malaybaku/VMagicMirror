@@ -1033,7 +1033,7 @@
 背景透明時，按住滑鼠左鍵拖曳虛擬角色即可移動位置。
 
 關閉此選項即可恢復一般視窗。</sys:String>
-    <sys:String x:Key="Guide_Camera" xml:space="preserve">啟用並選擇攝影機後，虛擬角色會跟著你做出臉部動作。
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">勾選「使用攝影機」並選擇要使用的攝影機後，虛擬角色會跟著你做出臉部動作。
 
 如果不開啟攝影機，虛擬角色會看向滑鼠游標。</sys:String>
     <sys:String x:Key="Guide_Microphone" xml:space="preserve">勾選「使用麥克風」並選擇要使用的麥克風後，虛擬角色的嘴型會與你的聲音同步。
@@ -1050,11 +1050,13 @@
     <sys:String x:Key="Guide_Reminder">若要重新開始導覽，請選擇「說明」→「開始操作導覽」。</sys:String>
 
     <sys:String x:Key="Guide_Done" xml:space="preserve">基本操作導覽到此結束！
-VMagicMirror 有許多功能，以下是其中的一些例子。
+VMagicMirror 還支援許多其他功能。
 
 - 使用圖片檔為虛擬角色加上配件
-- 在詳細設定視窗中微調各項設定
 - 使用手部追蹤，讓虛擬角色的手跟著你的手移動
+- 連接 iPhone 上的 iFacialMocap 應用程式，進行高精度臉部追蹤
+- 在詳細設定視窗中微調各項設定
+- ...
 
 詳細用法請參閱官方網站。</sys:String>
     <sys:String x:Key="Guide_OpenHelp">前往官方網站</sys:String>
@@ -1072,12 +1074,12 @@ VMagicMirror 有許多功能，以下是其中的一些例子。
     <sys:String x:Key="Guide_Title_FreeCamera">移動相機</sys:String>
     <sys:String x:Key="Guide_Title_FreeLayout">調整裝置位置</sys:String>
     <sys:String x:Key="Guide_Title_Window">讓背景透明</sys:String>
-    <sys:String x:Key="Guide_Title_AskTracker">臉部追蹤</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">設定臉部追蹤</sys:String>
     <sys:String x:Key="Guide_Title_SwitchCamera">切換到攝影機</sys:String>
     <sys:String x:Key="Guide_Title_KeepTracker">瞭解外部追蹤的使用方式</sys:String>
-    <sys:String x:Key="Guide_Title_Camera">追蹤臉部動作</sys:String>
-    <sys:String x:Key="Guide_Title_Microphone">設定嘴型同步</sys:String>
-    <sys:String x:Key="Guide_Title_Calibrate">校正臉部朝向</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">設定臉部追蹤</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">設定臉部追蹤</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">設定臉部追蹤</sys:String>
     <sys:String x:Key="Guide_Title_Done">操作導覽已完成</sys:String>
     <sys:String x:Key="Guide_Title_Reminder">如何再次查看此導覽</sys:String>
 </ResourceDictionary>

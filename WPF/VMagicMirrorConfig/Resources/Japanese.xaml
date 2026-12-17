@@ -1053,8 +1053,9 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
     <sys:String x:Key="Guide_Camera" xml:space="preserve">webカメラを有効にして選択することで、あなたの顔の動作を反映します。
 
 カメラをオフにしておくと、アバターがマウスポインターのほうを見る動作を行います。</sys:String>
-    <sys:String x:Key="Guide_Microphone" xml:space="preserve">「マイクをオン」にチェックを入れ、マイクを選びます。
-話してみると、声に合わせてアバターの口が動きます。</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">「マイクをオン」にチェックを入れ、マイクを選ぶことで、声に合わせてアバターの口が動きます。
+
+※カメラ無しでマイクのみを使う場合、音声に合わせてアバターの顔も少し動きます。</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">あなた自身が正面を向いた姿勢でキャリブレーションを実行することで、アバターの姿勢を調整できます。</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">次の操作ガイドはwebカメラを用いた顔トラッキングに関するものですが、現在は外部トラッキング機能が選択されています。
         

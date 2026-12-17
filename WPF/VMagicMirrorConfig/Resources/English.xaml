@@ -1047,8 +1047,9 @@ Turn it off to return to a regular window.</sys:String>
     <sys:String x:Key="Guide_Camera" xml:space="preserve">Enable the webcam and select a camera to have your avatar mirror your facial movements.
 
 If you leave the webcam off, your avatar will look toward the mouse pointer.</sys:String>
-    <sys:String x:Key="Guide_Microphone" xml:space="preserve">Check “Use microphone” and select your microphone.
-When you speak, your avatar’s lips move with your voice.</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">Check “Use microphone” and select your microphone to sync your avatar’s lips with your voice.
+
+If you use just the microphone with the webcam off, your avatar’s face also moves slightly as you speak.</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Face forward and click Calibrate Face Pose to adjust your avatar’s posture.</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">The next steps cover webcam face tracking. External tracking is currently selected.
 

@@ -996,7 +996,6 @@
 若要重新開始，請選擇視窗右上角的「說明」→「開始操作導覽」。</sys:String>
     <sys:String x:Key="Guide_OpenTab">請切換到「{0}」分頁繼續。你也可以略過本節。</sys:String>
     <sys:String x:Key="Guide_Choose" xml:space="preserve">先來載入一個虛擬角色吧。
-
 請選擇載入方式。</sys:String>
     <sys:String x:Key="Guide_File">開啟本機的 VRM 檔案</sys:String>
     <sys:String x:Key="Guide_Hub">使用 pixiv 帳號存取 VRoid Hub</sys:String>
@@ -1006,8 +1005,7 @@
     <sys:String x:Key="Guide_Load_Hub">請前往 VRoid Hub 載入虛擬角色。載入成功後，導覽會自動繼續。</sys:String>
     <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">開啟此選項後，每次啟動 VMagicMirror 時都會自動載入虛擬角色。
 
-自動載入時，系統不會提示你查看 VRM 授權條款。
-請僅在充分瞭解虛擬角色的使用條款後開啟此選項。</sys:String>
+注意：自動載入本機上的 VRM 檔案時，系統會略過授權條款確認步驟。請僅在充分瞭解虛擬角色的使用條款後開啟此選項。</sys:String>
     <sys:String x:Key="Guide_Fit" xml:space="preserve">如果虛擬角色的姿勢或取景不自然，請點選「依虛擬角色體型調整」，調整相機、鍵盤等裝置的位置。
 
 之後還可以進一步微調。</sys:String>
@@ -1021,23 +1019,19 @@
     <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">開啟「自由相機模式」後，可以在虛擬角色視窗中調整視角。
 調整完畢後請關閉此模式。
 
-上下左右移動：按住中鍵拖曳
-旋轉：按住右鍵拖曳
+上下左右移動：按住滑鼠中鍵拖曳
+旋轉：按住滑鼠右鍵拖曳
 前後移動：捲動滑鼠滾輪
 </sys:String>
     <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">開啟「自由配置模式」後，可以在虛擬角色視窗中調整鍵盤等裝置的位置。
 
 調整完畢後請關閉此模式。</sys:String>
     <sys:String x:Key="Guide_Window" xml:space="preserve">開啟此選項後，背景會變成透明，虛擬角色會直接顯示在桌面上。
-
 關閉此選項即可恢復一般視窗。</sys:String>
     <sys:String x:Key="Guide_Camera" xml:space="preserve">若想讓虛擬角色跟隨你的臉部動作，請啟用攝影機並選擇要使用的攝影機。
 
 *若要讓虛擬角色的嘴型與聲音同步，可以在「直播設定」分頁選擇麥克風。</sys:String>
-    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">請面向正前方，點選「校準目前的臉部姿勢」。
-
-這樣，當你面向正前方時，虛擬角色也會朝向正前方。</sys:String>
-    <sys:String x:Key="Guide_Done">基本操作導覽到此結束！</sys:String>
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">面向正前方，點選「校準目前的臉部姿勢」即可調整虛擬角色的姿勢。</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">接下來將介紹如何用攝影機追蹤臉部動作。目前選擇的是外部追蹤。
 
 要切換到攝影機追蹤嗎？</sys:String>
@@ -1047,7 +1041,8 @@
     <sys:String x:Key="Guide_TrackerHelp">查看外部追蹤的使用方式</sys:String>
     <sys:String x:Key="Guide_Reminder">若要重新開始導覽，請選擇「說明」→「開始操作導覽」。</sys:String>
 
-    <sys:String x:Key="Guide_MoreFeatures" xml:space="preserve">VMagicMirror 還有許多其他功能，以下是其中三個例子。
+    <sys:String x:Key="Guide_Done" xml:space="preserve">基本操作導覽到此結束！
+VMagicMirror 還有許多其他功能，以下是其中三個例子。
 
 - 使用圖片檔為虛擬角色加上配件
 - 在詳細設定視窗中微調各項設定

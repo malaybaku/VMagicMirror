@@ -996,7 +996,6 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
 다시 보려면 창 오른쪽 위의 ‘도움말’ → ‘사용 가이드 시작’을 선택하세요.</sys:String>
     <sys:String x:Key="Guide_OpenTab">계속하려면 ‘{0}’ 탭으로 전환하세요. 이 부분은 건너뛸 수도 있습니다.</sys:String>
     <sys:String x:Key="Guide_Choose" xml:space="preserve">아바타를 불러와 봅시다.
-
 아바타를 불러올 방법을 선택하세요.</sys:String>
     <sys:String x:Key="Guide_File">PC에 있는 VRM 파일 열기</sys:String>
     <sys:String x:Key="Guide_Hub">pixiv 계정으로 VRoid Hub 사용</sys:String>
@@ -1006,8 +1005,7 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="Guide_Load_Hub">VRoid Hub에 접속해 아바타를 불러오세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
     <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">이 옵션을 켜면 VMagicMirror를 시작할 때마다 아바타를 자동으로 불러옵니다.
 
-자동으로 불러올 때는 VRM 라이선스 확인을 요청하지 않습니다.
-아바타의 이용 조건을 충분히 이해한 경우에만 이 옵션을 켜세요.</sys:String>
+※ PC에 있는 VRM 파일을 자동으로 불러올 때는 라이선스 확인을 건너뜁니다. 아바타의 이용 조건을 충분히 이해한 경우에만 이 옵션을 켜세요.</sys:String>
     <sys:String x:Key="Guide_Fit" xml:space="preserve">아바타의 자세나 구도가 어색하면 ‘아바타 체형에 맞게 조정’을 눌러 카메라, 키보드 등 장치의 위치를 조정하세요.
 
 나중에 더 세밀하게 조정할 수 있습니다.</sys:String>
@@ -1021,23 +1019,19 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">‘자유 카메라 모드’를 켜면 아바타 창에서 시점을 조정할 수 있습니다.
 조정이 끝나면 모드를 끄세요.
 
-상하좌우 이동: 가운데 버튼을 누른 채 드래그
-회전: 오른쪽 버튼을 누른 채 드래그
+상하좌우 이동: 마우스 가운데 버튼을 누른 채 드래그
+회전: 마우스 오른쪽 버튼을 누른 채 드래그
 앞뒤 이동: 마우스 휠 돌리기
 </sys:String>
     <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">‘자유 배치 모드’를 켜면 아바타 창에서 키보드 등 장치의 위치를 조정할 수 있습니다.
 
 조정이 끝나면 모드를 끄세요.</sys:String>
     <sys:String x:Key="Guide_Window" xml:space="preserve">이 옵션을 켜면 배경이 투명해져 아바타가 바탕 화면에 바로 표시됩니다.
-
 일반 창으로 돌아가려면 이 옵션을 끄세요.</sys:String>
     <sys:String x:Key="Guide_Camera" xml:space="preserve">내 얼굴의 움직임을 아바타에 반영하려면 웹캠을 켜고 사용할 카메라를 선택하세요.
 
 *목소리에 맞춰 아바타의 입을 움직이려면(립싱크) ‘방송’ 탭에서 마이크를 선택할 수 있습니다.</sys:String>
-    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">정면을 향한 상태에서 ‘현재 얼굴 자세로 보정’을 누르세요.
-
-이렇게 하면 내가 정면을 향할 때 아바타도 정면을 향하게 됩니다.</sys:String>
-    <sys:String x:Key="Guide_Done">기본 조작 안내가 끝났습니다!</sys:String>
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">정면을 향한 상태에서 ‘현재 얼굴 자세로 보정’을 누르면 아바타의 자세를 조정할 수 있습니다.</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">다음 단계에서는 웹캠을 사용한 얼굴 추적을 안내합니다. 현재는 외부 추적이 선택되어 있습니다.
 
 웹캠 추적으로 전환하시겠어요?</sys:String>
@@ -1047,7 +1041,8 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="Guide_TrackerHelp">외부 추적 사용 방법 보기</sys:String>
     <sys:String x:Key="Guide_Reminder">가이드를 다시 보려면 ‘도움말’ → ‘사용 가이드 시작’을 선택하세요.</sys:String>
 
-    <sys:String x:Key="Guide_MoreFeatures" xml:space="preserve">VMagicMirror에는 이 밖에도 다양한 기능이 있습니다. 그중 세 가지를 소개합니다.
+    <sys:String x:Key="Guide_Done" xml:space="preserve">기본 조작 안내가 끝났습니다!
+VMagicMirror에는 이 밖에도 다양한 기능이 있습니다. 그중 세 가지를 소개합니다.
 
 - 이미지 파일로 아바타에 액세서리 달기
 - 설정 창에서 세부 설정 조정하기

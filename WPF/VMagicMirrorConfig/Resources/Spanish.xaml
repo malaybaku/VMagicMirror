@@ -1004,7 +1004,6 @@ Puedes salir en cualquier momento.
 Para repetir la visita, elige Ayuda → Iniciar visita guiada en la esquina superior derecha de la ventana.</sys:String>
     <sys:String x:Key="Guide_OpenTab">Cambia a la pestaña {0} para continuar. También puedes omitir esta sección.</sys:String>
     <sys:String x:Key="Guide_Choose" xml:space="preserve">Vamos a cargar un avatar.
-
 Elige cómo quieres cargarlo.</sys:String>
     <sys:String x:Key="Guide_File">Abrir un archivo VRM de este equipo</sys:String>
     <sys:String x:Key="Guide_Hub">Usar VRoid Hub con una cuenta de pixiv</sys:String>
@@ -1014,8 +1013,7 @@ Elige cómo quieres cargarlo.</sys:String>
     <sys:String x:Key="Guide_Load_Hub">Accede a VRoid Hub para cargar tu avatar. La visita continuará cuando se haya cargado correctamente.</sys:String>
     <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">Activa esta opción para cargar tu avatar automáticamente cada vez que inicies VMagicMirror.
 
-Con la carga automática no se te pedirá que revises la licencia del VRM.
-Actívala solo si conoces bien las condiciones de uso del avatar.</sys:String>
+Nota: Al cargar automáticamente un archivo VRM de tu equipo, se omite la revisión de la licencia. Activa esta opción solo si conoces bien las condiciones de uso del avatar.</sys:String>
     <sys:String x:Key="Guide_Fit" xml:space="preserve">Si la postura o el encuadre no se ven bien, pulsa Ajustar según el avatar para recolocar la cámara, el teclado y otros dispositivos.
 
 Podrás afinar estos ajustes más adelante.</sys:String>
@@ -1029,23 +1027,19 @@ Puedes elegir entre varios estilos de movimiento.</sys:String>
     <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">Activa Cámara libre para ajustar la vista en la ventana del avatar.
 Desactiva el modo al terminar.
 
-Mover en vertical u horizontal: arrastra con el botón central
-Girar: arrastra con el botón derecho
+Mover en vertical u horizontal: arrastra con el botón central del ratón
+Girar: arrastra con el botón derecho del ratón
 Avanzar o retroceder: gira la rueda del ratón
 </sys:String>
     <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">Activa Diseño libre para cambiar la posición del teclado y otros dispositivos en la ventana del avatar.
 
 Desactiva el modo al terminar.</sys:String>
     <sys:String x:Key="Guide_Window" xml:space="preserve">Activa esta opción para mostrar tu avatar directamente en el escritorio con el fondo transparente.
-
 Desactívala para volver a la ventana normal.</sys:String>
     <sys:String x:Key="Guide_Camera" xml:space="preserve">Si quieres que el avatar imite tus movimientos faciales, habilita la cámara web y elige la que quieras usar.
 
 *Para sincronizar los labios del avatar con tu voz, elige un micrófono en la pestaña Transmisión.</sys:String>
-    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Ponte de frente y pulsa Calibrar el rostro.
-
-Así, cuando estés de frente, tu avatar también lo estará.</sys:String>
-    <sys:String x:Key="Guide_Done">¡Eso es todo sobre los controles básicos!</sys:String>
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Mira al frente y pulsa Calibrar el rostro para ajustar la postura de tu avatar.</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">Los siguientes pasos explican el seguimiento facial con cámara web. Ahora está seleccionado el seguimiento externo.
 
 ¿Quieres cambiar al seguimiento con cámara web?</sys:String>
@@ -1055,7 +1049,8 @@ Así, cuando estés de frente, tu avatar también lo estará.</sys:String>
     <sys:String x:Key="Guide_TrackerHelp">Cómo usar el seguimiento externo</sys:String>
     <sys:String x:Key="Guide_Reminder">Para repetir la visita, elige Ayuda → Iniciar visita guiada.</sys:String>
 
-    <sys:String x:Key="Guide_MoreFeatures" xml:space="preserve">Estas son tres de las muchas otras cosas que puedes hacer en VMagicMirror.
+    <sys:String x:Key="Guide_Done" xml:space="preserve">¡Eso es todo sobre los controles básicos!
+Estas son tres de las muchas otras cosas que puedes hacer en VMagicMirror.
 
 - Añadir un accesorio a tu avatar con un archivo de imagen
 - Afinar los ajustes en la ventana de configuración

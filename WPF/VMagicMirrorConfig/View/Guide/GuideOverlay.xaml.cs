@@ -121,8 +121,19 @@ namespace Baku.VMagicMirrorConfig.View
 
         private void OnUseDefaultMotion(object sender, RoutedEventArgs e)
         {
+            SetDefaultMotion();
+            ShowStep();
+        }
+
+        private void SetDefaultMotion()
+        {
             var motion = _host.Streaming.GuideMotionSettings;
             motion.BodyMotionMode = motion.BodyMotionAvailableModes.First(m => m.Mode == BodyMotionBaseMode.Default);
+        }
+
+        private void OnTryStanding(object sender, RoutedEventArgs e)
+        {
+            _session?.TryStanding();
             ShowStep();
         }
 
@@ -147,6 +158,7 @@ namespace Baku.VMagicMirrorConfig.View
 
         private void OnBack(object sender, RoutedEventArgs e)
         {
+            if (_session?.Step == GuideStep.Standing) SetDefaultMotion();
             _session?.Back();
             ShowStep();
         }
@@ -158,6 +170,7 @@ namespace Baku.VMagicMirrorConfig.View
                 Stop();
                 return;
             }
+            if (_session?.Step == GuideStep.Standing) SetDefaultMotion();
             if (!_waitingForTab)
             {
                 // Only Next ends editing. Back and early exit leave the current mode alone.
@@ -197,6 +210,7 @@ namespace Baku.VMagicMirrorConfig.View
                 GuideStep.AutoLoad => _host.Home.GuideAutoLoad,
                 GuideStep.Fit => _host.Home.GuideFit,
                 GuideStep.Motion => _host.Streaming.GuideMotion,
+                GuideStep.Standing => _host.Streaming.GuideBodyMotion,
                 GuideStep.Devices => _host.Streaming.GuideDevices,
                 GuideStep.FreeCamera => _host.Streaming.GuideFreeCamera,
                 GuideStep.FreeLayout => _host.Streaming.GuideFreeLayout,
@@ -223,6 +237,7 @@ namespace Baku.VMagicMirrorConfig.View
             _host.HelpButton.IsEnabled = !guide.IsFinal;
             Exit.Visibility = guide.IsFinal ? Visibility.Collapsed : Visibility.Visible;
             Choices.Visibility = !_waitingForTab && step == GuideStep.Choose ? Visibility.Visible : Visibility.Collapsed;
+            StandingHint.Visibility = !_waitingForTab && step == GuideStep.Motion ? Visibility.Visible : Visibility.Collapsed;
             var askMotion = !_waitingForTab && step == GuideStep.AskMotion;
             MotionChoices.Visibility = askMotion ? Visibility.Visible : Visibility.Collapsed;
             Forward.Visibility = askMotion ? Visibility.Collapsed : Visibility.Visible;

@@ -43,6 +43,11 @@
                 <Button x:Name="KeepMotion" Style="{StaticResource ChoiceButton}"
                         Content="{DynamicResource Guide_KeepMotion}" Click="OnForward"/>
             </StackPanel>
+            <TextBlock x:Name="StandingHint" Margin="0,0,0,16" FontSize="14" TextWrapping="Wrap">
+                <Hyperlink Click="OnTryStanding" Foreground="{StaticResource PrimaryHueMidBrush}">
+                    <Run Text="{DynamicResource Guide_TryStanding}"/>
+                </Hyperlink>
+            </TextBlock>
             <StackPanel x:Name="TrackerChoices" Margin="0,0,0,12">
                 <Button Style="{StaticResource ChoiceButton}" Content="{DynamicResource Guide_KeepTracker}" Click="OnChooseTracker"/>
                 <Button x:Name="UseCamera" Style="{StaticResource ChoiceButton}"

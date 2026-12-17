@@ -369,7 +369,7 @@
 
                             <TextBlock Grid.Row="0" Grid.Column="0"
                                        Text="{DynamicResource Motion_FullBody_BaseMode}"/>
-                            <ComboBox Grid.Row="0" Grid.Column="1"
+                            <ComboBox x:Name="GuideBodyMotion" Grid.Row="0" Grid.Column="1"
                                     HorizontalAlignment="Stretch"                                 
                                     Margin="5,0,5,5"
                                     ItemsSource="{Binding BodyMotionAvailableModes}"

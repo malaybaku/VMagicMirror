@@ -5,7 +5,7 @@ namespace Baku.VMagicMirrorConfig
     internal enum GuideStep
     {
         Welcome, Choose, File, Embedded, Hub, Fit, AutoLoad,
-        AskMotion, Motion, Devices, FreeCamera, FreeLayout, Window, AskTracker, SwitchCamera, KeepTracker,
+        AskMotion, Motion, Standing, Devices, FreeCamera, FreeLayout, Window, AskTracker, SwitchCamera, KeepTracker,
         Camera, Calibrate, Done, Reminder,
     }
 
@@ -44,7 +44,7 @@ namespace Baku.VMagicMirrorConfig
         public GuideTab RequiredTab => Step switch
         {
             GuideStep.Welcome or GuideStep.Done or GuideStep.Reminder => GuideTab.None,
-            GuideStep.AskMotion or GuideStep.Motion or GuideStep.Devices
+            GuideStep.AskMotion or GuideStep.Motion or GuideStep.Standing or GuideStep.Devices
                 or GuideStep.FreeCamera or GuideStep.FreeLayout or GuideStep.Window => GuideTab.Streaming,
             GuideStep.AskTracker or GuideStep.SwitchCamera or GuideStep.KeepTracker
                 or GuideStep.Camera or GuideStep.Calibrate => GuideTab.FaceTracker,
@@ -77,6 +77,11 @@ namespace Baku.VMagicMirrorConfig
         {
             if (Step is GuideStep.Motion or GuideStep.AskMotion)
                 Step = mode == BodyMotionBaseMode.Default ? GuideStep.Motion : GuideStep.AskMotion;
+        }
+
+        public void TryStanding()
+        {
+            if (Step == GuideStep.Motion) Move(GuideStep.Standing);
         }
 
         public void ChooseTracker(bool useCamera)
@@ -122,7 +127,7 @@ namespace Baku.VMagicMirrorConfig
                 GuideStep.Choose or GuideStep.File or GuideStep.Hub or GuideStep.Embedded => GuideStep.Fit,
                 GuideStep.Fit => GuideStep.AutoLoad,
                 GuideStep.AutoLoad => GuideStep.Motion,
-                GuideStep.AskMotion or GuideStep.Motion => GuideStep.Devices,
+                GuideStep.AskMotion or GuideStep.Motion or GuideStep.Standing => GuideStep.Devices,
                 GuideStep.Devices => GuideStep.FreeCamera,
                 GuideStep.FreeCamera => GuideStep.FreeLayout,
                 GuideStep.FreeLayout => GuideStep.Window,

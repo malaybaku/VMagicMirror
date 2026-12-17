@@ -1,5 +1,6 @@
 ﻿using Baku.VMagicMirrorConfig.View;
 using System;
+using System.IO;
 using System.Windows;
 
 namespace Baku.VMagicMirrorConfig.ViewModel
@@ -31,6 +32,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             else
             {
                 ShowVmcpTab = ModelResolver.Instance.Resolve<PreferenceSettingModel>().ShowVMCPTabOnControlPanel;
+                ShowGuideOnStartup = !File.Exists(SpecialFilePath.PreferenceFilePath);
             }
         }
 
@@ -38,6 +40,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         public RProperty<bool> IsLocalModelLoading => _avatarLoader.IsLocalModelLoading;
         public RProperty<string> LocalModelLoadMessage => _avatarLoader.LocalModelLoadMessage;
 
+        internal bool ShowGuideOnStartup { get; }
         public event Action? StartupCompleted;
 
         public async void Initialize()
@@ -96,7 +99,10 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
                 //NOTE: このへんはとりわけ起動直後に1回だけ呼びたい処理であることに注意
                 ModelResolver.Instance.Resolve<ExternalTrackerSettingModel>().RefreshConnectionIfPossible();
-                await new UpdateChecker().RunAsync(true);
+                if (!ShowGuideOnStartup)
+                {
+                    await new UpdateChecker().RunAsync(true);
+                }
             }
             catch (Exception ex)
             {

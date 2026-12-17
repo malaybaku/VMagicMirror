@@ -2,7 +2,6 @@
 using MahApps.Metro.Controls;
 using System;
 using System.ComponentModel;
-using System.IO;
 using System.Windows;
 
 namespace Baku.VMagicMirrorConfig.View
@@ -19,7 +18,7 @@ namespace Baku.VMagicMirrorConfig.View
             }
 
             Guide.Attach(this);
-            if (!File.Exists(SpecialFilePath.PreferenceFilePath) && DataContext is MainWindowViewModel vm)
+            if (DataContext is MainWindowViewModel { ShowGuideOnStartup: true } vm)
             {
                 vm.StartupCompleted += StartGuide;
             }

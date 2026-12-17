@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Baku.VMagicMirrorConfig
 {
@@ -11,6 +12,17 @@ namespace Baku.VMagicMirrorConfig
 
     internal enum GuideTab { None, Home, Streaming, FaceTracker }
 
+    internal readonly record struct GuideTrackingState(
+        IReadOnlyCollection<string> Cameras,
+        bool ExternalTracking = false,
+        bool WebcamEnabled = false,
+        string SelectedCamera = "")
+    {
+        public bool HasCamera => Cameras.Count > 0;
+        public bool CanCalibrate => !ExternalTracking && WebcamEnabled &&
+            !string.IsNullOrWhiteSpace(SelectedCamera) && Cameras.Contains(SelectedCamera);
+    }
+
     // A session is discarded on exit. The overlay handles changes to app settings.
     internal sealed class GuideSession
     {
@@ -19,6 +31,7 @@ namespace Baku.VMagicMirrorConfig
         public bool CanGoBack => _history.Count > 0;
         public bool IsLoadingStep => Step is GuideStep.File or GuideStep.Hub or GuideStep.Embedded;
         public bool IsFinal => Step == GuideStep.Reminder;
+        public bool ShowLipSyncTip => Step == GuideStep.Done && !_history.Contains(GuideStep.Calibrate);
 
         // Count the main actions only. Skipping a section jumps to the next action's number.
         public (int Current, int Total)? Progress(bool hasCamera)
@@ -98,7 +111,7 @@ namespace Baku.VMagicMirrorConfig
             Step = GuideStep.Camera;
         }
 
-        public void Advance(bool hasCamera, bool skipTab = false, bool externalTracking = false)
+        public void Advance(GuideTrackingState tracking, bool skipTab = false)
         {
             if (IsFinal) return;
             if (Step == GuideStep.Done)
@@ -107,9 +120,9 @@ namespace Baku.VMagicMirrorConfig
                 return;
             }
 
-            var afterStreaming = externalTracking
-                ? (hasCamera ? GuideStep.AskTracker : GuideStep.KeepTracker)
-                : (hasCamera ? GuideStep.Camera : GuideStep.Done);
+            var afterStreaming = tracking.ExternalTracking
+                ? (tracking.HasCamera ? GuideStep.AskTracker : GuideStep.KeepTracker)
+                : (tracking.HasCamera ? GuideStep.Camera : GuideStep.Done);
             if (skipTab)
             {
                 Move(RequiredTab switch
@@ -132,7 +145,7 @@ namespace Baku.VMagicMirrorConfig
                 GuideStep.FreeCamera => GuideStep.FreeLayout,
                 GuideStep.FreeLayout => GuideStep.Window,
                 GuideStep.Window => afterStreaming,
-                GuideStep.Camera => GuideStep.Calibrate,
+                GuideStep.Camera => tracking.CanCalibrate ? GuideStep.Calibrate : GuideStep.Done,
                 _ => GuideStep.Done,
             });
         }

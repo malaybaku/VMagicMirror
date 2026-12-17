@@ -1067,9 +1067,11 @@ webカメラによるトラッキング切り替えますか？</sys:String>
 
 - 画像ファイルを用意して、アバターにアクセサリーを装着する
 - 詳細設定ウィンドウから、より細かいセットアップを行う
-- ハンドトラッキングで手の動きをアバターに反映する
+- {0}
         
 詳しい使い方は公式サイトで紹介しています。</sys:String>
+    <sys:String x:Key="Guide_Done_HandTracking">ハンドトラッキングで手の動きをアバターに反映する</sys:String>
+    <sys:String x:Key="Guide_Done_LipSync">「配信」タブでマイクを選択し、声に合わせてアバターの口を動かす</sys:String>
     <sys:String x:Key="Guide_OpenHelp">公式サイトを見る</sys:String>
     <!-- Guide step titles -->
     <sys:String x:Key="Guide_Title_Choose">アバターを読み込む</sys:String>

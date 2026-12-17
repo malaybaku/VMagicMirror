@@ -14,7 +14,6 @@ namespace Baku.VMagicMirrorConfig.View
     {
         private MainWindow _host = null!;
         private AvatarLoader _loader = null!;
-        private DeviceListSource _devices = null!;
         private FaceTrackerViewModel _tracker = null!;
         private GuideSession? _session;
         private FrameworkElement? _target;
@@ -28,7 +27,6 @@ namespace Baku.VMagicMirrorConfig.View
         {
             _host = host;
             _loader = ModelResolver.Instance.Resolve<AvatarLoader>();
-            _devices = ModelResolver.Instance.Resolve<DeviceListSource>();
             _tracker = (FaceTrackerViewModel)host.FaceTracker.DataContext;
             TrackerLink.Command = _tracker.OpenInstructionUrlCommand;
             GuideHelpLink.Command = host.HelpCommands.OpenManualUrlCommand;
@@ -184,7 +182,11 @@ namespace Baku.VMagicMirrorConfig.View
                         break;
                 }
             }
-            _session?.Advance(_devices.CameraNames.Count > 0, _waitingForTab, _tracker.EnableExternalTracking.Value);
+            _session?.Advance(new GuideTrackingState(
+                _tracker.WebCameraNames,
+                _tracker.EnableExternalTracking.Value,
+                _tracker.EnableWebCamera.Value,
+                _tracker.WebCameraDeviceName.Value), _waitingForTab);
             ShowStep();
         }
 
@@ -226,12 +228,14 @@ namespace Baku.VMagicMirrorConfig.View
             Message.Text = _waitingForTab
                 ? string.Format(LocalizedString.GetString("Guide_OpenTab"),
                     LocalizedString.GetString("TopBar_" + guide.RequiredTab))
-                : LocalizedString.GetString(step switch
+                : step switch
                 {
-                    GuideStep.Welcome => "Guide_Intro",
-                    _ when guide.IsLoadingStep => "Guide_Load_" + step,
-                    _ => "Guide_" + step,
-                });
+                    GuideStep.Welcome => LocalizedString.GetString("Guide_Intro"),
+                    GuideStep.Done => string.Format(LocalizedString.GetString("Guide_Done"),
+                        LocalizedString.GetString(guide.ShowLipSyncTip ? "Guide_Done_LipSync" : "Guide_Done_HandTracking")),
+                    _ when guide.IsLoadingStep => LocalizedString.GetString("Guide_Load_" + step),
+                    _ => LocalizedString.GetString("Guide_" + step),
+                };
             GuideHelp.Visibility = step == GuideStep.Done ? Visibility.Visible : Visibility.Collapsed;
 
             _host.HelpButton.IsEnabled = !guide.IsFinal;
@@ -249,7 +253,7 @@ namespace Baku.VMagicMirrorConfig.View
                 step is GuideStep.Choose or GuideStep.AskTracker or GuideStep.SwitchCamera;
             Forward.Content = guide.IsFinal ? "OK" : LocalizedString.GetString(skip ? "Guide_Skip" : "Guide_Next");
             Progress.Visibility = Visibility.Collapsed;
-            if (guide.Progress(_devices.CameraNames.Count > 0) is { } progress)
+            if (guide.Progress(_tracker.WebCameraNames.Count > 0) is { } progress)
             {
                 Progress.Visibility = Visibility.Visible;
                 Counter.Text = $"{progress.Current}/{progress.Total}";

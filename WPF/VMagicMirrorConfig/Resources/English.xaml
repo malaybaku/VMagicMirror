@@ -1061,9 +1061,11 @@ Here are three of the many other things you can do in VMagicMirror.
 
 - Use an image file to add an accessory to your avatar
 - Fine-tune your setup in the settings window
-- Use hand tracking to make your avatar’s hands follow yours
+- {0}
 
 Visit the official website for detailed instructions.</sys:String>
+    <sys:String x:Key="Guide_Done_HandTracking">Use hand tracking to make your avatar’s hands follow yours</sys:String>
+    <sys:String x:Key="Guide_Done_LipSync">Select a microphone on the Streaming tab to sync your avatar’s lips with your voice</sys:String>
     <sys:String x:Key="Guide_OpenHelp">Visit the official website</sys:String>
     <!-- Guide step titles -->
     <sys:String x:Key="Guide_Title_Choose">Load an avatar</sys:String>

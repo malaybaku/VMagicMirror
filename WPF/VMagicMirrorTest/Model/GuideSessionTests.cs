@@ -4,18 +4,22 @@ namespace Baku.VMagicMirrorConfig.Test
 {
     internal class GuideSessionTests
     {
+        private static readonly GuideTrackingState NoCamera = new([]);
+        private static readonly GuideTrackingState ActiveCamera =
+            new(["Webcam"], WebcamEnabled: true, SelectedCamera: "Webcam");
+
         [TestCase(GuideStep.File)]
         [TestCase(GuideStep.Hub)]
         [TestCase(GuideStep.Embedded)]
         public void LoadSuccessLeadsToFitThenOptionalAutoLoad(GuideStep source)
         {
             var guide = new GuideSession();
-            guide.Advance(false);
+            guide.Advance(NoCamera);
             guide.Choose(source);
             Assert.That(guide.Step, Is.EqualTo(source));
             guide.AvatarLoaded();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Fit));
-            guide.Advance(false);
+            guide.Advance(NoCamera);
             guide.AvatarLoaded();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.AutoLoad));
             Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.Home));
@@ -30,9 +34,9 @@ namespace Baku.VMagicMirrorConfig.Test
         public void SkippingLoadAlsoLeadsToFit(GuideStep source)
         {
             var guide = new GuideSession();
-            guide.Advance(false);
+            guide.Advance(NoCamera);
             guide.Choose(source);
-            guide.Advance(false);
+            guide.Advance(NoCamera);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Fit));
             Assert.That(guide.Progress(false), Is.EqualTo((3, 9)));
         }
@@ -41,24 +45,51 @@ namespace Baku.VMagicMirrorConfig.Test
         [TestCase(false)]
         public void CanSkipEveryAction(bool camera)
         {
+            var tracking = camera ? ActiveCamera : NoCamera;
             var guide = new GuideSession();
             foreach (var step in new[] { GuideStep.Welcome, GuideStep.Choose, GuideStep.Fit,
                          GuideStep.AutoLoad, GuideStep.Motion, GuideStep.Devices, GuideStep.FreeCamera,
                          GuideStep.FreeLayout, GuideStep.Window })
             {
                 Assert.That(guide.Step, Is.EqualTo(step));
-                guide.Advance(camera);
+                guide.Advance(tracking);
             }
             if (camera)
             {
                 Assert.That(guide.Step, Is.EqualTo(GuideStep.Camera));
                 Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.FaceTracker));
-                guide.Advance(camera);
+                guide.Advance(tracking);
                 Assert.That(guide.Step, Is.EqualTo(GuideStep.Calibrate));
                 Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.FaceTracker));
-                guide.Advance(camera);
+                guide.Advance(tracking);
             }
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
+            Assert.That(guide.ShowLipSyncTip, Is.EqualTo(!camera));
+        }
+
+        [TestCase(false, "Webcam")]
+        [TestCase(true, "")]
+        [TestCase(true, "Disconnected camera")]
+        public void UnusedCameraSkipsCalibrationAndBackAllowsSelectingACamera(bool enabled, string selected)
+        {
+            var guide = new GuideSession();
+            var tracking = ActiveCamera with { WebcamEnabled = enabled, SelectedCamera = selected };
+            guide.Advance(tracking);
+            guide.Advance(tracking, skipTab: true);
+            guide.Advance(tracking, skipTab: true);
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Camera));
+
+            guide.Advance(tracking);
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
+            Assert.That(guide.ShowLipSyncTip, Is.True);
+
+            guide.Back();
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Camera));
+            guide.Advance(ActiveCamera);
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Calibrate));
+            guide.Advance(ActiveCamera);
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
+            Assert.That(guide.ShowLipSyncTip, Is.False);
         }
 
         [TestCase(BodyMotionBaseMode.NoHandTracking)]
@@ -66,14 +97,14 @@ namespace Baku.VMagicMirrorConfig.Test
         public void NonDefaultMotionCanBeKeptOrChangedWithoutAddingAStep(BodyMotionBaseMode mode)
         {
             var guide = new GuideSession();
-            guide.Advance(true);
-            guide.Advance(true, skipTab: true);
+            guide.Advance(ActiveCamera);
+            guide.Advance(ActiveCamera, skipTab: true);
             guide.UpdateMotionStep(mode);
             Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.Streaming));
             Assert.That(guide.Step, Is.EqualTo(GuideStep.AskMotion));
             Assert.That(guide.Progress(true), Is.Null);
 
-            guide.Advance(true);
+            guide.Advance(ActiveCamera);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Devices));
             Assert.That(guide.Progress(true), Is.EqualTo((6, 11)));
             guide.Back();
@@ -91,8 +122,8 @@ namespace Baku.VMagicMirrorConfig.Test
         public void StandingIsAnOptionalDetourFromMotionToDevices(BodyMotionBaseMode mode)
         {
             var guide = new GuideSession();
-            guide.Advance(true);
-            guide.Advance(true, skipTab: true);
+            guide.Advance(ActiveCamera);
+            guide.Advance(ActiveCamera, skipTab: true);
             guide.TryStanding();
             guide.UpdateMotionStep(mode);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Standing));
@@ -103,7 +134,7 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Motion));
             Assert.That(guide.Progress(true), Is.EqualTo((5, 11)));
             guide.TryStanding();
-            guide.Advance(true);
+            guide.Advance(ActiveCamera);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Devices));
             Assert.That(guide.Progress(true), Is.EqualTo((6, 11)));
         }
@@ -112,20 +143,21 @@ namespace Baku.VMagicMirrorConfig.Test
         [TestCase(true, 11)]
         public void ProgressCountsOnlyMainActions(bool camera, int total)
         {
+            var tracking = camera ? ActiveCamera : NoCamera;
             var guide = new GuideSession();
             Assert.That(guide.Progress(camera), Is.Null);
-            guide.Advance(camera);
+            guide.Advance(tracking);
             for (var i = 1; i <= total; i++)
             {
                 Assert.That(guide.Progress(camera), Is.EqualTo((i, total)));
                 if (i == 1) guide.Choose(GuideStep.Hub);
-                else guide.Advance(camera);
+                else guide.Advance(tracking);
             }
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
             Assert.That(guide.IsFinal, Is.False);
             Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.None));
             Assert.That(guide.Progress(camera), Is.Null);
-            guide.Advance(camera);
+            guide.Advance(tracking);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Reminder));
             Assert.That(guide.IsFinal, Is.True);
             Assert.That(guide.Progress(camera), Is.Null);
@@ -151,22 +183,25 @@ namespace Baku.VMagicMirrorConfig.Test
         [TestCase(true)]
         public void KeepingTrackerOffersHelpWithoutCameraInstructions(bool camera)
         {
+            var tracking = (camera ? ActiveCamera : NoCamera) with { ExternalTracking = true };
             var guide = ReachExternalTracker(camera);
             if (camera) guide.ChooseTracker(false);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.KeepTracker));
             Assert.That(guide.Progress(camera), Is.Null);
-            guide.Advance(camera);
+            guide.Advance(tracking);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
-            guide.Advance(camera);
+            Assert.That(guide.ShowLipSyncTip, Is.True);
+            guide.Advance(tracking);
             Assert.That(guide.IsFinal, Is.True);
         }
 
         private static GuideSession ReachExternalTracker(bool camera)
         {
+            var tracking = camera ? ActiveCamera : NoCamera;
             var guide = new GuideSession();
-            guide.Advance(camera);
-            guide.Advance(camera, skipTab: true);
-            guide.Advance(camera, skipTab: true, externalTracking: true);
+            guide.Advance(tracking);
+            guide.Advance(tracking, skipTab: true);
+            guide.Advance(tracking with { ExternalTracking = true }, skipTab: true);
             return guide;
         }
 
@@ -174,7 +209,7 @@ namespace Baku.VMagicMirrorConfig.Test
         public void EarlyExitShowsOnlyReminder()
         {
             var guide = new GuideSession();
-            guide.Advance(true);
+            guide.Advance(ActiveCamera);
             guide.RequestExit();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Reminder));
             Assert.That(guide.IsFinal, Is.True);
@@ -186,13 +221,14 @@ namespace Baku.VMagicMirrorConfig.Test
         public void SkippingTabBypassesItsEntireSection()
         {
             var guide = new GuideSession();
-            guide.Advance(true);
-            guide.Advance(true, skipTab: true);
+            guide.Advance(ActiveCamera);
+            guide.Advance(ActiveCamera, skipTab: true);
             Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.Streaming));
-            guide.Advance(true, skipTab: true);
+            guide.Advance(ActiveCamera, skipTab: true);
             Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.FaceTracker));
-            guide.Advance(true, skipTab: true);
+            guide.Advance(ActiveCamera, skipTab: true);
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Done));
+            Assert.That(guide.ShowLipSyncTip, Is.True);
             guide.Back();
             Assert.That(guide.Step, Is.EqualTo(GuideStep.Camera));
         }

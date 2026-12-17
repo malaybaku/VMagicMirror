@@ -78,13 +78,8 @@ namespace Baku.VMagicMirrorConfig.View
                 return;
             }
 
-            if (e.Key == Key.Escape)
-            {
-                RequestExit();
-                e.Handled = true;
-            }
-            else if (e.Key == Key.Tab && (Keyboard.Modifiers.HasFlag(ModifierKeys.Control) ||
-                                         _host.MainTabControl.IsKeyboardFocusWithin))
+            if (e.Key == Key.Tab && (Keyboard.Modifiers.HasFlag(ModifierKeys.Control) ||
+                                    _host.MainTabControl.IsKeyboardFocusWithin))
             {
                 e.Handled = true;
                 Forward.Focus();
@@ -112,9 +107,7 @@ namespace Baku.VMagicMirrorConfig.View
             });
         }
 
-        private void OnExit(object sender, RoutedEventArgs e) => RequestExit();
-
-        private void RequestExit()
+        private void OnExit(object sender, RoutedEventArgs e)
         {
             if (_session == null || _session.IsFinal) return;
             if (_session.Step == GuideStep.Welcome)

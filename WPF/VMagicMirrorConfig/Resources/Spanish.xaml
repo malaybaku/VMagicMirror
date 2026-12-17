@@ -1040,9 +1040,7 @@ Avanzar o retroceder: gira la rueda del ratón
 Desactiva el modo al terminar.</sys:String>
     <sys:String x:Key="Guide_Window" xml:space="preserve">Activa esta opción para mostrar tu avatar directamente en el escritorio con el fondo transparente.
 Desactívala para volver a la ventana normal.</sys:String>
-    <sys:String x:Key="Guide_Camera" xml:space="preserve">Si quieres que el avatar imite tus movimientos faciales, habilita la cámara web y elige la que quieras usar.
-
-*Para sincronizar los labios del avatar con tu voz, elige un micrófono en la pestaña Transmisión.</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">Si quieres que el avatar imite tus movimientos faciales, habilita la cámara web y elige la que quieras usar.</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Mira al frente y pulsa Calibrar el rostro para ajustar la postura de tu avatar.</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">Los siguientes pasos explican el seguimiento facial con cámara web. Ahora está seleccionado el seguimiento externo.
 

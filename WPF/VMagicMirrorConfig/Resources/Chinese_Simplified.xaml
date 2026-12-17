@@ -1032,9 +1032,7 @@
 调整完毕后请关闭此模式。</sys:String>
     <sys:String x:Key="Guide_Window" xml:space="preserve">开启此选项后，背景会变为透明，虚拟形象会直接显示在桌面上。
 关闭此选项即可恢复普通窗口。</sys:String>
-    <sys:String x:Key="Guide_Camera" xml:space="preserve">如果想让虚拟形象跟随你的面部动作，请启用摄像头并选择要使用的摄像头。
-
-*要让虚拟形象的口型与声音同步，可以在“直播设置”选项卡中选择麦克风。</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">如果想让虚拟形象跟随你的面部动作，请启用摄像头并选择要使用的摄像头。</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">面向正前方，点击“在当前位置校准脸部”即可调整虚拟形象的姿势。</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">接下来将介绍如何用摄像头进行面部追踪。当前选择的是外部追踪。
 

@@ -1032,9 +1032,7 @@
 調整完畢後請關閉此模式。</sys:String>
     <sys:String x:Key="Guide_Window" xml:space="preserve">開啟此選項後，背景會變成透明，虛擬角色會直接顯示在桌面上。
 關閉此選項即可恢復一般視窗。</sys:String>
-    <sys:String x:Key="Guide_Camera" xml:space="preserve">若想讓虛擬角色跟隨你的臉部動作，請啟用攝影機並選擇要使用的攝影機。
-
-*若要讓虛擬角色的嘴型與聲音同步，可以在「直播設定」分頁選擇麥克風。</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">若想讓虛擬角色跟隨你的臉部動作，請啟用攝影機並選擇要使用的攝影機。</sys:String>
     <sys:String x:Key="Guide_Calibrate" xml:space="preserve">面向正前方，點選「校準目前的臉部姿勢」即可調整虛擬角色的姿勢。</sys:String>
     <sys:String x:Key="Guide_AskTracker" xml:space="preserve">接下來將介紹如何用攝影機追蹤臉部動作。目前選擇的是外部追蹤。
 

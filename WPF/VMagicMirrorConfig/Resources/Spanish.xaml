@@ -1059,7 +1059,6 @@ Al hablar, los labios del avatar se moverán al ritmo de tu voz.</sys:String>
     <sys:String x:Key="Guide_Done" xml:space="preserve">¡Eso es todo sobre los controles básicos!
 Estas son algunas de las muchas cosas que puedes hacer en VMagicMirror.
 
-- Seleccionar un micrófono en la pestaña Transmisión para sincronizar los labios del avatar con tu voz
 - Añadir un accesorio a tu avatar con un archivo de imagen
 - Afinar los ajustes en la ventana de configuración
 - Usar el seguimiento de manos para que las manos del avatar imiten las tuyas

@@ -2,7 +2,6 @@ using MahApps.Metro.Controls;
 using MahApps.Metro.Controls.Dialogs;
 using System.Windows;
 using System.Windows.Documents;
-using System.Windows.Input;
 
 namespace Baku.VMagicMirrorConfig.View
 {
@@ -18,19 +17,7 @@ namespace Baku.VMagicMirrorConfig.View
             InitializeComponent();
             _window = window;
             Avatars.ItemsSource = avatars;
-            Loaded += (_, _) =>
-            {
-                _window.PreviewKeyDown += OnWindowKeyDown;
-                CloseButton.Focus();
-            };
-            Unloaded += (_, _) => _window.PreviewKeyDown -= OnWindowKeyDown;
-        }
-
-        private void OnWindowKeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.Key != Key.Escape) return;
-            e.Handled = true;
-            Close(null);
+            Loaded += (_, _) => CloseButton.Focus();
         }
 
         private void CloseClicked(object sender, RoutedEventArgs e) => Close(null);

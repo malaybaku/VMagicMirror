@@ -68,9 +68,6 @@ namespace Baku.VMagicMirror.IK
         {
             //胸の正面で、腕は「肘が伸び切った状態から120度曲げた状態」くらいになる、という位置を見込むとこんな感じ
             var pos = new Vector3(0f, _clapHeight, _armLength * 0.5f);
-            
-            //TODO: ここに位置に関する乱数を挟んでよい。回転は無しでOK
-
             return new HandPose(pos, Quaternion.identity);
         }
 

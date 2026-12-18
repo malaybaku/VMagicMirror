@@ -24,7 +24,6 @@ namespace Baku.VMagicMirror.IK
         private readonly ClapMotionElbowController _elbowController;
         private readonly ClapFingerController _fingerController;
 
-        private readonly ElbowMotionModifier _elbowMotionModifier;
         private readonly ColliderBasedAvatarParamLoader _avatarParamLoader;
         
         private bool _hasModel;
@@ -43,12 +42,11 @@ namespace Baku.VMagicMirror.IK
             ColliderBasedAvatarParamLoader avatarParamLoader
             ) : base(dependency)
         {
-            _elbowMotionModifier = elbowMotionModifier;
             _avatarParamLoader = avatarParamLoader;
 
             _poseInterpolator = new ClapMotionPoseInterpolator(_keyPoseCalculator);
             _fingerController = new ClapFingerController(Dependency.Reactions.FingerController);
-            _elbowController = new ClapMotionElbowController(_elbowMotionModifier, Dependency.Component);
+            _elbowController = new ClapMotionElbowController(elbowMotionModifier, Dependency.Component);
             
             _leftState = new ClapMotionHandIkState(this, ReactedHand.Left);
             _rightState = new ClapMotionHandIkState(this, ReactedHand.Right);
@@ -133,7 +131,6 @@ namespace Baku.VMagicMirror.IK
         private void OnEnterState()
         {
             _fingerController.Enable();
-            _elbowController.ApplyElbowModify(_timeTableGenerator.FirstEntryDuration);
         }
 
         private void OnQuitState()
@@ -145,15 +142,32 @@ namespace Baku.VMagicMirror.IK
 
         private IEnumerator ClapCoroutine()
         {
+            // 拍手中の再リクエストではステートに入り直さないため、毎回ここで肘の開始位置を取る。
+            _elbowController.Begin(_poseInterpolator.FirstCenterPoses, _keyPoseCalculator.ArmLength);
             _clapTime = 0f;
             var stateExited = false;
-            while (_clapTime < _timeTableGenerator.TotalDuration)
+            while (!stateExited || _clapTime < _timeTableGenerator.TotalDuration)
             {
                 var (index, rate) = _timeTableGenerator.GetClapIndexAndRate(_clapTime);
-                var poses = index == ClapMotionTimeTableGenerator.EntryIndex
+                var isEntry = index == ClapMotionTimeTableGenerator.EntryIndex;
+                var poses = isEntry
                     ? _poseInterpolator.GetEntryPose(rate)
                     : _poseInterpolator.GetClap(index, rate);
                 ApplyPoses(poses);
+
+                // ステートを抜けた後は手のIKだけをブレンド元として更新し、指の解放と肘の戻しを妨げない。
+                if (!stateExited)
+                {
+                    _fingerController.UpdatePose(isEntry ? 0f : rate);
+                    if (isEntry)
+                    {
+                        _elbowController.ApplyEntry(_poseInterpolator.FirstDistantPoses, rate);
+                    }
+                    else
+                    {
+                        _elbowController.Follow(poses, Time.deltaTime);
+                    }
+                }
 
                 if (_clapTime > _timeTableGenerator.MotionStateDuration && !stateExited)
                 {

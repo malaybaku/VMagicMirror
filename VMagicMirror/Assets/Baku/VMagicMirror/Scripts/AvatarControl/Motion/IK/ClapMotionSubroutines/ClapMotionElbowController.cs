@@ -1,4 +1,5 @@
 using System.Collections;
+using Baku.VMagicMirror.IK.Utils;
 using UnityEngine;
 
 namespace Baku.VMagicMirror.IK
@@ -7,9 +8,11 @@ namespace Baku.VMagicMirror.IK
     {
         private readonly ElbowMotionModifier _elbow;
         private readonly MonoBehaviour _coroutineSource;
+        private Coroutine _resetCoroutine;
+        private Vector2 _startOffset;
+        private Vector2 _contactX;
+        private float _baseOffset;
 
-        private Coroutine _coroutine;
-        
         public ClapMotionElbowController(
             ElbowMotionModifier elbowMotionModifier, MonoBehaviour coroutineSource)
         {
@@ -17,61 +20,62 @@ namespace Baku.VMagicMirror.IK
             _coroutineSource = coroutineSource;
         }
 
-        //※初期値はすごい適当に決めてます
-        public float ElbowOffsetX { get; set; } = 0.2f;
-
-        //指定した秒数をかけてヒジをちょっと(拍手用に)開く
-        public void ApplyElbowModify(float duration)
+        // 連続で拍手した場合も、戻し中の肘の位置を引き継ぐ。
+        public void Begin(HandPoses firstCenter, float armLength)
         {
-            StartCoroutine(ApplyElbowModifyRoutine(duration));
+            if (_resetCoroutine != null)
+            {
+                _coroutineSource.StopCoroutine(_resetCoroutine);
+                _resetCoroutine = null;
+            }
+            _startOffset = CurrentOffset;
+            _contactX = HandX(firstCenter);
+            _baseOffset = 0.4f * armLength;
         }
 
-        //指定した秒数でヒジを元の状態に戻す
+        // 肘の曲げ方向を決めるIKターゲットを、左右それぞれの手の振り幅に応じて動かす。
+        private Vector2 TargetOffset(HandPoses poses) =>
+            new Vector2(-_baseOffset, _baseOffset) + (HandX(poses) - _contactX) * 0.45f;
+
+        private static Vector2 HandX(HandPoses poses) => new(poses.Left.Position.x, poses.Right.Position.x);
+
+        public void ApplyEntry(HandPoses firstDistant, float rate)
+        {
+            CurrentOffset = Vector2.Lerp(_startOffset, TargetOffset(firstDistant), Mathf.SmoothStep(0f, 1f, rate));
+        }
+
+        public void Follow(HandPoses poses, float deltaTime)
+        {
+            // 手が打点で急停止しても、肘は少し遅れて追いつく。
+            const float followTime = 0.04f;
+            CurrentOffset = Vector2.Lerp(CurrentOffset, TargetOffset(poses), 1f - Mathf.Exp(-deltaTime / followTime));
+        }
+
         public void ResetElbowModify(float duration)
         {
-            StartCoroutine(ResetElbowModifyRoutine(duration));
+            _resetCoroutine = _coroutineSource.StartCoroutine(ResetElbowModifyRoutine(duration));
         }
 
-        private IEnumerator ApplyElbowModifyRoutine(float duration)
-        {
-            var time = 0f;
-            while (time < duration)
-            {
-                var rate = Mathf.SmoothStep(0, 1, time / duration);
-                var offset = rate * ElbowOffsetX;
-                _elbow.LeftElbowPositionOffset = Vector3.left * offset;
-                _elbow.RightElbowPositionOffset = Vector3.right * offset;
-                time += Time.deltaTime;
-                yield return null;
-            }
-            _elbow.LeftElbowPositionOffset = Vector3.left * ElbowOffsetX;
-            _elbow.RightElbowPositionOffset = Vector3.right * ElbowOffsetX;
-        }
-        
         private IEnumerator ResetElbowModifyRoutine(float duration)
         {
-            var time = 0f;
-            while (time < duration)
+            var start = CurrentOffset;
+            for (var time = 0f; time < duration; time += Time.deltaTime)
             {
-                var rate = Mathf.SmoothStep(1, 0, time / duration);
-                var offset = rate * ElbowOffsetX;
-                _elbow.LeftElbowPositionOffset = Vector3.left * offset;
-                _elbow.RightElbowPositionOffset = Vector3.right * offset;
-                time += Time.deltaTime;
+                CurrentOffset = start * Mathf.SmoothStep(1f, 0f, time / duration);
                 yield return null;
             }
-            
-            _elbow.LeftElbowPositionOffset = Vector3.zero;
-            _elbow.RightElbowPositionOffset = Vector3.zero;
+            CurrentOffset = Vector2.zero;
+            _resetCoroutine = null;
         }
-        
-        private void StartCoroutine(IEnumerator coroutine)
+
+        private Vector2 CurrentOffset
         {
-            if (_coroutine != null)
+            get => new(_elbow.LeftElbowPositionOffset.x, _elbow.RightElbowPositionOffset.x);
+            set
             {
-                _coroutineSource.StopCoroutine(_coroutine);
+                _elbow.LeftElbowPositionOffset = Vector3.right * value.x;
+                _elbow.RightElbowPositionOffset = Vector3.right * value.y;
             }
-            _coroutine = _coroutineSource.StartCoroutine(coroutine);
         }
     }
 }

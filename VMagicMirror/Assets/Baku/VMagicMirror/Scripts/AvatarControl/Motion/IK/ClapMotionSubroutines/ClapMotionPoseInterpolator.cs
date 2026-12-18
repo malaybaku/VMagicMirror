@@ -18,6 +18,7 @@ namespace Baku.VMagicMirror.IK
         private readonly List<(HandPoses Distant, HandPoses Center)> _beats = new();
         public HandPoses StartPoses { get; private set; }
         public HandPoses FirstDistantPoses => _beats[0].Distant;
+        public HandPoses FirstCenterPoses => _beats[0].Center;
         
         public ClapMotionPoseInterpolator(ClapMotionKeyPoseCalculator keyPoseCalculator)
         {
@@ -67,11 +68,20 @@ namespace Baku.VMagicMirror.IK
         //拍手の動作スタートから、1回目の拍手の予備動作の位置に手を持っていくまでの補間
         public HandPoses GetEntryPose(float t)
         {
-            //NOTE: 直線的な補間処理でいいか、というのはあるが一旦気にしない。必要な場合、何か2次ベジエとかで頑張りましょう
-            var rate = DefaultEase(t);
-            var from = StartPoses;
-            var to = FirstDistantPoses;
-            return HandPoses.Lerp(from, to, rate);
+            var rate = Mathf.SmoothStep(0f, 1f, t);
+            HandPose Raise(HandPose from, HandPose to)
+            {
+                // 手を持ち上げる分だけ前方に弧を描く。連続実行で既に構えている場合はほぼ直線になる。
+                var rise = Mathf.Max(0f, to.Position.y - from.Position.y);
+                var forward = 0.08f * rise * (4f * rate * (1f - rate));
+                var pose = HandPose.Lerp(from, to, rate);
+                return new HandPose(pose.Position + Vector3.forward * forward, pose.Rotation);
+            }
+
+            return new HandPoses(
+                Raise(StartPoses.Left, FirstDistantPoses.Left),
+                Raise(StartPoses.Right, FirstDistantPoses.Right)
+            );
         }
 
         public HandPoses GetClap(int index, float t)
@@ -117,8 +127,5 @@ namespace Baku.VMagicMirror.IK
 
             return new HandPoses(Interpolate(from.Left, to.Left), Interpolate(from.Right, to.Right));
         }
-
-        //0 -> 1と遷移する補間
-        private static float DefaultEase(float t) => Mathf.SmoothStep(0f, 1f, t);
     }
 }

@@ -6,12 +6,13 @@ namespace Baku.VMagicMirror.IK
 {
     public class ClapMotionElbowController
     {
+        private const float BaseOffset = 0.2f;
+
         private readonly ElbowMotionModifier _elbow;
         private readonly MonoBehaviour _coroutineSource;
         private Coroutine _resetCoroutine;
         private Vector2 _startOffset;
         private Vector2 _contactX;
-        private float _baseOffset;
 
         public ClapMotionElbowController(
             ElbowMotionModifier elbowMotionModifier, MonoBehaviour coroutineSource)
@@ -21,7 +22,7 @@ namespace Baku.VMagicMirror.IK
         }
 
         // 連続で拍手した場合も、戻し中の肘の位置を引き継ぐ。
-        public void Begin(HandPoses firstCenter, float armLength)
+        public void Begin(HandPoses firstCenter)
         {
             if (_resetCoroutine != null)
             {
@@ -30,12 +31,11 @@ namespace Baku.VMagicMirror.IK
             }
             _startOffset = CurrentOffset;
             _contactX = HandX(firstCenter);
-            _baseOffset = 0.4f * armLength;
         }
 
         // 肘の曲げ方向を決めるIKターゲットを、左右それぞれの手の振り幅に応じて動かす。
         private Vector2 TargetOffset(HandPoses poses) =>
-            new Vector2(-_baseOffset, _baseOffset) + (HandX(poses) - _contactX) * 0.45f;
+            new Vector2(-BaseOffset, BaseOffset) + (HandX(poses) - _contactX) * 0.45f;
 
         private static Vector2 HandX(HandPoses poses) => new(poses.Left.Position.x, poses.Right.Position.x);
 

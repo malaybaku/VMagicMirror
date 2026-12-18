@@ -143,7 +143,7 @@ namespace Baku.VMagicMirror.IK
         private IEnumerator ClapCoroutine()
         {
             // 拍手中の再リクエストではステートに入り直さないため、毎回ここで肘の開始位置を取る。
-            _elbowController.Begin(_poseInterpolator.FirstCenterPoses, _keyPoseCalculator.ArmLength);
+            _elbowController.Begin(_poseInterpolator.FirstCenterPoses);
             _clapTime = 0f;
             var stateExited = false;
             while (!stateExited || _clapTime < _timeTableGenerator.TotalDuration)

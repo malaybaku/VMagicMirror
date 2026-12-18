@@ -8,6 +8,36 @@ namespace Baku.VMagicMirrorConfig.Test
         private static readonly GuideTrackingState ActiveCamera =
             new(["Webcam"], WebcamEnabled: true, SelectedCamera: "Webcam");
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void TourHistoryAlwaysStartsAtWelcome(bool confirmLanguage)
+        {
+            var guide = new GuideSession(confirmLanguage);
+            if (confirmLanguage)
+            {
+                Assert.That(guide.Step, Is.EqualTo(GuideStep.Language));
+                Assert.That(guide.RequiredTab, Is.EqualTo(GuideTab.Home));
+                Assert.That(guide.CanGoBack, Is.False);
+                Assert.That(guide.Progress(NoCamera), Is.Null);
+                guide.Advance(NoCamera);
+            }
+
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Welcome));
+            Assert.That(guide.CanGoBack, Is.False);
+            Assert.That(guide.Progress(NoCamera), Is.Null);
+
+            guide.Advance(NoCamera);
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Choose));
+            Assert.That(guide.Progress(NoCamera), Is.EqualTo((1, 8)));
+            Assert.That(guide.CanGoBack, Is.True);
+
+            guide.Back();
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Welcome));
+            Assert.That(guide.CanGoBack, Is.False);
+            guide.Back();
+            Assert.That(guide.Step, Is.EqualTo(GuideStep.Welcome));
+        }
+
         [TestCase(GuideStep.File)]
         [TestCase(GuideStep.Hub)]
         [TestCase(GuideStep.Embedded)]

@@ -7,6 +7,9 @@ using System.Windows;
 
 namespace Baku.VMagicMirrorConfig
 {
+    // Name は設定ファイルと Unity への通知で使う辞書名。DisplayName は言語選択欄でのみ使う。
+    public sealed record LanguageOption(string Name, string DisplayName);
+
     class LanguageSelector : NotifiableBase
     {
         //NOTE: 外部ファイルで他の名前も指定できることに注意
@@ -17,23 +20,23 @@ namespace Baku.VMagicMirrorConfig
         private const string LangNameKorean = "Korean";
         private const string LangNameSpanish = "Spanish";
 
-        private static readonly Dictionary<string, string> BuiltInCultureTags = new(StringComparer.Ordinal)
+        private static readonly Dictionary<string, (string CultureTag, string DisplayName)> BuiltInLanguages = new(StringComparer.Ordinal)
         {
-            [LangNameJapanese] = "ja",
-            [LangNameEnglish] = "en",
-            [LangNameChineseSimplified] = "zh-Hans",
-            [LangNameChineseTraditional] = "zh-Hant",
-            [LangNameKorean] = "ko",
-            [LangNameSpanish] = "es",
+            [LangNameJapanese] = ("ja", "日本語"),
+            [LangNameEnglish] = ("en", "English"),
+            [LangNameChineseSimplified] = ("zh-Hans", "简体中文"),
+            [LangNameChineseTraditional] = ("zh-Hant", "繁體中文"),
+            [LangNameKorean] = ("ko", "한국어"),
+            [LangNameSpanish] = ("es", "Español"),
         };
 
         internal static string GetDefaultLanguage(CultureInfo uiCulture)
         {
             for (var culture = uiCulture; culture.Name.Length > 0; culture = culture.Parent)
             {
-                foreach (var (languageName, tag) in BuiltInCultureTags)
+                foreach (var (languageName, language) in BuiltInLanguages)
                 {
-                    if (string.Equals(culture.Name, tag, StringComparison.OrdinalIgnoreCase))
+                    if (string.Equals(culture.Name, language.CultureTag, StringComparison.OrdinalIgnoreCase))
                     {
                         return languageName;
                     }
@@ -57,7 +60,7 @@ namespace Baku.VMagicMirrorConfig
         public static LanguageSelector Instance => _instance ??= new LanguageSelector();
         private LanguageSelector() 
         {
-            AvailableLanguageNames = new ReadOnlyObservableCollection<string>(_availableLanguageNames);
+            AvailableLanguages = new ReadOnlyObservableCollection<LanguageOption>(_availableLanguages);
         }
 
         private IMessageSender? _sender = null;
@@ -71,8 +74,9 @@ namespace Baku.VMagicMirrorConfig
         /// </remarks>
         public event Action? LanguageChanged;
 
-        private readonly ObservableCollection<string> _availableLanguageNames = new(BuiltInCultureTags.Keys);
-        public ReadOnlyObservableCollection<string> AvailableLanguageNames { get; }
+        private readonly ObservableCollection<LanguageOption> _availableLanguages = new(
+            BuiltInLanguages.Select(pair => new LanguageOption(pair.Key, pair.Value.DisplayName)));
+        public ReadOnlyObservableCollection<LanguageOption> AvailableLanguages { get; }
 
         private string _languageName = "";
         public string LanguageName
@@ -94,7 +98,7 @@ namespace Baku.VMagicMirrorConfig
         public void Initialize(IMessageSender sender)
         {
             _sender = sender;
-            _dictionaryLoader.LoadFromDefaultLocation(BuiltInCultureTags.ContainsKey);
+            _dictionaryLoader.LoadFromDefaultLocation(BuiltInLanguages.ContainsKey);
             ApplyFallbackLocalize();
 
             foreach (var langName in _dictionaryLoader
@@ -105,22 +109,25 @@ namespace Baku.VMagicMirrorConfig
                 .ToArray()
                 )
             {
-                _availableLanguageNames.Add(langName);
+                _availableLanguages.Add(new LanguageOption(langName, langName));
             }
         }
 
         private bool IsValidLanguageName(string languageName)
         {
             return
-                BuiltInCultureTags.ContainsKey(languageName) ||
+                BuiltInLanguages.ContainsKey(languageName) ||
                 _dictionaryLoader.GetLoadedDictionaries().ContainsKey(languageName);
         }
 
         private void SetLanguage(string languageName)
         {
-            var dict = BuiltInCultureTags.ContainsKey(languageName)
-                ? LoadBuiltInDictionary(languageName)
-                : _dictionaryLoader.GetLoadedDictionaries()[languageName];
+            var dict = languageName switch
+            {
+                LangNameEnglish => EnglishDictionary,
+                _ when BuiltInLanguages.ContainsKey(languageName) => LoadBuiltInDictionary(languageName),
+                _ => _dictionaryLoader.GetLoadedDictionaries()[languageName],
+            };
 
             Application.Current.Resources.MergedDictionaries[0] = dict;
             _sender?.SendMessage(MessageFactory.Language(languageName));
@@ -130,6 +137,11 @@ namespace Baku.VMagicMirrorConfig
         {
             Source = new Uri($"/VMagicMirrorConfig;component/Resources/{languageName}.xaml", UriKind.Relative),
         };
+
+        private ResourceDictionary? _englishDictionary;
+        private ResourceDictionary EnglishDictionary => _englishDictionary ??= LoadBuiltInDictionary(LangNameEnglish);
+
+        internal string GetEnglishString(string key) => (string)EnglishDictionary[key];
 
         /// <summary>
         /// 外付け辞書に不足しているキーを英語で補填する。
@@ -142,7 +154,7 @@ namespace Baku.VMagicMirrorConfig
                 return;
             }
 
-            var englishDict = LoadBuiltInDictionary(LangNameEnglish);
+            var englishDict = EnglishDictionary;
             var englishDictKeys = englishDict.Keys.Cast<string>().ToHashSet();
 
             foreach (var pair in externalDictionaries)

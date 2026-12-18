@@ -5,7 +5,7 @@ namespace Baku.VMagicMirrorConfig
 {
     internal enum GuideStep
     {
-        Welcome, Choose, File, Embedded, Hub, Fit, AutoLoad,
+        Language, Welcome, Choose, File, Embedded, Hub, Fit, AutoLoad,
         AskMotion, Motion, Standing, Devices, FreeCamera, FreeLayout, Window, AskTracker, SwitchCamera, KeepTracker,
         Camera, Microphone, Calibrate, Done, Reminder,
     }
@@ -28,7 +28,13 @@ namespace Baku.VMagicMirrorConfig
     internal sealed class GuideSession
     {
         private readonly Stack<GuideStep> _history = new();
-        public GuideStep Step { get; private set; } = GuideStep.Welcome;
+
+        public GuideSession(bool confirmLanguage = false)
+        {
+            Step = confirmLanguage ? GuideStep.Language : GuideStep.Welcome;
+        }
+
+        public GuideStep Step { get; private set; }
         public bool CanGoBack => _history.Count > 0;
         public bool IsLoadingStep => Step is GuideStep.File or GuideStep.Hub or GuideStep.Embedded;
         public bool IsFinal => Step == GuideStep.Reminder;
@@ -119,6 +125,12 @@ namespace Baku.VMagicMirrorConfig
         public void Advance(GuideTrackingState tracking, bool skipTab = false)
         {
             if (IsFinal) return;
+            if (Step == GuideStep.Language)
+            {
+                // The tour's navigation history starts at Welcome.
+                Step = GuideStep.Welcome;
+                return;
+            }
             if (Step == GuideStep.Done)
             {
                 RequestExit();

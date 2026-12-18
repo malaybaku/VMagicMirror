@@ -991,4 +991,103 @@ Los ajustes de envío y recepción se conservarán.</sys:String>
     <sys:String x:Key="ModelLoad_Loading_Format">Cargando modelo: {0}</sys:String>
     <sys:String x:Key="ModelLoad_Slow_Format">El modelo tarda más de lo habitual en cargar: {0}</sys:String>
     <sys:String x:Key="ModelLoad_VerySlow">El modelo está tardando mucho en cargar. Si la carga no termina tras esperar un poco, prueba a reiniciar la aplicación.</sys:String>
+    <!-- Guide -->
+    <sys:String x:Key="Guide_Menu">Iniciar visita guiada</sys:String>
+    <sys:String x:Key="Guide_Exit">Salir de la visita</sys:String>
+    <sys:String x:Key="Guide_Back">Atrás</sys:String>
+    <sys:String x:Key="Guide_Next">Siguiente</sys:String>
+    <sys:String x:Key="Guide_Skip">Omitir</sys:String>
+    <sys:String x:Key="Guide_Welcome">¡Te damos la bienvenida a VMagicMirror!</sys:String>
+    <sys:String x:Key="Guide_Intro" xml:space="preserve">Esta visita guiada te presenta los controles básicos de VMagicMirror.
+
+Puedes salir en cualquier momento.
+Para repetir la visita, elige Ayuda → Iniciar visita guiada en la esquina superior derecha de la ventana.</sys:String>
+    <sys:String x:Key="Guide_OpenTab">Cambia a la pestaña {0} para continuar. También puedes omitir esta sección.</sys:String>
+    <sys:String x:Key="Guide_Choose" xml:space="preserve">Vamos a cargar un avatar.
+Elige cómo quieres cargarlo.</sys:String>
+    <sys:String x:Key="Guide_File">Abrir un archivo VRM de este equipo</sys:String>
+    <sys:String x:Key="Guide_Hub">Usar VRoid Hub con una cuenta de pixiv</sys:String>
+    <sys:String x:Key="Guide_Embedded">Probar un avatar incluido en VMagicMirror</sys:String>
+    <sys:String x:Key="Guide_Load_File">Selecciona un archivo VRM para cargar tu avatar. La visita continuará cuando se haya cargado correctamente.</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">Elige uno de los avatares incluidos en VMagicMirror para cargarlo. La visita continuará cuando se haya cargado correctamente.</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">Accede a VRoid Hub para cargar tu avatar. La visita continuará cuando se haya cargado correctamente.</sys:String>
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">Activa esta opción para cargar tu avatar automáticamente cada vez que inicies VMagicMirror.
+
+Nota: Al cargar automáticamente un archivo VRM de tu equipo, se omite la revisión de la licencia. Activa esta opción solo si conoces bien las condiciones de uso del avatar.</sys:String>
+    <sys:String x:Key="Guide_Fit" xml:space="preserve">Si la postura o el encuadre no se ven bien, pulsa Ajustar según el avatar para recolocar la cámara, el teclado y otros dispositivos.
+
+Podrás afinar estos ajustes más adelante.</sys:String>
+    <sys:String x:Key="Guide_Motion" xml:space="preserve">Tu avatar reacciona cuando mueves el ratón o pulsas una tecla.
+
+Puedes elegir entre varios estilos de movimiento.</sys:String>
+    <sys:String x:Key="Guide_TryStanding">¿Cómo hago que mi avatar mantenga los brazos bajos al usar el teclado o el ratón?</sys:String>
+    <sys:String x:Key="Guide_Standing" xml:space="preserve">Cambia el «Modo de movimiento» a «Solo de pie» para que tu avatar mantenga los brazos bajos incluso cuando uses el teclado o el ratón.
+
+Nota: Al pulsar «Siguiente» o «Atrás», el modo vuelve a «Por defecto» para continuar la visita. Si quieres usar «Solo de pie», vuelve a seleccionarlo cuando termine la visita.</sys:String>
+    <sys:String x:Key="Guide_AskMotion">¿Quieres cambiar el Modo de movimiento a Por defecto para probar las Acciones de teclado y ratón?</sys:String>
+    <sys:String x:Key="Guide_DefaultMotion">Cambiar a Por defecto</sys:String>
+    <sys:String x:Key="Guide_KeepMotion">Continuar sin cambiar el modo</sys:String>
+    <sys:String x:Key="Guide_Devices">En Vista puedes mostrar u ocultar los dispositivos, las sombras y otros efectos.</sys:String>
+    <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">Activa Cámara libre para ajustar la vista en la ventana del avatar.
+Desactiva el modo al terminar.
+
+Mover en vertical u horizontal: arrastra con el botón central del ratón
+Girar: arrastra con el botón derecho del ratón
+Avanzar o retroceder: gira la rueda del ratón</sys:String>
+    <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">Activa Diseño libre para cambiar la posición del teclado y otros dispositivos en la ventana del avatar.
+
+Desactiva el modo al terminar.</sys:String>
+    <sys:String x:Key="Guide_Window" xml:space="preserve">Activa esta opción para mostrar tu avatar directamente en el escritorio con el fondo transparente.
+Mientras el fondo sea transparente, haz clic en tu avatar y arrástralo para moverlo.
+
+Desactívala para volver a la ventana normal.</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">Marca «Usar cámara web» y elige tu cámara para que tu avatar imite tus movimientos faciales.
+
+Si dejas la cámara apagada, tu avatar mirará hacia el puntero del ratón.</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">Marca «Usar micrófono» y elige tu micrófono para sincronizar los labios de tu avatar con tu voz.
+
+Si usas solo el micrófono, sin la cámara web, el rostro de tu avatar también se moverá un poco al hablar.</sys:String>
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Mira al frente y pulsa Calibrar el rostro para ajustar la postura de tu avatar.</sys:String>
+    <sys:String x:Key="Guide_AskTracker" xml:space="preserve">Los siguientes pasos explican el seguimiento facial con cámara web. Ahora está seleccionado el seguimiento externo.
+
+¿Quieres cambiar al seguimiento con cámara web?</sys:String>
+    <sys:String x:Key="Guide_KeepTracker">Seguir con el seguimiento externo</sys:String>
+    <sys:String x:Key="Guide_UseCamera">Cambiar a la cámara web</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">Selecciona Cámara web para cambiar el método de seguimiento facial.</sys:String>
+    <sys:String x:Key="Guide_TrackerHelp">Cómo usar el seguimiento externo</sys:String>
+    <sys:String x:Key="Guide_Reminder">Para repetir la visita, elige Ayuda → Iniciar visita guiada.</sys:String>
+
+    <sys:String x:Key="Guide_Done" xml:space="preserve">¡Eso es todo sobre los controles básicos!
+VMagicMirror ofrece muchas otras funciones.
+
+- Añadir un accesorio a tu avatar con un archivo de imagen
+- Usar el seguimiento de manos para que las manos del avatar imiten las tuyas
+- Vincular iFacialMocap en tu iPhone para un seguimiento facial de alta precisión
+- Afinar los ajustes en la ventana de configuración
+- ...
+
+Visita el sitio oficial para ver las instrucciones detalladas.</sys:String>
+    <sys:String x:Key="Guide_OpenHelp">Visitar el sitio oficial</sys:String>
+    <!-- Guide step titles -->
+    <sys:String x:Key="Guide_Title_Choose">Carga un avatar</sys:String>
+    <sys:String x:Key="Guide_Title_File">Carga un avatar</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">Carga un avatar</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">Carga un avatar</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">(Opcional) Configura la carga automática</sys:String>
+    <sys:String x:Key="Guide_Title_Fit">Ajusta al tamaño del avatar</sys:String>
+    <sys:String x:Key="Guide_Title_AskMotion">Elige el modo de movimiento</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">Prueba a mover tu avatar</sys:String>
+    <sys:String x:Key="Guide_Title_Standing">Cambia el modo de movimiento</sys:String>
+    <sys:String x:Key="Guide_Title_Devices">Elige qué mostrar</sys:String>
+    <sys:String x:Key="Guide_Title_FreeCamera">Mueve la cámara</sys:String>
+    <sys:String x:Key="Guide_Title_FreeLayout">Coloca los dispositivos</sys:String>
+    <sys:String x:Key="Guide_Title_Window">Haz transparente el fondo</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">Configura el seguimiento facial</sys:String>
+    <sys:String x:Key="Guide_Title_SwitchCamera">Cambia a la cámara web</sys:String>
+    <sys:String x:Key="Guide_Title_KeepTracker">Conoce el seguimiento externo</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">Configura el seguimiento facial</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">Configura el seguimiento facial</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">Configura el seguimiento facial</sys:String>
+    <sys:String x:Key="Guide_Title_Done">Visita guiada completada</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">Cómo repetir esta visita guiada</sys:String>
 </ResourceDictionary>

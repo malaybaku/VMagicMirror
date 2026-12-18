@@ -983,4 +983,103 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="ModelLoad_Loading_Format">모델을 불러오는 중: {0}</sys:String>
     <sys:String x:Key="ModelLoad_Slow_Format">모델을 불러오는 데 평소보다 오래 걸립니다: {0}</sys:String>
     <sys:String x:Key="ModelLoad_VerySlow">모델을 불러오는 데 시간이 매우 오래 걸립니다. 잠시 기다려도 완료되지 않으면 앱을 다시 시작해 보세요.</sys:String>
+    <!-- Guide -->
+    <sys:String x:Key="Guide_Menu">사용 가이드 시작</sys:String>
+    <sys:String x:Key="Guide_Exit">가이드 종료</sys:String>
+    <sys:String x:Key="Guide_Back">이전</sys:String>
+    <sys:String x:Key="Guide_Next">다음</sys:String>
+    <sys:String x:Key="Guide_Skip">건너뛰기</sys:String>
+    <sys:String x:Key="Guide_Welcome">VMagicMirror에 오신 것을 환영합니다!</sys:String>
+    <sys:String x:Key="Guide_Intro" xml:space="preserve">이 가이드에서는 VMagicMirror의 기본 조작 방법을 알아봅니다.
+
+가이드는 언제든지 종료할 수 있습니다.
+다시 보려면 창 오른쪽 위의 ‘도움말’ → ‘사용 가이드 시작’을 선택하세요.</sys:String>
+    <sys:String x:Key="Guide_OpenTab">계속하려면 ‘{0}’ 탭으로 전환하세요. 이 부분은 건너뛸 수도 있습니다.</sys:String>
+    <sys:String x:Key="Guide_Choose" xml:space="preserve">아바타를 불러와 봅시다.
+아바타를 불러올 방법을 선택하세요.</sys:String>
+    <sys:String x:Key="Guide_File">PC에 있는 VRM 파일 열기</sys:String>
+    <sys:String x:Key="Guide_Hub">pixiv 계정으로 VRoid Hub 사용</sys:String>
+    <sys:String x:Key="Guide_Embedded">VMagicMirror 내장 아바타 체험하기</sys:String>
+    <sys:String x:Key="Guide_Load_File">VRM 파일을 선택해 아바타를 불러오세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">불러올 내장 아바타를 선택하세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">VRoid Hub에 접속해 아바타를 불러오세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">이 옵션을 켜면 VMagicMirror를 시작할 때마다 아바타를 자동으로 불러옵니다.
+
+※ PC에 있는 VRM 파일을 자동으로 불러올 때는 라이선스 확인을 건너뜁니다. 아바타의 이용 조건을 충분히 이해한 경우에만 이 옵션을 켜세요.</sys:String>
+    <sys:String x:Key="Guide_Fit" xml:space="preserve">아바타의 자세나 구도가 어색하면 ‘아바타 체형에 맞게 조정’을 눌러 카메라, 키보드 등 장치의 위치를 조정하세요.
+
+나중에 더 세밀하게 조정할 수 있습니다.</sys:String>
+    <sys:String x:Key="Guide_Motion" xml:space="preserve">마우스를 움직이거나 키를 누르면 아바타가 그에 맞춰 움직입니다.
+
+여러 가지 동작을 선택할 수 있습니다.</sys:String>
+    <sys:String x:Key="Guide_TryStanding">키보드나 마우스를 사용해도 아바타가 손을 내리고 서 있게 하려면?</sys:String>
+    <sys:String x:Key="Guide_Standing" xml:space="preserve">‘몸동작 모드’를 ‘항상 손 내리기’로 변경하면 키보드나 마우스를 사용해도 아바타가 손을 내린 자세를 유지합니다.
+
+※ ‘다음’이나 ‘이전’을 누르면 가이드를 계속 진행할 수 있도록 모드가 ‘기본’으로 돌아갑니다. ‘항상 손 내리기’를 사용하려면 가이드가 끝난 후 다시 선택하세요.</sys:String>
+    <sys:String x:Key="Guide_AskMotion">‘키보드·마우스 모션’을 체험하려면 ‘몸동작 모드’를 ‘기본’으로 변경해야 합니다. 변경하시겠어요?</sys:String>
+    <sys:String x:Key="Guide_DefaultMotion">기본으로 변경</sys:String>
+    <sys:String x:Key="Guide_KeepMotion">변경하지 않고 계속</sys:String>
+    <sys:String x:Key="Guide_Devices">‘표시’에서 장치와 그림자 등을 표시하거나 숨길 수 있습니다.</sys:String>
+    <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">‘자유 카메라 모드’를 켜면 아바타 창에서 시점을 조정할 수 있습니다.
+조정이 끝나면 모드를 끄세요.
+
+상하좌우 이동: 마우스 가운데 버튼을 누른 채 드래그
+회전: 마우스 오른쪽 버튼을 누른 채 드래그
+앞뒤 이동: 마우스 휠 돌리기</sys:String>
+    <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">‘자유 배치 모드’를 켜면 아바타 창에서 키보드 등 장치의 위치를 조정할 수 있습니다.
+
+조정이 끝나면 모드를 끄세요.</sys:String>
+    <sys:String x:Key="Guide_Window" xml:space="preserve">이 옵션을 켜면 배경이 투명해져 아바타가 바탕 화면에 바로 표시됩니다.
+배경이 투명할 때는 아바타를 클릭한 채로 드래그해 위치를 옮길 수 있습니다.
+
+일반 창으로 돌아가려면 이 옵션을 끄세요.</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">‘웹캠 사용’에 체크하고 사용할 카메라를 선택하면 내 얼굴의 움직임이 아바타에 반영됩니다.
+
+웹캠을 꺼 두면 아바타가 마우스 포인터를 바라봅니다.</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">‘마이크 사용’에 체크하고 사용할 마이크를 선택하면 목소리에 맞춰 아바타의 입이 움직입니다.
+
+※ 웹캠 없이 마이크만 사용하면 목소리에 맞춰 아바타의 얼굴도 조금 움직입니다.</sys:String>
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">정면을 향한 상태에서 ‘현재 얼굴 자세로 보정’을 누르면 아바타의 자세를 조정할 수 있습니다.</sys:String>
+    <sys:String x:Key="Guide_AskTracker" xml:space="preserve">다음 단계에서는 웹캠을 사용한 얼굴 추적을 안내합니다. 현재는 외부 추적이 선택되어 있습니다.
+
+웹캠 추적으로 전환하시겠어요?</sys:String>
+    <sys:String x:Key="Guide_KeepTracker">외부 추적 계속 사용</sys:String>
+    <sys:String x:Key="Guide_UseCamera">웹캠으로 전환</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">‘웹캠’을 선택해 얼굴 추적 방식을 전환하세요.</sys:String>
+    <sys:String x:Key="Guide_TrackerHelp">외부 추적 사용 방법 보기</sys:String>
+    <sys:String x:Key="Guide_Reminder">가이드를 다시 보려면 ‘도움말’ → ‘사용 가이드 시작’을 선택하세요.</sys:String>
+
+    <sys:String x:Key="Guide_Done" xml:space="preserve">기본 조작 안내가 끝났습니다!
+VMagicMirror는 이 밖에도 다양한 기능을 지원합니다.
+
+- 이미지 파일로 아바타에 액세서리 달기
+- 손 추적으로 아바타의 손이 내 손을 따라 움직이게 하기
+- iPhone 앱 iFacialMocap과 연동해 얼굴 움직임을 정밀하게 추적하기
+- 설정 창에서 세부 설정 조정하기
+- ...
+
+자세한 사용법은 공식 사이트에서 확인하세요.</sys:String>
+    <sys:String x:Key="Guide_OpenHelp">공식 사이트 방문</sys:String>
+    <!-- Guide step titles -->
+    <sys:String x:Key="Guide_Title_Choose">아바타 불러오기</sys:String>
+    <sys:String x:Key="Guide_Title_File">아바타 불러오기</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">아바타 불러오기</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">아바타 불러오기</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">(선택 사항) 자동 불러오기 설정</sys:String>
+    <sys:String x:Key="Guide_Title_Fit">아바타 체형에 맞게 조정</sys:String>
+    <sys:String x:Key="Guide_Title_AskMotion">몸동작 모드 선택</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">아바타 움직여 보기</sys:String>
+    <sys:String x:Key="Guide_Title_Standing">몸동작 모드 변경하기</sys:String>
+    <sys:String x:Key="Guide_Title_Devices">표시할 항목 선택</sys:String>
+    <sys:String x:Key="Guide_Title_FreeCamera">카메라 움직이기</sys:String>
+    <sys:String x:Key="Guide_Title_FreeLayout">장치 배치하기</sys:String>
+    <sys:String x:Key="Guide_Title_Window">배경을 투명하게 만들기</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">얼굴 추적 설정하기</sys:String>
+    <sys:String x:Key="Guide_Title_SwitchCamera">웹캠으로 전환</sys:String>
+    <sys:String x:Key="Guide_Title_KeepTracker">외부 추적 사용법 확인</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">얼굴 추적 설정하기</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">얼굴 추적 설정하기</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">얼굴 추적 설정하기</sys:String>
+    <sys:String x:Key="Guide_Title_Done">사용 가이드 완료</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">이 가이드를 다시 보는 방법</sys:String>
 </ResourceDictionary>

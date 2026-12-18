@@ -17,11 +17,26 @@ namespace Baku.VMagicMirrorConfig.View
                 return;
             }
 
+            Guide.Attach(this);
+            if (DataContext is MainWindowViewModel { ShowGuideOnStartup: true } vm)
+            {
+                vm.StartupCompleted += StartGuide;
+            }
+
             if (ModelResolver.Instance.Resolve<PreferenceSettingModel>().MinimizeOnLaunch.Value)
             {
                 WindowState = WindowState.Minimized;
             }
         }
+
+        private void StartGuide()
+        {
+            // A manual launch during startup supersedes the first-run prompt.
+            if (DataContext is MainWindowViewModel vm) vm.StartupCompleted -= StartGuide;
+            Guide.Start();
+        }
+
+        private void OnShowGuide(object sender, RoutedEventArgs e) => StartGuide();
 
         protected override void OnContentRendered(EventArgs e)
         {
@@ -32,6 +47,7 @@ namespace Baku.VMagicMirrorConfig.View
 
         protected override void OnClosed(EventArgs e)
         {
+            Guide.Stop();
             base.OnClosed(e);
             (DataContext as IDisposable)?.Dispose();
         }

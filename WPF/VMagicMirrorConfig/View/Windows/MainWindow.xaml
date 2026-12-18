@@ -45,13 +45,14 @@
     <metro:MetroWindow.RightWindowCommands>
         <metro:WindowCommands ShowLastSeparator="False">
             <metro:WindowCommands.DataContext>
-                <vm:HelpViewModel />
+                <vm:HelpViewModel x:Name="HelpCommands" />
             </metro:WindowCommands.DataContext>
-            <metro:DropDownButton Content="{DynamicResource TitleBar_Help}" 
+            <metro:DropDownButton x:Name="HelpButton" Content="{DynamicResource TitleBar_Help}"
                                   Style="{StaticResource MahApps.Styles.DropDownButton.WindowCommands}"                                  
                                   ArrowVisibility="Collapsed">
                 <metro:DropDownButton.ItemsSource>
                     <CompositeCollection>
+                        <MenuItem Header="{DynamicResource Guide_Menu}" Click="OnShowGuide"/>
                         <MenuItem Header="{DynamicResource TitleBar_Visit_OfficialPage}" 
                                   Command="{Binding OpenManualUrlCommand}"
                                   />
@@ -108,7 +109,7 @@
                     <ContentControl Content="{Binding}"/>
                 </DataTemplate>
             </dragablz:TabablzControl.HeaderItemTemplate>
-            <TabItem>
+            <TabItem x:Name="HomeTab">
                 <TabItem.Header>
                     <view:VerticalTabHeaderIconText
                         Text="{DynamicResource TopBar_Home}"                        
@@ -119,9 +120,9 @@
                                              ConverterParameter=0}"   
                         />
                 </TabItem.Header>
-                <view:HomePanel />
+                <view:HomePanel x:Name="Home" />
             </TabItem>
-            <TabItem>
+            <TabItem x:Name="StreamingTab">
                 <TabItem.Header>
                     <view:VerticalTabHeaderIconText 
                         Text="{DynamicResource TopBar_Streaming}"                        
@@ -132,9 +133,9 @@
                                              ConverterParameter=1}"                           
                         />
                 </TabItem.Header>
-                <view:StreamingPanel/>
+                <view:StreamingPanel x:Name="Streaming"/>
             </TabItem>
-            <TabItem>
+            <TabItem x:Name="FaceTrackerTab">
                 <TabItem.Header>
                     <view:VerticalTabHeaderIconText 
                         Text="{DynamicResource TopBar_FaceTracker}"                        
@@ -145,7 +146,7 @@
                                              ConverterParameter=2}"                           
                         />
                 </TabItem.Header>
-                <view:FaceTrackerPanel />
+                <view:FaceTrackerPanel x:Name="FaceTracker" />
             </TabItem>
             <TabItem x:Name="VmcpTabItem">
                 <TabItem.Header>
@@ -238,5 +239,6 @@
                    HorizontalAlignment="Stretch"
                    Height="4"
                    />
+        <view:GuideOverlay x:Name="Guide" Visibility="Collapsed" />
     </Grid>
 </metro:MetroWindow>

@@ -34,7 +34,7 @@
                                Margin="5"/>
                     <StackPanel Orientation="Horizontal" 
                             Margin="25,5,5,5">
-                        <Button Content="{DynamicResource FaceTracker_SelectType_WebCam}"
+                        <Button x:Name="GuideSwitchCamera" Content="{DynamicResource FaceTracker_SelectType_WebCam}"
                             Width="NaN"
                             Margin="4,0,8,0"
                             Command="{Binding SelectWebCamCommand}"/>
@@ -77,6 +77,7 @@
 
                         <CheckBox Grid.Row="0" Grid.Column="0"
                                   Margin="0"
+                                  x:Name="GuideEnableCamera"
                                   IsChecked="{Binding EnableWebCamera.Value}"
                                   Content="{DynamicResource FaceTracker_EnableWebCamera}"
                                   />
@@ -84,6 +85,7 @@
                                 HorizontalAlignment="Stretch"
                                 Margin="5"
                                 IsEnabled="{Binding EnableWebCamera.Value}"
+                                x:Name="GuideCamera"
                                 ItemsSource="{Binding WebCameraNames}"
                                 SelectedItem="{Binding WebCameraDeviceName.Value, Converter={StaticResource WhiteSpaceStringToNullConverter}}"
                                 md:HintAssist.Hint="Camera"
@@ -91,6 +93,7 @@
 
                         <CheckBox Grid.Row="1" Grid.Column="0"
                                   Margin="0"
+                                  x:Name="GuideEnableMicrophone"
                                   IsChecked="{Binding EnableLipSync.Value}"
                                   Content="{DynamicResource FaceTracker_EnableMicrophone}"
                                   />
@@ -98,6 +101,7 @@
                                   HorizontalAlignment="Stretch"
                                   Margin="5"
                                   IsEnabled="{Binding EnableLipSync.Value}"
+                                  x:Name="GuideMicrophone"
                                   ItemsSource="{Binding MicrophoneNames}"
                                   SelectedItem="{Binding LipSyncMicrophoneDeviceName.Value, Converter={StaticResource WhiteSpaceStringToNullConverter}}"
                                   md:HintAssist.Hint="{DynamicResource FaceTracker_LipSyncMicrophoneName}"
@@ -207,6 +211,7 @@
                         <Button Width="NaN" 
                                 HorizontalAlignment="Left"
                                 Margin="25,10"
+                                x:Name="GuideCalibrate"
                                 Command="{Binding CalibrateWebCameraCommand}"
                                 >
                             <StackPanel Orientation="Horizontal">

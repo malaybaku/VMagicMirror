@@ -1000,4 +1000,103 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
     <sys:String x:Key="ModelLoad_Loading_Format">モデルをロードしています: {0}</sys:String>
     <sys:String x:Key="ModelLoad_Slow_Format">モデルのロードに通常より時間がかかっています: {0}</sys:String>
     <sys:String x:Key="ModelLoad_VerySlow">モデルのロードに非常に時間がかかっています。しばらく待っても完了しない場合は、アプリケーションの再起動をお試しください。</sys:String>
+    <!-- Guide -->
+    <sys:String x:Key="Guide_Menu">操作ガイドを見る</sys:String>
+    <sys:String x:Key="Guide_Exit">ガイドを終了</sys:String>
+    <sys:String x:Key="Guide_Back">戻る</sys:String>
+    <sys:String x:Key="Guide_Next">次へ</sys:String>
+    <sys:String x:Key="Guide_Skip">スキップ</sys:String>
+    <sys:String x:Key="Guide_Welcome">VMagicMirrorへようこそ！</sys:String>
+    <sys:String x:Key="Guide_Intro" xml:space="preserve">この操作ガイドではVMagicMirrorの基本操作を案内します。
+
+このガイドはいつでも終了できます。
+また、ウィンドウ右上の「ヘルプ」→「操作ガイドを見る」から開けます。</sys:String>
+    <sys:String x:Key="Guide_OpenTab">タブを「{0}」に切り替えます。この操作をスキップした場合、いくつかの操作の案内を省略します。</sys:String>
+    <sys:String x:Key="Guide_Choose" xml:space="preserve">アバターをロードします。
+ロード方法を選択してください。</sys:String>
+    <sys:String x:Key="Guide_File">PC上にあるVRMファイルを開く</sys:String>
+    <sys:String x:Key="Guide_Hub">pixivアカウントでVRoid Hubを使う</sys:String>
+    <sys:String x:Key="Guide_Embedded">VMagicMirrorの内蔵アバターで試す</sys:String>
+    <sys:String x:Key="Guide_Load_File">ファイルを選択してアバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">内蔵アバターを選択して読み込みます。読み込みに成功すると次に進みます。</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">VRoid Hubにアクセスしてアバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">この項目をオンにすると、次回以降の起動時に自動でアバターを読み込みます。
+
+※この方法でPC上のVRMファイルを読み込む場合はライセンス確認が省略されます。アバターの利用条件を十分把握している場合だけオンにしてください。</sys:String>
+    <sys:String x:Key="Guide_Fit" xml:space="preserve">アバターの姿勢や映り込みが崩れる場合、「アバター体格で補正」をするとカメラなどの配置を再調整します。
+
+この補正結果は後でより細かく調整できます。</sys:String>
+    <sys:String x:Key="Guide_Motion" xml:space="preserve">マウスを動かしたりキーを押したりするとアバターの動作に反映されます。
+
+動き方にはいくつかのバリエーションがあります。</sys:String>
+    <sys:String x:Key="Guide_TryStanding">キーやマウスに反応せず、手を下げて立たせるには？</sys:String>
+    <sys:String x:Key="Guide_Standing" xml:space="preserve">「動きかた」を変更し、「つねに手下げ」を選ぶと、キーやマウスを操作してもアバターは手を下げたままになります。
+
+※操作ガイドの都合上、「次へ」または「戻る」を実行すると動きかたは「デフォルト」に戻ります。「つねに手下げ」を使用したい場合、操作ガイド終了後にもう一度変更してください。</sys:String>
+    <sys:String x:Key="Guide_AskMotion">「キー/マウスでの動作」を試すために、「動きかた」を「デフォルト」に変更しますか？</sys:String>
+    <sys:String x:Key="Guide_DefaultMotion">デフォルトに変更する</sys:String>
+    <sys:String x:Key="Guide_KeepMotion">変更せずに次へ</sys:String>
+    <sys:String x:Key="Guide_Devices">「表示」では、デバイスや影などの表示をオン・オフできます。</sys:String>
+    <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">フリーカメラモードをオンにすると、アバター画面上で視点を調整できます。
+調整後はオフにします。
+
+上下左右に移動：マウス中クリック + ドラッグ
+回転：マウス右クリック + ドラッグ
+前後に移動：マウスホイール</sys:String>
+    <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">フリーレイアウトモードをオンにすると、アバター画面上でキーボードなどの位置を調整できます。
+
+調整後はオフにします。</sys:String>
+    <sys:String x:Key="Guide_Window" xml:space="preserve">背景を透過すると、デスクトップマスコットとして画面上に配置できます。
+背景を透過している間は、アバターをクリック + ドラッグして移動させられます。
+
+通常のウィンドウに戻すときはオフにします。</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">「webカメラをオン」にチェックを入れてカメラを選ぶことで、あなたの顔の動作を反映します。
+
+カメラをオフにしておくと、アバターがマウスポインターのほうを見る動作を行います。</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">「マイクをオン」にチェックを入れてマイクを選ぶことで、声に合わせてアバターの口が動きます。
+
+※カメラ無しでマイクのみを使う場合、音声に合わせてアバターの顔も少し動きます。</sys:String>
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">あなた自身が正面を向いた姿勢でキャリブレーションを実行することで、アバターの姿勢を調整できます。</sys:String>
+    <sys:String x:Key="Guide_AskTracker" xml:space="preserve">次の操作ガイドはwebカメラを用いた顔トラッキングに関するものですが、現在は外部トラッキング機能が選択されています。
+        
+webカメラによるトラッキング切り替えますか？</sys:String>
+    <sys:String x:Key="Guide_KeepTracker">外部トラッキングを使い続ける</sys:String>
+    <sys:String x:Key="Guide_UseCamera">webカメラに切り替える</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">「webカメラ」を選択して顔トラッキングの方法を切り替えます。</sys:String>
+    <sys:String x:Key="Guide_TrackerHelp">外部トラッキングの使い方を見る</sys:String>
+    <sys:String x:Key="Guide_Reminder">このガイドは「ヘルプ」→「操作ガイドを見る」から見られます。</sys:String>
+
+    <sys:String x:Key="Guide_Done" xml:space="preserve">基本操作の案内は以上です！
+VMagicMirrorでは他にも様々な機能をサポートしています。
+
+- 画像ファイルを用意して、アバターにアクセサリーを装着する
+- ハンドトラッキングで手の動きをアバターに反映する
+- iPhoneアプリ (iFacialMocap) と連携して高精度なトラッキングを行う
+- 詳細設定ウィンドウから、より細かいセットアップを行う
+- ...
+
+詳しい使い方は公式サイトで紹介しています。</sys:String>
+    <sys:String x:Key="Guide_OpenHelp">公式サイトを見る</sys:String>
+    <!-- Guide step titles -->
+    <sys:String x:Key="Guide_Title_Choose">アバターを読み込む</sys:String>
+    <sys:String x:Key="Guide_Title_File">アバターを読み込む</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">アバターを読み込む</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">アバターを読み込む</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">(任意) 自動読み込みを設定する</sys:String>
+    <sys:String x:Key="Guide_Title_Fit">体格に合わせて補正する</sys:String>
+    <sys:String x:Key="Guide_Title_AskMotion">動きかたを選ぶ</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">アバターを動かしてみる</sys:String>
+    <sys:String x:Key="Guide_Title_Standing">動きかたを変更する</sys:String>
+    <sys:String x:Key="Guide_Title_Devices">表示するものを選ぶ</sys:String>
+    <sys:String x:Key="Guide_Title_FreeCamera">カメラを動かす</sys:String>
+    <sys:String x:Key="Guide_Title_FreeLayout">デバイスを配置する</sys:String>
+    <sys:String x:Key="Guide_Title_Window">背景を透過する</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">顔トラッキングをする</sys:String>
+    <sys:String x:Key="Guide_Title_SwitchCamera">webカメラに切り替える</sys:String>
+    <sys:String x:Key="Guide_Title_KeepTracker">外部トラッキングの使い方を確認する</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">顔トラッキングをする</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">顔トラッキングをする</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">顔トラッキングをする</sys:String>
+    <sys:String x:Key="Guide_Title_Done">基本操作ガイド完了</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">このガイドをもう一度見るには</sys:String>
 </ResourceDictionary>

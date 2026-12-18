@@ -983,4 +983,103 @@
     <sys:String x:Key="ModelLoad_Loading_Format">正在加载模型：{0}</sys:String>
     <sys:String x:Key="ModelLoad_Slow_Format">模型加载时间超出预期：{0}</sys:String>
     <sys:String x:Key="ModelLoad_VerySlow">正在加载模型，耗时较长。如果等待后仍未完成，请尝试重启应用。</sys:String>
+    <!-- Guide -->
+    <sys:String x:Key="Guide_Menu">开始操作引导</sys:String>
+    <sys:String x:Key="Guide_Exit">退出引导</sys:String>
+    <sys:String x:Key="Guide_Back">上一步</sys:String>
+    <sys:String x:Key="Guide_Next">下一步</sys:String>
+    <sys:String x:Key="Guide_Skip">跳过</sys:String>
+    <sys:String x:Key="Guide_Welcome">欢迎使用 VMagicMirror！</sys:String>
+    <sys:String x:Key="Guide_Intro" xml:space="preserve">本引导将带你熟悉 VMagicMirror 的基本操作。
+
+你可以随时退出引导。
+要重新开始，请选择窗口右上角的“帮助”→“开始操作引导”。</sys:String>
+    <sys:String x:Key="Guide_OpenTab">请切换到“{0}”选项卡继续。你也可以跳过本节。</sys:String>
+    <sys:String x:Key="Guide_Choose" xml:space="preserve">先来加载一个虚拟形象吧。
+请选择加载方式。</sys:String>
+    <sys:String x:Key="Guide_File">打开本机的 VRM 文件</sys:String>
+    <sys:String x:Key="Guide_Hub">使用 pixiv 账号访问 VRoid Hub</sys:String>
+    <sys:String x:Key="Guide_Embedded">试用 VMagicMirror 的内置虚拟形象</sys:String>
+    <sys:String x:Key="Guide_Load_File">请选择 VRM 文件来加载虚拟形象。加载成功后，引导会自动继续。</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">请选择要加载的内置虚拟形象。加载成功后，引导会自动继续。</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">请访问 VRoid Hub 加载虚拟形象。加载成功后，引导会自动继续。</sys:String>
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">开启此选项后，每次启动 VMagicMirror 时都会自动加载虚拟形象。
+
+注意：自动加载本机上的 VRM 文件时，系统会跳过许可确认。请仅在充分了解虚拟形象的使用条款后开启此选项。</sys:String>
+    <sys:String x:Key="Guide_Fit" xml:space="preserve">如果虚拟形象的姿势或取景不自然，请点击“按虚拟形象体型调整”，调整相机、键盘等设备的位置。
+
+之后还可以进一步微调。</sys:String>
+    <sys:String x:Key="Guide_Motion" xml:space="preserve">移动鼠标或按下键盘上的按键时，虚拟形象会做出相应的动作。
+
+你可以选择不同的动作模式。</sys:String>
+    <sys:String x:Key="Guide_TryStanding">怎样让虚拟形象在我打字或使用鼠标时也垂手站立？</sys:String>
+    <sys:String x:Key="Guide_Standing" xml:space="preserve">将“全身动作模式”改为“仅站立”后，即使你打字或使用鼠标，虚拟形象也会保持双手自然下垂的姿势。
+
+注意：为了继续引导，点击“下一步”或“上一步”时，模式会切回“默认”。如果想使用“仅站立”，请在引导结束后重新选择此模式。</sys:String>
+    <sys:String x:Key="Guide_AskMotion">要将“全身动作模式”切换为“默认”，试试“键鼠动作”吗？</sys:String>
+    <sys:String x:Key="Guide_DefaultMotion">切换为默认</sys:String>
+    <sys:String x:Key="Guide_KeepMotion">保持原设置并继续</sys:String>
+    <sys:String x:Key="Guide_Devices">在“显示相关”中，你可以显示或隐藏设备、阴影等。</sys:String>
+    <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">开启“自由相机模式”后，可以在虚拟形象窗口中调整视角。
+调整完毕后请关闭此模式。
+
+上下左右移动：按住鼠标中键拖动
+旋转：按住鼠标右键拖动
+前后移动：滚动鼠标滚轮</sys:String>
+    <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">开启“自由布局模式”后，可以在虚拟形象窗口中调整键盘等设备的位置。
+
+调整完毕后请关闭此模式。</sys:String>
+    <sys:String x:Key="Guide_Window" xml:space="preserve">开启此选项后，背景会变为透明，虚拟形象会直接显示在桌面上。
+背景透明时，按住鼠标左键拖动虚拟形象即可移动它。
+
+关闭此选项即可恢复普通窗口。</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">勾选“使用摄像头”并选择要使用的摄像头后，虚拟形象会跟随你的面部动作。
+
+如果不开启摄像头，虚拟形象会看向鼠标指针。</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">勾选“使用麦克风”并选择要使用的麦克风后，虚拟形象的口型会与你的声音同步。
+
+※如果只使用麦克风，不使用摄像头，虚拟形象的脸部也会随着你的声音轻微移动。</sys:String>
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">面向正前方，点击“在当前位置校准脸部”即可调整虚拟形象的姿势。</sys:String>
+    <sys:String x:Key="Guide_AskTracker" xml:space="preserve">接下来将介绍如何用摄像头进行面部追踪。当前选择的是外部追踪。
+
+要切换到摄像头追踪吗？</sys:String>
+    <sys:String x:Key="Guide_KeepTracker">继续使用外部追踪</sys:String>
+    <sys:String x:Key="Guide_UseCamera">切换到摄像头</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">选择“摄像头”以切换面部追踪方式。</sys:String>
+    <sys:String x:Key="Guide_TrackerHelp">查看外部追踪的使用方法</sys:String>
+    <sys:String x:Key="Guide_Reminder">要重新开始引导，请选择“帮助”→“开始操作引导”。</sys:String>
+
+    <sys:String x:Key="Guide_Done" xml:space="preserve">基本操作引导到此结束！
+VMagicMirror 还支持许多其他功能。
+
+- 用图片文件为虚拟形象添加饰品
+- 使用手部追踪，让虚拟形象的手跟随你的手移动
+- 连接 iPhone 上的 iFacialMocap 应用，实现高精度面部追踪
+- 在详细设定窗口中微调各项设置
+- ...
+
+详细用法请参阅官方网站。</sys:String>
+    <sys:String x:Key="Guide_OpenHelp">访问官方网站</sys:String>
+    <!-- Guide step titles -->
+    <sys:String x:Key="Guide_Title_Choose">加载虚拟形象</sys:String>
+    <sys:String x:Key="Guide_Title_File">加载虚拟形象</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">加载虚拟形象</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">加载虚拟形象</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">（可选）设置自动加载</sys:String>
+    <sys:String x:Key="Guide_Title_Fit">按虚拟形象体型调整</sys:String>
+    <sys:String x:Key="Guide_Title_AskMotion">选择动作模式</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">试着让虚拟形象动起来</sys:String>
+    <sys:String x:Key="Guide_Title_Standing">更改全身动作模式</sys:String>
+    <sys:String x:Key="Guide_Title_Devices">选择显示内容</sys:String>
+    <sys:String x:Key="Guide_Title_FreeCamera">移动相机</sys:String>
+    <sys:String x:Key="Guide_Title_FreeLayout">调整设备位置</sys:String>
+    <sys:String x:Key="Guide_Title_Window">让背景透明</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">设置面部追踪</sys:String>
+    <sys:String x:Key="Guide_Title_SwitchCamera">切换到摄像头</sys:String>
+    <sys:String x:Key="Guide_Title_KeepTracker">了解外部追踪的用法</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">设置面部追踪</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">设置面部追踪</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">设置面部追踪</sys:String>
+    <sys:String x:Key="Guide_Title_Done">操作引导已完成</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">如何再次查看此引导</sys:String>
 </ResourceDictionary>

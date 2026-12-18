@@ -23,6 +23,17 @@ namespace Baku.VMagicMirrorConfig.Test
                     $"LocalizationKeys({name.Substring(DictionaryPrefix.Length)})"));
         }
 
+        [Test]
+        public void EveryGuideStepHasATitle()
+        {
+            var keys = ReadKeys(EnglishDictionary);
+            foreach (var step in Enum.GetValues<GuideStep>())
+            {
+                var titleKey = step == GuideStep.Welcome ? "Guide_Welcome" : "Guide_Title_" + step;
+                Assert.That(keys, Does.Contain(titleKey));
+            }
+        }
+
         [TestCaseSource(nameof(Dictionaries))]
         public void KeysMatchEnglish(string dictionaryName)
         {

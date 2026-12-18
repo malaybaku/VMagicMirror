@@ -983,4 +983,103 @@
     <sys:String x:Key="ModelLoad_Loading_Format">正在載入模型：{0}</sys:String>
     <sys:String x:Key="ModelLoad_Slow_Format">模型載入時間超出預期：{0}</sys:String>
     <sys:String x:Key="ModelLoad_VerySlow">載入模型所需時間較長。如果等待後仍未完成，請試著重新啟動程式。</sys:String>
+    <!-- Guide -->
+    <sys:String x:Key="Guide_Menu">開始操作導覽</sys:String>
+    <sys:String x:Key="Guide_Exit">結束導覽</sys:String>
+    <sys:String x:Key="Guide_Back">上一步</sys:String>
+    <sys:String x:Key="Guide_Next">下一步</sys:String>
+    <sys:String x:Key="Guide_Skip">略過</sys:String>
+    <sys:String x:Key="Guide_Welcome">歡迎使用 VMagicMirror！</sys:String>
+    <sys:String x:Key="Guide_Intro" xml:space="preserve">本導覽會帶你熟悉 VMagicMirror 的基本操作。
+
+你可以隨時結束導覽。
+若要重新開始，請選擇視窗右上角的「說明」→「開始操作導覽」。</sys:String>
+    <sys:String x:Key="Guide_OpenTab">請切換到「{0}」分頁繼續。你也可以略過本節。</sys:String>
+    <sys:String x:Key="Guide_Choose" xml:space="preserve">先來載入一個虛擬角色吧。
+請選擇載入方式。</sys:String>
+    <sys:String x:Key="Guide_File">開啟本機的 VRM 檔案</sys:String>
+    <sys:String x:Key="Guide_Hub">使用 pixiv 帳號存取 VRoid Hub</sys:String>
+    <sys:String x:Key="Guide_Embedded">試用 VMagicMirror 的內建虛擬角色</sys:String>
+    <sys:String x:Key="Guide_Load_File">請選擇 VRM 檔案來載入虛擬角色。載入成功後，導覽會自動繼續。</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">請選擇要載入的內建虛擬角色。載入成功後，導覽會自動繼續。</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">請前往 VRoid Hub 載入虛擬角色。載入成功後，導覽會自動繼續。</sys:String>
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">開啟此選項後，每次啟動 VMagicMirror 時都會自動載入虛擬角色。
+
+注意：自動載入本機上的 VRM 檔案時，系統會略過授權條款確認步驟。請僅在充分瞭解虛擬角色的使用條款後開啟此選項。</sys:String>
+    <sys:String x:Key="Guide_Fit" xml:space="preserve">如果虛擬角色的姿勢或取景不自然，請點選「依虛擬角色體型調整」，調整相機、鍵盤等裝置的位置。
+
+之後還可以進一步微調。</sys:String>
+    <sys:String x:Key="Guide_Motion" xml:space="preserve">移動滑鼠或按下鍵盤上的按鍵時，虛擬角色會做出對應的動作。
+
+你可以選擇不同的動作模式。</sys:String>
+    <sys:String x:Key="Guide_TryStanding">如何讓虛擬角色在我打字或使用滑鼠時也能放下雙手站立？</sys:String>
+    <sys:String x:Key="Guide_Standing" xml:space="preserve">將「全身動作模式」改為「站立（雙手放下）」後，即使你打字或使用滑鼠，虛擬角色也會保持雙手自然下垂的姿勢。
+
+注意：為了繼續導覽，點選「下一步」或「上一步」時，模式會切回「預設」。如果想使用「站立（雙手放下）」，請在導覽結束後重新選擇此模式。</sys:String>
+    <sys:String x:Key="Guide_AskMotion">要將「全身動作模式」切換為「預設」，試試「鍵鼠動作」嗎？</sys:String>
+    <sys:String x:Key="Guide_DefaultMotion">切換為預設</sys:String>
+    <sys:String x:Key="Guide_KeepMotion">維持原設定並繼續</sys:String>
+    <sys:String x:Key="Guide_Devices">在「顯示」中，你可以顯示或隱藏裝置、陰影等。</sys:String>
+    <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">開啟「自由相機模式」後，可以在虛擬角色視窗中調整視角。
+調整完畢後請關閉此模式。
+
+上下左右移動：按住滑鼠中鍵拖曳
+旋轉：按住滑鼠右鍵拖曳
+前後移動：捲動滑鼠滾輪</sys:String>
+    <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">開啟「自由配置模式」後，可以在虛擬角色視窗中調整鍵盤等裝置的位置。
+
+調整完畢後請關閉此模式。</sys:String>
+    <sys:String x:Key="Guide_Window" xml:space="preserve">開啟此選項後，背景會變成透明，虛擬角色會直接顯示在桌面上。
+背景透明時，按住滑鼠左鍵拖曳虛擬角色即可移動位置。
+
+關閉此選項即可恢復一般視窗。</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">勾選「使用攝影機」並選擇要使用的攝影機後，虛擬角色會跟著你做出臉部動作。
+
+如果不開啟攝影機，虛擬角色會看向滑鼠游標。</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">勾選「使用麥克風」並選擇要使用的麥克風後，虛擬角色的嘴型會與你的聲音同步。
+
+※如果只使用麥克風，不使用攝影機，虛擬角色的臉部也會隨著你的聲音微微移動。</sys:String>
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">面向正前方，點選「校準目前的臉部姿勢」即可調整虛擬角色的姿勢。</sys:String>
+    <sys:String x:Key="Guide_AskTracker" xml:space="preserve">接下來將介紹如何用攝影機追蹤臉部動作。目前選擇的是外部追蹤。
+
+要切換到攝影機追蹤嗎？</sys:String>
+    <sys:String x:Key="Guide_KeepTracker">繼續使用外部追蹤</sys:String>
+    <sys:String x:Key="Guide_UseCamera">切換到攝影機</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">選擇「攝影機」以切換臉部追蹤方式。</sys:String>
+    <sys:String x:Key="Guide_TrackerHelp">查看外部追蹤的使用方式</sys:String>
+    <sys:String x:Key="Guide_Reminder">若要重新開始導覽，請選擇「說明」→「開始操作導覽」。</sys:String>
+
+    <sys:String x:Key="Guide_Done" xml:space="preserve">基本操作導覽到此結束！
+VMagicMirror 還支援許多其他功能。
+
+- 使用圖片檔為虛擬角色加上配件
+- 使用手部追蹤，讓虛擬角色的手跟著你的手移動
+- 連接 iPhone 上的 iFacialMocap 應用程式，進行高精度臉部追蹤
+- 在詳細設定視窗中微調各項設定
+- ...
+
+詳細用法請參閱官方網站。</sys:String>
+    <sys:String x:Key="Guide_OpenHelp">前往官方網站</sys:String>
+    <!-- Guide step titles -->
+    <sys:String x:Key="Guide_Title_Choose">載入虛擬角色</sys:String>
+    <sys:String x:Key="Guide_Title_File">載入虛擬角色</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">載入虛擬角色</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">載入虛擬角色</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">（選用）設定自動載入</sys:String>
+    <sys:String x:Key="Guide_Title_Fit">依虛擬角色體型調整</sys:String>
+    <sys:String x:Key="Guide_Title_AskMotion">選擇動作模式</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">試著讓虛擬角色動起來</sys:String>
+    <sys:String x:Key="Guide_Title_Standing">變更全身動作模式</sys:String>
+    <sys:String x:Key="Guide_Title_Devices">選擇顯示內容</sys:String>
+    <sys:String x:Key="Guide_Title_FreeCamera">移動相機</sys:String>
+    <sys:String x:Key="Guide_Title_FreeLayout">調整裝置位置</sys:String>
+    <sys:String x:Key="Guide_Title_Window">讓背景透明</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">設定臉部追蹤</sys:String>
+    <sys:String x:Key="Guide_Title_SwitchCamera">切換到攝影機</sys:String>
+    <sys:String x:Key="Guide_Title_KeepTracker">瞭解外部追蹤的使用方式</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">設定臉部追蹤</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">設定臉部追蹤</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">設定臉部追蹤</sys:String>
+    <sys:String x:Key="Guide_Title_Done">操作導覽已完成</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">如何再次查看此導覽</sys:String>
 </ResourceDictionary>

@@ -998,8 +998,7 @@ Los ajustes de envío y recepción se conservarán.</sys:String>
     <sys:String x:Key="Guide_Next">Siguiente</sys:String>
     <sys:String x:Key="Guide_Skip">Omitir</sys:String>
     <sys:String x:Key="Guide_Title_Language">Idioma de la interfaz</sys:String>
-    <sys:String x:Key="Guide_Language" xml:space="preserve">Elige el idioma de la interfaz.
-
+    <sys:String x:Key="Guide_Language" xml:space="preserve">Primero, elige el idioma de la interfaz.
 Puedes cambiar este ajuste en cualquier momento.</sys:String>
     <sys:String x:Key="Guide_Welcome">¡Te damos la bienvenida a VMagicMirror!</sys:String>
     <sys:String x:Key="Guide_Intro" xml:space="preserve">Esta visita guiada te presenta los controles básicos de VMagicMirror.

@@ -990,8 +990,7 @@
     <sys:String x:Key="Guide_Next">下一步</sys:String>
     <sys:String x:Key="Guide_Skip">跳过</sys:String>
     <sys:String x:Key="Guide_Title_Language">显示语言</sys:String>
-    <sys:String x:Key="Guide_Language" xml:space="preserve">请选择显示语言。
-
+    <sys:String x:Key="Guide_Language" xml:space="preserve">请先选择显示语言。
 你可以随时更改此设置。</sys:String>
     <sys:String x:Key="Guide_Welcome">欢迎使用 VMagicMirror！</sys:String>
     <sys:String x:Key="Guide_Intro" xml:space="preserve">本引导将带你熟悉 VMagicMirror 的基本操作。

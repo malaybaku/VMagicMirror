@@ -5,6 +5,17 @@ namespace Baku.VMagicMirrorConfig.Test
 {
     public class LanguageSelectorTests
     {
+        [TestCase("Japanese", "日本語")]
+        [TestCase("English", "English")]
+        [TestCase("Chinese_Simplified", "简体中文")]
+        [TestCase("Chinese_Traditional", "繁體中文")]
+        [TestCase("Korean", "한국어")]
+        [TestCase("Spanish", "Español")]
+        public void BuiltInLanguagesKeepTheirDictionaryNamesAndShowNativeNames(string name, string displayName)
+        {
+            Assert.That(LanguageSelector.Instance.AvailableLanguages, Does.Contain(new LanguageOption(name, displayName)));
+        }
+
         [TestCase("ja-JP", "Japanese")]
         [TestCase("en-GB", "English")]
         [TestCase("ko-KR", "Korean")]

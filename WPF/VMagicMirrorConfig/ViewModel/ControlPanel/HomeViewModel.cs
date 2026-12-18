@@ -85,7 +85,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         public RProperty<bool> AutoLoadLastLoadedVrm => _setting.AutoLoadLastLoadedVrm;
 
-        public ReadOnlyObservableCollection<string> AvailableLanguageNames => LanguageSelector.Instance.AvailableLanguageNames;
+        public ReadOnlyObservableCollection<LanguageOption> AvailableLanguages => LanguageSelector.Instance.AvailableLanguages;
         public RProperty<string> LanguageName => _setting.LanguageName;
         public RProperty<bool> MinimizeOnLaunch => _preferenceSetting.MinimizeOnLaunch;
 

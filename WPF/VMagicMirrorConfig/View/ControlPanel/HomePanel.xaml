@@ -159,8 +159,10 @@
                                 <TextBlock Text="Language"/>
 
                                 <ComboBox x:Name="GuideLanguage"
-                                          ItemsSource="{Binding AvailableLanguageNames}"
-                                          SelectedItem="{Binding LanguageName.Value, Mode=TwoWay}"
+                                          ItemsSource="{Binding AvailableLanguages}"
+                                          DisplayMemberPath="DisplayName"
+                                          SelectedValuePath="Name"
+                                          SelectedValue="{Binding LanguageName.Value, Mode=TwoWay}"
                                           Margin="10,0"
                                           HorizontalAlignment="Stretch"
                                           MinWidth="100"

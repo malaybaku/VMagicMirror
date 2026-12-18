@@ -79,6 +79,7 @@ namespace Baku.VMagicMirror.IK
             }
 
             var motionScale = Random.Range(0.75f, 1f);
+            var clapCount = Random.Range(ClapCountMin, ClapCountMax);
             _keyPoseCalculator.MotionScale = motionScale;
             _keyPoseCalculator.HandOffset = _avatarParamLoader.MeanOffset;
 
@@ -89,7 +90,8 @@ namespace Baku.VMagicMirror.IK
                 new HandPoses(
                     new HandPose(currentLeft.Position, currentLeft.Rotation),
                     new HandPose(currentRight.Position, currentRight.Rotation)),
-                isAlreadyRunning
+                isAlreadyRunning,
+                clapCount
                 );
 
             var startPoses = _poseInterpolator.StartPoses;
@@ -97,7 +99,7 @@ namespace Baku.VMagicMirror.IK
             _timeTableGenerator.Calculate(
                 startPoses,
                 _poseInterpolator.FirstDistantPoses,
-                Random.Range(ClapCountMin, ClapCountMax),
+                clapCount,
                 motionScale
                 );
 
@@ -148,12 +150,9 @@ namespace Baku.VMagicMirror.IK
             while (_clapTime < _timeTableGenerator.TotalDuration)
             {
                 var (index, rate) = _timeTableGenerator.GetClapIndexAndRate(_clapTime);
-                var poses = index switch
-                {
-                    ClapMotionTimeTableGenerator.EntryIndex => _poseInterpolator.GetEntryPose(rate),
-                    0 => _poseInterpolator.GetFirstClap(rate),
-                    _ => _poseInterpolator.GetClap(rate),
-                };
+                var poses = index == ClapMotionTimeTableGenerator.EntryIndex
+                    ? _poseInterpolator.GetEntryPose(rate)
+                    : _poseInterpolator.GetClap(index, rate);
                 ApplyPoses(poses);
 
                 if (_clapTime > _timeTableGenerator.MotionStateDuration && !stateExited)

@@ -99,19 +99,19 @@ namespace Baku.VMagicMirror.IK
         }
 
         //拍手の中心の姿勢情報を受け取って、手が離れた状態のポーズを計算する
-        public HandPoses GetClapDistantPoses(HandPoses centerPoses, float yaw, float distance)
+        public HandPoses GetClapDistantPoses(HandPoses centerPoses, float yaw, float distance, float rightBias)
         {
             var yawRot = Quaternion.Euler(0f, yaw, 0f);
-            //NOTE: 乱数でブレさせてよい + 固定でいい気もする
             var heightOffset = HeightOffset * MotionScale;
             var scaledDistance = distance * MotionScale;
-            
+            // 両手の開き幅を保ったまま、振りの大きさを左右に配分する。
+            var lateral = yawRot * Vector3.right * scaledDistance;
             var leftPos = centerPoses.Left.Position +
-                yawRot * new Vector3(-scaledDistance, 0f, 0f) +
+                lateral * (rightBias - 1f) +
                 new Vector3(0f, heightOffset, 0f);
 
             var rightPos = centerPoses.Right.Position +
-                yawRot * new Vector3(scaledDistance, 0f, 0f) + 
+                lateral * (rightBias + 1f) +
                 new Vector3(0f, heightOffset, 0f);
 
             //NOTE: 0~の範囲で乱数でバラしてよい / 左右で違う手首のスナップが効くのはOK

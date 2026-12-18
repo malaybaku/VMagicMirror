@@ -56,46 +56,49 @@ namespace Baku.VMagicMirror.IK
             return HandPoses.Lerp(from, to, rate);
         }
 
-        //1回目の予備動作の位置に手を持っていったあとに最初の「パチ」をやり、その手を離すまでの補間
-        public HandPoses GetFirstClap(float t)
-        {
-            // 初拍だけ大きく構える。手が合った時点から通常の拍と同じ軌道で戻す。
-            return t < ClapApproachRate
-                ? HandPoses.Lerp(FirstDistantPoses, _centerPoses, ClapEase(t))
-                : GetClap(t);
-        }
+        // 初拍だけ大きく構える。手が合った時点から通常の拍と同じ軌道で戻す。
+        public HandPoses GetFirstClap(float t) => GetClap(t, FirstDistantPoses);
+        public HandPoses GetClap(float t) => GetClap(t, _distantPoses);
 
-        //2回目以降の「パチ」の動き
-        public HandPoses GetClap(float t)
+        private HandPoses GetClap(float t, HandPoses start)
         {
-            var rate = ClapEase(t);
-            var from = _distantPoses;
-            var to = _centerPoses;
-            return HandPoses.Lerp(from, to, rate);
-        }
-        
-        //0 -> 1 -> 0と遷移する補間
-        private static float ClapEase(float t)
-        {
-            // 拍手は前半が素早い動きでピシャっと手が合い、後半では加減速のある動きで戻す。
-            // 前後半はミラーリングできない動きになっており、easingも違う。
-
-            // 30% -> 手をあわせる加速
-            // 10% -> 合わせた手のまま静止
-            // 60% -> 加減速つきで手を戻していく
             if (t < ClapApproachRate)
             {
-                //tで値が1になるような2次補間
-                return Mathf.Clamp01((1f / ClapApproachRate / ClapApproachRate) * t * t);
+                // 腕を先に動かし、手首は打点の直前で追いつく。
+                var approach = t / ClapApproachRate;
+                var positionRate = approach * approach;
+                var rotationRate = positionRate * approach;
+                return InterpolateStroke(start, _centerPoses, positionRate, rotationRate);
             }
             if (t < ClapStopEndRate)
             {
-                return 1f;
+                return _centerPoses;
             }
-            else
+
+            // 反発で手首が先に返り、腕が追いついて次の構えで止まる。
+            var release = (t - ClapStopEndRate) / (1f - ClapStopEndRate);
+            var wristRelease = release + 0.5f * release * (1f - release);
+            return InterpolateStroke(
+                _centerPoses, _distantPoses,
+                Mathf.SmoothStep(0f, 1f, release),
+                Mathf.SmoothStep(0f, 1f, wristRelease)
+            );
+        }
+
+        private static HandPoses InterpolateStroke(
+            HandPoses from, HandPoses to, float positionRate, float rotationRate)
+        {
+            // 高さの変化を少し先行させる。閉じるときは低め、開くときは高めの弧を通る。
+            var heightRate = positionRate + positionRate * (1f - positionRate);
+
+            HandPose Interpolate(HandPose start, HandPose end)
             {
-                return Mathf.SmoothStep(1f, 0f, (t - ClapStopEndRate) / (1 - ClapStopEndRate));
+                var position = Vector3.Lerp(start.Position, end.Position, positionRate);
+                position.y = Mathf.Lerp(start.Position.y, end.Position.y, heightRate);
+                return new HandPose(position, Quaternion.Slerp(start.Rotation, end.Rotation, rotationRate));
             }
+
+            return new HandPoses(Interpolate(from.Left, to.Left), Interpolate(from.Right, to.Right));
         }
 
         //0 -> 1と遷移する補間

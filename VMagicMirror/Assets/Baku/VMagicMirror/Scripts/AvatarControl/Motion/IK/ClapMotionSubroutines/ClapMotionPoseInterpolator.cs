@@ -59,11 +59,10 @@ namespace Baku.VMagicMirror.IK
         //1回目の予備動作の位置に手を持っていったあとに最初の「パチ」をやり、その手を離すまでの補間
         public HandPoses GetFirstClap(float t)
         {
-            //NOTE: 時間配分的に、最初の手を叩くまでの動きだけが素早すぎる動きになるかも
-            var rate = ClapEase(t);
-            var from = t < 0.5f ? FirstDistantPoses : _distantPoses;
-            var to = _centerPoses;
-            return HandPoses.Lerp(from, to, rate);
+            // 初拍だけ大きく構える。手が合った時点から通常の拍と同じ軌道で戻す。
+            return t < ClapApproachRate
+                ? HandPoses.Lerp(FirstDistantPoses, _centerPoses, ClapEase(t))
+                : GetClap(t);
         }
 
         //2回目以降の「パチ」の動き

@@ -32,8 +32,8 @@ namespace Baku.VMagicMirror.IK
             StartPoses = startPose;
             _beats.Clear();
 
-            // 一連の拍手で振りの大きい側を揃える。最大で左右の比率が45:55になる。
-            var rightBias = Random.Range(0.06f, 0.1f) * (Random.value < 0.5f ? -1f : 1f);
+            // 右手を大きく振る。振り幅の比率（左:右）は40:60〜20:80で、最終拍まで揃える。
+            var rightBias = Random.Range(0.2f, 0.6f);
             var amplitude = 1f;
             var basePose = _keyPoseCalculator.GetClapBasePose();
             var peakOffset = new Vector3(Random.Range(-0.15f, 0.15f), Random.Range(0.2f, 0.32f), 0f)
@@ -59,9 +59,7 @@ namespace Baku.VMagicMirror.IK
                     distance *= amplitude;
                 }
 
-                // 最終拍の構えと、元のIKに戻るときの姿勢は従来の左右対称のものを使う。
-                var bias = i == clapCount - 1 ? 0f : rightBias;
-                var distant = _keyPoseCalculator.GetClapDistantPoses(center, yaw, distance, bias);
+                var distant = _keyPoseCalculator.GetClapDistantPoses(center, yaw, distance, rightBias);
                 _beats.Add((distant, center));
             }
         }

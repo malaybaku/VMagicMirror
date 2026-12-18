@@ -20,7 +20,7 @@ namespace Baku.VMagicMirrorConfig.View
             Guide.Attach(this);
             if (DataContext is MainWindowViewModel { ShowGuideOnStartup: true } vm)
             {
-                vm.StartupCompleted += StartGuide;
+                vm.StartupCompleted += StartFirstRunGuide;
             }
 
             if (ModelResolver.Instance.Resolve<PreferenceSettingModel>().MinimizeOnLaunch.Value)
@@ -29,14 +29,16 @@ namespace Baku.VMagicMirrorConfig.View
             }
         }
 
-        private void StartGuide()
+        private void StartFirstRunGuide() => StartGuide(confirmLanguage: true);
+
+        private void OnShowGuide(object sender, RoutedEventArgs e) => StartGuide(confirmLanguage: false);
+
+        private void StartGuide(bool confirmLanguage)
         {
             // A manual launch during startup supersedes the first-run prompt.
-            if (DataContext is MainWindowViewModel vm) vm.StartupCompleted -= StartGuide;
-            Guide.Start();
+            if (DataContext is MainWindowViewModel vm) vm.StartupCompleted -= StartFirstRunGuide;
+            Guide.Start(confirmLanguage);
         }
-
-        private void OnShowGuide(object sender, RoutedEventArgs e) => StartGuide();
 
         protected override void OnContentRendered(EventArgs e)
         {

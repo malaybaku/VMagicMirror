@@ -1006,6 +1006,10 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
     <sys:String x:Key="Guide_Back">戻る</sys:String>
     <sys:String x:Key="Guide_Next">次へ</sys:String>
     <sys:String x:Key="Guide_Skip">スキップ</sys:String>
+    <sys:String x:Key="Guide_Title_Language">表示言語</sys:String>
+    <sys:String x:Key="Guide_Language" xml:space="preserve">表示言語を選択してください。
+
+この設定はいつでも変更できます。</sys:String>
     <sys:String x:Key="Guide_Welcome">VMagicMirrorへようこそ！</sys:String>
     <sys:String x:Key="Guide_Intro" xml:space="preserve">この操作ガイドではVMagicMirrorの基本操作を案内します。
 

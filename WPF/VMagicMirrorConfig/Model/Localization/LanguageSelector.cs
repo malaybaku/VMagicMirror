@@ -118,9 +118,12 @@ namespace Baku.VMagicMirrorConfig
 
         private void SetLanguage(string languageName)
         {
-            var dict = BuiltInCultureTags.ContainsKey(languageName)
-                ? LoadBuiltInDictionary(languageName)
-                : _dictionaryLoader.GetLoadedDictionaries()[languageName];
+            var dict = languageName switch
+            {
+                LangNameEnglish => EnglishDictionary,
+                _ when BuiltInCultureTags.ContainsKey(languageName) => LoadBuiltInDictionary(languageName),
+                _ => _dictionaryLoader.GetLoadedDictionaries()[languageName],
+            };
 
             Application.Current.Resources.MergedDictionaries[0] = dict;
             _sender?.SendMessage(MessageFactory.Language(languageName));
@@ -130,6 +133,11 @@ namespace Baku.VMagicMirrorConfig
         {
             Source = new Uri($"/VMagicMirrorConfig;component/Resources/{languageName}.xaml", UriKind.Relative),
         };
+
+        private ResourceDictionary? _englishDictionary;
+        private ResourceDictionary EnglishDictionary => _englishDictionary ??= LoadBuiltInDictionary(LangNameEnglish);
+
+        internal string GetEnglishString(string key) => (string)EnglishDictionary[key];
 
         /// <summary>
         /// 外付け辞書に不足しているキーを英語で補填する。
@@ -142,7 +150,7 @@ namespace Baku.VMagicMirrorConfig
                 return;
             }
 
-            var englishDict = LoadBuiltInDictionary(LangNameEnglish);
+            var englishDict = EnglishDictionary;
             var englishDictKeys = englishDict.Keys.Cast<string>().ToHashSet();
 
             foreach (var pair in externalDictionaries)

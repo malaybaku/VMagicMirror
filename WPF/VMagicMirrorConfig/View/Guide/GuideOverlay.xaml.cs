@@ -32,10 +32,16 @@ namespace Baku.VMagicMirrorConfig.View
             GuideHelpLink.Command = host.HelpCommands.OpenManualUrlCommand;
         }
 
-        internal void Start()
+        internal void Start(bool confirmLanguage)
         {
             if (_session != null) return;
-            _session = new GuideSession();
+            _session = new GuideSession(confirmLanguage);
+            if (confirmLanguage)
+            {
+                // The user may have switched tabs during startup.
+                _host.MainTabControl.SelectedItem = _host.HomeTab;
+                LanguageSelector.Instance.LanguageChanged += UpdateLanguagePrompt;
+            }
             _loader.AvatarLoaded += OnAvatarLoaded;
             _tracker.EnableExternalTracking.PropertyChanged += OnTrackingChanged;
             _host.MainTabControl.SelectionChanged += OnTabChanged;
@@ -50,6 +56,7 @@ namespace Baku.VMagicMirrorConfig.View
         {
             if (_session == null) return;
             _session = null;
+            LanguageSelector.Instance.LanguageChanged -= UpdateLanguagePrompt;
             _loader.AvatarLoaded -= OnAvatarLoaded;
             _tracker.EnableExternalTracking.PropertyChanged -= OnTrackingChanged;
             _host.HelpButton.IsEnabled = true;
@@ -68,6 +75,13 @@ namespace Baku.VMagicMirrorConfig.View
             if (!IsKeyboardFocusWithin && !_host.MainTabControl.IsKeyboardFocusWithin) return;
             if (_target is ComboBox { IsDropDownOpen: true } ||
                 _secondTarget is ComboBox { IsDropDownOpen: true }) return;
+
+            if (_session?.Step == GuideStep.Language && Forward.IsKeyboardFocused && e.Key == Key.Tab)
+            {
+                e.Handled = true;
+                _host.Home.GuideLanguage.Focus();
+                return;
+            }
 
             // Users may press Space or Enter to try the avatar's keyboard reactions.
             if (Forward.IsKeyboardFocused && !_waitingForTab &&
@@ -195,6 +209,22 @@ namespace Baku.VMagicMirrorConfig.View
             _tracker.WebCameraDeviceName.Value,
             HasMicrophone: _tracker.MicrophoneNames.Count > 0);
 
+        private void UpdateLanguagePrompt()
+        {
+            // Refresh just the text so keyboard selection keeps focus in the combo box.
+            if (_session?.Step != GuideStep.Language) return;
+            Heading.Text = WithEnglish("Guide_Title_Language", " / ");
+            Message.Text = WithEnglish("Guide_Language", "\n\n");
+
+            static string WithEnglish(string key, string separator)
+            {
+                var text = LocalizedString.GetString(key);
+                var english = LanguageSelector.Instance.GetEnglishString(key);
+                // External dictionaries may also fall back to English for this key.
+                return text == english ? text : text + separator + english;
+            }
+        }
+
         private void ShowStep()
         {
             if (_session is not { } guide) return;
@@ -211,6 +241,7 @@ namespace Baku.VMagicMirrorConfig.View
             _waitingForTab = tab != null && _host.MainTabControl.SelectedItem != tab;
             _target = _waitingForTab ? tab!.Header as FrameworkElement : step switch
             {
+                GuideStep.Language => _host.Home.GuideLanguage,
                 GuideStep.File => _host.Home.GuideFile,
                 GuideStep.Hub => _host.Home.GuideHub,
                 GuideStep.Embedded => _host.Home.GuideEmbedded,
@@ -235,20 +266,28 @@ namespace Baku.VMagicMirrorConfig.View
                 _ => null,
             };
 
-            Heading.Text = LocalizedString.GetString(step == GuideStep.Welcome ? "Guide_Welcome" : "Guide_Title_" + step);
-            Message.Text = _waitingForTab
-                ? string.Format(LocalizedString.GetString("Guide_OpenTab"),
-                    LocalizedString.GetString("TopBar_" + guide.RequiredTab))
-                : LocalizedString.GetString(step switch
-                {
-                    GuideStep.Welcome => "Guide_Intro",
-                    _ when guide.IsLoadingStep => "Guide_Load_" + step,
-                    _ => "Guide_" + step,
-                });
+            if (step == GuideStep.Language)
+            {
+                UpdateLanguagePrompt();
+            }
+            else
+            {
+                Heading.Text = LocalizedString.GetString(step == GuideStep.Welcome ? "Guide_Welcome" : "Guide_Title_" + step);
+                Message.Text = _waitingForTab
+                    ? string.Format(LocalizedString.GetString("Guide_OpenTab"),
+                        LocalizedString.GetString("TopBar_" + guide.RequiredTab))
+                    : LocalizedString.GetString(step switch
+                    {
+                        GuideStep.Welcome => "Guide_Intro",
+                        _ when guide.IsLoadingStep => "Guide_Load_" + step,
+                        _ => "Guide_" + step,
+                    });
+            }
             GuideHelp.Visibility = step == GuideStep.Done ? Visibility.Visible : Visibility.Collapsed;
 
             _host.HelpButton.IsEnabled = !guide.IsFinal;
-            Exit.Visibility = guide.IsFinal ? Visibility.Collapsed : Visibility.Visible;
+            var confirmOnly = guide.IsFinal || step == GuideStep.Language;
+            Exit.Visibility = confirmOnly ? Visibility.Collapsed : Visibility.Visible;
             Choices.Visibility = !_waitingForTab && step == GuideStep.Choose ? Visibility.Visible : Visibility.Collapsed;
             StandingHint.Visibility = !_waitingForTab && step == GuideStep.Motion ? Visibility.Visible : Visibility.Collapsed;
             var askMotion = !_waitingForTab && step == GuideStep.AskMotion;
@@ -260,7 +299,7 @@ namespace Baku.VMagicMirrorConfig.View
             Back.Visibility = guide.CanGoBack && !guide.IsFinal ? Visibility.Visible : Visibility.Collapsed;
             var skip = _waitingForTab || guide.IsLoadingStep ||
                 step is GuideStep.Choose or GuideStep.AskTracker or GuideStep.SwitchCamera;
-            Forward.Content = guide.IsFinal ? "OK" : LocalizedString.GetString(skip ? "Guide_Skip" : "Guide_Next");
+            Forward.Content = confirmOnly ? "OK" : LocalizedString.GetString(skip ? "Guide_Skip" : "Guide_Next");
             Progress.Visibility = Visibility.Collapsed;
             if (guide.Progress(GetTrackingState()) is { } progress)
             {

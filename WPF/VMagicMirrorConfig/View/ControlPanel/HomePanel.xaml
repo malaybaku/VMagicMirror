@@ -158,7 +158,8 @@
 
                                 <TextBlock Text="Language"/>
 
-                                <ComboBox ItemsSource="{Binding AvailableLanguageNames}"
+                                <ComboBox x:Name="GuideLanguage"
+                                          ItemsSource="{Binding AvailableLanguageNames}"
                                           SelectedItem="{Binding LanguageName.Value, Mode=TwoWay}"
                                           Margin="10,0"
                                           HorizontalAlignment="Stretch"

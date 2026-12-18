@@ -70,9 +70,9 @@ namespace Baku.VMagicMirror.IK
             var isAlreadyRunning = ClapMotionRunning;
             if (isAlreadyRunning)
             {
-                var (phase, _) = _timeTableGenerator.GetPhaseAndRate(_clapTime);
+                var (index, _) = _timeTableGenerator.GetClapIndexAndRate(_clapTime);
                 //最初の拍手中なので無視
-                if (phase < ClapMotionPhase.MainClap)
+                if (index <= 0)
                 {
                     return;
                 }
@@ -111,7 +111,7 @@ namespace Baku.VMagicMirror.IK
             {
                 StopCoroutine(_clapCoroutine);
             }
-            _clapCoroutine = StartCoroutine(ClapCoroutine(startPoses));            
+            _clapCoroutine = StartCoroutine(ClapCoroutine());
         }
 
         private void OnVrmLoaded(VrmLoadedInfo info)
@@ -141,50 +141,24 @@ namespace Baku.VMagicMirror.IK
             _elbowController.ResetElbowModify(0.6f);
         }
 
-        private IEnumerator ClapCoroutine(HandPoses startPoses)
+        private IEnumerator ClapCoroutine()
         {
-            //拍手動作は以下のステップに分かれるが、キーポーズと補間処理は他クラスに委託されてるので、基本それを呼ぶだけになっている
-            //1. 両手を拍手の初期位置に持ってきて、極めて短い時間だけ静止する
-            //2. 最初の「パチ」
-            //3. それ以降の規則的な「パチパチ」
-            //  - 最後の「パチ」モーションの戻しをゆっくりにしつつ、途中でステートを抜ける
-            
             _clapTime = 0f;
-
-            var stateQuited = false;
-            
-            //NOTE: SmoothDampしていいんでは、という考え方があるので現在値をキープしながら更新していく
-            var prevPoses = startPoses;
-            var poses = startPoses;
-            
+            var stateExited = false;
             while (_clapTime < _timeTableGenerator.TotalDuration)
             {
-                var (phase, rate) = _timeTableGenerator.GetPhaseAndRate(_clapTime);
-
-                switch (phase)
+                var (index, rate) = _timeTableGenerator.GetClapIndexAndRate(_clapTime);
+                var poses = index switch
                 {
-                    case ClapMotionPhase.FirstEntry:
-                        poses = _poseInterpolator.GetEntryPose(rate);
-                        break;
-                    case ClapMotionPhase.FirstClap:
-                        poses = _poseInterpolator.GetFirstClap(rate);
-                        break;
-                    case ClapMotionPhase.MainClap:
-                    case ClapMotionPhase.LastClap:
-                        poses = _poseInterpolator.GetClap(rate);
-                        break;
-                    default:
-                        //NOTE: 特にEndWaitでは直前状態を(ごく短い時間だけ)キープする
-                        break;
-                }
-
-                //NOTE: フェーズによってはモーションを完全に適用せずに慣性をつけてもOK
+                    ClapMotionTimeTableGenerator.EntryIndex => _poseInterpolator.GetEntryPose(rate),
+                    0 => _poseInterpolator.GetFirstClap(rate),
+                    _ => _poseInterpolator.GetClap(rate),
+                };
                 ApplyPoses(poses);
-                prevPoses = poses;
 
-                if (_clapTime > _timeTableGenerator.MotionStateDuration && !stateQuited)
+                if (_clapTime > _timeTableGenerator.MotionStateDuration && !stateExited)
                 {
-                    stateQuited = true;
+                    stateExited = true;
                     //ステートを戻すが、動作はもう少し続く
                     ClapMotionRunning = false;
                     _leftState.RaisePrevStateRequest();

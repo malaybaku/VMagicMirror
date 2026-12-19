@@ -1006,7 +1006,7 @@ VMC 프로토콜의 송신 또는 수신이 켜져 있으면 해당 기능을 �
     <sys:String x:Key="Guide_Load_File">VRM 파일을 선택해 아바타를 불러오세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
     <sys:String x:Key="Guide_Load_Embedded">불러올 내장 아바타를 선택하세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
     <sys:String x:Key="Guide_Load_Hub">VRoid Hub에 접속해 아바타를 불러오세요. 불러오기에 성공하면 가이드가 자동으로 이어집니다.</sys:String>
-    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">이 옵션을 켜면 VMagicMirror를 시작할 때마다 아바타를 자동으로 불러옵니다.
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">지금 불러온 아바타를 계속 사용하려면 이 옵션을 켜세요. 다음에 VMagicMirror를 시작할 때 이 아바타를 자동으로 불러옵니다.
 
 ※ PC에 있는 VRM 파일을 자동으로 불러올 때는 라이선스 확인을 건너뜁니다. 아바타의 이용 조건을 충분히 이해한 경우에만 이 옵션을 켜세요.</sys:String>
     <sys:String x:Key="Guide_Fit" xml:space="preserve">아바타의 자세나 구도가 어색하면 ‘아바타 체형에 맞게 조정’을 눌러 카메라, 키보드 등 장치의 위치를 조정하세요.

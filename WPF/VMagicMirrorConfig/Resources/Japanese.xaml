@@ -1023,9 +1023,9 @@ VMCPのデータを送受信中の場合、この操作をすることで送受�
     <sys:String x:Key="Guide_Load_File">ファイルを選択してアバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
     <sys:String x:Key="Guide_Load_Embedded">内蔵アバターを選択して読み込みます。読み込みに成功すると次に進みます。</sys:String>
     <sys:String x:Key="Guide_Load_Hub">VRoid Hubにアクセスしてアバターを読み込みます。読み込みに成功すると次に進みます。</sys:String>
-    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">この項目をオンにすると、次回以降の起動時に自動でアバターを読み込みます。
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">ロードしたアバターを次回以降も使いたい場合、この項目をオンにすると次のアプリ起動時に自動でアバターを読み込みます。
 
-※この方法でPC上のVRMファイルを読み込む場合はライセンス確認が省略されます。アバターの利用条件を十分把握している場合だけオンにしてください。</sys:String>
+※この方法でPC上のVRMファイルを読み込む場合はライセンス確認が省略されます。アバターの利用条件を十分理解している場合だけオンにしてください。</sys:String>
     <sys:String x:Key="Guide_Fit" xml:space="preserve">アバターの姿勢や映り込みが崩れる場合、「アバター体格で補正」をするとカメラなどの配置を再調整します。
 
 この補正結果は後でより細かく調整できます。</sys:String>

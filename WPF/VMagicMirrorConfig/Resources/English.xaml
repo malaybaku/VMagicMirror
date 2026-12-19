@@ -1017,7 +1017,7 @@ Choose how you want to load it.</sys:String>
     <sys:String x:Key="Guide_Load_File">Select a VRM file to load your avatar. The tour will continue once it loads.</sys:String>
     <sys:String x:Key="Guide_Load_Embedded">Choose a built-in avatar to load. The tour will continue once it loads.</sys:String>
     <sys:String x:Key="Guide_Load_Hub">Connect to VRoid Hub to load your avatar. The tour will continue once it loads.</sys:String>
-    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">Turn this on to load your avatar automatically each time you start VMagicMirror.
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">If you want to keep using this avatar, turn on this option to load it automatically the next time you start VMagicMirror.
 
 Note: When VMagicMirror automatically loads a VRM file from your PC, it skips the license review. Only enable this option if you fully understand the avatar’s terms of use.</sys:String>
     <sys:String x:Key="Guide_Fit" xml:space="preserve">If your avatar’s pose or framing looks off, click Fit to Avatar Size to adjust the positions of the camera, keyboard and other devices.

@@ -1,139 +1,92 @@
+using System.Collections.Generic;
 using Baku.VMagicMirror.IK.Utils;
 using UnityEngine;
 
 namespace Baku.VMagicMirror.IK
 {
-    public static class ClapMotionPhase
-    {
-        public const int FirstEntry = 0;
-        public const int FirstClap = 1;
-        public const int MainClap = 2;
-        public const int LastClap = 3;
-    }
-
     public class ClapMotionTimeTableGenerator
     {
-        //拍手状態じゃない状態から手を上げるときの所要時間を考えるうえで、
-        //首の高さをベースに「その値の何倍くらいの速度が[m/s]単位で出せるか」を指定するファクター
+        public const int EntryIndex = -1;
+
         private const float HeadHeightToHandRaiseSpeedFactor = 0.7f;
-        //NOTE: 遅すぎず早すぎずの拍手が3回/sくらい。
         private const float ClapDuration = 0.4f;
+        private const float DurationVariation = 0.035f;
 
         private const float EndWait = 0.2f;
         private const float LastClapOpenMotionSlowFactor = 1.7f;
         private const float LastClapOpenStateQuitFactor = 0.5f;
 
-        //NOTE:
+        private readonly List<float> _clapStartTimes = new();
+        private float _lastClapDuration;
+
         public float HeadHeight { get; set; } = 1f;
-        
-        /// <summary> モーション全体の時間。ステートを抜けたあとにもフォロー動作がある。 </summary>
+
+        /// <summary> ステートを抜けた後の戻しも含むモーション全体の時間 </summary>
         public float TotalDuration { get; private set; }
 
         /// <summary> 拍手以外のステートに遷移し始めてよい時間 </summary>
         public float MotionStateDuration { get; private set; }
-        
+
         /// <summary> 最初に手を上げて、やや離れた位置に構えるまでの所要時間 </summary>
         public float FirstEntryDuration { get; private set; }
-        /// <summary> 最初の拍手の所要時間 </summary>
-        public float FirstClapDuration { get; private set; }
-        /// <summary> 最初以外の拍手1回あたりの所要時間 </summary>
-        public float SingleClapDuration { get; private set; }
-        
 
-        private float _lastClapStartTime;
-        private float _lastClapDuration;
-        
-        /// <summary>
-        /// 初期アプローチの状態と拍手の回数を指定することで、拍手全体の所要時間や、
-        /// </summary>
-        /// <param name="start"></param>
-        /// <param name="first"></param>
-        /// <param name="clapCount"></param>
-        /// <param name="motionScale"></param>
         public void Calculate(HandPoses start, HandPoses first, int clapCount, float motionScale)
         {
             var leftDiff = Vector3.Distance(start.Left.Position, first.Left.Position);
             var rightDiff = Vector3.Distance(start.Right.Position, first.Right.Position);
-            var diff = Mathf.Max(leftDiff, rightDiff);
+            FirstEntryDuration = Mathf.Max(leftDiff, rightDiff) / (HeadHeight * HeadHeightToHandRaiseSpeedFactor);
 
-            //加減速を考えたほうが更に妥当な値になるが、まあOKということで
-            FirstEntryDuration = diff / (HeadHeight * HeadHeightToHandRaiseSpeedFactor);
-            //NOTE: 結果的に同じ値だが、揃うという必然的な理由がないので分けている
-            FirstClapDuration = ClapDuration * motionScale;
-            SingleClapDuration = ClapDuration * motionScale;
+            // 再生開始時に全ての拍の時刻を決め、Word to Motion に返す時間と実際の再生を揃える。
+            _clapStartTimes.Clear();
+            var time = FirstEntryDuration;
+            var baseDuration = ClapDuration * motionScale;
+            for (var i = 0; i < clapCount - 1; i++)
+            {
+                _clapStartTimes.Add(time);
+                // 初拍から2拍かけて加速し、最後の打点に向かって再び間を広げる。
+                var beatsFromEdge = Mathf.Min(i, clapCount - 2 - i);
+                var durationScale = Mathf.Lerp(1.1f, 0.95f, beatsFromEdge / 2f);
+                time += baseDuration * (durationScale + Random.Range(-DurationVariation, DurationVariation));
+            }
 
-            //NOTE: 最後の拍手は「等速で手を合わす + 停止 + ゆっくり戻す」という処理を入れるので計算が独特
-            _lastClapDuration =
-                SingleClapDuration * ClapMotionPoseInterpolator.ClapApproachRate +
-                EndWait +
-                SingleClapDuration * (1 - ClapMotionPoseInterpolator.ClapApproachRate) * LastClapOpenMotionSlowFactor;
-            
-            var lastClapStateQuitDuration = 
-                SingleClapDuration * ClapMotionPoseInterpolator.ClapApproachRate +
-                EndWait +
-                SingleClapDuration * (1 - ClapMotionPoseInterpolator.ClapApproachRate) * LastClapOpenStateQuitFactor;
-
-            MotionStateDuration =
-                FirstEntryDuration + FirstClapDuration +
-                SingleClapDuration * (clapCount - 2) +
-                lastClapStateQuitDuration;
-
-            TotalDuration = 
-                FirstEntryDuration + FirstClapDuration +
-                SingleClapDuration * (clapCount - 2) +
-                _lastClapDuration;
-
-            _lastClapStartTime = TotalDuration - _lastClapDuration;
+            // 最終拍は従来通り、少し静止してからゆっくり手を開き、途中でステートを抜ける。
+            _clapStartTimes.Add(time);
+            _lastClapDuration = baseDuration;
+            var approachTime = baseDuration * ClapMotionPoseInterpolator.ClapApproachRate;
+            var remainingTime = baseDuration - approachTime;
+            MotionStateDuration = time + approachTime + EndWait + remainingTime * LastClapOpenStateQuitFactor;
+            TotalDuration = time + approachTime + EndWait + remainingTime * LastClapOpenMotionSlowFactor;
         }
 
-        /// <summary>
-        /// 拍手開始からの秒数に対して、どのモーションが実行中で進行率がいくらなのかを返します。
-        /// </summary>
-        /// <param name="t"></param>
-        /// <returns></returns>
-        public (int motionPhase, float rate) GetPhaseAndRate(float t)
+        /// <summary> 構え中は EntryIndex、以降は0始まりの拍番号と、その拍の進行率を返す。 </summary>
+        public (int index, float rate) GetClapIndexAndRate(float t)
         {
             if (t < FirstEntryDuration)
             {
-                return (
-                    ClapMotionPhase.FirstEntry, 
-                    FirstEntryDuration > 0 ? t / FirstEntryDuration : 0
-                    );
+                return (EntryIndex, t / FirstEntryDuration);
             }
 
-            if (t < FirstEntryDuration + FirstClapDuration)
+            for (var i = 0; i < _clapStartTimes.Count - 1; i++)
             {
-                return (
-                    ClapMotionPhase.FirstClap,
-                    Mathf.Clamp01((t - FirstEntryDuration) / FirstClapDuration)
-                );
+                var end = _clapStartTimes[i + 1];
+                if (t < end)
+                {
+                    return (i, Mathf.InverseLerp(_clapStartTimes[i], end, t));
+                }
             }
 
-            if (t > _lastClapStartTime)
+            var last = _clapStartTimes.Count - 1;
+            var localTime = t - _clapStartTimes[last];
+            const float contact = ClapMotionPoseInterpolator.ClapApproachRate;
+            var approachTime = _lastClapDuration * contact;
+            if (localTime < approachTime)
             {
-                var localTime = t - _lastClapStartTime;
-                var approachTime = SingleClapDuration * ClapMotionPoseInterpolator.ClapApproachRate;
-                if (localTime < approachTime)
-                {
-                    return (ClapMotionPhase.LastClap, localTime / SingleClapDuration);
-                }
-                else if (localTime < approachTime + EndWait)
-                {
-                    return (ClapMotionPhase.LastClap, ClapMotionPoseInterpolator.ClapApproachRate);
-                }
-                else
-                {
-                    var localRate = 
-                        (localTime - approachTime - EndWait) / (LastClapOpenMotionSlowFactor * SingleClapDuration);
-                    return (ClapMotionPhase.LastClap, localRate + ClapMotionPoseInterpolator.ClapApproachRate);
-                }
+                return (last, localTime / _lastClapDuration);
             }
 
-            var rate = Mathf.Repeat(
-                (t - FirstEntryDuration - FirstClapDuration) / SingleClapDuration,
-                1
-            );
-            return (ClapMotionPhase.MainClap, rate);
+            var releaseTime = Mathf.Max(0f, localTime - approachTime - EndWait);
+            var rate = contact + releaseTime / (LastClapOpenMotionSlowFactor * _lastClapDuration);
+            return (last, Mathf.Clamp01(rate));
         }
     }
 }

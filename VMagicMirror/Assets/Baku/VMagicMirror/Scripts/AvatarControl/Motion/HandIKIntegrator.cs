@@ -62,6 +62,7 @@ namespace Baku.VMagicMirror
 
         private float _leftHandStateBlendCount = 0f;
         private float _rightHandStateBlendCount = 0f;
+        private bool _deferHandUpdate;
 
         private float _leftHandIkChangeCoolDown = 0f;
         private float _rightHandIkChangeCoolDown = 0f;
@@ -452,13 +453,26 @@ namespace Baku.VMagicMirror
             CarHandle.Update();
             PenTabletHand.Update();
 
-            //現在のステート + 必要なら直前ステートも参照してIKターゲットの位置、姿勢を更新する
-            UpdateLeftHand();
-            UpdateRightHand();
+            // 拍手とその戻りだけは、BodyMotionManager.Updateで体が移動した後にIKターゲットを確定する。
+            _deferHandUpdate = ClapMotion.ClapMotionRunning ||
+                (_prevLeftHand == ClapMotion.LeftHandState && _leftHandStateBlendCount < HandIkToggleDurationAfterClap) ||
+                (_prevRightHand == ClapMotion.RightHandState && _rightHandStateBlendCount < HandIkToggleDurationAfterClap);
+            if (!_deferHandUpdate)
+            {
+                UpdateLeftHand();
+                UpdateRightHand();
+            }
         }
 
         private void LateUpdate()
         {
+            if (_deferHandUpdate)
+            {
+                ClapMotion.LateUpdate();
+                UpdateLeftHand();
+                UpdateRightHand();
+            }
+
             MouseMove.LateUpdate();
             GamepadHand.LateUpdate();
             MidiHand.LateUpdate();

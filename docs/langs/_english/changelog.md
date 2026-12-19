@@ -16,7 +16,7 @@ lang: en
 * Add: The new `Choose a Built-in Avatar` option lets you load one of two avatars included with VMagicMirror.
 * Add: Added Traditional Chinese, Korean, and Spanish as display languages. More of the interface is now available in Simplified Chinese.
 * Add: Added a guided tour that introduces the basics on first launch. You can also start it from `Help` > `Start Guided Tour` in the control panel.
-* Add: Added `Very High`, which uses 4× MSAA, to `Effects` > `Image Quality` > `Anti Alias` in the advanced settings.
+* Add: Added a `Very High` option for higher-quality anti-aliasing under `Effects` > `Image Quality` > `Anti Alias` in the advanced settings.
 * Change: Reduced CPU usage for the avatar window by up to about 70%, depending on your system and settings.
 * Change: Improved the `Wave`, `Good`, `Rokuro`, and `Clap` built-in motions.
 * Change: Made camera movement smoother in Free Camera Mode.

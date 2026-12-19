@@ -5,10 +5,10 @@
 
 Logo: by [@otama_jacksy](https://twitter.com/otama_jacksy)
 
-v5.3.0
+v5.4.0
 
 * Author: Baxter
-* 2026/Nov/23
+* 2026/Dec/20
 
 The VRM avatar application without any special device.
 
@@ -194,6 +194,8 @@ When you want to check right folder structure, please see the distributed app.
 
 ## 5. Note about Missing Assets
 
+### 5.1. Preset Buddies
+
 VMagicMirror v4.0.0 and later version supports Buddy feature, and `BuddyPresetResources.asset` will have missing binary data (`.bytes`). 
 
 This is because the preset buddy assets were created by a third party on a commissioned basis.
@@ -203,7 +205,15 @@ When necessary, please assign dummy assets at `Texture Binary` and `VRM Binary` 
 - `Texture Binary` : 256x256px image png file, with extension changed to `.bytes`
 - `VRM Binary` : Light VRM model, with extension to `.bytes`
 
-ref: (Add URL reference to doc web page, when preset buddy's license note is added)
+
+### 5.2. Built-in Avatars
+
+Starting with v5.4.0, official releases of VMagicMirror include modified versions of the following avatars.
+
+- Sick ([BOOTH](https://booth.pm/ja/items/8664885))
+- Shibu ([VRoid Hub](https://hub.vroid.com/characters/3617226131864868953/models/8493640469981656107))
+
+This repository does not include the modified avatar files. If you follow the build instructions above, VMagicMirror will have no built-in avatars, so the `Choose a Built-in Avatar` button will not appear on the `Home` tab.
 
 
 ## 6. Third-Party License

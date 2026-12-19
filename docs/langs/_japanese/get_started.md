@@ -71,22 +71,18 @@ zipを解凍して内部のインストーラファイル(.exe)をダブルク�
 
 </div>
 
-モデルはPC上のVRMファイルからロードするか、またはVRoid Hubからロードできます。
+モデルはPC上のVRMファイルやVRoid Hubからロードできます。v5.4.0以降では、VMagicMirrorに同梱されている内蔵アバターも選べます。
 
-PC上のVRMファイルをロードする場合、`ホーム`タブの`PC上のファイルをロード`ボタンをクリックします。
-
-`.vrm`ファイルを選択してアバターウィンドウに現れる規約を確認します。`OK`をクリックするとアバターがロードされます。
+`PC上のファイルをロード` を選択した場合、VRMファイルのライセンス確認を経てモデルを表示します。
 
 <div class="row">
 {% include docimg.html file="./images/get_started/img00_020_load_vrm.jpg" customclass="col s12 m6 l4" imgclass="fit-doc-img" %}
 {% include docimg.html file="./images/get_started/img00_030_load_vrm_confirmation.jpg" customclass="col s12 m6 l4" imgclass="fit-doc-img" %}
 </div>
 
-VRoid Hubのモデルをロードする場合、`VRoid Hubからロード`ボタンをクリックします。
+内蔵アバターを使う場合、 `内蔵アバターから選ぶ` からアバターを選びます。v5.4.0以降の配布版バージョンでは利用用途に制限がなくクレジット表記が必須でないアバターを内蔵アバターとしていますが、必要に応じて配布元も確認してください。
 
-Webブラウザが開くため、指示に従ってアプリ連携を完了し、認可コードを表示します。表示された認可コードをVMagicMirrorの入力欄にペーストし、ログインします。2回目以降は自動でログインします。
-
-その後、使いたいモデルを選び、規約を確認してロードします。利用できるのは自分のモデル、「いいね」したモデル、公式にピックアップされたモデルの3種類です。
+VRoid Hubのモデルをロードする場合、`VRoid Hubで選択` を選択し、ログインやモデル選択を行います。利用できるのは自分のモデル、「いいね」したモデル、公式にピックアップされたモデルの3種類です。
 
 <div class="row">
 {% include docimg.html file="./images/get_started/img00_032_connect_vroid_hub.jpg" customclass="col s12 m6 l4" imgclass="fit-doc-img" %}
@@ -104,7 +100,7 @@ Webブラウザが開くため、指示に従ってアプリ連携を完了し�
 
 </div>
 
-ロードしたアバターを次回以降も使いたい場合、`ホーム`タブの`次回の起動時にも同じVRMを読み込む`のチェックをオンにします。
+ロードしたアバターを次回以降も使いたい場合、`ホーム`タブの`次回も同じアバターを読み込む`のチェックをオンにします。
 
 <div class="row">
 {% include docimg.html file="./images/get_started/img00_040_after_loaded.jpg" customclass="col s12 m6" imgclass="fit-doc-img" %}

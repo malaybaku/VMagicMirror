@@ -5,10 +5,10 @@
 
 Logo: by [@otama_jacksy](https://twitter.com/otama_jacksy)
 
-v5.3.0
+v5.4.0
 
 * Author: Baxter
-* 2026/Nov/23
+* 2026/Dec/20
 
 The VRM avatar application without any special device.
 

@@ -1006,9 +1006,9 @@
     <sys:String x:Key="Guide_Load_File">請選擇 VRM 檔案來載入虛擬角色。載入成功後，導覽會自動繼續。</sys:String>
     <sys:String x:Key="Guide_Load_Embedded">請選擇要載入的內建虛擬角色。載入成功後，導覽會自動繼續。</sys:String>
     <sys:String x:Key="Guide_Load_Hub">請前往 VRoid Hub 載入虛擬角色。載入成功後，導覽會自動繼續。</sys:String>
-    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">開啟此選項後，每次啟動 VMagicMirror 時都會自動載入虛擬角色。
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">如果想繼續使用目前的虛擬角色，請開啟此選項。下次啟動 VMagicMirror 時，系統會自動載入該虛擬角色。
 
-注意：自動載入本機上的 VRM 檔案時，系統會略過授權條款確認步驟。請僅在充分瞭解虛擬角色的使用條款後開啟此選項。</sys:String>
+注意：自動載入本機上的 VRM 檔案時，系統會略過授權條款確認步驟。請僅在充分理解虛擬角色的使用條款後開啟此選項。</sys:String>
     <sys:String x:Key="Guide_Fit" xml:space="preserve">如果虛擬角色的姿勢或取景不自然，請點選「依虛擬角色體型調整」，調整相機、鍵盤等裝置的位置。
 
 之後還可以進一步微調。</sys:String>

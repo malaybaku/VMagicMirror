@@ -1014,9 +1014,9 @@ Elige cómo quieres cargarlo.</sys:String>
     <sys:String x:Key="Guide_Load_File">Selecciona un archivo VRM para cargar tu avatar. La visita continuará cuando se haya cargado correctamente.</sys:String>
     <sys:String x:Key="Guide_Load_Embedded">Elige uno de los avatares incluidos en VMagicMirror para cargarlo. La visita continuará cuando se haya cargado correctamente.</sys:String>
     <sys:String x:Key="Guide_Load_Hub">Accede a VRoid Hub para cargar tu avatar. La visita continuará cuando se haya cargado correctamente.</sys:String>
-    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">Activa esta opción para cargar tu avatar automáticamente cada vez que inicies VMagicMirror.
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">Si quieres seguir usando este avatar, activa esta opción para que se cargue automáticamente la próxima vez que inicies VMagicMirror.
 
-Nota: Al cargar automáticamente un archivo VRM de tu equipo, se omite la revisión de la licencia. Activa esta opción solo si conoces bien las condiciones de uso del avatar.</sys:String>
+Nota: Al cargar automáticamente un archivo VRM de tu equipo, se omite la revisión de la licencia. Activa esta opción solo si comprendes plenamente las condiciones de uso del avatar.</sys:String>
     <sys:String x:Key="Guide_Fit" xml:space="preserve">Si la postura o el encuadre no se ven bien, pulsa Ajustar según el avatar para recolocar la cámara, el teclado y otros dispositivos.
 
 Podrás afinar estos ajustes más adelante.</sys:String>

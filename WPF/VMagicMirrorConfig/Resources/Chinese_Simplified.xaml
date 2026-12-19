@@ -1006,9 +1006,9 @@
     <sys:String x:Key="Guide_Load_File">请选择 VRM 文件来加载虚拟形象。加载成功后，引导会自动继续。</sys:String>
     <sys:String x:Key="Guide_Load_Embedded">请选择要加载的内置虚拟形象。加载成功后，引导会自动继续。</sys:String>
     <sys:String x:Key="Guide_Load_Hub">请访问 VRoid Hub 加载虚拟形象。加载成功后，引导会自动继续。</sys:String>
-    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">开启此选项后，每次启动 VMagicMirror 时都会自动加载虚拟形象。
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">如果想继续使用当前的虚拟形象，请开启此选项。下次启动 VMagicMirror 时，系统会自动加载该虚拟形象。
 
-注意：自动加载本机上的 VRM 文件时，系统会跳过许可确认。请仅在充分了解虚拟形象的使用条款后开启此选项。</sys:String>
+注意：自动加载本机上的 VRM 文件时，系统会跳过许可确认。请仅在充分理解虚拟形象的使用条款后开启此选项。</sys:String>
     <sys:String x:Key="Guide_Fit" xml:space="preserve">如果虚拟形象的姿势或取景不自然，请点击“按虚拟形象体型调整”，调整相机、键盘等设备的位置。
 
 之后还可以进一步微调。</sys:String>

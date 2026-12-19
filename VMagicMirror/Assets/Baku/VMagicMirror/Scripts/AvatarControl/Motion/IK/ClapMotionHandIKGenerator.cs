@@ -11,8 +11,6 @@ namespace Baku.VMagicMirror.IK
         private const int ClapCountMin = 6;
         private const int ClapCountMax = 12;
         
-        private readonly IKDataRecord _leftIk = new IKDataRecord();
-        private readonly IKDataRecord _rightIk = new IKDataRecord ();
         private readonly ClapMotionHandIkState _leftState;
         private readonly ClapMotionHandIkState _rightState;
         public override IHandIkState LeftHandState => _leftState;
@@ -26,7 +24,9 @@ namespace Baku.VMagicMirror.IK
 
         private readonly ColliderBasedAvatarParamLoader _avatarParamLoader;
         
-        private bool _hasModel;
+        private ClapMotionBodyFollow _bodyFollow;
+        private HandPoses _referencePoses;
+        private HandPoses _worldPoses;
         private Coroutine _clapCoroutine;
 
         public bool ClapMotionRunning { get; private set; }
@@ -57,7 +57,7 @@ namespace Baku.VMagicMirror.IK
         
         public void RunClapMotion()
         {
-            if (!_hasModel)
+            if (_bodyFollow == null)
             {
                 return;
             }
@@ -81,27 +81,22 @@ namespace Baku.VMagicMirror.IK
             _keyPoseCalculator.MotionScale = motionScale;
             _keyPoseCalculator.HandOffset = _avatarParamLoader.MeanOffset;
 
-            //拍手前の手の位置からの軌道を求める
-            var currentLeft = Dependency.HandIkGetter.GetLeft();
-            var currentRight = Dependency.HandIkGetter.GetRight();
-            _poseInterpolator.Refresh(
-                new HandPoses(
-                    new HandPose(currentLeft.Position, currentLeft.Rotation),
-                    new HandPose(currentRight.Position, currentRight.Rotation)),
-                isAlreadyRunning,
-                clapCount
-                );
-
-            var startPoses = _poseInterpolator.StartPoses;
+            // 手下げなどの開始姿勢には既に体の移動が含まれる。再実行時は補正前の軌道をそのまま引き継ぐ。
+            if (!isAlreadyRunning)
+            {
+                _referencePoses = _bodyFollow.ToReference(
+                    Dependency.HandIkGetter.GetLeft(), Dependency.HandIkGetter.GetRight());
+            }
+            _poseInterpolator.Refresh(_referencePoses, isAlreadyRunning, clapCount);
 
             _timeTableGenerator.Calculate(
-                startPoses,
+                _referencePoses,
                 _poseInterpolator.FirstDistantPoses,
                 clapCount,
                 motionScale
                 );
 
-            ApplyPoses(startPoses);
+            _worldPoses = _bodyFollow.ToWorld(_referencePoses);
             
             ClapMotionRunning = true;
             _leftState.RaiseRequest();
@@ -120,12 +115,22 @@ namespace Baku.VMagicMirror.IK
             var headHeight = info.AvatarBones.Head.position.y;
             //0を入れると0除算になるので一応避けておく
             _timeTableGenerator.HeadHeight = Mathf.Max(headHeight, 0.1f);
-            _hasModel = true;
+            _bodyFollow = new ClapMotionBodyFollow(info);
         }
 
         private void OnVrmDisposed()
         {
-            _hasModel = false;
+            _bodyFollow?.Dispose();
+            _bodyFollow = null;
+            if (_clapCoroutine != null)
+            {
+                StopCoroutine(_clapCoroutine);
+                _clapCoroutine = null;
+            }
+            if (ClapMotionRunning)
+            {
+                ReturnToPreviousState();
+            }
         }
 
         private void OnEnterState()
@@ -150,10 +155,9 @@ namespace Baku.VMagicMirror.IK
             {
                 var (index, rate) = _timeTableGenerator.GetClapIndexAndRate(_clapTime);
                 var isEntry = index == ClapMotionTimeTableGenerator.EntryIndex;
-                var poses = isEntry
+                _referencePoses = isEntry
                     ? _poseInterpolator.GetEntryPose(rate)
                     : _poseInterpolator.GetClap(index, rate);
-                ApplyPoses(poses);
 
                 // ステートを抜けた後は手のIKだけをブレンド元として更新し、指の解放と肘の戻しを妨げない。
                 if (!stateExited)
@@ -165,7 +169,7 @@ namespace Baku.VMagicMirror.IK
                     }
                     else
                     {
-                        _elbowController.Follow(poses, Time.deltaTime);
+                        _elbowController.Follow(_referencePoses, Time.deltaTime);
                     }
                 }
 
@@ -173,22 +177,29 @@ namespace Baku.VMagicMirror.IK
                 {
                     stateExited = true;
                     //ステートを戻すが、動作はもう少し続く
-                    ClapMotionRunning = false;
-                    _leftState.RaisePrevStateRequest();
-                    _rightState.RaisePrevStateRequest();
+                    ReturnToPreviousState();
                 }
 
                 _clapTime += Time.deltaTime;
                 yield return null;
             }
+            _clapCoroutine = null;
         }
 
-        private void ApplyPoses(HandPoses poses)
+        private void ReturnToPreviousState()
         {
-            _leftIk.Position = poses.Left.Position;
-            _leftIk.Rotation = poses.Left.Rotation;
-            _rightIk.Position = poses.Right.Position;
-            _rightIk.Rotation = poses.Right.Rotation;
+            ClapMotionRunning = false;
+            _leftState.RaisePrevStateRequest();
+            _rightState.RaisePrevStateRequest();
+        }
+
+        // 拍手後のブレンド中も、拍手側の姿勢だけに体の動きを反映する。
+        public override void LateUpdate()
+        {
+            if (_bodyFollow != null)
+            {
+                _worldPoses = _bodyFollow.ToWorld(_referencePoses);
+            }
         }
         
         //NOTE: private classだし…ということで相互参照を許容している
@@ -198,18 +209,17 @@ namespace Baku.VMagicMirror.IK
             {
                 _parent = parent;
                 Hand = hand;
-                _data = Hand == ReactedHand.Right ? _parent._rightIk : _parent._leftIk;
             }
 
             private readonly ClapMotionHandIKGenerator _parent;
-            private readonly IIKData _data;
+            private HandPose Pose => Hand == ReactedHand.Right ? _parent._worldPoses.Right : _parent._worldPoses.Left;
             public IHandIkState PrevState { get; private set; }
 
             //ブレンド処理をスキップさせ、自力でぜんぶ軌道生成する
             public bool SkipEnterIkBlend => true;
 
-            public Vector3 Position => _data.Position;
-            public Quaternion Rotation => _data.Rotation;
+            public Vector3 Position => Pose.Position;
+            public Quaternion Rotation => Pose.Rotation;
             public ReactedHand Hand { get; }
             public HandTargetType TargetType => HandTargetType.ClapMotion;
 

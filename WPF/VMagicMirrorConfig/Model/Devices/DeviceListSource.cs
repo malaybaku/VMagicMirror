@@ -98,12 +98,16 @@ namespace Baku.VMagicMirrorConfig
         {
             while (!cancellationToken.IsCancellationRequested)
             {
-                await Task.Delay(DeviceNamesPollingIntervalMillisec, cancellationToken);                
                 try
                 {
+                    await Task.Delay(DeviceNamesPollingIntervalMillisec, cancellationToken);
                     await ReloadDevicesAsync();
                 }
-                catch(Exception ex)
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                {
+                    break;
+                }
+                catch (Exception ex)
                 {
                     LogOutput.Instance.Write("Exception on PollingDeviceNames, quitting...");
                     LogOutput.Instance.Write(ex);

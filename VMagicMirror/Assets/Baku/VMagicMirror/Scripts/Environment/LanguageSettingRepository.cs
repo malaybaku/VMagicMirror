@@ -19,6 +19,7 @@ namespace Baku.VMagicMirror
         // NOTE: サブキャラのScriptからも取得することがあることには注意
         // NOTE: マルチスレッドが気になってきたら Atomic<string> にしてもよい
         private readonly ReactiveProperty<string> _language = new("English");
+        public ReadOnlyReactiveProperty<string> Language => _language;
         public string LanguageName => _language.Value;
         
         public override void Initialize()

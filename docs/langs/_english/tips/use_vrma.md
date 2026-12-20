@@ -6,8 +6,6 @@ lang: en
 
 # Tips: Use VRM Animation
 
-This feature is available in v3.4.0 and later version of VMagicMirror.
-
 You can use VRM Animation (VRMA) file to apply customized motion to your avatar, similar to Custom Motion referred at [Use Custom Motion](../use_custom_motion) page.
 
 <div class="note-area" markdown="1">
@@ -25,9 +23,9 @@ You should keep to use Custom Motion feature if you want to avoid update-related
 
 <div class="doc-ul" markdown="1">
 
-- v3.4.0: supports VRMA in [Expressions](../../docs/expressions) feature.
-- v3.5.0~: supports VRMA with [Game Input](../../docs/game_input) feature.
-- v3.7.0~: supports loop motion.  
+- You can use VRMA files as custom motions in [Expressions](../../docs/expressions).
+- You can also use VRMA files with [Game Input](../../docs/game_input).
+- VRMA motions can be looped.
 </div>
 
 Note that Expresssion feature and Game Input feature run loop motion differently. See detail at each section in this page.
@@ -131,4 +129,4 @@ Loop motion and non-loop motions runs like below.
 
 Note that you need to run another motion to stop loop motion.
 
-v3.7.0 and later version has `Reset` motion for this purpose.
+To stop a looping motion, play the built-in `Reset` motion.

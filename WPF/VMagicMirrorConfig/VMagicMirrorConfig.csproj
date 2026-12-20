@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWpf>true</UseWpf>
     <RootNamespace>Baku.VMagicMirrorConfig</RootNamespace>
     <RuntimeIdentifier>win-x86</RuntimeIdentifier>
@@ -19,34 +19,24 @@
     <None Remove="Images\vmmc_logo.png" />
   </ItemGroup>
   <ItemGroup>
-    <Page Remove="Localizations\Chinese_Simplified.xaml" />
+    <InternalsVisibleTo Include="VMagicMirrorTest" />
   </ItemGroup>
   <ItemGroup>
-    <Compile 
-      Include="..\..\VMagicMirror\Assets\Baku\VMagicMirror\Scripts\Interprocess\MemoryMappedFile\*.cs"
-      Link="Shared/MemoryMappedFile/%(Filename)%(Extension)" />
-    <Compile
-      Include="..\..\VMagicMirror\Assets\Baku\VMagicMirror\Scripts\Interprocess\IpcMessage\*.cs"
-      Link="Shared/IpcMessage/%(Filename)%(Extension)" />
+    <Compile Include="..\..\VMagicMirror\Assets\Baku\VMagicMirror\Scripts\Interprocess\MemoryMappedFile\*.cs" Link="Shared/MemoryMappedFile/%(Filename)%(Extension)" />
+    <Compile Include="..\..\VMagicMirror\Assets\Baku\VMagicMirror\Scripts\Interprocess\IpcMessage\*.cs" Link="Shared/IpcMessage/%(Filename)%(Extension)" />
 
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Dragablz" Version="0.0.3.223" />
     <PackageReference Include="Emoji.Wpf" Version="0.3.3" />
-    <PackageReference Include="MahApps.Metro" Version="2.4.9" />
+    <PackageReference Include="MahApps.Metro" Version="2.4.11" />
     <PackageReference Include="MaterialDesignColors" Version="2.0.3" />
     <PackageReference Include="MaterialDesignThemes" Version="4.2.1" />
-    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.37" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.161" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Images\vmmc_logo.ico" />
     <Resource Include="Images\vmmc_logo.png" />
   </ItemGroup>
-  <ItemGroup>
-    <None Include="Localizations\Chinese_Simplified.xaml" />
-  </ItemGroup>
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="mkdir $(ProjectDir)$(OutDir)Localization &gt; NUL 2&gt;&amp;1&#xD;&#xA;copy $(ProjectDir)Localizations\Chinese_Simplified.xaml $(ProjectDir)$(OutDir)Localization" />
-  </Target>
 </Project>

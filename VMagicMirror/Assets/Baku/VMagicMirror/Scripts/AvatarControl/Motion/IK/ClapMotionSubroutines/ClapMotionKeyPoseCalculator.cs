@@ -13,6 +13,7 @@ namespace Baku.VMagicMirror.IK
         private const float HeightOffset = 0.01f;
         //拍手のときの手首のスナップ。値が大きいと子供っぽい + 疲れそうな動きになるので、ほどほどに。
         private const float DistantAngleOffset = 12f;
+        private const float WristBiasDegrees = 8f;
 
         private const float ReferenceArmLength = SettingAutoAdjuster.ReferenceArmLength;
 
@@ -29,7 +30,7 @@ namespace Baku.VMagicMirror.IK
 
         //NOTE: モデルのロード前に事故らないよう、それっぽい値にしておく
         private float _clapHeight = 1f;
-        private float _armLength = 0.5f;
+        public float ArmLength { get; private set; } = 0.5f;
 
         public void SetupAvatarBodyParameter(VRMAvatarBones avatarBones)
         {
@@ -59,18 +60,15 @@ namespace Baku.VMagicMirror.IK
 
             //ClapHeightは手首を持ってく位置を指定することに注意。気持ち低めを狙う。
             _clapHeight = Mathf.Lerp(chest.y, head.y, 0.4f);
-            _armLength = 0.5f * (leftArmLength + rightArmLength);
+            ArmLength = 0.5f * (leftArmLength + rightArmLength);
 
-            _armLengthScale = _armLength / ReferenceArmLength;
+            _armLengthScale = ArmLength / ReferenceArmLength;
         }
         
         public HandPose GetClapBasePose()
         {
             //胸の正面で、腕は「肘が伸び切った状態から120度曲げた状態」くらいになる、という位置を見込むとこんな感じ
-            var pos = new Vector3(0f, _clapHeight, _armLength * 0.5f);
-            
-            //TODO: ここに位置に関する乱数を挟んでよい。回転は無しでOK
-
+            var pos = new Vector3(0f, _clapHeight, ArmLength * 0.5f);
             return new HandPose(pos, Quaternion.identity);
         }
 
@@ -99,24 +97,25 @@ namespace Baku.VMagicMirror.IK
         }
 
         //拍手の中心の姿勢情報を受け取って、手が離れた状態のポーズを計算する
-        public HandPoses GetClapDistantPoses(HandPoses centerPoses, float yaw, float distance)
+        public HandPoses GetClapDistantPoses(HandPoses centerPoses, float yaw, float distance, float rightBias)
         {
             var yawRot = Quaternion.Euler(0f, yaw, 0f);
-            //NOTE: 乱数でブレさせてよい + 固定でいい気もする
             var heightOffset = HeightOffset * MotionScale;
             var scaledDistance = distance * MotionScale;
-            
+            // 両手の開き幅を保ったまま、振りの大きさを左右に配分する。
+            var lateral = yawRot * Vector3.right * scaledDistance;
             var leftPos = centerPoses.Left.Position +
-                yawRot * new Vector3(-scaledDistance, 0f, 0f) +
+                lateral * (rightBias - 1f) +
                 new Vector3(0f, heightOffset, 0f);
 
             var rightPos = centerPoses.Right.Position +
-                yawRot * new Vector3(scaledDistance, 0f, 0f) + 
+                lateral * (rightBias + 1f) +
                 new Vector3(0f, heightOffset, 0f);
 
-            //NOTE: 0~の範囲で乱数でバラしてよい / 左右で違う手首のスナップが効くのはOK
-            var leftAngleOffset = DistantAngleOffset;
-            var rightAngleOffset = DistantAngleOffset;
+            // 手首のローカルZ軸で手のひらを開く。打点の向きは変えず、右手の振りが大きいほど強く返す。
+            var snapBias = WristBiasDegrees * rightBias;
+            var leftAngleOffset = DistantAngleOffset - snapBias;
+            var rightAngleOffset = DistantAngleOffset + snapBias;
 
             var leftRot = centerPoses.Left.Rotation * Quaternion.Euler(0f, 0f, -leftAngleOffset);
             var rightRot = centerPoses.Right.Rotation * Quaternion.Euler(0f, 0f, rightAngleOffset);

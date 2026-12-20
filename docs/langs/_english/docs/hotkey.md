@@ -10,14 +10,6 @@ In `Hot Key` tab you can setup shortcut key input to do some actions.
 
 {% include docimg.html file="/images/docs/hotkey_header.png" %}
 
-<div class="note-area" markdown="1">
-
-**NOTE**
-
-Hot Key feature is available in v2.0.7 or later version.
-
-</div>
-
 
 #### Usage
 {: .doc-sec2 }
@@ -36,7 +28,7 @@ This key setup might be unuseful, since many apps have file save functionality w
 
 </div>
 
-In v2.0.7, there are three types of actions triggered by hot key.
+A hot key can trigger the following actions.
 
 <div class="doc-ul" markdown="1">
 

@@ -7,8 +7,6 @@ lang: en
 # Tips: Perfect Sync
 {: .no_toc}
 
-Perfect Sync is supported from v1.3.0.
-
 <div class="toc-area" markdown="1">
 
 #### Content
@@ -66,19 +64,6 @@ If your model is enough plane (enough few modification after exported from VRoid
 For the usage of `HANA_Tool` please check it by yourself.
 
 ref: [クリックで実装！パーフェクトシンク　BY HANA Tool](https://hinzka.hatenablog.com/entry/2020/10/12/014540)
-
-
-<div class="note-area" markdown="1">
-
-**NOTE** 
-
-VMagicMirror v1.6.2 and older version had `Use VRoid Default Setting` option.
-
-However, this feature was unstable against the difference of VRoid Studio version, so the feature has been removed at v1.7.0.
-
-Now `Use VRoid Default Setting` is not recommended even if you are using VMagicMirror v1.6.2 or older version.
-
-</div>
 
 
 #### Setup Step1. Prepare model BlendShapes

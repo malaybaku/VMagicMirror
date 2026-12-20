@@ -7,9 +7,7 @@ lang: en
 # Exteral Tracker App
 {: .no_toc }
 
-`VMagicMirror` v1.1.0 and later supports external tracking apps to move the avatar.
-
-Currently only iOS application is supported.
+You can use an external tracking app in place of a webcam to control your avatar.
 
 <div class="toc-area" markdown="1">
 

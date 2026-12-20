@@ -4,10 +4,10 @@
 
 Logo: by [@otama_jacksy](https://twitter.com/otama_jacksy)
 
-v5.3.0
+v5.4.0
 
 * 作成: 獏星(ばくすたー)
-* 2026/11/23
+* 2026/12/20
 
 WindowsでVRMを表示し、追加のデバイスなしで動かせるアプリケーションです。
 
@@ -50,12 +50,12 @@ Windows 10/11環境でお使いいただけます。
 
 適当なフォルダに本レポジトリを配置します。配置先について、空白文字を含むようなフォルダパスは避けて下さい。
 
-Unity 6.3系でUnityプロジェクト(本レポジトリの`VMagicMirror`フォルダ)を開き、Visual Studio 2022でWPFプロジェクトを開きます。
+Unity 6.3系でUnityプロジェクト(本レポジトリの`VMagicMirror`フォルダ)を開き、Visual Studio 2026でWPFプロジェクトを開きます。
 
 メンテナの開発環境は以下の通りです。
 
 * Unity 6.3.13f1 Personal
-* Visual Studio Community 2022 (17.14.29)
+* Visual Studio Community 2026 (18.12.1)
     * 「.NET Desktop」コンポーネントがインストール済みであること
     * 「C++によるデスクトップ開発」コンポーネントがインストール済みであること
         - UnityのBurstコンパイラ向けに必要なセットアップです。
@@ -189,6 +189,8 @@ job_release_instraller.cmd
 
 ## 5. その他のレポジトリに含まれないアセット
 
+### 5.1. プリセットのサブキャラ
+
 VMagicMirror v4.0.0で導入されたサブキャラ機能に関連して、 `BuddyPresetResources.asset` に設定されたプリセット扱いのアセットデータ( `.bytes` )は公開したレポジトリに含まれないため、上記のビルド手順を追ってもデータが適切に読み込めません。
 
 これはプリセットのサブキャラが第三者に制作依頼したものであり、ライセンスも異なるためです。
@@ -198,7 +200,15 @@ VMagicMirror v4.0.0で導入されたサブキャラ機能に関連して、 `Bu
 - `Texture Binary` :256x256px程度の適当なpngファイルの拡張子を `.bytes` に変更したもの
 - `VRM Binary` :軽量な適当なVRMファイルの拡張子を `.bytes` に変更したもの
 
-ref: (docページにサブキャラの取り扱いを追記次第、そのURLへのリンクを追記します)
+
+### 5.2. 内蔵アバター
+
+VMagicMirrorの配布版には、v5.4.0以降、以下のアバターを調整したアバターデータが同梱されています。
+
+- Sick（[BOOTH](https://booth.pm/ja/items/8664885)）
+- Shibu（[VRoid Hub](https://hub.vroid.com/characters/3617226131864868953/models/8493640469981656107)）
+
+これらのデータは本レポジトリには直接含まれません。また、上記の手順でビルドした場合、内蔵アバターが0体であるように扱われるため、 `ホーム` タブの `内蔵アバターから選ぶ` ボタンは表示されません。
 
 ## 6. OSS等のライセンス
 
@@ -206,7 +216,7 @@ ref: (docページにサブキャラの取り扱いを追記次第、そのURL�
 
 GUI中でOSSライセンスを掲載しており、その文面は下記ファイルで管理しています。
 
-https://github.com/malaybaku/VMagicMirror/blob/master/WPF/VMagicMirrorConfig/VMagicMirrorConfig/Resources/LicenseTextResource.xaml
+[LicenseTextResource.xaml](WPF/VMagicMirrorConfig/Resources/LicenseTextResource.xaml)
 
 過去に使用したものも含むライセンス情報は以下に記載しています。
 

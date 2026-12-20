@@ -6,9 +6,7 @@ lang: en
 
 # Buddy
 
-`Buddy` is a feature available in VMagicMirror v4.0.0 and later.
-
-This feature shows buddy character in addition to 3D avatar displeyed with basic usage.
+The `Buddy` feature lets you display another character alongside your 3D avatar.
 
 In this page, the 3D model normally displayed is referred to as `main avatar`, so that buddy and main avatar is clearly distinguished.
 
@@ -71,7 +69,7 @@ Please get Full Edition to use the feature without limitation. Please see detail
 
 Open `Buddy` tab and enable the buddy to start.
 
-In v4.0.0 and later version, there are also built-in buddies.
+Built-in buddies appear in the list as soon as you install VMagicMirror.
 
 You can edit buddy's placement in avatar window via `Free Layout` option.
 

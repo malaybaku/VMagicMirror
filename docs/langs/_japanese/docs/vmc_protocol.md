@@ -7,8 +7,6 @@ title: VMC Protocol
 
 [VMC Protocol](https://protocol.vmc.info/)に対応した他アプリケーションとデータの送受信を行えます。
 
-とくに、v4.0.0以降ではデータの送信にも対応しています。
-
 <div class="row">
 {% include docimg.html file="/images/docs/vmcp_top.png" customclass="col s12 m6 l6" imgclass="fit-doc-img" %}
 </div>
@@ -100,8 +98,6 @@ VMagicMirrorでは送信側ソフトで異なるアバターを使っている�
 
 ### データを送信する
 {: .doc-sec1 }
-
-VMagicMirror v4.0.0以降ではデータの送信をサポートしています。
 
 `VMCPによる送信を有効化` チェックをオンにすることでデータが送信できるようになります。
 

@@ -1,6 +1,7 @@
 ﻿using Baku.VMagicMirror;
 using System;
 using System.IO;
+using System.Linq;
 using System.Diagnostics;
 using System.Windows.Threading;
 using System.Threading;
@@ -31,6 +32,7 @@ namespace Baku.VMagicMirrorConfig
             //このイベントの繋ぎを無関係な別クラスでやってもOK
             saveFileManager.VRoidModelLoadRequested += id => LoadSavedVRoidModelAsync(id, false);
             saveFileManager.LocalModelLoadRequested += path => LoadLocalModel(path);
+            saveFileManager.EmbeddedAvatarLoadRequested += LoadEmbeddedAvatar;
             _loadTimer.Tick += (_, _) => UpdateLoadStatus();
             LanguageSelector.Instance.LanguageChanged += UpdateLoadStatus;
         }
@@ -38,6 +40,7 @@ namespace Baku.VMagicMirrorConfig
         private readonly RootSettingModel _setting;
         private readonly IMessageSender _sender;
 
+        public event Action? AvatarLoaded;
         public RProperty<bool> IsLocalModelLoading { get; } = new(false);
         public RProperty<string> LocalModelLoadMessage { get; } = new("");
         private readonly DispatcherTimer _loadTimer = new() { Interval = TimeSpan.FromSeconds(1) };
@@ -45,17 +48,33 @@ namespace Baku.VMagicMirrorConfig
         private string _loadingFileName = "";
         private bool _isLocalLoadConfirmationActive;
 
+        public EmbeddedAvatarInfo[] EmbeddedAvatars { get; } = EmbeddedAvatarInfo.LoadCatalog();
+
+        public void LoadEmbeddedAvatar(string id)
+        {
+            if (IsLocalModelLoading.Value || _isLocalLoadConfirmationActive || _isVRoidHubUiActive) return;
+            var avatar = EmbeddedAvatars.FirstOrDefault(entry => entry.Id == id);
+            if (avatar == null) return;
+            StartLoadStatus(avatar.DisplayName);
+            _sender.SendMessage(Message.String(VmmCommands.OpenEmbeddedAvatar, id));
+        }
+
         // All local load entry points use this method to avoid overlapping requests.
         public bool LoadLocalModel(string path)
         {
             if (IsLocalModelLoading.Value || _isVRoidHubUiActive || !File.Exists(path)) return false;
-            _loadingFileName = Path.GetFileName(path);
+            StartLoadStatus(Path.GetFileName(path));
+            _sender.SendMessage(MessageFactory.OpenVrm(path));
+            return true;
+        }
+
+        private void StartLoadStatus(string displayName)
+        {
+            _loadingFileName = displayName;
             _loadElapsed.Restart();
             IsLocalModelLoading.Value = true;
             UpdateLoadStatus();
             _loadTimer.Start();
-            _sender.SendMessage(MessageFactory.OpenVrm(path));
-            return true;
         }
 
         private void UpdateLoadStatus()
@@ -83,8 +102,15 @@ namespace Baku.VMagicMirrorConfig
         {
             switch (e.Command)
             {
+                case VmmServerCommands.EmbeddedAvatarLoaded:
+                    _setting.OnEmbeddedAvatarLoaded(e.GetStringValue());
+                    break;
                 case VmmServerCommands.LocalModelLoadEnded:
+                    if (!IsLocalModelLoading.Value) break;
+                    var elapsedMs = _loadElapsed.ElapsedMilliseconds;
+                    var modelName = _loadingFileName;
                     StopLoadStatus();
+                    LogOutput.Instance.Write($"Avatar load ended: {modelName} ({elapsedMs} ms)");
                     break;
                 case VmmServerCommands.VRoidModelLoadCompleted:
                     //WPF側のダイアログによるUIガードを終了: _isVRoidHubUiActiveフラグは別のとこで折るのでここでは無視でOK
@@ -107,6 +133,7 @@ namespace Baku.VMagicMirrorConfig
                 case VmmServerCommands.ModelNameConfirmedOnLoad:
                     //ともかくモデルがロードされているため、実態に合わせておく
                     _setting.LoadedModelName = e.GetStringValue();
+                    AvatarLoaded?.Invoke();
                     break;
             }
         }

@@ -33,6 +33,7 @@ namespace Baku.VMagicMirror
             vrmLoadable.VrmLoaded += info =>
             {
                 _headPosition = info.AvatarBones.Head.position;
+                transformController.AvatarHeadPosition = _headPosition;
                 _hasModel = true;
                 AdjustCameraPoseOnVrmLoaded();
                 ApplyReferenceHeadPositionIfAvailable();
@@ -45,6 +46,7 @@ namespace Baku.VMagicMirror
             {
                 _hasModel = false;
                 _headPosition = Vector3.zero;
+                transformController.AvatarHeadPosition = null;
             };
 
             receiver.AssignCommandHandler(
@@ -140,6 +142,8 @@ namespace Baku.VMagicMirror
 
         private void UpdateCameraPose()
         {
+            transformController.CancelPendingMotion();
+
             // NOTE: WPF側がきちんと設定を持ってないと6DoF=0,0,0,0,0,0を指定したようになるため、そのときに入力を無視する
             if (!(_customCameraPosition.magnitude > Mathf.Epsilon ||
                 _customCameraRotationEuler.magnitude > Mathf.Epsilon
@@ -174,6 +178,8 @@ namespace Baku.VMagicMirror
 
         private void AdjustCameraPoseOnVrmLoaded()
         {
+            transformController.FlushPendingMotion();
+
             if (_hasPrevModelHeadPosition)
             {
                 // アプリ起動後、2体目以降のアバターロードで通過

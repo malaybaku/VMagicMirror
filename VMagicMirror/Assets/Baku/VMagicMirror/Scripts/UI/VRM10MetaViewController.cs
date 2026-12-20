@@ -9,14 +9,14 @@ namespace Baku.VMagicMirror
     public class VRM10MetaViewController
     {
         private readonly IFactory<VRM10MetaView> _viewFactory;
-        private readonly VRMPreviewLanguage _previewLanguage;
+        private readonly LanguageSettingRepository _language;
         private VRM10MetaView _view = null;
 
         [Inject]
-        public VRM10MetaViewController(VRMPreviewLanguage previewLanguage, IFactory<VRM10MetaView> viewFactory)
+        public VRM10MetaViewController(LanguageSettingRepository language, IFactory<VRM10MetaView> viewFactory)
         {
             _viewFactory = viewFactory;
-            _previewLanguage = previewLanguage;
+            _language = language;
         }
 
         public void Show(Meta metaData, Texture2D thumbnail)
@@ -24,12 +24,12 @@ namespace Baku.VMagicMirror
             if (_view == null)
             {
                 _view = _viewFactory.Create();
+                _language.Language.Subscribe(_view.SetLanguage).AddTo(_view);
                 _view.OpenUrlRequested
                     .Subscribe(Application.OpenURL)
                     .AddTo(_view);
             }
 
-            _view.SetLocale(LanguageNameToLocale(_previewLanguage.Language));
             _view.SetMeta(metaData);
             _view.SetThumbnail(thumbnail);
             _view.SetActive(true);
@@ -41,18 +41,6 @@ namespace Baku.VMagicMirror
             {
                 _view.SetActive(false);
                 _view.SetThumbnail(null);
-            }
-        }
-        
-        private static PreviewUILocale LanguageNameToLocale(string languageName)
-        {
-            switch (languageName)
-            {
-                case "Japanese":
-                    return PreviewUILocale.Japanese;
-                //case "English":
-                default:
-                    return PreviewUILocale.English;
             }
         }
     }

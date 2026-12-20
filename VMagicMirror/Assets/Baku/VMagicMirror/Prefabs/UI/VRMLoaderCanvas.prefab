@@ -113,7 +113,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _previewUi: {fileID: 6546075817556571097}
-  _locale: {fileID: 6546168314327509751}
   _previewUiSupport: {fileID: 7525297542516014188}
 --- !u!1001 &6865598103415955887
 PrefabInstance:
@@ -251,18 +250,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fb7699b731562ee488a84248579b4694, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &6546168314327509751 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 405087019222207320, guid: 7f42a964f4a773a4da3d42a3b542a372,
-    type: 3}
-  m_PrefabInstance: {fileID: 6865598103415955887}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ae8e0d9dd431e64bad52ad44ad2b1ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &7525297542516014188 stripped

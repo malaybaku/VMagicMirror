@@ -89,9 +89,6 @@
         </ScrollViewer>
 
         <Grid Grid.Row="3" Margin="10,5">
-            <Grid.RowDefinitions>
-
-            </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>

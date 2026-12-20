@@ -11,7 +11,9 @@ TrueTypeFontImporter:
   fontName: Noto Sans JP
   fontNames:
   - Noto Sans JP
-  fallbackFontReferences: []
+  - Noto Sans CJK SC
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: f16c7b28520a21b4aa248b426d4021e5, type: 3}
   customCharacters: 
   fontRenderingMode: 0
   ascentCalculationMode: 1

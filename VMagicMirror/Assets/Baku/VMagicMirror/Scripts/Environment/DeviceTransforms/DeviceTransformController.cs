@@ -36,6 +36,7 @@ namespace Baku.VMagicMirror
         public Canvas RawCanvas { get; set; }
         
         private IMessageSender _sender;
+        private LanguageSettingRepository _language;
         
         private bool _hasCanvas;
         private float _gamepadModelScale = 1.0f;
@@ -118,6 +119,7 @@ namespace Baku.VMagicMirror
         public void Initialize(
             IMessageReceiver receiver,
             IMessageSender sender,
+            LanguageSettingRepository language,
             SettingAutoAdjuster settingAutoAdjuster,
             RuntimeTransformControlFactory transformControlFactory,
             HidTransformController hidTransformController,
@@ -131,6 +133,7 @@ namespace Baku.VMagicMirror
         )
         {
             _sender = sender;
+            _language = language;
             _settingAutoAdjuster = settingAutoAdjuster;
             _transformControlFactory = transformControlFactory;
 
@@ -257,7 +260,7 @@ namespace Baku.VMagicMirror
             if (!_hasCanvas)
             {
                 var canvas = Instantiate(canvasPrefab, transform);
-                canvas.Connect(this);
+                canvas.Connect(this, _language);
                 GamepadModelScaleSlider.value = _gamepadModelScale;
                 _hasCanvas = true;
             }

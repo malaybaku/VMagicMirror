@@ -23,6 +23,9 @@
                 <ResourceDictionary Source="pack://application:,,,/Dragablz;component/Themes/materialdesign.xaml"/>
             </ResourceDictionary.MergedDictionaries>
            
+            <!-- MahApps は背景の表示完了後にダイアログを開くため、本体のフェードイン（約200ms）だけ残す。 -->
+            <Storyboard x:Key="InstantDialogOverlay" Duration="0:0:0"/>
+
             <SolidColorBrush x:Key="SecondaryAccentBrush" Color="{StaticResource Accent400}"/>
             <SolidColorBrush x:Key="SecondaryAccentForegroundBrush" Color="{StaticResource Accent400Foreground}"/>
 
@@ -166,7 +169,7 @@
                     <Setter.Value>
                         <Style TargetType="{x:Type dragablz:DragablzItem}" BasedOn="{StaticResource MaterialDesignAlternateDragableTabItemStyle}">
                             <Setter Property="Height" Value="50"/>
-                            <Setter Property="Padding" Value="8" />
+                            <Setter Property="Padding" Value="8,6" />
                         </Style>
                     </Setter.Value>
                 </Setter>

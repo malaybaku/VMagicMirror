@@ -51,7 +51,7 @@ VMagicMirrorでは基本エディションとフルエディションの2種類�
 {% include docimg.html file="./images/docs/hand_tracking_edition_difference.png" customclass="col s12 m6 l6" imgclass="fit-doc-img" %}
 </div>
 
-また、v4.0.0以降では下記の制限もかかります。
+基本エディションには次の制限もあります。
 
 <div class="doc-ul" markdown="1">
 

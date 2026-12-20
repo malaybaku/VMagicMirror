@@ -8,7 +8,7 @@ namespace Baku.VMagicMirrorConfig.View
     {
         public object? Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            if (value is not float or double)
+            if (value is not float)
             {
                 return Binding.DoNothing;
             }

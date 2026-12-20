@@ -20,8 +20,6 @@ Basic usage is in [Get Started](../get_started), and setting window detail is in
 
 [Use as Desktop Mascot](./desktop_mascot)
 
-[Load Previous Version Setting](./load_prev_setting)
-
 [Change Keyboard and Touchpad Appearance](./change_textures)
 
 [Use VMagicMirror on Mac](./use_on_mac)

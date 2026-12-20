@@ -10,14 +10,6 @@ lang: en
 
 {% include docimg.html file="/images/docs/motion_top.png" %}
 
-<div class="note-area" markdown="1">
-
-**NOTE**
-
-If you use v1.6.0 or older version, then you see `Face` menu in this tab. See [Face](../face) page for the detail.
-
-</div>
-
 
 #### Upper Body
 {: .doc-sec2 }
@@ -32,7 +24,7 @@ When you choose `Pen Tablet` in `Key/Mouse Motion`, the avatar will look to the 
 
 Also, when you choose `Arcade Stick` in `Gamepad Motion`, the avatar will react to ABXY/L1L2R1R2 buttons and left stick input, and will ignore other inputs like start button press.
 
-`Custom Hand Down Pose`: This feature is available in v3.0.2 and later version. When turned on, the 
+`Custom Hand Down Pose`: Turn this on to adjust the position of your avatar's lowered hands in Free Layout mode.
 
 <div class="note-area" markdown="1">
 

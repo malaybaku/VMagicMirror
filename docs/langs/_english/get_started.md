@@ -71,18 +71,18 @@ See [Download Troubleshoot](../download#troubleshoot_first_startup) in this case
 
 </div>
 
-There are 2 ways to load avatar, from VRM file on the PC or from VRoid Hub.
+You can load an avatar from a VRM file on your PC or from VRoid Hub. In v5.4.0 and later, you can also choose one of VMagicMirror’s built-in avatars.
 
-To use the file on PC, click `Load from File` to select file. Confirm the license and click `OK` to load the avatar.
+To use a local VRM file, select `Load File on PC` and choose the file. The avatar appears after you review and accept the license terms.
 
 <div class="row">
 {% include docimg.html file="./images/get_started/img00_020_load_vrm.jpg" customclass="col s6 m6 l4" imgclass="fit-doc-img" %}
 {% include docimg.html file="./images/get_started/img00_030_load_vrm_confirmation.jpg" customclass="col s6 m6 l4" imgclass="fit-doc-img" %}
 </div>
 
-To use the model in VRoid Hub click `Load from VRoid Hub`, then avatar window will shows VRoid Hub loader UI, with authentication instruction in the first time.
+To use a built-in avatar, select `Choose a Built-in Avatar` and pick one from the list. You can use the built-in avatars in official releases of VMagicMirror v5.4.0 and later for any purpose without attribution. For details, see each avatar’s original download page.
 
-After login, choose the avatar and check condition of use, then load.
+To load an avatar from VRoid Hub, select `Choose on VRoid Hub`, sign in, and choose an avatar. You can choose from your own avatars, avatars you’ve liked, and avatars featured by VRoid Hub.
 
 <div class="row">
 {% include docimg.html file="./images/get_started/img00_032_connect_vroid_hub.jpg" customclass="col s12 m6 l4" imgclass="fit-doc-img" %}
@@ -102,7 +102,7 @@ See the detail at [Tips: Use VRoid Hub Avatar](../tips/use_vroid_hub).
 
 </div>
 
-If you want to load the avatar automatically on next boot, then check `Load current VRM on next startup`.
+To load the same avatar automatically each time you start VMagicMirror, check `Load this avatar on startup` on the `Home` tab.
 
 <div class="row">
 {% include docimg.html file="./images/get_started/img00_040_after_loaded.jpg" customclass="col s12 m6" imgclass="fit-doc-img" %}
@@ -212,9 +212,9 @@ When you use this feature turn off `Transparent Window` first. Then, check `Free
 
 - `Middle wheel`: Move camera forward or backword.
 - `Right Click + Drag`: Rotate eyesight.
-    - In v2.0.1 or later `Alt Key + Left Click + Drag` also rotates eyesight.
+    - `Alt Key + Left Click + Drag` also rotates the view.
 - `Middle Click + Drag`: Translate camera position.
-    - In v2.0.1 or later `Shift Key + Left Click + Drag` also translates camera.
+    - `Shift Key + Left Click + Drag` also pans the camera.
 
 </div>
 

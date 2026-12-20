@@ -44,6 +44,8 @@ namespace Baku.VMagicMirror
 
         public override void Dispose()
         {
+            _vrmLoadable.VrmLoaded -= OnModelLoaded;
+            _vrmLoadable.VrmDisposing -= OnModelDisposed;
             base.Dispose();
             CancelCurrentPlay();
         }
@@ -52,7 +54,7 @@ namespace Baku.VMagicMirror
 
         bool IWordToMotionPlayer.CanPlay(MotionRequest request)
         {
-            if (!_hasModel)
+            if (!_hasModel || request.MotionType != MotionRequest.MotionTypeCustom)
             {
                 return false;
             }

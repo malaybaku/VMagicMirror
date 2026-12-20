@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using System;
+using R3;
+using UnityEngine;
 using UniVRM10.Migration;
 using VRM;
 using Zenject;
@@ -13,15 +15,16 @@ namespace Baku.VMagicMirror
         [SerializeField] private VRMPreviewCanvasView canvasPrefab = null;
     
         private VRMPreviewCanvasView _canvas;
-        private VRMPreviewLanguage _previewLanguage;
+        private LanguageSettingRepository _language;
+        private IDisposable _languageSubscription;
 
         private string _otherPermissionUrl = "";
         private string _otherLicenseUrl = "";
 
         [Inject]
-        public void Initialize(VRMPreviewLanguage previewLanguage)
+        public void Initialize(LanguageSettingRepository language)
         {
-            _previewLanguage = previewLanguage;
+            _language = language;
         }
 
         private void CreateCanvasIfNotExist()
@@ -42,29 +45,10 @@ namespace Baku.VMagicMirror
                 .AddListener(() => Application.OpenURL(_otherLicenseUrl));
         }
 
-        // public void Show(VRMImporterContext context)
-        // {
-        //     CreateCanvasIfNotExist();
-        //     
-        //     var meta = context.ReadMeta(true);
-        //     _otherPermissionUrl = meta.OtherPermissionUrl ?? "";
-        //     _otherLicenseUrl = meta.OtherLicenseUrl ?? "";
-        //     _canvas.UISupport.ButtonOpenOtherPermissionUrl.interactable = !string.IsNullOrEmpty(_otherPermissionUrl);
-        //     _canvas.UISupport.ButtonOpenOtherLicenseUrl.interactable = !string.IsNullOrEmpty(_otherLicenseUrl);
-        //
-        //     //サムネが無いVRMをロードするとき、前回のサムネが残っちゃうのを防ぐ
-        //     _canvas.UISupport.ResetThumbnail();
-        //     
-        //     _canvas.Locale.SetLocale(LanguageNameToLocaleName(_previewLanguage.Language));
-        //     _canvas.PreviewUI.setMeta(meta);
-        //     _canvas.gameObject.SetActive(true);
-        // }
-
         public void Show(Vrm0Meta meta, Texture2D thumbnail)
         {
             CreateCanvasIfNotExist();
             
-            //var meta = context.ReadMeta(true);
             _otherPermissionUrl = meta.otherPermissionUrl ?? "";
             _otherLicenseUrl = meta.otherLicenseUrl ?? "";
             _canvas.UISupport.ButtonOpenOtherPermissionUrl.interactable = !string.IsNullOrEmpty(_otherPermissionUrl);
@@ -73,33 +57,29 @@ namespace Baku.VMagicMirror
             //サムネが無いVRMをロードするとき、前回のサムネが残っちゃうのを防ぐ
             _canvas.UISupport.ResetThumbnail();
             
-            _canvas.Locale.SetLocale(LanguageNameToLocaleName(_previewLanguage.Language));
-            //ちょっと横着だが、旧UIの実装を放置できるように「一瞬作ってすぐ破棄」というスタイルにしている
-            var oldMeta = CreateOldMetaObject(meta, thumbnail);
-            _canvas.PreviewUI.setMeta(oldMeta);
-            Destroy(oldMeta);
+            _languageSubscription?.Dispose();
+            _languageSubscription = _language.Language.Subscribe(name =>
+            {
+                _canvas.UISupport.ApplyLanguage(name, _canvas.PreviewUI);
+                // v0.3 copies the current selection strings into the labels when setMeta is called.
+                var oldMeta = CreateOldMetaObject(meta, thumbnail);
+                _canvas.PreviewUI.setMeta(oldMeta);
+                Destroy(oldMeta);
+            });
             _canvas.gameObject.SetActive(true);
         }
         
         public void Hide()
         {
+            _languageSubscription?.Dispose();
+            _languageSubscription = null;
             if (_canvas != null)
             {
                 _canvas.gameObject.SetActive(false);
             }
         }
 
-        private static string LanguageNameToLocaleName(string languageName)
-        {
-            switch (languageName)
-            {
-                case "Japanese":
-                    return "ja";
-                //case "English":
-                default:
-                    return "en";
-            }
-        }
+        private void OnDestroy() => _languageSubscription?.Dispose();
 
         private static VRMMetaObject CreateOldMetaObject(Vrm0Meta meta, Texture2D thumbnail)
         {

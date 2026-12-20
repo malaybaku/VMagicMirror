@@ -14,6 +14,7 @@ namespace Baku.VMagicMirror
 
         private readonly IMessageReceiver _receiver;
         private readonly WindowStateRepository _windowStateRepository;
+        private readonly AntiAliasSettingSetter _antiAlias;
         
         private readonly ReactiveProperty<string> _currentQualityName = new(DefaultQualityName);
         private readonly ReactiveProperty<bool> _disableHdrAlways = new(false);
@@ -22,10 +23,12 @@ namespace Baku.VMagicMirror
         [Inject]
         public ImageQualitySettingReceiver(
             IMessageReceiver receiver,
-            WindowStateRepository windowStateRepository)
+            WindowStateRepository windowStateRepository,
+            AntiAliasSettingSetter antiAlias)
         {
             _receiver = receiver;
             _windowStateRepository = windowStateRepository;
+            _antiAlias = antiAlias;
         }
 
         public override void Initialize()
@@ -92,7 +95,7 @@ namespace Baku.VMagicMirror
                 .AddTo(this);
         }
 
-        private static void SetImageQuality(string name, bool hdrEnabled, bool windowFrameVisible)
+        private void SetImageQuality(string name, bool hdrEnabled, bool windowFrameVisible)
         {
             if (!TrySetImageQuality(name))
             {
@@ -104,6 +107,7 @@ namespace Baku.VMagicMirror
             urpAsset.hdrColorBufferPrecision = hdrEnabled && !windowFrameVisible
                 ? HDRColorBufferPrecision._64Bits
                 : HDRColorBufferPrecision._32Bits;
+            _antiAlias.ApplyMsaa();
         }
         
         private static bool TrySetImageQuality(string name)

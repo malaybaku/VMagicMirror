@@ -1,7 +1,4 @@
-﻿using System.Collections.ObjectModel;
-using System.Globalization;
-
-namespace Baku.VMagicMirrorConfig
+﻿namespace Baku.VMagicMirrorConfig
 {
     /// <summary>
     /// 設定ファイルに保存すべき情報を全部保持しているクラス。
@@ -24,8 +21,7 @@ namespace Baku.VMagicMirrorConfig
             Buddy = resolver.Resolve<BuddySettingModel>();
 
             //NOTE; LanguageSelectorとの二重管理っぽくて若干アレだがこのままで行く
-            //初期値Defaultを入れることで、起動直後にPCのカルチャベースで言語を指定しなきゃダメかどうか判別する
-            LanguageName = new RProperty<string>("Default", s =>
+            LanguageName = new RProperty<string>("", s =>
             {
                 LanguageSelector.Instance.LanguageName = s;
             });
@@ -34,6 +30,7 @@ namespace Baku.VMagicMirrorConfig
         //NOTE: 自動ロードがオフなのにロードしたVRMのファイルパスが残ったりするのはメモリ上ではOK。
         //SettingFileIoがセーブする時点において、自動ロードが無効だとファイルパスが転写されないようにガードがかかる。
         public string LastVrmLoadFilePath { get; set; } = "";
+        public string LastLoadedEmbeddedAvatarId { get; set; } = "";
         public string LastLoadedVRoidModelId { get; set; } = "";
         //NOTE: このモデル名は保存したデータの内訳を示すために用いる。
         //そのため、主にファイルセーブ + セーブしたファイルのプレビュー目的で使い、ロードでは読み込まない
@@ -65,27 +62,33 @@ namespace Baku.VMagicMirrorConfig
 
         /// <summary>
         /// 自動保存される設定ファイルに言語設定が保存されていなかった場合、
-        /// 現在のカルチャに応じた初期言語を設定します。
+        /// Windows の表示言語に応じた初期言語を設定します。
         /// </summary>
         public void InitializeLanguageIfNeeded()
         {
-            if (LanguageName.Value == "Default")
+            if (string.IsNullOrEmpty(LanguageName.Value))
             {
-                LanguageName.Value =
-                    (CultureInfo.CurrentCulture.Name == "ja-JP") ?
-                    LanguageSelector.LangNameJapanese :
-                    LanguageSelector.LangNameEnglish;
+                LanguageName.Value = LanguageSelector.Instance.ResolveStartupLanguage(null);
             }
+        }
+
+        public void OnEmbeddedAvatarLoaded(string id)
+        {
+            LastLoadedEmbeddedAvatarId = id;
+            LastVrmLoadFilePath = "";
+            LastLoadedVRoidModelId = "";
         }
 
         public void OnVRoidModelLoaded(string modelId)
         {
             LastVrmLoadFilePath = "";
+            LastLoadedEmbeddedAvatarId = "";
             LastLoadedVRoidModelId = modelId;
         }
 
         public void OnLocalModelLoaded(string filePath)
         {
+            LastLoadedEmbeddedAvatarId = "";
             LastVrmLoadFilePath = filePath;
             LastLoadedVRoidModelId = "";
         }

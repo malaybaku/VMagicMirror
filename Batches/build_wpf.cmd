@@ -45,10 +45,6 @@ rmdir /s /q zh-Hant
 
 cd %~dp0
 
-rem copy localization file directly, because it is ignored in publish operation
-mkdir ..\%BIN_FOLDER%\ConfigApp\Localization > NUL 2>&1
-copy ..\WPF\VMagicMirrorConfig\Localizations\Chinese_Simplified.xaml ..\%BIN_FOLDER%\ConfigApp\Localization\
-
 REM prod build does not need debugger file
 if %2 == prod (
     del /Q ..\%BIN_FOLDER%\ConfigApp\VMagicMirrorConfig.pdb > NUL 2>&1

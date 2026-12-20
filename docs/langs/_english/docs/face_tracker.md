@@ -7,7 +7,7 @@ lang: en
 # Face Tracking
 {: .no_toc }
 
-In v4.0.0 and later, VMagicMirror provides face tracking option from `Face Tracker` tab in control panel.
+Use the `Face Tracker` tab in the control panel to select and set up face tracking.
 
 <div class="row">
 {% include docimg.html file="/images/docs/face_tracker_top.png" customclass="col s12 m6 l6" imgclass="fit-doc-img" %}
@@ -206,7 +206,7 @@ For example, you can assign a special face expression for tongue out condition, 
 
 </div>
 
-Also v2.0.2 and later version support accessory visibility control during Face Switch is applied.
+You can also control accessory visibility while Face Switch is active.
 
 Check `Show Accessory Option` to show accessory visibility selection.
 

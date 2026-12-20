@@ -8,14 +8,14 @@ using System.Xaml;
 namespace Baku.VMagicMirrorConfig
 {
     /// <summary>
-    /// JP/EN以外の翻訳テキストがある場合にそれをResourceDictionaryとしてロードできるやつ
+    /// 外付けの翻訳ファイルを ResourceDictionary として読み込む。
     /// </summary>
     class LocalizationDictionaryLoader
     {
         private readonly Dictionary<string, ResourceDictionary> _dictionaries
             = new Dictionary<string, ResourceDictionary>();
 
-        public void LoadFromDefaultLocation()
+        public void LoadFromDefaultLocation(Func<string, bool> isBuiltInLanguage)
         {
             _dictionaries.Clear();
 
@@ -34,9 +34,9 @@ namespace Baku.VMagicMirrorConfig
             foreach (var filePath in Directory.GetFiles(searchDir))
             {
                 var key = Path.GetFileNameWithoutExtension(filePath);
-                if (key == LanguageSelector.LangNameJapanese || key == LanguageSelector.LangNameEnglish)
+                if (isBuiltInLanguage(key))
                 {
-                    LogOutput.Instance.Write("Localization file for Japanese and English is ignored");
+                    LogOutput.Instance.Write($"Localization file for built-in language '{key}' is ignored");
                     continue;
                 }
 

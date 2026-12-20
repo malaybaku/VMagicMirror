@@ -27,6 +27,7 @@ namespace Baku.VMagicMirrorConfig
         private readonly RootSettingModel _setting;
         private readonly IMessageSender _sender;
 
+        public event Action<string>? EmbeddedAvatarLoadRequested;
         public event Action<string>? VRoidModelLoadRequested;
         public event Func<string, bool>? LocalModelLoadRequested;
 
@@ -75,6 +76,7 @@ namespace Baku.VMagicMirrorConfig
                 return;
             }
 
+            var prevEmbeddedId = _setting.LastLoadedEmbeddedAvatarId;
             var prevVrmPath = _setting.LastVrmLoadFilePath;
             var prevVRoidModelId = _setting.LastLoadedVRoidModelId;
 
@@ -84,10 +86,12 @@ namespace Baku.VMagicMirrorConfig
                 SettingFileReadContent.NonCharacter;
 
             SettingFileIo.LoadSetting(SpecialFilePath.GetSaveFilePath(index), SettingFileReadWriteModes.Internal, content, fromAutomation);
+            var loadedEmbeddedId = _setting.LastLoadedEmbeddedAvatarId;
             var loadedVrmPath = _setting.LastVrmLoadFilePath;
             var loadedVRoidModelId = _setting.LastLoadedVRoidModelId;
 
             //NOTE: この時点ではアバターを切り替えたわけではないので、実態に合わすため元に戻してから続ける。
+            _setting.LastLoadedEmbeddedAvatarId = prevEmbeddedId;
             _setting.LastVrmLoadFilePath = prevVrmPath;
             _setting.LastLoadedVRoidModelId = prevVRoidModelId;
 
@@ -101,6 +105,10 @@ namespace Baku.VMagicMirrorConfig
                 {
                     _setting.OnLocalModelLoaded(loadedVrmPath);
                 }
+            }
+            else if (loadCharacter && loadedEmbeddedId != prevEmbeddedId && !string.IsNullOrEmpty(loadedEmbeddedId))
+            {
+                EmbeddedAvatarLoadRequested?.Invoke(loadedEmbeddedId);
             }
             else if(content != SettingFileReadContent.NonCharacter && 
                 loadedVRoidModelId != prevVRoidModelId && 

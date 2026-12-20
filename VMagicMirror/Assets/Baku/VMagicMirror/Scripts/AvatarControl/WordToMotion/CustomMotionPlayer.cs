@@ -15,6 +15,7 @@ namespace Baku.VMagicMirror
         [SerializeField] private HumanoidAnimationSetter sourceBack = null;
 
         private readonly Subject<Unit> _lateUpdateRun = new Subject<Unit>();
+        private IVRMLoadable _vrmLoadable;
         private CustomMotionRepository _repository;
         private BodyMotionModeController _bodyMotionModeController;
 
@@ -64,8 +65,12 @@ namespace Baku.VMagicMirror
 
         private void OnDestroy()
         {
-            _playRoutine?.Dispose();
-            _playRoutine = null;
+            if (_vrmLoadable != null)
+            {
+                _vrmLoadable.VrmLoaded -= OnModelLoaded;
+                _vrmLoadable.VrmDisposing -= ReleaseModel;
+            }
+            ReleaseModel();
         }
 
         [Inject]
@@ -77,32 +82,36 @@ namespace Baku.VMagicMirror
             _repository = repository;
             _bodyMotionModeController = bodyMotionModeController;
 
-            vrmLoadable.VrmLoaded += info =>
-            {
-                //TODO: これControlRigと相性が悪すぎるので何か考えて下さい
-                //ビルトインモーションもヤバそう
-                _humanPoseHandler = new HumanPoseHandler(info.Animator.avatar, info.VrmRoot);
-                _hips = info.AvatarBones.Hips;
-                _originHipsPos = _hips.localPosition;
-                _originHipsRot = _hips.localRotation;
-                _playRoutine = new CustomMotionPlayRoutine(
-                    _humanPoseHandler, sourceFront, sourceBack, _lateUpdateRun
-                );
+            _vrmLoadable = vrmLoadable;
+            _vrmLoadable.VrmLoaded += OnModelLoaded;
+            _vrmLoadable.VrmDisposing += ReleaseModel;
+        }
 
-                _hasModel = true;
-            };
+        private void OnModelLoaded(VrmLoadedInfo info)
+        {
+            //TODO: これControlRigと相性が悪すぎるので何か考えて下さい
+            //ビルトインモーションもヤバそう
+            _humanPoseHandler = new HumanPoseHandler(info.Animator.avatar, info.VrmRoot);
+            _hips = info.AvatarBones.Hips;
+            _originHipsPos = _hips.localPosition;
+            _originHipsRot = _hips.localRotation;
+            _playRoutine = new CustomMotionPlayRoutine(
+                _humanPoseHandler, sourceFront, sourceBack, _lateUpdateRun
+            );
 
-            vrmLoadable.VrmDisposing += () =>
-            {
-                _hasModel = false;
+            _hasModel = true;
+        }
 
-                _playRoutine.Dispose();
-                _playRoutine = null;
-                _humanPoseHandler?.Dispose();
-                _humanPoseHandler = null;
+        private void ReleaseModel()
+        {
+            _hasModel = false;
 
-                _hips = null;
-            };
+            _playRoutine?.Dispose();
+            _playRoutine = null;
+            _humanPoseHandler?.Dispose();
+            _humanPoseHandler = null;
+
+            _hips = null;
         }
 
         bool IWordToMotionPlayer.CanPlay(MotionRequest request)

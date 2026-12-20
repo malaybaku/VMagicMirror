@@ -9,14 +9,6 @@ title: Hot Key
 
 {% include docimg.html file="/images/docs/hotkey_header.png" %}
 
-<div class="note-area" markdown="1">
-
-**NOTE**
-
-Hot Key機能はv2.0.7以降で使用できます。
-
-</div>
-
 
 #### Usage
 {: .doc-sec2 }

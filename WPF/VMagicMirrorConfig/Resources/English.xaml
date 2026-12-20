@@ -1,4 +1,4 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib"
                     xml:space="preserve"
@@ -39,15 +39,19 @@
     <sys:String x:Key="TopBar_Setting_FileIo">Files</sys:String>
         
     <!-- Home -->
-    <sys:String x:Key="Home_LoadVrm">Load VRM</sys:String>
+    <sys:String x:Key="Home_LoadVrm">Load Avatar</sys:String>
     <sys:String x:Key="Home_LoadVrmFromFile">Load File on PC</sys:String>    
     <sys:String x:Key="Home_LoadVrm_Or">or</sys:String>
-    <sys:String x:Key="Home_ConnectToVRoidHub">Load from VRoid Hub</sys:String>    
-    <sys:String x:Key="Home_OpenVRoidHub">Open VRoid Hub URL</sys:String>    
+    <sys:String x:Key="Home_ConnectToVRoidHub">Choose on VRoid Hub</sys:String>
+    <sys:String x:Key="Home_OpenVRoidHub">Open VRoid Hub in browser</sys:String>
     <sys:String x:Key="Home_VrmDragDropInstruction">Load VRM by Drag &amp; Drop</sys:String>
 
-    <sys:String x:Key="Home_LoadVrmOnNextStartup">Load current VRM on next startup</sys:String>
-    <sys:String x:Key="Home_AutoAdjust">Adjust Size by VRM</sys:String>
+    <sys:String x:Key="Home_ChooseEmbeddedAvatar">Choose a Built-in Avatar</sys:String>
+    <sys:String x:Key="Home_EmbeddedAvatar_Instruction" xml:space="preserve">Load an avatar included with VMagicMirror.
+You can also use these avatars offline.</sys:String>
+    <sys:String x:Key="Home_AvatarSource">Model Page</sys:String>
+    <sys:String x:Key="Home_LoadVrmOnNextStartup">Load this avatar on startup</sys:String>
+    <sys:String x:Key="Home_AutoAdjust">Fit to Avatar Size</sys:String>
 
     <sys:String x:Key="Home_Manual_Header">Manual</sys:String>
     <sys:String x:Key="Home_Manual_Open">Open Manual URL</sys:String>
@@ -60,6 +64,10 @@
     <sys:String x:Key="Home_LoadPrevSetting">Load from Prev ver.</sys:String>
     
     <sys:String x:Key="Home_OtherSettings_Header">Other Preferences</sys:String>
+    <!-- English is reviewed by a person, so the notice is left empty.
+    <sys:String x:Key="Home_TranslationNotice">Some translations may be inaccurate. Switch to English to check the wording if needed.</sys:String>
+    -->
+    <x:Static x:Key="Home_TranslationNotice" Member="sys:String.Empty" />
     <sys:String x:Key="Home_ActivateOnStartupHeader">Start on Windows startup</sys:String>
     <sys:String x:Key="Home_MinimizeOnLaunch">Minimize control panel on start</sys:String>
     
@@ -254,8 +262,6 @@ Facial expression tracking is temporarily disabled in this mode.</sys:String>
     <sys:String x:Key="HandTracking_HeadPoseAdjustFactor">Hands Follow Head (%)</sys:String>
 
     <sys:String x:Key="HandTracking_ShowAreaChecker">Show Detection Status (*raw image is not displayed)</sys:String>    
-    <sys:String x:Key="HandTracking_BodyMotionModeIncorrect" xml:space="preserve">*Body Motion Style is now "Standing Only."
-Use "Default" to apply hand tracking result.</sys:String>
 
     <sys:String x:Key="HandTracking_DetectionResult">Detection Status:</sys:String>
     <sys:String x:Key="HandTracking_NotDetected">(Not Detected: Try raising hands next to the face)</sys:String>
@@ -394,7 +400,6 @@ Restart (turn off and on) the buddy to get more detailed log.</sys:String>
     <sys:String x:Key="Motion_FullBody_TwistBodyMotionStrength">Twist strength [%]</sys:String>
     <sys:String x:Key="Motion_FullBody_SpineAngleOffset">Bend Back</sys:String>
     <sys:String x:Key="Motion_FullBody_EnableCustomHandDownPose">Custom Hand Down Pose</sys:String>    
-    <sys:String x:Key="Motion_FullBody_EnableCustomHandDownPose_Notice">*Pose adjuster appears on Free Layout Mode</sys:String>
     <sys:String x:Key="Motion_FullBody_EnableCustomHandDownPose_AlwaysDownWarning" xml:space="preserve">To edit hand pose,
 - Turn on "Always-Hands-Down Mode"
 - Turn on "Free Layout Mode"</sys:String>
@@ -590,6 +595,7 @@ Translate (2 way):
     <sys:String x:Key="ImageQuality_AntiAlias_Low">Low</sys:String>
     <sys:String x:Key="ImageQuality_AntiAlias_Mid">Mid</sys:String>
     <sys:String x:Key="ImageQuality_AntiAlias_High">High</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_VeryHigh">Very High</sys:String>
     <sys:String x:Key="ImageQuality_UseBoneFrameReduction">Low FPS for Bone Motion</sys:String>
     <sys:String x:Key="ImageQuality_DisableHdrAlways">Disable HDR even when Quality is High or higher</sys:String>
     <sys:String x:Key="ImageQuality_DisableHdrAlways_Notice">Turning off HDR saves performance, while lighting effect quality becomes lower.</sys:String>
@@ -700,7 +706,7 @@ Please test by typing "joy".</sys:String>
     
     <sys:String x:Key="WordToMotion_MidiAssign">MIDI note assign</sys:String>
     <sys:String x:Key="WordToMotion_MidiAssign_MidiNotActive_Title">MIDI Input Required</sys:String>
-    <sys:String x:Key="WordToMotion_MidiAssign_MidiNotActive" xml:space="preserve">This setting requires MIDI input to be enabled. Continue?
+    <sys:String x:Key="WordToMotion_MidiAssign_MidiNotActive_Message" xml:space="preserve">This setting requires MIDI input to be enabled. Continue?
 (You can enable/disable MIDI input in "Device" tab later.)</sys:String>    
     <sys:String x:Key="WordToMotion_MidiAssign_Instruction" xml:space="preserve">Assign up to 16 notes for motion trigger.
 - Click text input on right side
@@ -778,10 +784,10 @@ Input favorite key combination in text area.
     
     <sys:String x:Key="SettingFile_Automation">Automation</sys:String>
     <sys:String x:Key="SettingFile_Instruction" xml:space="preserve">WARNING:
-This feature enables to skip license check when loading local file VRM.
-You must confirm the models' license beforehand.
+Automation lets you switch avatars without using the app interface.
+Use this feature only with models whose licenses you have checked.
 
-VRoid Hub model is not supported in this feature.</sys:String>
+Automation cannot switch to VRoid Hub models.</sys:String>
     <sys:String x:Key="SettingFile_Enable">Enable Automation Support</sys:String>
     <sys:String x:Key="SettingFile_Disable">Disable Automation Support</sys:String>
     <sys:String x:Key="SettingFile_PortNumber">Port Number:</sys:String>
@@ -864,7 +870,7 @@ If you want to save current setting, cancel this dialog and save before reset.</
     <sys:String x:Key="DialogMessage_ResetCategorySetting">Are you sure you want to reset selected category setting?</sys:String>
     <sys:String x:Key="DialogTitle_LoadSettingFileError">Load failed</sys:String>
     <sys:String x:Key="DialogMessage_LoadSettingFileError">Failed to load setting file. Error: </sys:String>
-    <sys:String x:Key="DialogTitle_DeleteWtMItem">Delete Item</sys:String>
+    <sys:String x:Key="DialogTitle_DeleteWtmItem">Delete Item</sys:String>
     <sys:String x:Key="DialogMessage_DeleteWtmItem">Are you sure to delete this item '{0}'?</sys:String>
     <sys:String x:Key="DialogTitle_ForgetBlendShapeInfo">Clear Blend Shape Setting</sys:String>
     <sys:String x:Key="DialogMessage_ForgetBlendShapeInfo">Are you sure to clear the blend shape setting of '{0}'?</sys:String>
@@ -936,8 +942,8 @@ Detailed settings about VMCP send and receive is kept after the tab is hidden.</
     <sys:String x:Key="DialogTitle_ResetSingleBuddySettings">Reset Buddy Setting</sys:String>
     <sys:String x:Key="DialogMessage_ResetSingleBuddySettings">Are you sure to reset the settings of "{0}"?</sys:String>
 
-    <sys:String x:Key="DialogTitle_EnableSkipLocalVrmLicenseCheck">Skip Local VRM License Check</sys:String>
-    <sys:String x:Key="DialogMessage_EnableSkipLocalVrmLicenseCheck" xml:space="preserve">Are you sure to skip license check when loading local .vrm file?
+    <sys:String x:Key="DialogTitle_SkipLocalVrmLicenseCheck">Skip Local VRM License Check</sys:String>
+    <sys:String x:Key="DialogMessage_SkipLocalVrmLicenseCheck" xml:space="preserve">Are you sure to skip license check when loading local .vrm file?
 
 - Even when using this option, you are still required to comply with the license of each VRM you load.        
         
@@ -988,4 +994,106 @@ Detailed settings about VMCP send and receive is kept after the tab is hidden.</
     <sys:String x:Key="ModelLoad_Loading_Format">Loading model: {0}</sys:String>
     <sys:String x:Key="ModelLoad_Slow_Format">The model is taking longer than usual to load: {0}</sys:String>
     <sys:String x:Key="ModelLoad_VerySlow">The model is taking a very long time to load. If loading does not finish after waiting a while, try restarting the application.</sys:String>
+    <!-- Guide -->
+    <sys:String x:Key="Guide_Menu">Start Guided Tour</sys:String>
+    <sys:String x:Key="Guide_Exit">Exit Guided Tour</sys:String>
+    <sys:String x:Key="Guide_Back">Back</sys:String>
+    <sys:String x:Key="Guide_Next">Next</sys:String>
+    <sys:String x:Key="Guide_Skip">Skip</sys:String>
+    <sys:String x:Key="Guide_Title_Language">Display language</sys:String>
+    <sys:String x:Key="Guide_Language" xml:space="preserve">First, choose your display language.
+You can change this setting at any time.</sys:String>
+    <sys:String x:Key="Guide_Welcome">Welcome to VMagicMirror!</sys:String>
+    <sys:String x:Key="Guide_Intro" xml:space="preserve">This guided tour covers the basics of using VMagicMirror.
+
+You can exit the tour at any time.
+To take it again, select Help → Start Guided Tour at the top right of the window.</sys:String>
+    <sys:String x:Key="Guide_OpenTab">Switch to the {0} tab to continue. You can also skip this section.</sys:String>
+    <sys:String x:Key="Guide_Choose" xml:space="preserve">Let’s load an avatar.
+Choose how you want to load it.</sys:String>
+    <sys:String x:Key="Guide_File">Open a VRM file on this PC</sys:String>
+    <sys:String x:Key="Guide_Hub">Use VRoid Hub with a pixiv account</sys:String>
+    <sys:String x:Key="Guide_Embedded">Try a built-in VMagicMirror avatar</sys:String>
+    <sys:String x:Key="Guide_Load_File">Select a VRM file to load your avatar. The tour will continue once it loads.</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">Choose a built-in avatar to load. The tour will continue once it loads.</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">Connect to VRoid Hub to load your avatar. The tour will continue once it loads.</sys:String>
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">If you want to keep using this avatar, turn on this option to load it automatically the next time you start VMagicMirror.
+
+Note: When VMagicMirror automatically loads a VRM file from your PC, it skips the license review. Only enable this option if you fully understand the avatar’s terms of use.</sys:String>
+    <sys:String x:Key="Guide_Fit" xml:space="preserve">If your avatar’s pose or framing looks off, click Fit to Avatar Size to adjust the positions of the camera, keyboard and other devices.
+
+You can fine-tune these adjustments later.</sys:String>
+    <sys:String x:Key="Guide_Motion" xml:space="preserve">Your avatar responds when you move the mouse or press a key.
+
+You can choose from several motion styles.</sys:String>
+    <sys:String x:Key="Guide_TryStanding">How can I keep my avatar’s hands down while I type or use the mouse?</sys:String>
+    <sys:String x:Key="Guide_Standing" xml:space="preserve">Change Body Motion Style to Standing Only to keep your avatar’s hands down even when you type or use the mouse.
+
+Note: Clicking Next or Back resets Body Motion Style to Default for the rest of the tour. If you want to use Standing Only, select it again after the tour.</sys:String>
+    <sys:String x:Key="Guide_AskMotion">Switch Body Motion Style to Default to try Key/Mouse Motion?</sys:String>
+    <sys:String x:Key="Guide_DefaultMotion">Switch to Default</sys:String>
+    <sys:String x:Key="Guide_KeepMotion">Keep current style and continue</sys:String>
+    <sys:String x:Key="Guide_Devices">In View, you can show or hide devices, shadows and other effects.</sys:String>
+    <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">Turn on Free Camera Mode to adjust the view in the avatar window.
+Turn it off when you’re done.
+
+Move vertically or horizontally: drag with the middle mouse button
+Rotate: drag with the right mouse button
+Move forward or backward: scroll the mouse wheel</sys:String>
+    <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">Turn on Free Layout to reposition the keyboard and other devices in the avatar window.
+
+Turn off Free Layout when you’re done.</sys:String>
+    <sys:String x:Key="Guide_Window" xml:space="preserve">Turn this on to display your avatar directly on your desktop with a transparent background.
+While the background is transparent, click and drag your avatar to move it.
+
+Turn it off to return to a regular window.</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">Check “Use Web Camera” and select your camera to have your avatar mirror your facial movements.
+
+If you leave the webcam off, your avatar will look toward the mouse pointer.</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">Check “Use microphone” and select your microphone to sync your avatar’s lips with your voice.
+
+If you use just the microphone with the webcam off, your avatar’s face also moves slightly as you speak.</sys:String>
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Face forward and click Calibrate Face Pose to adjust your avatar’s posture.</sys:String>
+    <sys:String x:Key="Guide_AskTracker" xml:space="preserve">The next steps cover webcam face tracking. External tracking is currently selected.
+
+Would you like to switch to webcam tracking?</sys:String>
+    <sys:String x:Key="Guide_KeepTracker">Keep using external tracking</sys:String>
+    <sys:String x:Key="Guide_UseCamera">Switch to a webcam</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">Select Web Camera to change how your face is tracked.</sys:String>
+    <sys:String x:Key="Guide_TrackerHelp">Learn about external tracking</sys:String>
+    <sys:String x:Key="Guide_Reminder">To take the tour again, select Help → Start Guided Tour.</sys:String>
+
+    <sys:String x:Key="Guide_Done" xml:space="preserve">That’s it for the basic controls!
+VMagicMirror has many other features to explore.
+
+- Use an image file to add an accessory to your avatar
+- Use hand tracking to make your avatar’s hands follow yours
+- Connect to the iFacialMocap app on your iPhone for precise face tracking
+- Fine-tune your setup in the settings window
+- ...
+
+Visit the official website for detailed instructions.</sys:String>
+    <sys:String x:Key="Guide_OpenHelp">Visit the official website</sys:String>
+    <!-- Guide step titles -->
+    <sys:String x:Key="Guide_Title_Choose">Load an avatar</sys:String>
+    <sys:String x:Key="Guide_Title_File">Load an avatar</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">Load an avatar</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">Load an avatar</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">(Optional) Set up automatic loading</sys:String>
+    <sys:String x:Key="Guide_Title_Fit">Adjust for your avatar’s size</sys:String>
+    <sys:String x:Key="Guide_Title_AskMotion">Choose a motion style</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">Try moving your avatar</sys:String>
+    <sys:String x:Key="Guide_Title_Standing">Change Body Motion Style</sys:String>
+    <sys:String x:Key="Guide_Title_Devices">Choose what to show</sys:String>
+    <sys:String x:Key="Guide_Title_FreeCamera">Move the camera</sys:String>
+    <sys:String x:Key="Guide_Title_FreeLayout">Position your devices</sys:String>
+    <sys:String x:Key="Guide_Title_Window">Make the background transparent</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">Set up face tracking</sys:String>
+    <sys:String x:Key="Guide_Title_SwitchCamera">Switch to a webcam</sys:String>
+    <sys:String x:Key="Guide_Title_KeepTracker">Learn about external tracking</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">Set up face tracking</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">Set up face tracking</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">Set up face tracking</sys:String>
+    <sys:String x:Key="Guide_Title_Done">Guided tour complete</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">How to take this tour again</sys:String>
 </ResourceDictionary>

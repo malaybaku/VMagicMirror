@@ -2118,6 +2118,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ff5aa87c317fd0468009d262f4ebdb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dictionaries: {fileID: 11400000, guid: c558570f7c4f4b0989178ec1fbedb85e, type: 2}
+  fonts: {fileID: 11400000, guid: a14d3324e3cb450f83ee10493ca24bc3, type: 2}
+  headlineLabel: {fileID: 404585410189939964}
+  modelNameLabel: {fileID: 404833588612092892}
+  versionLabel: {fileID: 405070116017915280}
+  authorLabel: {fileID: 404530548268918140}
+  contactLabel: {fileID: 401047335022493928}
+  referencesLabel: {fileID: 400867095199340786}
+  avatarUsersLabel: {fileID: 405061472106445534}
+  violentExpressionsLabel: {fileID: 405155593664301800}
+  sexualExpressionsLabel: {fileID: 404617180036840706}
+  commercialUseLabel: {fileID: 405250049725718264}
+  otherPermissionsLabel: {fileID: 405126393478434396}
+  distributionLicenseLabel: {fileID: 404946004126695016}
+  otherLicenseConditionsLabel: {fileID: 405248856788336238}
+  openPermissionUrlLabel: {fileID: 404935649183730316}
+  openLicenseUrlLabel: {fileID: 400859158338593146}
   thumbnailImage: {fileID: 405150939872836444}
   buttonOpenOtherPermissionUrl: {fileID: 401089185131458582}
   buttonOpenOtherLicenseUrl: {fileID: 400997824467552486}

@@ -1,31 +1,42 @@
-﻿namespace Baku.VMagicMirror
+﻿using Baku.VMagicMirror.IK;
+using UnityEngine;
+
+namespace Baku.VMagicMirror
 {
-    /// <summary>
-    /// 拍手のときの指を制御するクラス。
-    /// 定形姿勢を取るだけの実装だが、もっとフクザツにする可能性があるためクラスは分けている
-    /// </summary>
-    public class ClapFingerController 
+    public class ClapFingerController
     {
+        private readonly FingerController _fingerController;
+
         public ClapFingerController(FingerController fingerController)
         {
             _fingerController = fingerController;
         }
-        private readonly FingerController _fingerController;
-        
-        /// <summary> IKが拍手のステートになったときに呼ぶことで、拍手のとき用の指の曲げを適用します。 </summary>
+
         public void Enable()
         {
-            _fingerController.Hold(FingerConsts.RightThumb, 10);
-            _fingerController.Hold(FingerConsts.RightIndex, 15);
-            _fingerController.Hold(FingerConsts.RightMiddle, 12);
-            _fingerController.Hold(FingerConsts.RightRing, 9);
-            _fingerController.Hold(FingerConsts.RightLittle, 5);
+            _fingerController.Hold(FingerConsts.RightThumb, 0);
+            _fingerController.Hold(FingerConsts.LeftThumb, 0);
+            UpdatePose(0f);
+        }
 
-            _fingerController.Hold(FingerConsts.LeftThumb, 5);
-            _fingerController.Hold(FingerConsts.LeftIndex, 5);
-            _fingerController.Hold(FingerConsts.LeftMiddle, 10);
-            _fingerController.Hold(FingerConsts.LeftRing, 12);
-            _fingerController.Hold(FingerConsts.LeftLittle, 15);
+        public void UpdatePose(float rate)
+        {
+            // FingerController側の補間を見越して、打点より早めに指を曲げ、次の構えまでに伸ばす。
+            const float prepareEnd = ClapMotionPoseInterpolator.ClapApproachRate * 0.5f;
+            var curl = rate < prepareEnd
+                ? Mathf.SmoothStep(0f, 1f, rate / prepareEnd)
+                : Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(ClapMotionPoseInterpolator.ClapStopEndRate, 0.85f, rate));
+
+            // 構えでは右手の小指側ほど大きく伸ばし、打点では4本の曲げ角度を揃える。
+            _fingerController.Hold(FingerConsts.RightIndex, Mathf.Lerp(9f, 18f, curl));
+            _fingerController.Hold(FingerConsts.RightMiddle, Mathf.Lerp(7f, 18f, curl));
+            _fingerController.Hold(FingerConsts.RightRing, Mathf.Lerp(5f, 18f, curl));
+            _fingerController.Hold(FingerConsts.RightLittle, Mathf.Lerp(3f, 18f, curl));
+
+            _fingerController.Hold(FingerConsts.LeftIndex, Mathf.Lerp(8f, 12f, curl));
+            _fingerController.Hold(FingerConsts.LeftMiddle, Mathf.Lerp(9f, 13f, curl));
+            _fingerController.Hold(FingerConsts.LeftRing, Mathf.Lerp(9f, 15f, curl));
+            _fingerController.Hold(FingerConsts.LeftLittle, Mathf.Lerp(10f, 16f, curl));
         }
 
         /// <summary> IKが拍手のステートではなくなるときに呼ぶことで、指の状態を元に戻します。 </summary>

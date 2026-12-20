@@ -17,6 +17,7 @@
     MinWidth="430"
     TitleCharacterCasing="Normal"
     ShowDialogsOverTitleBar="False"
+    OverlayFadeIn="{StaticResource InstantDialogOverlay}"
     WindowTransitionsEnabled="False"
     WindowTitleBrush="{StaticResource PrimaryHueMidBrush}"
     NonActiveWindowTitleBrush="{StaticResource PrimaryHueMidBrush}"

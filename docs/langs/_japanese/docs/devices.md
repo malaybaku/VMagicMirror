@@ -7,8 +7,6 @@ title: Layout
 
 `デバイス`タブでは周辺機器のうち、特にゲームパッドとMIDIコントローラの接続設定を編集できます。
 
-このタブはv1.5.0以前では`レイアウト`タブに含まれていた機能の一部です。
-
 <div class="row">
 {% include docimg.html file="/images/docs/devices_top.png" customclass="col s12 m6 l6" imgclass="fit-doc-img" %}
 </div>
@@ -34,4 +32,4 @@ title: Layout
 
 DAWソフトでMIDI入力を使用しつつ`VMagicMirror`を併用したい場合や、MIDIコントローラが多数接続された環境ではオフにして下さい。
 
-※v1.5.0やそれ以前のバージョンでは、`MIDIコントローラをVMagicMirrorで使用`デフォルトでオンになっています。v1.6.0以降ではデフォルトではオフになっています。
+`MIDIコントローラをVMagicMirrorで使用`はデフォルトではオフになっています。

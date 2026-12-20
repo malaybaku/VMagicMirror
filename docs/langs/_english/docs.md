@@ -59,7 +59,7 @@ Followings are advanced features of VMagicMirror available
 
 `Setting File Management` is mainly about feature available in `Home` tab.
 
-`Game Input` is new feature from VMagicMirro v3.1.0. Turn on the feature by opening `Streaming` tab > `Motion` > `Body Motion Style` and select `Game Input`.
+To enable `Game Input`, open the `Streaming` tab and select `Game Input` under `Motion` > `Body Motion Style`.
 
 #### Setting Window: Reset Settings to default
 {: .doc-sec2 }

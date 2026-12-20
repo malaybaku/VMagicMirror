@@ -131,6 +131,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             AntiAliasStyles.Low,
             AntiAliasStyles.Mid,
             AntiAliasStyles.High,
+            AntiAliasStyles.VeryHigh,
         ];
         public RProperty<TargetFramerateStyles> TargetFramerateStyle { get; }
         public TargetFramerateStyles[] AvailableTargetFramerateStyle { get; } =
@@ -157,7 +158,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         static AntiAliasStyles GetAntiAliasStyle(int value)
         {
-            if (value >= 0 && value <= (int)AntiAliasStyles.High)
+            if (value >= 0 && value <= (int)AntiAliasStyles.VeryHigh)
             {
                 return (AntiAliasStyles)value;
             }

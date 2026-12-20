@@ -54,7 +54,7 @@ namespace Baku.VMagicMirror
 
         bool IWordToMotionPlayer.CanPlay(MotionRequest request)
         {
-            if (!_hasModel)
+            if (!_hasModel || request.MotionType != MotionRequest.MotionTypeCustom)
             {
                 return false;
             }

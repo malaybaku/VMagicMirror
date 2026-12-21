@@ -118,8 +118,8 @@ MonoBehaviour:
   geometry:
     pitch: {x: 0.032, y: 0.03}
     extraCenterGap: 0
-    curveHeight: 0.024
-    curveTilt: 12
+    curveHeight: 0.048
+    curveTilt: 24
     sweep: 0.022
     rows:
     - stagger: 0

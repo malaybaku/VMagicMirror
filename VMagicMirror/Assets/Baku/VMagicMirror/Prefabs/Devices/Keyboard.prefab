@@ -115,38 +115,12 @@ MonoBehaviour:
   initialPosition: {x: 0, y: 0.9, z: 0.28}
   initialRotation: {x: 0, y: 0, z: 0}
   initialScale: 0.5
-  pitch: {x: 0.032, y: 0.03}
-  unifiedShape:
-    centerGap: 0.032
+  geometry:
+    pitch: {x: 0.032, y: 0.03}
+    extraCenterGap: 0
     curveHeight: 0.024
     curveTilt: 12
     sweep: 0.022
-    openingAngle: 0
-    rows:
-    - stagger: 0
-      height: 0.01
-      tilt: 12
-    - stagger: 0.005
-      height: 0.003
-      tilt: 6
-    - stagger: 0
-      height: 0
-      tilt: 0
-    - stagger: -0.005
-      height: 0.003
-      tilt: -6
-    - stagger: 0
-      height: 0.01
-      tilt: -10
-    - stagger: 0
-      height: 0.018
-      tilt: -14
-  splitShape:
-    centerGap: 0.064
-    curveHeight: 0.016
-    curveTilt: 14
-    sweep: 0.006
-    openingAngle: 6
     rows:
     - stagger: 0
       height: 0.01

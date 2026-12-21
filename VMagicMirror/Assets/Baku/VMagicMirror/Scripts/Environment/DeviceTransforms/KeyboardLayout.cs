@@ -22,7 +22,6 @@ namespace Baku.VMagicMirror
     {
         public const int ColumnsPerSide = 7;
         public const int RowCount = 6;
-        public const int HomeRow = 2;
         public static readonly IReadOnlyDictionary<Keys, KeyboardKey> KeysById = CreateLayout();
 
         // 行は手前から、列は中央から外側へ。各組の右キーはペンタブ・プレゼン時に左キーを叩く。

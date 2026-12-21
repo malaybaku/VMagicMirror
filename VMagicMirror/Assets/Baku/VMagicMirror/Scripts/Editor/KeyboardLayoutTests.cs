@@ -56,14 +56,32 @@ namespace Baku.VMagicMirror.Tests
         public void MapsInputToKey(string input, Keys expected)
             => Assert.That(KeyboardKeyMapper.Resolve(input, false).Id, Is.EqualTo(expected));
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public void PrefabLayoutCentersHomeKeysAndSeparatesKeyCaps(bool split)
+        [Test]
+        public void ExtraCenterGapPreservesOneContinuousBowl()
+        {
+            var geometry = new KeyboardGeometry { curveHeight = 0.024f, curveTilt = 12f };
+            Pose GetPose(Keys id) => geometry.GetLocalPose(KeyboardLayout.KeysById[id]);
+            var inner = GetPose(Keys.H);
+            var outer = GetPose(Keys.Enter);
+            geometry.extraCenterGap = 0.032f;
+            var g = GetPose(Keys.G);
+            var h = GetPose(Keys.H);
+            Assert.That(h.position.x - g.position.x, Is.EqualTo(geometry.pitch.x + geometry.extraCenterGap).Within(1e-6f));
+            Assert.That(h.position.x - inner.position.x, Is.EqualTo(geometry.extraCenterGap / 2).Within(1e-6f));
+            Assert.That(h.position.y, Is.GreaterThan(inner.position.y));
+            Assert.That(h.position.y, Is.EqualTo(g.position.y).Within(1e-6f));
+            Assert.That(h.up.x, Is.Negative);
+            Assert.That(g.up.x, Is.Positive);
+            Assert.That(GetPose(Keys.Enter).position.y, Is.EqualTo(outer.position.y).Within(1e-6f));
+        }
+
+        [Test]
+        public void PrefabLayoutCentersHomeKeysAndSeparatesKeyCaps()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
                 "Assets/Baku/VMagicMirror/Prefabs/Devices/Keyboard.prefab");
             var keyboard = prefab.GetComponent<KeyboardProvider>();
-            Pose GetPose(Keys id) => keyboard.GetLocalPose(KeyboardLayout.KeysById[id], split);
+            Pose GetPose(Keys id) => keyboard.GetLocalPose(KeyboardLayout.KeysById[id]);
 
             var f = GetPose(Keys.F).position;
             var j = GetPose(Keys.J).position;

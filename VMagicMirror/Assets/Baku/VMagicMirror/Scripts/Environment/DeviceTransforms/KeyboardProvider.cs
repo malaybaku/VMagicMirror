@@ -9,18 +9,13 @@ namespace Baku.VMagicMirror
     [RequireComponent(typeof(MeshFilter))]
     public sealed class KeyboardProvider : MonoBehaviour
     {
-        // 両形式とも同じ配列・担当指を使う。比較する場合はここだけ切り替える。
-        private const bool UseSplitKeyboard = false;
-
         [SerializeField] private Transform keyPrefab = null;
         [SerializeField] private MeshFilter rightHandMeshFilter = null;
         [SerializeField] private Vector3 initialPosition = Vector3.zero;
         [SerializeField] private Vector3 initialRotation = Vector3.zero;
         [SerializeField] private float initialScale = 0.5f;
         
-        [SerializeField, Tooltip("Local spacing in metres (column, row)")] private Vector2 pitch = new(0.032f, 0.030f);
-        [SerializeField] private KeyboardShape unifiedShape = new();
-        [SerializeField] private KeyboardShape splitShape = new();
+        [SerializeField] private KeyboardGeometry geometry = new();
 
         private KeyboardVisibilityView _visibilityView = null;
         public KeyboardVisibilityView GetVisibilityView()
@@ -55,25 +50,13 @@ namespace Baku.VMagicMirror
         }
 
 #if UNITY_EDITOR
-        private void OnValidate()
-        {
-            pitch.x = Mathf.Max(0.001f, pitch.x);
-            pitch.y = Mathf.Max(0.001f, pitch.y);
-            if (unifiedShape != null)
-            {
-                System.Array.Resize(ref unifiedShape.rows, KeyboardLayout.RowCount);
-            }
-            if (splitShape != null)
-            {
-                System.Array.Resize(ref splitShape.rows, KeyboardLayout.RowCount);
-            }
-        }
+        private void OnValidate() => geometry?.Validate();
 
         private void OnDrawGizmosSelected()
         {
             foreach (var key in KeyboardLayout.KeysById.Values)
             {
-                var pose = GetLocalPose(key, UseSplitKeyboard);
+                var pose = GetLocalPose(key);
                 var position = transform.TransformPoint(pose.position);
                 Gizmos.color = key.IsLeft ? Color.cyan : Color.yellow;
                 Gizmos.DrawRay(position, transform.rotation * pose.up * 0.012f);
@@ -83,15 +66,14 @@ namespace Baku.VMagicMirror
         }
 #endif
 
-        public Pose GetLocalPose(KeyboardKey key, bool split)
-            => KeyboardGeometry.GetLocalPose(key, pitch, split ? splitShape : unifiedShape, split);
+        public Pose GetLocalPose(KeyboardKey key) => geometry.GetLocalPose(key);
 
         private void InitializeKeys()
         {
             var builder = new KeyboardMeshBuilder(keyPrefab);
             foreach (var key in KeyboardLayout.KeysById.Values)
             {
-                var pose = GetLocalPose(key, UseSplitKeyboard);
+                var pose = GetLocalPose(key);
                 _keys.Add(key.Id, pose);
                 builder.Add(pose, key.IsLeft);
             }

@@ -1,0 +1,114 @@
+using UnityEngine;
+
+namespace Baku.VMagicMirror
+{
+    // 1モデル分の指。FKを毎フレーム先に適用し、腕IK後に接触が必要な指だけ上書きする。
+    internal sealed class FingerContacts
+    {
+        private readonly Chain[] _chains = new Chain[10];
+
+        public FingerContacts(VRMAvatarBones bones, Transform[][] fingers)
+        {
+            _handLength[0] = Length(bones.LeftHand, bones.LeftMiddleDistal);
+            _handLength[1] = Length(bones.RightHand, bones.RightMiddleDistal);
+            static float Length(Transform wrist, Transform middle) =>
+                wrist != null && middle != null ? Vector3.Distance(wrist.position, middle.position) : 0.114f;
+
+            for (var i = 0; i < fingers.Length; i++)
+            {
+                var left = i < FingerConsts.RightThumb;
+                var wrist = left ? bones.LeftHand : bones.RightHand;
+                var f = fingers[i];
+                if (wrist == null || f[0] == null || f[1] == null || f[2] == null) continue;
+
+                var root = wrist.InverseTransformPoint(f[2].position);
+                var first = wrist.InverseTransformVector(f[1].position - f[2].position);
+                var second = wrist.InverseTransformVector(f[0].position - f[1].position);
+                if (!Valid(first) || !Valid(second) || Vector3.Cross(first + second, Vector3.down).sqrMagnitude < 1e-6f)
+                    continue;
+
+                var solver = new FingerIkSolver(root, first, second, i % 5 == 0, left);
+                _chains[i] = new Chain(wrist, f, solver);
+            }
+        }
+
+        private static bool Valid(Vector3 segment) => segment.sqrMagnitude is > 1e-6f and < 0.04f;
+
+        public Vector3? StrikeOffset(int finger) => _chains[finger]?.StrikeOffset;
+        public Vector3? Pad(int finger) => _chains[finger]?.Pad;
+
+        // 設定の基準は手首～中指Distalが114mmのモデルで長さ12cm、高さ3cm。
+        // 自動調整済みの長さを二重に補正しないよう、設定と体格基準の差分だけを残す。
+        public Vector3 WristOffset(int finger, Quaternion rotation, Vector3 normal, Vector3 forward,
+            float length, float height, Vector3 fallback)
+        {
+            if (StrikeOffset(finger) is not { } offset) return fallback;
+            var referenceLength = Mathf.Clamp(_handLength[finger / 5] * (0.12f / 0.114f), 0.08f, 0.17f);
+            if (Mathf.Abs(length - 0.12f) < Mathf.Abs(length - referenceLength)) referenceLength = 0.12f;
+            var correction = forward * (referenceLength - length) + normal * (height - 0.03f);
+            return -(rotation * offset) + correction;
+        }
+
+        public void Reach(int finger, Vector3 target, float weight, Vector4? seed = null)
+        {
+            if (weight > 0f) _chains[finger]?.Reach(target, weight, seed);
+        }
+
+        // 接触させない指は貫通している分だけ浮かせる。
+        public void ClearSurface(int finger, Vector3 point, Vector3 normal, float weight)
+        {
+            if (Pad(finger) is not { } pad) return;
+            var depth = Vector3.Dot(point - pad, normal) + 0.002f;
+            if (depth > 0 && depth < 0.04f)
+            {
+                Reach(finger, pad + normal * depth, weight, new Vector4(0, 10, 10, 10));
+            }
+        }
+
+        private readonly float[] _handLength = new float[2];
+
+        private sealed class Chain
+        {
+            private readonly Transform _wrist;
+            private readonly Transform[] _bones;
+            private readonly FingerIkSolver _solver;
+            private readonly Vector3 _padLocal;
+            public readonly Vector3 StrikeOffset;
+            public Vector3 Pad => _bones[0].TransformPoint(_padLocal);
+
+            private Vector3 _lastTarget;
+            private Vector4 _lastSeed;
+            private FingerIkSolver.Pose _pose;
+            private float _confidence;
+            private bool _cached;
+
+            public Chain(Transform wrist, Transform[] bones, FingerIkSolver solver)
+            {
+                _wrist = wrist;
+                _bones = bones;
+                _solver = solver;
+                StrikeOffset = Vector3.Scale(wrist.lossyScale, solver.Evaluate(solver.Strike).Pad);
+                _padLocal = bones[0].InverseTransformPoint(wrist.TransformPoint(solver.Evaluate(Vector4.zero).Pad));
+            }
+
+            public void Reach(Vector3 target, float weight, Vector4? seed)
+            {
+                var local = _wrist.InverseTransformPoint(target);
+                var initial = seed ?? _solver.Strike;
+                // 握り続けているときなど、手首に対して0.25mm未満の変化は無視する。
+                if (!_cached || initial != _lastSeed || (local - _lastTarget).sqrMagnitude > 0.00025f * 0.00025f)
+                {
+                    _pose = _solver.Solve(local, initial, out _confidence);
+                    _lastSeed = initial;
+                    _lastTarget = local;
+                    _cached = true;
+                }
+
+                var rate = weight * _confidence;
+                _bones[2].localRotation = Quaternion.Slerp(_bones[2].localRotation, _pose.Root, rate);
+                _bones[1].localRotation = Quaternion.Slerp(_bones[1].localRotation, _pose.Middle, rate);
+                _bones[0].localRotation = Quaternion.Slerp(_bones[0].localRotation, _pose.End, rate);
+            }
+        }
+    }
+}

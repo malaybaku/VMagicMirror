@@ -481,6 +481,29 @@ namespace Baku.VMagicMirror
             PenTabletHand.LateUpdate();
         }
 
+        // TargetTypeは遷移開始時に変わる。持ち替え中は手がデバイスに近づいてから接触を強める。
+        internal void ApplyFingerContacts()
+        {
+            var contacts = fingerController.Contacts;
+            if (contacts == null || AlwaysHandDown.Value || fingerController.ContactWeight <= 0f) return;
+            Apply(_leftTargetType.Value, true, _leftHandStateBlendCount, _prevLeftHand);
+            Apply(_rightTargetType.Value, false, _rightHandStateBlendCount, _prevRightHand);
+
+            void Apply(HandTargetType type, bool left, float elapsed, IHandIkState previous)
+            {
+                var duration = previous?.TargetType == HandTargetType.ClapMotion
+                    ? HandIkToggleDurationAfterClap : HandIkToggleDuration;
+                var weight = fingerController.ContactWeight * Mathf.SmoothStep(0, 1, (elapsed / duration - 0.5f) * 2);
+                if (weight <= 0f) return;
+                switch (type)
+                {
+                    case HandTargetType.Mouse when EnableHidArmMotion:
+                        MouseMove.ApplyContacts(contacts, weight);
+                        break;
+                }
+            }
+        }
+
         private void UpdateLeftHand()
         {
             if (_leftHandIkChangeCoolDown > 0)

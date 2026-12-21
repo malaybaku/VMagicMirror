@@ -11,7 +11,6 @@ namespace Baku.VMagicMirror.IK
         [SerializeField] private Transform lookAt;
         [SerializeField] private Transform rightHand;
         [SerializeField] private Transform leftHand;
-        [SerializeField] private Transform rightIndex;
         [SerializeField] private Transform body;
         [SerializeField] private Transform leftFoot;
         [SerializeField] private Transform rightFoot;
@@ -21,7 +20,6 @@ namespace Baku.VMagicMirror.IK
         public Transform LookAt => lookAt;
         public Transform RightHand => rightHand;
         public Transform LeftHand => leftHand;
-        public Transform RightIndex => rightIndex;
         public Transform Body => body;
         public Transform LeftFoot => leftFoot;
         public Transform RightFoot => rightFoot;

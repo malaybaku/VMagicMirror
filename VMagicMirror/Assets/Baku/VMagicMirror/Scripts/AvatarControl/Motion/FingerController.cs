@@ -56,6 +56,8 @@ namespace Baku.VMagicMirror
         #endregion
 
         private bool _hasModel;
+        internal FingerContacts Contacts { get; private set; }
+        internal float ContactWeight => _isGameInputMode || !isActiveAndEnabled ? 0 : ApplyRate;
 
         //左手親指 = 0,
         //左手人差し指 = 1,
@@ -198,12 +200,14 @@ namespace Baku.VMagicMirror
                 }
             }
 
+            Contacts = new FingerContacts(avatarBones, _fingers);
             ResetAllAngles();
             _hasModel = true;
         }
 
         public void Dispose()
         {
+            Contacts = null;
             _hasModel = false;
             _fingers = null;
             _fingerBendAxis = null;

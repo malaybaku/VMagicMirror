@@ -36,6 +36,8 @@ namespace Baku.VMagicMirror.IK
 
         public void Quit(IHandIkState nextState)
         {
+            _indexDown = _middleDown = false;
+            _indexPress = _middlePress = 0f;
             if (nextState.TargetType != HandTargetType.Keyboard)
             {
                 Dependency.Reactions.FingerController.ReleaseRightHandTyping();
@@ -71,6 +73,9 @@ namespace Baku.VMagicMirror.IK
         public bool IsNoInputTimeOutReached => _noInputCount > HandIKIntegrator.AutoHandDownDuration;
 
         private Vector3 _targetPosition = Vector3.zero;
+        private bool _indexDown, _middleDown;
+        private float _indexPress, _middlePress;
+        private Vector3 _contactPoint;
 
         //入力(マウス移動 or ボタン操作)がない時間のカウント。
         private float _noInputCount = 0f;
@@ -112,6 +117,25 @@ namespace Baku.VMagicMirror.IK
                 if (dependency.Config.RightTarget.CurrentValue == HandTargetType.Mouse)
                 {
                     dependency.Reactions.FingerController.OnMouseButton(eventName);
+                    switch (eventName)
+                    {
+                        case MouseButtonEventNames.LDown:
+                        case MouseButtonEventNames.MDown:
+                            _indexDown = true;
+                            _middleDown = false;
+                            break;
+                        case MouseButtonEventNames.RDown:
+                            _middleDown = true;
+                            _indexDown = false;
+                            break;
+                        case MouseButtonEventNames.LUp:
+                        case MouseButtonEventNames.MUp:
+                            _indexDown = false;
+                            break;
+                        case MouseButtonEventNames.RUp:
+                            _middleDown = false;
+                            break;
+                    }
                     dependency.Reactions.ParticleStore.RequestMouseClickParticle();
                     ResetHandDownTimeout(false);
                     _mouseClickMotionStarted.OnNext(eventName);
@@ -134,7 +158,14 @@ namespace Baku.VMagicMirror.IK
             }
 
             ReferenceTouchpadPosition = _touchPad.GetHandTipPosFromScreenPoint();
-            _targetPosition = ReferenceTouchpadPosition + _touchPad.GetOffsetVector(YOffset, HandToTipLength);
+            var offset = _touchPad.GetOffsetVector(YOffset, HandToTipLength);
+            var contacts = Dependency.Reactions.FingerController.Contacts;
+            if (contacts != null)
+            {
+                offset = contacts.WristOffset(FingerConsts.RightIndex, _touchPad.GetWristRotation(ReferenceTouchpadPosition),
+                    -_touchPad.transform.forward, _touchPad.transform.up, HandToTipLength, YOffset, offset);
+            }
+            _targetPosition = ReferenceTouchpadPosition + offset;
             
             _rightHand.Position = Vector3.Lerp(
                 _rightHand.Position,
@@ -154,7 +185,28 @@ namespace Baku.VMagicMirror.IK
                 );
             
 
+            // 手首と同じ遅れを持つ打点。高速移動中も指だけカーソルに先行させない。
+            _contactPoint = _rightHand.Position - offset;
+            _indexPress = Mathf.MoveTowards(_indexPress, _indexDown ? 1 : 0, Time.deltaTime * 16);
+            _middlePress = Mathf.MoveTowards(_middlePress, _middleDown ? 1 : 0, Time.deltaTime * 16);
             UpdateTimeout();
+        }
+
+        internal void ApplyContacts(FingerContacts contacts, float weight)
+        {
+            weight *= Mathf.SmoothStep(0, 1, _handBlendRate);
+            var t = _touchPad.transform;
+            var normal = -t.forward;
+            var point = _contactPoint + normal * Vector3.Dot(t.position - _contactPoint, normal);
+            contacts.Reach(FingerConsts.RightIndex, point + normal * (0.006f * (1 - _indexPress)), weight);
+            if (contacts.StrikeOffset(FingerConsts.RightMiddle) is { } middle &&
+                contacts.StrikeOffset(FingerConsts.RightIndex) is { } index)
+            {
+                var spacing = Vector3.ProjectOnPlane(_rightHand.Rotation * (middle - index), normal);
+                contacts.Reach(FingerConsts.RightMiddle, point + spacing + normal * (0.011f * (1 - _middlePress)), weight);
+            }
+            contacts.ClearSurface(FingerConsts.RightRing, point, normal, weight);
+            contacts.ClearSurface(FingerConsts.RightLittle, point, normal, weight);
         }
 
         private void UpdateTimeout()

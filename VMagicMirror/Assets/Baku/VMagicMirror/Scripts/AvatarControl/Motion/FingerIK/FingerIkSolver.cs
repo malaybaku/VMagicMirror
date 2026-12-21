@@ -1,0 +1,102 @@
+using UnityEngine;
+
+namespace Baku.VMagicMirror
+{
+    // ControlRigの手首座標系で計算する。角度は付け根の開き、付け根・中間・末節の曲げの順。
+    // 親指のみ、開きの代わりに対立方向への回転を使う。
+    public sealed class FingerIkSolver
+    {
+        public readonly struct Pose
+        {
+            public readonly Quaternion Root, Middle, End;
+            public readonly Vector3 Pad;
+
+            public Pose(Quaternion root, Quaternion middle, Quaternion end, Vector3 pad)
+                => (Root, Middle, End, Pad) = (root, middle, end, pad);
+        }
+
+        private readonly Vector3 _root, _first, _second, _pad;
+        private readonly Vector3 _openAxis, _bendAxis;
+        private readonly bool _thumb;
+        private readonly float _length;
+
+        public FingerIkSolver(Vector3 root, Vector3 first, Vector3 second, bool thumb, bool left)
+        {
+            _root = root;
+            _first = first;
+            _second = second;
+            _thumb = thumb;
+            var side = left ? -1f : 1f;
+            _openAxis = thumb ? Vector3.right : Vector3.up * side;
+            _bendAxis = thumb ? Vector3.up * side : Vector3.Cross(first + second, Vector3.down).normalized;
+
+            // Distalの原点は指先ではない。隣の指節から末節の長さと指腹の厚みを推定する。
+            var padDirection = Vector3.Cross(_bendAxis, second).normalized;
+            _pad = second * (thumb ? 0.72f : 0.65f) + padDirection * (second.magnitude * 0.28f);
+            _length = first.magnitude + second.magnitude + _pad.magnitude;
+            if (_length < 0.001f) throw new System.ArgumentException("Invalid finger length");
+        }
+
+        public Vector4 Strike => _thumb ? new Vector4(38, 5, 10, 10) : new Vector4(0, 15, 24, 14);
+
+        public Pose Evaluate(Vector4 angles)
+        {
+            var root = Quaternion.AngleAxis(angles.x, _openAxis) * Quaternion.AngleAxis(angles.y, _bendAxis);
+            var middle = Quaternion.AngleAxis(angles.z, _bendAxis);
+            var end = Quaternion.AngleAxis(angles.w, _bendAxis);
+            return new Pose(root, middle, end, _root + root * (_first + middle * (_second + end * _pad)));
+        }
+
+        public Pose Solve(Vector3 target, Vector4 seed, out float weight)
+        {
+            var angles = seed;
+            var best = Evaluate(angles);
+            var bestError = (target - best.Pad).sqrMagnitude;
+            var pose = best;
+            for (var i = 0; i < 5 && bestError > 0.00000025f; i++)
+            {
+                var middle = _root + pose.Root * _first;
+                var end = middle + pose.Root * (pose.Middle * _second);
+                var bend = pose.Root * _bendAxis;
+                var a = Vector3.Cross(_openAxis, pose.Pad - _root);
+                var b = Vector3.Cross(bend, pose.Pad - _root);
+                var c = Vector3.Cross(bend, pose.Pad - middle);
+                var d = Vector3.Cross(bend, pose.Pad - end);
+                var delta = Step(a, b, c, d, target - pose.Pad, _length * 0.075f);
+                angles += delta * Mathf.Min(Mathf.Rad2Deg, 28f / Mathf.Max(0.001f, delta.magnitude));
+                angles.x = Mathf.Clamp(angles.x, _thumb ? -15 : -20, _thumb ? 105 : 20);
+                angles.y = Mathf.Clamp(angles.y, _thumb ? -40 : -12, _thumb ? 55 : 90);
+                angles.z = Mathf.Clamp(angles.z, 0, _thumb ? 65 : 105);
+                angles.w = Mathf.Clamp(angles.w, 0, _thumb ? 70 : Mathf.Min(75, 12 + angles.z * 0.9f));
+                pose = Evaluate(angles);
+                var error = (target - pose.Pad).sqrMagnitude;
+                if (error < bestError)
+                {
+                    best = pose;
+                    bestError = error;
+                }
+            }
+
+            // 自由配置や手の持ち替えで届かないときは、伸ばし切らずにFKへ戻す。
+            weight = Mathf.InverseLerp(0.65f, 0.12f, Mathf.Sqrt(bestError) / _length);
+            return best;
+        }
+
+        // 減衰最小二乗法。Jの列は各回転軸に対する指腹位置の微分。
+        // J^T (J J^T + λ² I)^-1 e を3行の外積で求め、反復中の配列確保を避ける。
+        private static Vector4 Step(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector3 error, float damping)
+        {
+            var x = new Vector4(a.x, b.x, c.x, d.x);
+            var y = new Vector4(a.y, b.y, c.y, d.y);
+            var z = new Vector4(a.z, b.z, c.z, d.z);
+            var l = damping * damping;
+            var r0 = new Vector3(x.sqrMagnitude + l, Vector4.Dot(x, y), Vector4.Dot(x, z));
+            var r1 = new Vector3(r0.y, y.sqrMagnitude + l, Vector4.Dot(y, z));
+            var r2 = new Vector3(r0.z, r1.z, z.sqrMagnitude + l);
+            var cofactor = Vector3.Cross(r1, r2);
+            var v = (error.x * cofactor + error.y * Vector3.Cross(r2, r0) + error.z * Vector3.Cross(r0, r1))
+                / Vector3.Dot(r0, cofactor);
+            return x * v.x + y * v.y + z * v.z;
+        }
+    }
+}

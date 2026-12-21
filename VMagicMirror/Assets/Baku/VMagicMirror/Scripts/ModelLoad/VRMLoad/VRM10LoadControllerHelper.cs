@@ -55,7 +55,6 @@ namespace Baku.VMagicMirror
             instance.LookAtTarget = ikTargets.LookAt;
             
             AddLookAtIK(controlRigRoot.gameObject, ikTargets.LookAt, controlRig, bipedReferences.root);
-            AddFingerRigToRightIndex(controlRig, ikTargets);
             
             return new SetupResult(fbbik, leftLegIk, rightLegIk, leftTwistRelaxer, rightTwistRelaxer);
         }
@@ -213,25 +212,6 @@ namespace Baku.VMagicMirror
 
                 eyes = Array.Empty<Transform>(),
             };
-        }
-
-        private static void AddFingerRigToRightIndex(Vrm10RuntimeControlRig controlRig, IKTargetTransforms ikTargets)
-        {
-            //NOTE: FinalIKのサンプルにあるFingerRigを持ち込んでみる。
-            var rightHand = controlRig.GetBoneTransform(HumanBodyBones.RightHand);
-
-            var fingerRig = rightHand.gameObject.AddComponent<FingerRig>();
-            fingerRig.AddFinger(
-                controlRig.GetBoneTransform(HumanBodyBones.RightIndexProximal),
-                controlRig.GetBoneTransform(HumanBodyBones.RightIndexIntermediate),
-                controlRig.GetBoneTransform(HumanBodyBones.RightIndexDistal),
-                ikTargets.RightIndex
-                );
-            //とりあえず無効化し、有効にするのはInputDeviceToMotionの責務にする
-            fingerRig.weight = 0.0f;
-            fingerRig.fingers[0].rotationDOF = Finger.DOF.One;
-            fingerRig.fingers[0].weight = 1.0f;
-            fingerRig.fingers[0].rotationWeight = 0;
         }
 
         // NOTE: とくにハンドトラッキング中のねじれの対策として追加する。

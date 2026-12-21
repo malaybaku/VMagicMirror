@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using Baku.VMagicMirror.Installer;
 using UnityEngine;
 using Zenject;
@@ -272,7 +271,9 @@ namespace Baku.VMagicMirror
         
         public Pose GetPose() => new(transform.position, transform.rotation); 
         
-        private Transform[][] _keys = null;
+        private Pose[][] _keys;
+        private Mesh _leftMesh;
+        private Mesh _rightMesh;
 
         [Inject]
         public void Initialize(IDevicesRoot parent) => transform.parent = parent.Transform;
@@ -282,7 +283,6 @@ namespace Baku.VMagicMirror
             if (keyPrefab != null)
             {
                 InitializeKeys();
-                CombineMeshes();
                 
                 var t = transform;
                 t.position = initialPosition;
@@ -295,88 +295,34 @@ namespace Baku.VMagicMirror
         {
             Vector3 zOffset = -radius[0] * Vector3.forward;
             
-            _keys = new Transform[keyCodeNames.Length][];
-
+            var builder = new KeyboardMeshBuilder(keyPrefab);
+            _keys = new Pose[keyCodeNames.Length][];
             for (int i = 0; i < keyCodeNames.Length; i++)
             {
-                _keys[i] = new Transform[keyCodeNames[i].Length];
-
+                _keys[i] = new Pose[keyCodeNames[i].Length];
                 float angleAdjust = angleOffset[i] - keyCodeNames[i].Length * 0.5f * anglePerItem[i];
                 for (int j = 0; j < keyCodeNames[i].Length; j++)
                 {
-                    float angle = (j * anglePerItem[i] + angleAdjust) * Mathf.Deg2Rad;
-                    var key = Instantiate(keyPrefab, this.transform);
-                    key.GetComponentInChildren<MeshRenderer>().material = HIDMaterialUtil.Instance.GetKeyMaterial();
-
-                    key.localPosition = 
-                        radius[i] * new Vector3(Mathf.Sin(angle), 0, Mathf.Cos(angle)) + 
-                        zOffset;
-
-                    var child = key.GetChild(0);
-                    child.localRotation = Quaternion.Euler(
-                        child.localRotation.eulerAngles.x, 
-                        angle * Mathf.Rad2Deg, 
-                        0
-                        );
-
-                    _keys[i][j] = key.transform;
+                    float angle = j * anglePerItem[i] + angleAdjust;
+                    var rotation = Quaternion.AngleAxis(angle, Vector3.up);
+                    var pose = new Pose(rotation * Vector3.forward * radius[i] + zOffset, rotation);
+                    _keys[i][j] = pose;
+                    builder.Add(pose, j < _leftHandMeshLimits[i]);
                 }
             }
+
+            (_leftMesh, _rightMesh) = builder.Build();
+            GetComponent<MeshFilter>().sharedMesh = _leftMesh;
+            rightHandMeshFilter.sharedMesh = _rightMesh;
+            var material = HIDMaterialUtil.Instance.GetKeyMaterial();
+            GetComponent<MeshRenderer>().sharedMaterial = material;
+            rightHandMeshFilter.GetComponent<MeshRenderer>().sharedMaterial = material;
         }
 
-        private void CombineMeshes()
+        private void OnDestroy()
         {
-            //NOTE: 左手のキーと右手のキーを別のインスタンスに区切り、右だけ消せるようにする。
-            
-            //NOTE: サブメッシュ用の子要素が入っているため、childCountを使うのはNG
-            int totalCount = _keys.Sum(row => row.Length);
-            int leftHandCount = _leftHandMeshLimits.Sum();
-            int rightHandCount = totalCount - leftHandCount;
-
-            var leftMeshFilters = new MeshFilter[leftHandCount];
-            var rightMeshFilters = new MeshFilter[rightHandCount];
-
-            int leftIndex = 0;
-            int rightIndex = 0;
-            for (int i = 0; i < _keys.Length; i++)
-            {
-                for (int j = 0; j < _keys[i].Length; j++)
-                {
-                    var filter = _keys[i][j].GetComponentInChildren<MeshFilter>();
-                    if (j < _leftHandMeshLimits[i])
-                    {
-                        leftMeshFilters[leftIndex] = filter;
-                        leftIndex++;
-                    }
-                    else
-                    {
-                        rightMeshFilters[rightIndex] = filter;
-                        rightIndex++;
-                    }
-                }
-            }
-
-            var leftCombine = new CombineInstance[leftMeshFilters.Length];
-            for (int i = 0; i < leftCombine.Length; i++)
-            {
-                leftCombine[i].mesh = leftMeshFilters[i].sharedMesh;
-                leftCombine[i].transform = leftMeshFilters[i].transform.localToWorldMatrix;
-                leftMeshFilters[i].gameObject.SetActive(false);
-            }
-            var leftMeshFilter = GetComponent<MeshFilter>();
-            leftMeshFilter.mesh = new Mesh();
-            leftMeshFilter.mesh.CombineMeshes(leftCombine);
-
-            var rightCombine = new CombineInstance[rightMeshFilters.Length];
-            for (int i = 0; i < rightCombine.Length; i++)
-            {
-                rightCombine[i].mesh = rightMeshFilters[i].sharedMesh;
-                rightCombine[i].transform = rightMeshFilters[i].transform.localToWorldMatrix;
-                rightMeshFilters[i].gameObject.SetActive(false);
-            }
-
-            rightHandMeshFilter.mesh = new Mesh();
-            rightHandMeshFilter.mesh.CombineMeshes(rightCombine);
+            Destroy(_leftMesh);
+            Destroy(_rightMesh);
         }
 
         /// <summary>
@@ -396,7 +342,7 @@ namespace Baku.VMagicMirror
         private KeyTargetData GetTwoHandKeyTargetData(string key)
         {
             var (row, col) = GetKeyIndex(key);
-            var keyTransform = _keys[row][col];
+            var position = transform.TransformPoint(_keys[row][col].position);
 
             int fingerNumber = GetFingerNumberOfKey(key);
             return new KeyTargetData()
@@ -404,9 +350,8 @@ namespace Baku.VMagicMirror
                 row = row,
                 col = col,
                 fingerNumber = fingerNumber,
-                keyTransform = keyTransform,
-                position = keyTransform.position,
-                positionWithOffset = keyTransform.position + FingerNumberToOffset(fingerNumber),
+                position = position,
+                positionWithOffset = position + FingerNumberToOffset(fingerNumber),
             };
         }
 
@@ -422,7 +367,7 @@ namespace Baku.VMagicMirror
             //剰余により、右側にあるはずのキーを勝手に左側のキーに充て直す
             int limitIndex = _leftHandFingerIndexLimits[rawData.row];
             int modCol = rawData.col % (limitIndex + 1);
-            var keyTransform = _keys[rawData.row][modCol];
+            var position = transform.TransformPoint(_keys[rawData.row][modCol].position);
             //割り当てたキーがスペーサー("_")の場合があるため、専用の方法で指を割り当てる。
             int fingerNumber = _leftHandOnlyFingerMapper[rawData.row][modCol];
             
@@ -431,9 +376,8 @@ namespace Baku.VMagicMirror
                 row = rawData.row,
                 col = modCol,
                 fingerNumber = fingerNumber,
-                keyTransform = keyTransform,
-                position = keyTransform.position,
-                positionWithOffset = keyTransform.position + FingerNumberToOffset(fingerNumber),
+                position = position,
+                positionWithOffset = position + FingerNumberToOffset(fingerNumber),
             };
         }
 
@@ -554,7 +498,6 @@ namespace Baku.VMagicMirror
             public int row;
             public int col;
             public int fingerNumber;
-            public Transform keyTransform;
             public Vector3 position;
             public Vector3 positionWithOffset;
 

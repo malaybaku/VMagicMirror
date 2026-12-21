@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Windows.Forms;
 using Baku.VMagicMirror.Installer;
 using UnityEngine;
 using Zenject;
@@ -8,256 +9,18 @@ namespace Baku.VMagicMirror
     [RequireComponent(typeof(MeshFilter))]
     public sealed class KeyboardProvider : MonoBehaviour
     {
-        #region static readonlyなキーマッピング
-        
-        //System.Windows.Forms.Keysの値を見ながら、手元のキーボードを参考に。
-        //"_"とあるのは基本的に叩かれないスペーサー
-        //ここの表記が日本語キーボードを上下逆にしたようなジャグ配列になっていればOK
-        //見た目で確認できるようにあえて横長に書いておく。
-        private static readonly string[][] keyCodeNames = new string[][]
-        {
-            new string[] { "LControlKey", "LWin", "LMenu", "_",  "_", "_", "Space", "_",  "_", "_", "_", "_",         "_",                             "RMenu",       "RControlKey",  "Left",   "Down", "Right",        "NumPad0", "_",       "Decimal",  "_", },
-            new string[] { "LShiftKey", "_", "Z", "X",   "C",  "V",  "B",  "N",     "M",  "Oemcomma", "OemPeriod", "OemQuestion", "OemBackslash",    "_",         "RShiftKey",  "_",      "Up",   "_",            "NumPad1", "NumPad2", "NumPad3",  "_" },
-            new string[] { "CapsLock", "_",  "A",    "S",   "D",  "F",  "G",  "H",     "J",  "K",        "L",      "Oemplus",     "OemSemicolon", "OemCloseBrackets", "Enter",  "_",      "_",    "_",            "NumPad4", "NumPad5", "NumPad6",  "_"},
-            new string[] { "Tab",         "Q",    "W",   "E",  "R",  "T",  "Y",     "U",  "I",        "O",         "P",           "Oemtilde", "OemOpenBrackets",     "_", "_",  "Delete", "End",  "PageDown",     "NumPad7", "NumPad8", "NumPad9",  "Add", },
-            new string[] { "_",           "D1",   "D2",  "D3", "D4", "D5", "D6",    "D7", "D8",       "D9",        "D0",          "OemMinus", "OemQuotes", "OemPipe",  "Back",  "Insert", "Home", "PageUp",       "NumLock", "Divide",  "Multiply", "Subtract", },
-            new string[] { "Escape", "_", "_", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12",                                                       "PrintScreen", "Scroll", "Pause", },
-        };
+        // 両形式とも同じ配列・担当指を使う。比較する場合はここだけ切り替える。
+        private const bool UseSplitKeyboard = false;
 
-        //指番号。FingerAnimator.Fingersの値を書いてもいいが、字が増えすぎてもアレなので番号で入れてます
-        //TOOD: ここのマップを可変にしてもいいかも(ぜんぶ人差し指にしたら一本指打法になるとか)
-        private static readonly Dictionary<string, int> fingerMapper = new Dictionary<string, int>()
-        {
-
-            #region 1列目の左側
-
-            ["LControlKey"] = 4,
-            ["LWin"] = 4,
-            ["Alt"] = 4,
-
-            ["Space"] = 0,
-
-            ["RControlKey"] = 9,
-
-            #endregion
-
-            #region 2列目の左側
-
-            ["LShiftKey"] = 4,
-            ["Z"] = 4,
-            ["X"] = 3,
-            ["C"] = 2,
-            ["V"] = 1,
-            ["B"] = 1,
-            ["N"] = 6,
-            ["M"] = 6,
-            ["Oemcomma"] = 6,
-            ["OemPeriod"] = 7,
-            ["OemQuestion"] = 7,
-            ["OemBackslash"] = 8,
-            ["RShiftKey"] = 9,
-
-            #endregion
-
-            #region 3列目の左側
-
-            ["CapsLock"] = 4,
-            ["A"] = 4,
-            ["S"] = 3,
-            ["D"] = 2,
-            ["F"] = 1,
-            ["G"] = 1,
-            ["H"] = 6,
-            ["J"] = 6,
-            ["K"] = 7,
-            ["L"] = 8,
-            ["Oemplus"] = 8,
-            ["OemSemicolon"] = 8,
-            ["OemCloseBrackets"] = 8,
-            ["Enter"] = 9,
-
-            #endregion
-
-            #region 4列目の左側
-
-            ["Tab"] = 4,
-            ["Q"] = 4,
-            ["W"] = 3,
-            ["E"] = 2,
-            ["R"] = 1, 
-            ["T"] = 1,
-            ["Y"] = 6,
-            ["U"] = 6,
-            ["I"] = 6,
-            ["O"] = 7,
-            ["P"] = 8,
-            ["Oemtilde"] = 8,
-            ["OemOpenBrackets"] = 8,
-
-            #endregion
-
-            #region 5列目の左側
-
-            ["D1"] = 4,
-            ["D2"] = 3,
-            ["D3"] = 2,
-            ["D4"] = 1,
-            ["D5"] = 1,
-            ["D6"] = 1,
-            ["D7"] = 6,
-            ["D8"] = 7,
-            ["D9"] = 7,
-            ["D0"] = 8,
-            ["OemMinus"] = 8,
-            ["OemQuotes"] = 8,
-            ["OemPipe"] = 8,
-            ["Back"] = 8,
-
-            #endregion
-
-            #region 6列目
-            ["Escape"] = 4,
-
-            ["F1"] = 3,
-            ["F2"] = 3,
-            ["F3"] = 2,
-            ["F4"] = 2,
-            ["F5"] = 1,
-            ["F6"] = 1,
-            ["F7"] = 6,
-            ["F8"] = 6,
-            ["F9"] = 7,
-            ["F10"] = 7,
-            ["F11"] = 8,
-            ["F12"] = 8,
-
-            ["PrintScreen"] = 7,
-            ["Scroll"] = 7,
-            ["Pause"] = 7,
-            #endregion
-
-            #region 矢印キーとかのあるエリア
-
-            ["Left"] = 6,
-            ["Down"] = 7,
-            ["Right"] = 8,
-
-            ["Up"] = 7,
-
-            ["Delete"] = 6,
-            ["End"] = 7,
-            ["PageDown"] = 8,
-
-            ["Insert"] = 6,
-            ["Home"] = 7,
-            ["PageUp"] = 8,
-
-            #endregion
-
-            #region テンキー
-
-            ["NumPad0"] = 6,
-            ["Decimal"] = 8,
-
-            ["NumPad1"] = 6,
-            ["NumPad2"] = 7,
-            ["NumPad3"] = 8,
-
-            ["NumPad4"] = 6,
-            ["NumPad5"] = 7,
-            ["NumPad6"] = 8,
-
-            ["NumPad7"] = 6,
-            ["NumPad8"] = 7,
-            ["NumPad9"] = 8,
-
-            ["NumLock"] = 6,
-            ["Divide"] = 7,
-            ["Multiply"] = 8,
-
-            ["Subtract"] = 8,
-            ["Add"] = 8,
-
-            #endregion
-
-        };
-
-        //キーボードの各行において、左手で叩く事になっているいちばん右のキーの(keyCodeNamesの中での)列番号
-        //スペーサー("_"扱いのキー)がある関係で物理キーボードの値とはズレてる事に注意
-        private static readonly int[] _leftHandFingerIndexLimits = new[]
-        {
-            6,
-            6,
-            7,
-            5,
-            6,
-            8,
-        };
-        
-        //左手だけでキーボードを打つモートになったときに表示するキーのインデックスの上限(上限は含まない)
-        //_leftHandFingerIndexLimitsの各値より大きい値を、見た目が揃うように設定する
-        private static readonly int[] _leftHandMeshLimits = new[]
-        {
-            7,
-            7,
-            8,
-            8,
-            8,
-            8,
-        };
-
-        
-        //左手のみで打鍵するとき、_lefHandFingerIndexLimitsのインデックスまでの各行のキーをどの指で叩くか決めた一覧。
-        //スペーサーになってる(本来存在しない)キーを叩く可能性があるのでfingerMapperとは別に定義する必要がある
-        private static readonly int[][] _leftHandOnlyFingerMapper = new[]
-        {
-            new int[] { 4, 4, 3, 3, 2, 2, 0, },
-            new int[] { 4, 3, 3, 2, 2, 1, 1, },
-            new int[] { 4, 3, 3, 2, 2, 1, 1, 1, },
-            new int[] { 4, 3, 3, 2, 1, 1, },
-            new int[] { 4, 3, 3, 2, 2, 1, 1, },
-            new int[] { 4, 4, 3, 3, 2, 2, 1, 1, 1, },
-        };
-
-        #endregion
-        
         [SerializeField] private Transform keyPrefab = null;
         [SerializeField] private MeshFilter rightHandMeshFilter = null;
         [SerializeField] private Vector3 initialPosition = Vector3.zero;
         [SerializeField] private Vector3 initialRotation = Vector3.zero;
         [SerializeField] private float initialScale = 0.5f;
         
-        //NOTE: 最前列のradiusを使ってキー全体の位置をクイッとずらしたりするので注意
-        [SerializeField]
-        float[] radius = new float[]
-        {
-            0.2f,
-            0.26f,
-            0.32f,
-            0.38f,
-            0.44f,
-            0.50f
-        };
-
-        [SerializeField]
-        float[] angleOffset = new float[]
-        {
-            0.0f,
-            2.5f,
-            0.0f,
-            2.0f,
-            0.0f,
-        };
-
-        [SerializeField]
-        float[] anglePerItem = new float[]
-        {
-            5.0f,
-            5.0f,
-            4.0f,
-            4.0f,
-            3.0f,
-        };
+        [SerializeField, Tooltip("Local spacing in metres (column, row)")] private Vector2 pitch = new(0.032f, 0.030f);
+        [SerializeField] private KeyboardShape unifiedShape = new();
+        [SerializeField] private KeyboardShape splitShape = new();
 
         private KeyboardVisibilityView _visibilityView = null;
         public KeyboardVisibilityView GetVisibilityView()
@@ -271,7 +34,7 @@ namespace Baku.VMagicMirror
         
         public Pose GetPose() => new(transform.position, transform.rotation); 
         
-        private Pose[][] _keys;
+        private readonly Dictionary<Keys, Pose> _keys = new();
         private Mesh _leftMesh;
         private Mesh _rightMesh;
 
@@ -291,24 +54,46 @@ namespace Baku.VMagicMirror
             }
         }
 
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            pitch.x = Mathf.Max(0.001f, pitch.x);
+            pitch.y = Mathf.Max(0.001f, pitch.y);
+            if (unifiedShape != null)
+            {
+                System.Array.Resize(ref unifiedShape.rows, KeyboardLayout.RowCount);
+            }
+            if (splitShape != null)
+            {
+                System.Array.Resize(ref splitShape.rows, KeyboardLayout.RowCount);
+            }
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            foreach (var key in KeyboardLayout.KeysById.Values)
+            {
+                var pose = GetLocalPose(key, UseSplitKeyboard);
+                var position = transform.TransformPoint(pose.position);
+                Gizmos.color = key.IsLeft ? Color.cyan : Color.yellow;
+                Gizmos.DrawRay(position, transform.rotation * pose.up * 0.012f);
+                Gizmos.DrawLine(position, position + FingerNumberToOffset(key.Finger));
+                UnityEditor.Handles.Label(position, key.Id.ToString());
+            }
+        }
+#endif
+
+        internal Pose GetLocalPose(KeyboardKey key, bool split)
+            => KeyboardGeometry.GetLocalPose(key, pitch, split ? splitShape : unifiedShape, split);
+
         private void InitializeKeys()
         {
-            Vector3 zOffset = -radius[0] * Vector3.forward;
-            
             var builder = new KeyboardMeshBuilder(keyPrefab);
-            _keys = new Pose[keyCodeNames.Length][];
-            for (int i = 0; i < keyCodeNames.Length; i++)
+            foreach (var key in KeyboardLayout.KeysById.Values)
             {
-                _keys[i] = new Pose[keyCodeNames[i].Length];
-                float angleAdjust = angleOffset[i] - keyCodeNames[i].Length * 0.5f * anglePerItem[i];
-                for (int j = 0; j < keyCodeNames[i].Length; j++)
-                {
-                    float angle = j * anglePerItem[i] + angleAdjust;
-                    var rotation = Quaternion.AngleAxis(angle, Vector3.up);
-                    var pose = new Pose(rotation * Vector3.forward * radius[i] + zOffset, rotation);
-                    _keys[i][j] = pose;
-                    builder.Add(pose, j < _leftHandMeshLimits[i]);
-                }
+                var pose = GetLocalPose(key, UseSplitKeyboard);
+                _keys.Add(key.Id, pose);
+                builder.Add(pose, key.IsLeft);
             }
 
             (_leftMesh, _rightMesh) = builder.Build();
@@ -337,171 +122,43 @@ namespace Baku.VMagicMirror
         public Vector3 KeyboardUp => transform.up;
 
         public KeyTargetData GetKeyTargetData(string key, bool isLeftHandOnly = false)
-            => isLeftHandOnly ? GetLeftHandTargetData(key) : GetTwoHandKeyTargetData(key);
-        
-        private KeyTargetData GetTwoHandKeyTargetData(string key)
-        {
-            var (row, col) = GetKeyIndex(key);
-            var position = transform.TransformPoint(_keys[row][col].position);
+            => GetKeyTargetData(KeyboardKeyMapper.Resolve(key, isLeftHandOnly));
 
-            int fingerNumber = GetFingerNumberOfKey(key);
-            return new KeyTargetData()
-            {
-                row = row,
-                col = col,
-                fingerNumber = fingerNumber,
-                position = position,
-                positionWithOffset = position + FingerNumberToOffset(fingerNumber),
-            };
+        internal KeyTargetData GetKeyTargetData(KeyboardKey key)
+        {
+            var pose = _keys[key.Id];
+            var t = transform;
+            return new KeyTargetData(key.Id, key.Finger, t.TransformPoint(pose.position), t.rotation * pose.rotation);
         }
 
-        private KeyTargetData GetLeftHandTargetData(string key)
-        {
-            var rawData = GetTwoHandKeyTargetData(key);
-            //元から左手で叩くキーはそのままでOK
-            if (rawData.IsLeftHandPreffered)
-            {
-                return rawData;
-            }
-
-            //剰余により、右側にあるはずのキーを勝手に左側のキーに充て直す
-            int limitIndex = _leftHandFingerIndexLimits[rawData.row];
-            int modCol = rawData.col % (limitIndex + 1);
-            var position = transform.TransformPoint(_keys[rawData.row][modCol].position);
-            //割り当てたキーがスペーサー("_")の場合があるため、専用の方法で指を割り当てる。
-            int fingerNumber = _leftHandOnlyFingerMapper[rawData.row][modCol];
-            
-            return new KeyTargetData()
-            {
-                row = rawData.row,
-                col = modCol,
-                fingerNumber = fingerNumber,
-                position = position,
-                positionWithOffset = position + FingerNumberToOffset(fingerNumber),
-            };
-        }
-
-        private static int GetFingerNumberOfKey(string key)
-        {
-            string sanitized = SanitizeKey(key);
-            //不明な場合は[0][0]なので左手小指にしておけばOK
-            return fingerMapper.ContainsKey(sanitized) ?
-                fingerMapper[sanitized] :
-                FingerConsts.LeftLittle;
-        }
-
-        //row: 手前から数えた0始まりの行、例えばASDFキーがあるのは第2行
-        //col: 左から数えた0始まりの列、例えばFキーは第4列
-        private (int row, int col) GetKeyIndex(string key)
-        {
-            string sanitized = SanitizeKey(key);
-            for (int i = 0; i < keyCodeNames.Length; i++)
-            {
-                int len = keyCodeNames[i].Length;
-                for (int j = 0; j < keyCodeNames[i].Length; j++)
-                {
-                    if (keyCodeNames[i][j] == sanitized)
-                    {
-                        return (i, j);
-                    }
-                }
-            }
-            
-            //ランダムとかでもいいが。
-            return (0, 0);
-        }
-        
+        // 現行の手首用の補正はワールド座標で固定。キー表面の姿勢は指先用に別途保持する。
         private static Vector3 FingerNumberToOffset(int fingerNumber)
         {
-            //NOTE: いったん面倒なので決め打ちする。指と指の間隔。
-            const float fingerHorizontalLengthUnit = 0.015f;
-
-            //何もしないと中指の位置で合わせに行くと考え、そこから隣の指を使うときに横へ調整
-            float length = 0;
-            switch (fingerNumber)
+            const float unit = 0.015f;
+            var offset = fingerNumber switch
             {
-                case FingerConsts.LeftThumb:
-                    length = -2 * fingerHorizontalLengthUnit;
-                    break;
-                case FingerConsts.LeftIndex:
-                    length = -2 * fingerHorizontalLengthUnit;
-                    break;
-                case FingerConsts.LeftMiddle:
-                    length = 0 * fingerHorizontalLengthUnit;
-                    break;
-                case FingerConsts.LeftRing:
-                    length = 1 * fingerHorizontalLengthUnit;
-                    break;
-                case FingerConsts.LeftLittle:
-                    length = 2 * fingerHorizontalLengthUnit;
-                    break;
-                case FingerConsts.RightThumb:
-                    length = 2 * fingerHorizontalLengthUnit;
-                    break;
-                case FingerConsts.RightIndex:
-                    length = 2 * fingerHorizontalLengthUnit;
-                    break;
-                case FingerConsts.RightMiddle:
-                    length = 0 * fingerHorizontalLengthUnit;
-                    break;
-                case FingerConsts.RightRing:
-                    length = -1 * fingerHorizontalLengthUnit;
-                    break;
-                case FingerConsts.RightLittle:
-                    length = -2 * fingerHorizontalLengthUnit;
-                    break;
-                default:
-                    break;
-            }
-
-            return Vector3.right * length;
+                FingerConsts.LeftThumb or FingerConsts.LeftIndex or FingerConsts.RightLittle => -2,
+                FingerConsts.RightRing => -1,
+                FingerConsts.LeftRing => 1,
+                FingerConsts.RightThumb or FingerConsts.RightIndex or FingerConsts.LeftLittle => 2,
+                _ => 0,
+            };
+            return Vector3.right * (unit * offset);
         }
 
-        private static string SanitizeKey(string key)
+        public readonly struct KeyTargetData
         {
-            //note: エイリアスのあるキー名を一方向に倒す。
-            switch (key)
-            {
-                case "Return":
-                    return "Enter";
-                case "Capital":
-                    return "CapsLock";
-                case "Prior":
-                    return "PageUp";
-                case "Next":
-                    return "PageDown";
-                case "Snapshot":
-                    return "PrintScreen";
-                case "Oem1":
-                    return "OemSemicolon";
-                case "Oem2":
-                    return "OemQuestion";
-                case "Oem3":
-                    return "Oemtilde";
-                case "Oem4":
-                    return "OemOpenBrackets";
-                case "Oem5":
-                    return "OemPipe";
-                case "Oem6":
-                    return "OemCloseBrackets";
-                case "Oem7":
-                    return "OemQuotes";
-                case "Oem102":
-                    return "OemBackslash";
-                default:
-                    return key;
-            }
-        }
+            public readonly Keys Id;
+            public readonly int fingerNumber;
+            public readonly Vector3 position;
+            public readonly Quaternion Rotation;
+            public Vector3 Normal => Rotation * Vector3.up;
+            public Vector3 Forward => Rotation * Vector3.forward;
+            public Vector3 positionWithOffset => position + FingerNumberToOffset(fingerNumber);
+            public bool IsLeftHandPreffered => fingerNumber < FingerConsts.RightThumb;
 
-        public struct KeyTargetData
-        {
-            public int row;
-            public int col;
-            public int fingerNumber;
-            public Vector3 position;
-            public Vector3 positionWithOffset;
-
-            public bool IsLeftHandPreffered => fingerNumber < 5;
+            public KeyTargetData(Keys id, int finger, Vector3 position, Quaternion rotation)
+                => (Id, fingerNumber, this.position, Rotation) = (id, finger, position, rotation);
         }
     }
 }

@@ -226,7 +226,7 @@ namespace Baku.VMagicMirror
         [SerializeField] private MeshFilter rightHandMeshFilter = null;
         [SerializeField] private Vector3 initialPosition = Vector3.zero;
         [SerializeField] private Vector3 initialRotation = Vector3.zero;
-        [SerializeField] private Vector3 initialScale = Vector3.one;
+        [SerializeField] private float initialScale = 0.5f;
         
         //NOTE: 最前列のradiusを使ってキー全体の位置をクイッとずらしたりするので注意
         [SerializeField]
@@ -287,7 +287,7 @@ namespace Baku.VMagicMirror
                 var t = transform;
                 t.position = initialPosition;
                 t.rotation = Quaternion.Euler(initialRotation);
-                t.localScale = initialScale;
+                t.localScale = Vector3.one * initialScale;
             }
         }
 

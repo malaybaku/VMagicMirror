@@ -8,7 +8,7 @@ namespace Baku.VMagicMirror
         //NOTE: この辺の基準値はMegumi Baxterさんの表示時にちょうどよくなる値
         [SerializeField] private Vector3 refKeyboardPosition = new Vector3(0, 0.9f, 0.28f);
         [SerializeField] private Vector3 refKeyboardRotation = Vector3.zero;
-        [SerializeField] private Vector3 refKeyboardScale = new Vector3(0.5f, 1f, 0.5f);
+        [SerializeField] private float refKeyboardScale = 0.5f;
 
         [SerializeField] private Vector3 refTouchpadPosition = new Vector3(0.25f, 0.98f, 0.25f);
         [SerializeField] private Vector3 refTouchpadRotation = new Vector3(60, 30, 0);
@@ -76,11 +76,7 @@ namespace Baku.VMagicMirror
                     refKeyboardPosition.y * p.HeightFactor,
                     refKeyboardPosition.z * p.ArmLengthFactor
                 );
-                keyboardTransform.localScale = new Vector3(
-                    refKeyboardScale.x * p.ArmLengthFactor,
-                    1.0f,
-                    refKeyboardScale.z * p.ArmLengthFactor
-                );
+                keyboardTransform.localScale = Vector3.one * (refKeyboardScale * p.ArmLengthFactor);
             }
 
             void SetTouchPadLayout(DeviceLayoutAutoAdjustParameters p)

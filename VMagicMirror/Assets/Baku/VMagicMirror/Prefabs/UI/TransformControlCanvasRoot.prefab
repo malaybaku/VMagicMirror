@@ -60,7 +60,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   refKeyboardPosition: {x: 0, y: 0.9, z: 0.28}
   refKeyboardRotation: {x: 0, y: 0, z: 0}
-  refKeyboardScale: {x: 0.5, y: 1, z: 0.5}
+  refKeyboardScale: 0.5
   refTouchpadPosition: {x: 0.25, y: 0.98, z: 0.25}
   refTouchpadRotation: {x: 60, y: 30, z: 0}
   refTouchpadScale: {x: 0.15, y: 0.15, z: 0}

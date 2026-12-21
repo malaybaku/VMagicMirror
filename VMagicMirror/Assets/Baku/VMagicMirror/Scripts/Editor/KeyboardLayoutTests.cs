@@ -75,12 +75,22 @@ namespace Baku.VMagicMirror.Tests
             Assert.That(GetPose(Keys.Enter).position.y, Is.EqualTo(outer.position.y).Within(1e-6f));
         }
 
+        private static KeyboardProvider LoadKeyboard()
+            => AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/Baku/VMagicMirror/Prefabs/Devices/Keyboard.prefab").GetComponent<KeyboardProvider>();
+
+        [Test]
+        public void InitialRotationRaisesTheBackAndFacesTheAvatar()
+        {
+            var rotation = LoadKeyboard().InitialRotation;
+            Assert.That((rotation * Vector3.forward).y, Is.Positive);
+            Assert.That((rotation * Vector3.up).z, Is.Negative);
+        }
+
         [Test]
         public void PrefabLayoutCentersHomeKeysAndSeparatesKeyCaps()
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
-                "Assets/Baku/VMagicMirror/Prefabs/Devices/Keyboard.prefab");
-            var keyboard = prefab.GetComponent<KeyboardProvider>();
+            var keyboard = LoadKeyboard();
             Pose GetPose(Keys id) => keyboard.GetLocalPose(KeyboardLayout.KeysById[id]);
 
             var f = GetPose(Keys.F).position;

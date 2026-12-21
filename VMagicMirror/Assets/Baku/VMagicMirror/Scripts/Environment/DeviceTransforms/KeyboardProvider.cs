@@ -27,7 +27,10 @@ namespace Baku.VMagicMirror
             return _visibilityView;
         }
         
-        public Pose GetPose() => new(transform.position, transform.rotation); 
+        public Pose GetPose() => new(transform.position, transform.rotation);
+
+        // 起動時と体格補正時で、同じキーボードの傾きを使う。
+        public Quaternion InitialRotation => Quaternion.Euler(initialRotation);
         
         private readonly Dictionary<Keys, Pose> _keys = new();
         private Mesh _leftMesh;
@@ -44,7 +47,7 @@ namespace Baku.VMagicMirror
                 
                 var t = transform;
                 t.position = initialPosition;
-                t.rotation = Quaternion.Euler(initialRotation);
+                t.localRotation = InitialRotation;
                 t.localScale = Vector3.one * initialScale;
             }
         }

@@ -7,7 +7,6 @@ namespace Baku.VMagicMirror
     {
         //NOTE: この辺の基準値はMegumi Baxterさんの表示時にちょうどよくなる値
         [SerializeField] private Vector3 refKeyboardPosition = new Vector3(0, 0.9f, 0.28f);
-        [SerializeField] private Vector3 refKeyboardRotation = Vector3.zero;
         [SerializeField] private float refKeyboardScale = 0.5f;
 
         [SerializeField] private Vector3 refTouchpadPosition = new Vector3(0.25f, 0.98f, 0.25f);
@@ -70,7 +69,7 @@ namespace Baku.VMagicMirror
             {
                 var keyboardTransform = _keyboard.transform;
 
-                keyboardTransform.localRotation = Quaternion.Euler(refKeyboardRotation);
+                keyboardTransform.localRotation = _keyboard.InitialRotation;
                 keyboardTransform.localPosition = new Vector3(
                     refKeyboardPosition.x * p.ArmLengthFactor,
                     refKeyboardPosition.y * p.HeightFactor,

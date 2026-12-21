@@ -113,7 +113,7 @@ MonoBehaviour:
     type: 3}
   rightHandMeshFilter: {fileID: 3247404649506311938}
   initialPosition: {x: 0, y: 0.9, z: 0.28}
-  initialRotation: {x: 0, y: 0, z: 0}
+  initialRotation: {x: -40, y: 0, z: 0}
   initialScale: 0.5
   geometry:
     pitch: {x: 0.032, y: 0.03}

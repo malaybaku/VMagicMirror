@@ -52,6 +52,7 @@ namespace Baku.VMagicMirror
         public CarHandleIkGenerator CarHandle { get; private set; }
         public ArcadeStickHandIKGenerator ArcadeStickHand { get; private set; }
         public PenTabletHandIKGenerator PenTabletHand { get; private set; }
+        private PenController _pen;
 
         private AlwaysDownHandIkGenerator _downHand;
         public ClapMotionHandIKGenerator ClapMotion { get; private set; }
@@ -165,6 +166,7 @@ namespace Baku.VMagicMirror
             ParticleStore particleStore,
             KeyboardProvider keyboardProvider,
             GamepadProvider gamepadProvider,
+            PenController pen,
             MidiControllerProvider midiControllerProvider,
             TouchPadProvider touchPadProvider,
             ArcadeStickProvider arcadeStickProvider,
@@ -200,6 +202,7 @@ namespace Baku.VMagicMirror
                 );
 
             _rightHandTarget = ikTargets.RightHand;
+            _pen = pen;
             _leftHandTarget = ikTargets.LeftHand;
 
             vrmLoadable.VrmLoaded += OnVrmLoaded;
@@ -214,7 +217,7 @@ namespace Baku.VMagicMirror
             ArcadeStickHand = new ArcadeStickHandIKGenerator(dependency, vrmLoadable, arcadeStickProvider);
             CarHandle = new CarHandleIkGenerator(dependency, carHandleAngleGenerator, carHandleProvider, carHandleFingerController);
             _downHand = new AlwaysDownHandIkGenerator(dependency, switchableHandDownIk);
-            PenTabletHand = new PenTabletHandIKGenerator(dependency, vrmLoadable, penTabletProvider);
+            PenTabletHand = new PenTabletHandIKGenerator(dependency, vrmLoadable, penTabletProvider, pen);
             ClapMotion = new ClapMotionHandIKGenerator(dependency, vrmLoadable, elbowMotionModifier, colliderBasedAvatarParamLoader);
 
             _mediaPipeHand = mediaPipeHand;
@@ -489,6 +492,7 @@ namespace Baku.VMagicMirror
         // TargetTypeは遷移開始時に変わる。持ち替え中は手がデバイスに近づいてから接触を強める。
         internal void ApplyFingerContacts()
         {
+            _pen.UpdatePose();
             var contacts = fingerController.Contacts;
             if (contacts == null || AlwaysHandDown.Value || fingerController.ContactWeight <= 0f) return;
             Apply(_leftTargetType.Value, true, _leftHandStateBlendCount, _prevLeftHand);
@@ -501,6 +505,9 @@ namespace Baku.VMagicMirror
                 if (weight <= 0f) return;
                 switch (type)
                 {
+                    case HandTargetType.PenTablet when EnableHidArmMotion:
+                        _pen.ApplyContacts(contacts, weight);
+                        break;
                     case HandTargetType.Keyboard when EnableHidArmMotion:
                         typing.ApplyContacts(contacts, left, weight);
                         break;

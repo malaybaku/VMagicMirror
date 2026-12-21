@@ -25,14 +25,12 @@ namespace Baku.VMagicMirror.IK
         {
             _penTablet.SetHandOnPenTablet(true);
             Dependency.Reactions.FingerController.RightHandPenTabletMode = true;
-            // _fingerController.GripRightHand();
         }
 
         public void Quit(IHandIkState nextState)
         {
             _penTablet.SetHandOnPenTablet(false);
             Dependency.Reactions.FingerController.RightHandPenTabletMode = false;
-            // _fingerController.ReleaseRightHand();
         }
         
         #endregion
@@ -42,11 +40,10 @@ namespace Baku.VMagicMirror.IK
 
         public bool EnableUpdate { get; set; } = true;
 
-        private Vector3 _wristToPenBasePosition = Vector3.zero;
+        private readonly PenController _pen;
         private float _wristDefaultFloat = 0f;
         
         private readonly PenTabletProvider _penTablet;
-        private readonly PenTabletFingerController _fingerController;
         
         public override IHandIkState LeftHandState => null;
         public override IHandIkState RightHandState => this;
@@ -63,26 +60,17 @@ namespace Baku.VMagicMirror.IK
         private bool _isMidButtonDown = false;
         
         public PenTabletHandIKGenerator(
-            HandIkGeneratorDependency dependency, IVRMLoadable vrmLoadable, PenTabletProvider penTabletProvider
+            HandIkGeneratorDependency dependency, IVRMLoadable vrmLoadable, PenTabletProvider penTabletProvider, PenController pen
             ) : base(dependency)
         {
             _penTablet = penTabletProvider;
-            _fingerController = new PenTabletFingerController(dependency.Reactions.FingerController);
+            _pen = pen;
 
             vrmLoadable.VrmLoaded += info =>
             {
                 var wrist = info.AvatarBones.RightHand;
                 var wristPosition = wrist.position;
-                var midProximal = info.AvatarBones.RightMiddleProximal;
-                var midInter = info.AvatarBones.RightMiddleIntermediate;
                 var littleDistal = info.AvatarBones.RightLittleDistal;
-                var thumbProximal = info.AvatarBones.RightThumbIntermediate;
-                
-                //NOTE: 人差し指の第2-第3関節の横でペンが縦に立つように調節するとこういう式になります
-                _wristToPenBasePosition = (midProximal != null && midInter != null && thumbProximal != null)
-                    ? (midProximal.position * 0.5f + midInter.position * 0.5f - wristPosition) +
-                      new Vector3(0, 0, (thumbProximal.position - wristPosition).z)
-                    : Vector3.zero;
 
                 //小指がめり込まないように…みたいな措置。
                 //やや余裕を取りすぎてる節はあるが、まあ良いでしょう
@@ -161,17 +149,6 @@ namespace Baku.VMagicMirror.IK
             
             var baseRot = _penTablet.GetBaseRotation();
             
-            _targetPosition =
-                _penTablet.GetPosFromScreenPoint() -
-                (baseRot * Quaternion.AngleAxis(-90f, Vector3.up)) * _wristToPenBasePosition +
-                _penTablet.Normal * (_wristDefaultFloat + YOffset);
-
-            _rightHand.Position = Vector3.Lerp(
-                _rightHand.Position,
-                _targetPosition,
-                SpeedFactor * Time.deltaTime
-                );
-
             //NOTE:手を完全に立てるのも変なので70度くらいにしておく。移動中に傾くような動作があっても良い…のかもしれない。
             var wristRoll = (_isRightButtonDown || _isMidButtonDown) ? -35f : -40f;
             var rot =
@@ -180,6 +157,9 @@ namespace Baku.VMagicMirror.IK
                 Quaternion.AngleAxis(wristRoll, Vector3.forward) *
                 Quaternion.AngleAxis(-90f, Vector3.up);
             
+            _targetPosition = _penTablet.GetPosFromScreenPoint() +
+                _pen.WristOffset(rot, _penTablet.Normal, _wristDefaultFloat + YOffset);
+            _rightHand.Position = Vector3.Lerp(_rightHand.Position, _targetPosition, SpeedFactor * Time.deltaTime);
             _rightHand.Rotation = Quaternion.Slerp(
                 _rightHand.Rotation, rot, WristYawSpeedFactor * Time.deltaTime
                 );

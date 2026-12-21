@@ -9,10 +9,10 @@ namespace Baku.VMagicMirror
 
         public FingerContacts(VRMAvatarBones bones, Transform[][] fingers)
         {
-            _handLength[0] = Length(bones.LeftHand, bones.LeftMiddleDistal);
-            _handLength[1] = Length(bones.RightHand, bones.RightMiddleDistal);
-            static float Length(Transform wrist, Transform middle) =>
-                wrist != null && middle != null ? Vector3.Distance(wrist.position, middle.position) : 0.114f;
+            _hands[0] = new HandMeasurements(bones.LeftHand, bones.LeftMiddleDistal,
+                bones.LeftIndexProximal, bones.LeftLittleProximal, bones.LeftThumbProximal);
+            _hands[1] = new HandMeasurements(bones.RightHand, bones.RightMiddleDistal,
+                bones.RightIndexProximal, bones.RightLittleProximal, bones.RightThumbProximal);
 
             for (var i = 0; i < fingers.Length; i++)
             {
@@ -27,15 +27,25 @@ namespace Baku.VMagicMirror
                 if (!Valid(first) || !Valid(second) || Vector3.Cross(first + second, Vector3.down).sqrMagnitude < 1e-6f)
                     continue;
 
-                var solver = new FingerIkSolver(root, first, second, i % 5 == 0, left);
-                _chains[i] = new Chain(wrist, f, solver);
+                var hand = _hands[i / 5];
+                var solver = new FingerIkSolver(root, first, second, i % 5 == 0, left, hand.PalmNormal);
+                _chains[i] = new Chain(wrist, f, solver, hand.Scale);
+            }
+
+            if (_chains[FingerConsts.RightIndex] is { } index)
+            {
+                var maxHeight = index.TouchReach();
+                if (_chains[FingerConsts.RightMiddle] is { } middle)
+                    maxHeight = Mathf.Min(maxHeight, middle.TouchReach());
+                _touchpadLift = _hands[1].TouchpadWristLift(-index.TouchOffset.y, maxHeight);
             }
         }
 
         private static bool Valid(Vector3 segment) => segment.sqrMagnitude is > 1e-6f and < 0.04f;
 
         public Vector3? StrikeOffset(int finger) => _chains[finger]?.StrikeOffset;
-        public float HandLength(bool left) => _handLength[left ? 0 : 1];
+        public HandMeasurements Hand(bool left) => _hands[left ? 0 : 1];
+        public float HandLength(bool left) => Hand(left).Length;
         public Vector3? Pad(int finger) => _chains[finger]?.Pad;
 
         // 設定の基準は手首～中指Distalが114mmのモデルで長さ12cm、高さ3cm。
@@ -45,9 +55,10 @@ namespace Baku.VMagicMirror
         {
             if (_chains[finger] is not { } chain) return fallback;
             var offset = touchPad ? chain.TouchOffset : chain.StrikeOffset;
-            var referenceLength = Mathf.Clamp(_handLength[finger / 5] * (0.12f / 0.114f), 0.08f, 0.17f);
+            var referenceLength = _hands[finger / 5].Scale * 0.12f;
             if (Mathf.Abs(length - 0.12f) < Mathf.Abs(length - referenceLength)) referenceLength = 0.12f;
             var correction = forward * (referenceLength - length) + normal * (height - 0.03f);
+            if (touchPad) correction += normal * _touchpadLift;
             return -(rotation * offset) + correction;
         }
 
@@ -66,7 +77,7 @@ namespace Baku.VMagicMirror
             if (weight <= 0) return;
             _chains[FingerConsts.RightIndex]?.Touch(point + normal * indexLift, normal, weight);
             _chains[FingerConsts.RightMiddle]?.Touch(point + normal * middleLift, normal, weight);
-            _chains[FingerConsts.RightThumb]?.Touch(point + normal * 0.009f, normal, weight);
+            _chains[FingerConsts.RightThumb]?.Touch(point + normal * (0.009f * _hands[1].Scale), normal, weight);
             ClearSurface(FingerConsts.RightRing, point, normal, weight);
             ClearSurface(FingerConsts.RightLittle, point, normal, weight);
         }
@@ -82,7 +93,8 @@ namespace Baku.VMagicMirror
             }
         }
 
-        private readonly float[] _handLength = new float[2];
+        private readonly HandMeasurements[] _hands = new HandMeasurements[2];
+        private readonly float _touchpadLift;
 
 #if UNITY_EDITOR
         public void DrawContacts()
@@ -97,6 +109,7 @@ namespace Baku.VMagicMirror
             private readonly Transform[] _bones;
             private readonly FingerIkSolver _solver;
             private readonly Vector3 _padLocal;
+            private readonly float _keyScale;
             public readonly Vector3 StrikeOffset;
             public readonly Vector3 TouchOffset;
             public Vector3 Pad => _bones[0].TransformPoint(_padLocal);
@@ -127,14 +140,24 @@ namespace Baku.VMagicMirror
             }
 #endif
 
-            public Chain(Transform wrist, Transform[] bones, FingerIkSolver solver)
+            public Chain(Transform wrist, Transform[] bones, FingerIkSolver solver, float handScale)
             {
                 _wrist = wrist;
                 _bones = bones;
                 _solver = solver;
+                // キーの余裕幅は手首のローカル座標で適用するため、Transformの拡縮分を除く。
+                _keyScale = handScale / Mathf.Max(0.001f, Mathf.Abs(wrist.lossyScale.x));
                 StrikeOffset = Vector3.Scale(wrist.lossyScale, solver.Evaluate(solver.Strike).Pad);
                 TouchOffset = Vector3.Scale(wrist.lossyScale, solver.Evaluate(FingerIkSolver.Touch).Pad);
                 _padLocal = bones[0].InverseTransformPoint(wrist.TransformPoint(solver.Evaluate(Vector4.zero).Pad));
+            }
+
+            public float TouchReach()
+            {
+                var angles = FingerIkSolver.Touch;
+                angles.y = 30f;
+                var pose = _solver.Evaluate(angles);
+                return -_wrist.lossyScale.y * Mathf.Min(pose.Pad.y, _solver.Tip(pose).y);
             }
 
             public void Touch(Vector3 target, Vector3 normal, float weight)
@@ -155,7 +178,7 @@ namespace Baku.VMagicMirror
                 {
                     _pose = normal == Vector3.zero
                         ? _solver.Solve(local, initial, out _confidence)
-                        : _solver.SolveKey(local, normal, out _confidence);
+                        : _solver.SolveKey(local, normal, out _confidence, _keyScale);
                     _lastNormal = normal;
                     _lastSeed = initial;
                     _lastTarget = local;

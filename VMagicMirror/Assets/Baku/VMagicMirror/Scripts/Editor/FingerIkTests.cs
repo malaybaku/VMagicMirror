@@ -86,6 +86,65 @@ namespace Baku.VMagicMirror.Tests
         }
 
         [Test]
+        public void TouchpadUsesPalmInsteadOfThumbRestPoseAsLimit()
+        {
+            var root = new Vector3(0.009f, -0.015f, 0.009f);
+            var first = new Vector3(0.021f, -0.011f, 0.023f);
+            var second = new Vector3(0.016f, -0.006f, 0.006f);
+            var normal = new Vector3(0.08f, 1, -0.04f).normalized;
+            var thumb = new FingerIkSolver(root, first, second, true, false, normal);
+            var pose = thumb.SolveTouch(Vector3.zero, Vector3.up);
+            var joint = pose.Root * first;
+            Assert.That(joint.y, Is.GreaterThan(first.y));
+            Assert.That(Vector3.Dot(joint.normalized, normal), Is.InRange(-0.1f, -0.06f));
+            Assert.That(Vector3.Dot(thumb.Tip(pose) - root, normal), Is.LessThan(0));
+        }
+
+        [TestCase(0.5f, 8f / 12f)]
+        [TestCase(0.8f, 0.8f)]
+        [TestCase(1f, 1f)]
+        [TestCase(1.3f, 1.3f)]
+        [TestCase(2f, 17f / 12f)]
+        public void HandScaleBoundsTypingAndTouchpadMotion(float ratio, float expected)
+        {
+            var wrist = new GameObject().transform;
+            try
+            {
+                wrist.rotation = Quaternion.Euler(30, 100, 0);
+                Transform Bone(Vector3 offset)
+                {
+                    var bone = new GameObject().transform;
+                    bone.SetParent(wrist, false);
+                    bone.localPosition = offset * ratio;
+                    return bone;
+                }
+                var hand = new HandMeasurements(wrist, Bone(Vector3.right * 0.114f),
+                    Bone(new Vector3(0.06f, 0, 0.022f)), Bone(new Vector3(0.05f, 0, -0.02f)),
+                    Bone(Vector3.down * 0.013f));
+                Assert.That(hand.PalmNormal.y, Is.EqualTo(1f).Within(1e-5f));
+                Assert.That(hand.KeyApproachLift, Is.EqualTo(0.009f * expected).Within(1e-6f));
+                Assert.That(hand.KeyReleaseLift, Is.EqualTo(0.015f * expected).Within(1e-6f));
+                Assert.That(hand.TouchpadWristLift(0.06f, 0.08f), Is.EqualTo(0.006f * expected).Within(1e-6f));
+                Assert.That(hand.TouchpadWristLift(0.01f, 0.08f), Is.EqualTo(0.013f * expected).Within(1e-6f));
+                var height = 0.013f * ratio + 0.015f * expected;
+                Assert.That(hand.TouchpadWristLift(height, 0.08f), Is.EqualTo(0.008f * expected).Within(1e-6f));
+                Assert.That(hand.TouchpadWristLift(0.03f, 0.032f), Is.EqualTo(0.002f).Within(1e-6f));
+            }
+            finally
+            {
+                Object.DestroyImmediate(wrist.gameObject);
+            }
+        }
+
+        [Test]
+        public void MissingHandBonesKeepDefaultScaleAndDisablePalmCorrection()
+        {
+            var hand = new HandMeasurements(null, null, null, null, null);
+            Assert.That(hand.Scale, Is.EqualTo(1f));
+            Assert.That(hand.PalmNormal, Is.EqualTo(Vector3.zero));
+        }
+
+        [Test]
         public void ThumbStrikeLeavesRoomForSideOfThumb()
         {
             var thumb = new FingerIkSolver(new Vector3(0.01f, -0.014f, 0.009f),
@@ -94,6 +153,20 @@ namespace Baku.VMagicMirror.Tests
             var pose = thumb.SolveKey(target, Vector3.up, out var weight);
             Assert.That(weight, Is.EqualTo(1));
             Assert.That(pose.Pad.y - target.y, Is.GreaterThan(0.003f));
+        }
+
+        [TestCase(0.75f)]
+        [TestCase(1.35f)]
+        public void KeyClearanceFollowsHandScale(float scale)
+        {
+            float Clearance(float size)
+            {
+                var thumb = new FingerIkSolver(new Vector3(0.01f, -0.014f, 0.009f) * size,
+                    new Vector3(0.022f, -0.004f, 0.024f) * size, new Vector3(0.014f, -0.003f, 0.013f) * size, true, false);
+                var target = thumb.Evaluate(thumb.Strike).Pad;
+                return thumb.SolveKey(target, Vector3.up, out _, size).Pad.y - target.y;
+            }
+            Assert.That(Clearance(scale), Is.EqualTo(Clearance(1f) * scale).Within(0.0005f));
         }
 
         [TestCase(-24)]

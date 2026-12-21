@@ -343,8 +343,9 @@ namespace Baku.VMagicMirror.IK
                     // 接近中は手と一緒に指を浮かせ、押下直前にだけ打点へ寄せる。
                     var press = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.24f, 0.5f, state.Phase));
                     var release = Mathf.SmoothStep(0, 1, (state.Phase - 0.5f) * 2);
-                    var lift = 0.009f * Mathf.Sin(Mathf.PI * Mathf.Min(1, 2 * state.Phase));
-                    var goal = Vector3.Lerp(pad + key.Normal * lift, key.Position + key.Normal * (release * 0.015f), press);
+                    var hand = contacts.Hand(left);
+                    var lift = hand.KeyApproachLift * Mathf.Sin(Mathf.PI * Mathf.Min(1, 2 * state.Phase));
+                    var goal = Vector3.Lerp(pad + key.Normal * lift, key.Position + key.Normal * (release * hand.KeyReleaseLift), press);
                     contacts.PressKey(i, goal, key.Normal, weight * (1 - release));
                 }
                 else if (_keyboard.TryGetSurface(pad, IsLeftHandOnly, out var point, out var normal))

@@ -1,0 +1,44 @@
+using UnityEngine;
+
+namespace Baku.VMagicMirror
+{
+    // モデル読み込み時に左右別々に計測する。長さはワールド単位、方向は手首基準。
+    public readonly struct HandMeasurements
+    {
+        public const float ReferenceLength = 0.114f;
+        public readonly float Length;
+        public readonly float Scale;
+        public readonly Vector3 PalmNormal;
+        private readonly float _thumbDepth;
+
+        public HandMeasurements(Transform wrist, Transform middleDistal, Transform indexRoot,
+            Transform littleRoot, Transform thumbRoot)
+        {
+            Vector3 Offset(Transform bone) => wrist != null && bone != null
+                ? wrist.InverseTransformDirection(bone.position - wrist.position)
+                : Vector3.zero;
+
+            var length = Offset(middleDistal).magnitude;
+            Length = length > 0.001f ? length : ReferenceLength;
+            // 既存の手の長さ設定 (標準12cm、8～17cm) と同じ倍率の範囲に収める。
+            Scale = Mathf.Clamp(Length / ReferenceLength, 8f / 12f, 17f / 12f);
+            _thumbDepth = Mathf.Max(0, -Offset(thumbRoot).y);
+
+            // 手首・人差し指・小指の付け根から、手の甲を向く法線を求める。
+            var normal = Vector3.Cross(Offset(indexRoot), Offset(littleRoot)).normalized;
+            if (normal.y < 0) normal = -normal;
+            PalmNormal = normal.y > 0.7f ? normal : Vector3.zero;
+        }
+
+        public float KeyApproachLift => 0.009f * Scale;
+        public float KeyReleaseLift => 0.015f * Scale;
+
+        public float TouchpadWristLift(float wristHeight, float maxHeight)
+        {
+            // 母指球の厚みと余裕を含め、親指の付け根はパッドから標準で23mm離す。
+            // 指を強く曲げないとクリックできなくなる場合は持ち上げを減らす。
+            var lift = Mathf.Clamp(_thumbDepth + 0.023f * Scale - wristHeight, 0.006f * Scale, 0.013f * Scale);
+            return Mathf.Min(lift, Mathf.Max(0, maxHeight - wristHeight));
+        }
+    }
+}

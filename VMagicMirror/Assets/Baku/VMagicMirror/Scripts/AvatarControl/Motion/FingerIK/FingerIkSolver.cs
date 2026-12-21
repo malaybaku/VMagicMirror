@@ -19,8 +19,10 @@ namespace Baku.VMagicMirror
         private readonly Vector3 _openAxis, _bendAxis;
         private readonly bool _thumb;
         private readonly float _length;
+        private readonly float _thumbLimit;
 
-        public FingerIkSolver(Vector3 root, Vector3 first, Vector3 second, bool thumb, bool left)
+        public FingerIkSolver(Vector3 root, Vector3 first, Vector3 second, bool thumb, bool left,
+            Vector3 palmNormal = default)
         {
             _root = root;
             _first = first;
@@ -37,6 +39,7 @@ namespace Baku.VMagicMirror
             _tip = second * (thumb ? 1.16f : 1.06f);
             _length = first.magnitude + second.magnitude + _pad.magnitude;
             if (_length < 0.001f) throw new System.ArgumentException("Invalid finger length");
+            if (thumb && palmNormal != Vector3.zero) _thumbLimit = ThumbLimit(palmNormal);
         }
 
         public Vector4 Strike => _thumb ? new Vector4(38, 5, 10, 10) : new Vector4(0, 15, 24, 14);
@@ -46,21 +49,44 @@ namespace Baku.VMagicMirror
             pose.Pad + pose.Root * (pose.Middle * (pose.End * (_tip - _pad)));
 
         // キー中央に指腹を向け、指先が面の下に出る分だけ法線方向に逃がす。
-        public Pose SolveKey(Vector3 target, Vector3 normal, out float weight)
+        public Pose SolveKey(Vector3 target, Vector3 normal, out float weight, float scale = 1f)
         {
             var pose = Solve(target, Strike, out weight);
             var depth = Vector3.Dot(pose.Pad - Tip(pose), normal);
             // 横向きでキーを押す親指は側面の厚みも見込む。
-            var margin = _thumb ? 0.004f : 0.001f;
-            var lift = Mathf.Clamp(depth + margin, margin, 0.009f);
+            var margin = (_thumb ? 0.004f : 0.001f) * scale;
+            var lift = Mathf.Clamp(depth + margin, margin, 0.009f * scale);
             return Solve(target + normal * lift, Strike, out weight);
         }
 
+        private static Vector4 TouchThumb(float opposition) => new(opposition, -8, 8, 6);
+
+        // Tポーズの親指の向きはモデルごとに異なる。付け根から次の関節・指先への
+        // 両方向が手の平面より4度以上掌側に残る限界を、読み込み時に一度だけ求める。
+        private float ThumbLimit(Vector3 palmNormal)
+        {
+            var pose = Evaluate(TouchThumb(0));
+            var first = (pose.Root * _first).normalized;
+            var tip = (Tip(pose) - _root).normalized;
+            if (first.z < 0.1f || tip.z < 0.1f) return 0;
+            var limit = -Mathf.Sin(4f * Mathf.Deg2Rad);
+            var low = -30f;
+            var high = 25f;
+            for (var i = 0; i < 10; i++)
+            {
+                var angle = (low + high) * 0.5f;
+                var normal = Quaternion.AngleAxis(-angle, _openAxis) * palmNormal;
+                if (Mathf.Max(Vector3.Dot(normal, first), Vector3.Dot(normal, tip)) > limit) low = angle;
+                else high = angle;
+            }
+            return high;
+        }
+
         // パッドでは指を伸ばし気味に保ち、面内で指腹が少し滑るのを許す。
-        // 親指はパッドに埋まっても、対立を初期姿勢の0度までしか戻さず手の甲側に反らさない。
+        // 親指はパッドに埋まっても手の甲側に反らさない。平面を求められなければ従来の0度まで。
         public Pose SolveTouch(Vector3 point, Vector3 normal)
         {
-            var angles = _thumb ? new Vector4(8, -8, 8, 6) : Touch;
+            var angles = _thumb ? TouchThumb(_thumbLimit + 8f) : Touch;
             var pose = Evaluate(angles);
             for (var i = 0; i < 4; i++)
             {
@@ -71,14 +97,14 @@ namespace Baku.VMagicMirror
                 {
                     var joint = _root + pose.Root * _first;
                     height = Mathf.Min(height, Vector3.Dot(joint - point, normal));
-                    if (height >= 0 || angles.x <= 0) break;
+                    if (height >= 0 || angles.x <= _thumbLimit) break;
                 }
                 if (Mathf.Abs(height) < 0.0002f) break;
                 var axis = _thumb ? _openAxis : _bendAxis;
                 var slope = Vector3.Dot(Vector3.Cross(axis, pose.Pad - _root), normal);
                 if (slope >= -0.001f) break;
                 var step = Mathf.Clamp(-height / slope * Mathf.Rad2Deg, -20f, 20f);
-                if (_thumb) angles.x = Mathf.Clamp(angles.x + step, 0f, 8f);
+                if (_thumb) angles.x = Mathf.Max(angles.x + step, _thumbLimit);
                 else angles.y = Mathf.Clamp(angles.y + step, -12f, 36f);
                 pose = Evaluate(angles);
             }

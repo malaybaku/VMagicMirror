@@ -55,8 +55,6 @@ namespace Baku.VMagicMirror
 
         #endregion
 
-        private KeyboardProvider _keyboard;
-
         private bool _hasModel;
 
         //左手親指 = 0,
@@ -93,11 +91,8 @@ namespace Baku.VMagicMirror
         private bool _isGameInputMode;
         
         [Inject]
-        public void Initialize(
-            KeyboardProvider keyboard,
-            BodyMotionModeController bodyMotionModeController)
+        public void Initialize(BodyMotionModeController bodyMotionModeController)
         {
-            _keyboard = keyboard;
             bodyMotionModeController.MotionMode
                 .Subscribe(mode => _isGameInputMode = mode == BodyMotionMode.GameInputLocomotion)
                 .AddTo(this);
@@ -219,11 +214,8 @@ namespace Baku.VMagicMirror
         /// <summary>
         /// タイピング用に指を動かします。
         /// </summary>
-        /// <param name="key"></param>
-        /// <param name="isLeftHandOnly"></param>
-        public void HoldTypingKey(string key, bool isLeftHandOnly)
+        public void HoldTypingKey(int fingerNumber)
         {
-            var fingerNumber = _keyboard.GetKeyTargetData(key, isLeftHandOnly).fingerNumber;
             _isTypingBending[fingerNumber] = true;
             //普通こっちのフラグは立ってないハズだけど、念のため。
             _isTypingReleasing[fingerNumber] = false;
@@ -243,11 +235,8 @@ namespace Baku.VMagicMirror
         /// <summary>
         /// タイピング用に指定していた指をもとに戻します。
         /// </summary>
-        /// <param name="key"></param>
-        /// <param name="isLeftHandOnly"></param>
-        public void ReleaseTypingKey(string key, bool isLeftHandOnly)
+        public void ReleaseTypingKey(int fingerNumber)
         {
-            var fingerNumber = _keyboard.GetKeyTargetData(key, isLeftHandOnly).fingerNumber;            
             _isTypingBending[fingerNumber] = false;
             _isTypingReleasing[fingerNumber] = true;
         }

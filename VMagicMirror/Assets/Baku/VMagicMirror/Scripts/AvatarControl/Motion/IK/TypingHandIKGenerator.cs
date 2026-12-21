@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Windows.Forms;
 using R3;
 using UnityEngine;
 
@@ -91,9 +92,9 @@ namespace Baku.VMagicMirror.IK
         private Coroutine _leftHandMoveCoroutine = null;
         private Coroutine _rightHandMoveCoroutine = null;
 
-        //左右それぞれの手について、現在押し下げている直近のキー
-        private string _leftCurrentKey = "";
-        private string _rightCurrentKey = "";
+        // 各手の直近の入力と、押下時に解決した打鍵先。NumPad0 と D0 などは打鍵先が同じでも区別する。
+        private (string input, Keys id) _leftCurrentKey;
+        private (string input, Keys id) _rightCurrentKey;
 
         //入力(キーの上げ下げ)がない時間のカウント。
         private float _leftHandNoInputCount = 0f;
@@ -125,149 +126,110 @@ namespace Baku.VMagicMirror.IK
         private void Start()
         {
             //IKの初期値があまりに変になるのを防ぐ
-            _leftHand.Position = _keyboard.GetKeyTargetData("F").positionWithOffset;
+            _leftHand.Position = _keyboard.GetKeyTargetData("F").PositionWithOffset;
             _leftHand.Rotation = Quaternion.Euler(0, 90, 0);
             
-            _rightHand.Position = _keyboard.GetKeyTargetData("J").positionWithOffset;
+            _rightHand.Position = _keyboard.GetKeyTargetData("J").PositionWithOffset;
             _rightHand.Rotation = Quaternion.Euler(0, -90, 0);
         }
 
+        private bool IsLeftHandOnly => Dependency.Config.KeyboardAndMouseMotionMode.CurrentValue
+            is KeyboardAndMouseMotionModes.Presentation or KeyboardAndMouseMotionModes.PenTablet;
+
         private void OnKeyDown(string keyName)
         {
-            var motionMode = Dependency.Config.KeyboardAndMouseMotionMode.CurrentValue;
-            bool isLeftHandOnly =
-                motionMode == KeyboardAndMouseMotionModes.Presentation ||
-                motionMode == KeyboardAndMouseMotionModes.PenTablet;
-            
-            var (hand, pos) = KeyDown(keyName, isLeftHandOnly);
+            var key = _keyboard.GetKeyTargetData(keyName, IsLeftHandOnly);
+            var hand = key.IsLeftHand ? ReactedHand.Left : ReactedHand.Right;
             if (!Dependency.Config.CheckCoolDown(hand, HandTargetType.Keyboard))
             {
                 return;
             }
-            
-            if (hand == ReactedHand.Left)
+
+            if (key.IsLeftHand)
             {
-                _leftHandState.RaiseRequest();
-                if (Dependency.Config.LeftTarget.CurrentValue == HandTargetType.Keyboard)
-                {
-                    ResetLeftHandDownTimeout(false);
-                }
+                _leftCurrentKey = (keyName, key.Id);
             }
-            else if (hand == ReactedHand.Right)
+            else
             {
-                _rightHandState.RaiseRequest();
-                if (Dependency.Config.RightTarget.CurrentValue == HandTargetType.Keyboard)
-                {
-                    ResetRightHandDownTimeout(false);
-                }
+                _rightCurrentKey = (keyName, key.Id);
             }
 
+            MoveHand(key, true);
             if (!Dependency.Config.IsAlwaysHandDown.CurrentValue)
             {
-                Dependency.Reactions.FingerController.HoldTypingKey(keyName, isLeftHandOnly);
+                Dependency.Reactions.FingerController.HoldTypingKey(key.FingerNumber);
             }
-            
-            if (hand != ReactedHand.None)
-            {
-                Dependency.Reactions.ParticleStore.RequestKeyboardParticleStart(pos);
-                _keyDownMotionStarted.OnNext((hand, keyName));
-            }
+
+            Dependency.Reactions.ParticleStore.RequestKeyboardParticleStart(key.Position);
+            _keyDownMotionStarted.OnNext((hand, keyName));
         }
 
         private void OnKeyUp(string keyName)
         {
-            var motionMode = Dependency.Config.KeyboardAndMouseMotionMode.CurrentValue;
-            bool isLeftHandOnly =
-                motionMode == KeyboardAndMouseMotionModes.Presentation ||
-                motionMode == KeyboardAndMouseMotionModes.PenTablet;
-                        
-            var (hand, pos) = KeyUp(keyName, isLeftHandOnly);
+            // 同じ手で次のキーを押していたら古い入力の解放は無視する。
+            Keys id;
+            if (keyName == _leftCurrentKey.input)
+            {
+                id = _leftCurrentKey.id;
+                _leftCurrentKey = default;
+            }
+            else if (keyName == _rightCurrentKey.input)
+            {
+                id = _rightCurrentKey.id;
+                _rightCurrentKey = default;
+            }
+            else
+            {
+                return;
+            }
+
+            // 押下後に配置が変わっても同じキー・同じ指を解放する。
+            var key = _keyboard.GetKeyTargetData(id);
+            var hand = key.IsLeftHand ? ReactedHand.Left : ReactedHand.Right;
             if (!Dependency.Config.CheckCoolDown(hand, HandTargetType.Keyboard))
             {
                 return;
             }
-            
-            if (hand == ReactedHand.Left)
+
+            if (!Dependency.Config.IsAlwaysHandDown.CurrentValue)
             {
+                Dependency.Reactions.FingerController.ReleaseTypingKey(key.FingerNumber);
+            }
+
+            // 押下中にペンタブ等へ切り替わったら、右手をキーボードへ呼び戻さない。
+            if (key.IsLeftHand || !IsLeftHandOnly)
+            {
+                MoveHand(key, false);
+            }
+        }
+
+        private void MoveHand(KeyboardProvider.KeyTargetData key, bool isDown)
+        {
+            var targetPos = key.PositionWithOffset +
+                YOffsetAlways * _keyboard.KeyboardUp -
+                HandToTipLength * _keyboard.KeyboardForward;
+            var target = key.IsLeftHand ? IKTargets.LHand : IKTargets.RHand;
+            var routine = isDown ? KeyDownRoutine(target, targetPos) : KeyUpRoutine(target, targetPos);
+
+            if (key.IsLeftHand)
+            {
+                UpdateLeftHandCoroutine(routine);
                 _leftHandState.RaiseRequest();
                 if (Dependency.Config.LeftTarget.CurrentValue == HandTargetType.Keyboard)
                 {
                     ResetLeftHandDownTimeout(false);
                 }
             }
-            else if (hand == ReactedHand.Right)
+            else
             {
+                UpdateRightHandCoroutine(routine);
                 _rightHandState.RaiseRequest();
                 if (Dependency.Config.RightTarget.CurrentValue == HandTargetType.Keyboard)
                 {
                     ResetRightHandDownTimeout(false);
                 }
             }
-
-            if (!Dependency.Config.IsAlwaysHandDown.CurrentValue)
-            {
-                Dependency.Reactions.FingerController.ReleaseTypingKey(keyName, isLeftHandOnly);
-            }
         }
-        
-        //TODO: 上げ下げをちゃんと配慮する。ただし、素早すぎる打鍵に対して見栄えを担保しなきゃいけないことに注意
-        //コルーチンが以下3種類あるように考え、2キー以上を片手で同時押しするのは再現しない。
-        // - リリース状態からキー押しに移行 <- 従来のKeyPressの前半の動き、でもよい。ちょっとオーバースペックだけど
-        // - すでにキーを押してる状態から他へ移行 <- 従来のKeyPressの前半の動き
-        // - いま押してるキーを離す <- 従来のKeyPress後半の動き
-
-        public (ReactedHand, Vector3) KeyDown(string key, bool isLeftHandOnlyMode)
-        {
-            var keyData = _keyboard.GetKeyTargetData(key, isLeftHandOnlyMode);
-            
-            Vector3 targetPos =
-                keyData.positionWithOffset + 
-                YOffsetAlways * _keyboard.KeyboardUp -
-                HandToTipLength * _keyboard.KeyboardForward;            
-            
-            if (keyData.IsLeftHandPreffered)
-            {
-                _leftCurrentKey = key;
-                UpdateLeftHandCoroutine(KeyDownRoutine(IKTargets.LHand, targetPos));
-                return (ReactedHand.Left, keyData.position);
-            }
-            else
-            {
-                _rightCurrentKey = key;
-                UpdateRightHandCoroutine(KeyDownRoutine(IKTargets.RHand, targetPos));
-                return (ReactedHand.Right, keyData.position);
-            }
-        }
-        
-        public (ReactedHand, Vector3) KeyUp(string key, bool isLeftHandOnlyMode)
-        {
-            if (key != _leftCurrentKey && key != _rightCurrentKey)
-            {
-                //今押してるのと違うキーを上げた場合、上げ動作をすると変になっちゃうので無視。
-                //「AをKeyDown > BをKeyDown > AをKeyUp」などとするとココに到達する
-                return (ReactedHand.None, Vector3.zero);
-            }
-         
-            var keyData = _keyboard.GetKeyTargetData(key, isLeftHandOnlyMode);
-            Vector3 targetPos =
-                keyData.positionWithOffset + 
-                YOffsetAlways * _keyboard.KeyboardUp -
-                HandToTipLength * _keyboard.KeyboardForward;
-
-            if (keyData.IsLeftHandPreffered)
-            {
-                _leftCurrentKey = "";
-                UpdateLeftHandCoroutine(KeyUpRoutine(IKTargets.LHand, targetPos));
-                return (ReactedHand.Left, keyData.position);
-            }
-            else
-            {
-                _rightCurrentKey = "";
-                UpdateRightHandCoroutine(KeyUpRoutine(IKTargets.RHand, targetPos));
-                return (ReactedHand.Right, keyData.position);
-            }
-        }
-
 
         public void ResetLeftHandDownTimeout(bool refreshIkImmediate)
         {

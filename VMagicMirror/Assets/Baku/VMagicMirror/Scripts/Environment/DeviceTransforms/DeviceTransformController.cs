@@ -209,52 +209,32 @@ namespace Baku.VMagicMirror
                 transformControl.Control.Control();
             }
             
-            AdjustCarHandleScale();
+            AdjustUniformScale(_keyboardControl);
+            AdjustUniformScale(_carHandleControl);
             
             _controlRequested.OnNext(new TransformControlRequest(_preferWorldCoordinate, _mode));
         }
 
-        //CarHandleのscaleのx,y,z成分が等しい状態にする
-        private void AdjustCarHandleScale()
+        // ギズモは1軸だけ変更するので、その軸の値を残りの2軸に反映する。
+        private static void AdjustUniformScale(RuntimeTransformControlHandle handle)
         {
-            if (_carHandleControl?.Control == null ||
-                _carHandleControl.Control.mode != TransformControl.TransformMode.Scale)
+            var control = handle?.Control;
+            if (control == null || control.mode != TransformControl.TransformMode.Scale)
             {
                 return;
             }
 
-            const float ScaleDiffThreshold = 0.0001f;
-
-            //scaleに仲間外れの値がある場合、その値が編集されたと見なして他2つの値を追従させる
-            var t = _carHandleTransform;
-            
+            var t = control.transform;
             var scale = t.localScale;
-
-            var xy = Mathf.Abs(scale.x - scale.y) > ScaleDiffThreshold;
-            var yz = Mathf.Abs(scale.y - scale.z) > ScaleDiffThreshold;
-            var zx = Mathf.Abs(scale.z - scale.x) > ScaleDiffThreshold;
-            if (!xy && !yz && !zx)
+            if (scale.x == scale.y && scale.y == scale.z)
             {
-                //このフレームでscaleが変動してない限りはここを通過する
                 return;
             }
 
-            //どこかのスケールが変化した場合
-            if (!xy)
-            {
-                //xyが等しい -> zが仲間はずれなのでzの値を採用する。以降の分岐も同じ考え方による
-                t.localScale = Vector3.one * scale.z;
-            }
-            else if (!yz)
-            {
-                t.localScale = Vector3.one * scale.x;
-            }
-            else
-            {
-                t.localScale = Vector3.one * scale.y;
-            }
+            var edited = scale.x == scale.y ? scale.z : scale.y == scale.z ? scale.x : scale.y;
+            t.localScale = Vector3.one * edited;
         }
-        
+
         private void CreateCanvasIfNotExist()
         {
             if (!_hasCanvas)
@@ -341,6 +321,12 @@ namespace Baku.VMagicMirror
                 // TODO: Transform編集に関するコードのトレーサビリティが悪いのを直したい
                 // 具体的には、各ControlなりProviderなりのクラスからSetPosition系のメソッドが生えてると嬉しい
                 var data = JsonUtility.FromJson<DeviceLayoutsData>(content);
+                // 旧バージョンの自動配置は (s, 1, s)。手動で縦横比を変えていた場合も幅を基準にする。
+                // WPFに返すデータにも均一化した値を使う。
+                if (data.keyboard != null)
+                {
+                    data.keyboard.scale = Vector3.one * data.keyboard.scale.x;
+                }
                 ApplyItem(data.keyboard, _keyboardTransform);
                 ApplyItem(data.touchPad, _touchPadTransform);
                 ApplyItem(data.midi, _midiTransform);

@@ -104,7 +104,8 @@ namespace Baku.VMagicMirror
                 basePosition.y * parameters.HeightFactor,
                 basePosition.z * parameters.ArmLengthFactor
                 );
-            t.localScale = (baseScale * parameters.ArmLengthFactor) * Vector3.one;
+            // 手首とモデルを一緒に補正する。モデル単体に対するユーザー指定の倍率は維持する。
+            t.localScale = (baseScale * parameters.GamepadSizeFactor) * Vector3.one;
         }
 
         /// <summary>

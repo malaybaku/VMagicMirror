@@ -37,6 +37,12 @@ namespace Baku.VMagicMirror
             vrmLoadable.PreVrmLoaded += info =>
             {
                 _avatarBones = info.AvatarBones;
+                // 握った状態でリセットしてもサイズが変わらないよう、FK適用前に左右を計測する。
+                var left = MeasureHand(_avatarBones.LeftHand, _avatarBones.LeftMiddleIntermediate,
+                    _avatarBones.LeftMiddleDistal, _avatarBones.LeftIndexProximal, _avatarBones.LeftLittleProximal);
+                var right = MeasureHand(_avatarBones.RightHand, _avatarBones.RightMiddleIntermediate,
+                    _avatarBones.RightMiddleDistal, _avatarBones.RightIndexProximal, _avatarBones.RightLittleProximal);
+                _gamepadSizeFactor = (left + right) * 0.5f ?? left ?? right;
                 _hasModel = true;
             };
             vrmLoadable.VrmDisposing += () =>
@@ -52,6 +58,15 @@ namespace Baku.VMagicMirror
 
         private bool _hasModel;
         private VRMAvatarBones _avatarBones;
+        private float? _gamepadSizeFactor;
+
+        private static float? MeasureHand(Transform wrist, Transform middle, Transform distal, Transform index, Transform little)
+        {
+            if (wrist == null || middle == null || distal == null) return null;
+            var pad = distal.position + (distal.position - middle.position) * 0.65f;
+            var width = index != null && little != null ? Vector3.Distance(index.position, little.position) : 0f;
+            return DeviceLayoutAutoAdjustParameters.HandSizeFactor(Vector3.Distance(wrist.position, pad), width);
+        }
 
         /// <summary>
         /// VRMがロード済みの状態で呼び出すと、
@@ -79,6 +94,7 @@ namespace Baku.VMagicMirror
             var wrist = _avatarBones.RightHand.position;
             var armLength = Vector3.Distance(upperArm, lowerArm) + Vector3.Distance(lowerArm, wrist);
             result.ArmLengthFactor = armLength / ReferenceArmLength;
+            result.GamepadSizeFactor = _gamepadSizeFactor ?? result.ArmLengthFactor;
 
             return result;
         }

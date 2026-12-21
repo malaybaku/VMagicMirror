@@ -73,7 +73,6 @@ namespace Baku.VMagicMirror.IK
 
         private Vector3 _targetPosition = Vector3.zero;
         private Click _index, _middle;
-        private Vector3 _contactPoint;
 
         // 短いクリックも手がパッドに着いた後に1フレームは接触させる。別の指の押下で中断できる。
         private struct Click
@@ -89,7 +88,8 @@ namespace Baku.VMagicMirror.IK
             {
                 _press = Mathf.MoveTowards(_press, Down || _pending ? 1 : 0, Time.deltaTime * 16);
                 if (ready && _press >= 1) _pending = false;
-                return distance * (1 - _press);
+                // 指腹の推定よりも少し厚みがあるモデルを考慮する。
+                return Mathf.Lerp(distance, 0.0013f, _press);
             }
         }
 
@@ -179,7 +179,7 @@ namespace Baku.VMagicMirror.IK
             if (contacts != null)
             {
                 offset = contacts.WristOffset(FingerConsts.RightIndex, _touchPad.GetWristRotation(ReferenceTouchpadPosition),
-                    -_touchPad.transform.forward, _touchPad.transform.up, HandToTipLength, YOffset, offset);
+                    -_touchPad.transform.forward, _touchPad.transform.up, HandToTipLength, YOffset, offset, touchPad: true);
             }
             _targetPosition = ReferenceTouchpadPosition + offset;
             
@@ -201,8 +201,6 @@ namespace Baku.VMagicMirror.IK
                 );
             
 
-            // 手首と同じ遅れを持つ打点。高速移動中も指だけカーソルに先行させない。
-            _contactPoint = _rightHand.Position - offset;
             UpdateTimeout();
         }
 
@@ -210,19 +208,9 @@ namespace Baku.VMagicMirror.IK
         {
             weight *= Mathf.SmoothStep(0, 1, _handBlendRate);
             var t = _touchPad.transform;
-            var normal = -t.forward;
-            var point = _contactPoint + normal * Vector3.Dot(t.position - _contactPoint, normal);
             var indexLift = _index.Lift(0.006f, weight >= 0.99f);
             var middleLift = _middle.Lift(0.011f, weight >= 0.99f);
-            contacts.Reach(FingerConsts.RightIndex, point + normal * indexLift, weight);
-            if (contacts.StrikeOffset(FingerConsts.RightMiddle) is { } middle &&
-                contacts.StrikeOffset(FingerConsts.RightIndex) is { } index)
-            {
-                var spacing = Vector3.ProjectOnPlane(_rightHand.Rotation * (middle - index), normal);
-                contacts.Reach(FingerConsts.RightMiddle, point + spacing + normal * middleLift, weight);
-            }
-            contacts.ClearSurface(FingerConsts.RightRing, point, normal, weight);
-            contacts.ClearSurface(FingerConsts.RightLittle, point, normal, weight);
+            contacts.TouchPad(t.position, -t.forward, indexLift, middleLift, weight);
         }
 
         private void UpdateTimeout()

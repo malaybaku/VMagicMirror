@@ -15,7 +15,7 @@ namespace Baku.VMagicMirror
                 => (Root, Middle, End, Pad) = (root, middle, end, pad);
         }
 
-        private readonly Vector3 _root, _first, _second, _pad;
+        private readonly Vector3 _root, _first, _second, _pad, _tip;
         private readonly Vector3 _openAxis, _bendAxis;
         private readonly bool _thumb;
         private readonly float _length;
@@ -33,11 +33,57 @@ namespace Baku.VMagicMirror
             // Distalの原点は指先ではない。隣の指節から末節の長さと指腹の厚みを推定する。
             var padDirection = Vector3.Cross(_bendAxis, second).normalized;
             _pad = second * (thumb ? 0.72f : 0.65f) + padDirection * (second.magnitude * 0.28f);
+            // 押下時には指腹より先の爪側が先に面に触れる場合がある。
+            _tip = second * (thumb ? 1.16f : 1.06f);
             _length = first.magnitude + second.magnitude + _pad.magnitude;
             if (_length < 0.001f) throw new System.ArgumentException("Invalid finger length");
         }
 
         public Vector4 Strike => _thumb ? new Vector4(38, 5, 10, 10) : new Vector4(0, 15, 24, 14);
+        public static readonly Vector4 Touch = new(0, 16, 8, 5);
+
+        public Vector3 Tip(Pose pose) =>
+            pose.Pad + pose.Root * (pose.Middle * (pose.End * (_tip - _pad)));
+
+        // キー中央に指腹を向け、指先が面の下に出る分だけ法線方向に逃がす。
+        public Pose SolveKey(Vector3 target, Vector3 normal, out float weight)
+        {
+            var pose = Solve(target, Strike, out weight);
+            var depth = Vector3.Dot(pose.Pad - Tip(pose), normal);
+            // 横向きでキーを押す親指は側面の厚みも見込む。
+            var margin = _thumb ? 0.004f : 0.001f;
+            var lift = Mathf.Clamp(depth + margin, margin, 0.009f);
+            return Solve(target + normal * lift, Strike, out weight);
+        }
+
+        // パッドでは指を伸ばし気味に保ち、面内で指腹が少し滑るのを許す。
+        // 親指は接触させず、必要な分だけ対立方向の回転を戻して浮かせる。
+        public Pose SolveTouch(Vector3 point, Vector3 normal)
+        {
+            var angles = _thumb ? new Vector4(8, -8, 8, 6) : Touch;
+            var pose = Evaluate(angles);
+            for (var i = 0; i < 4; i++)
+            {
+                var padHeight = Vector3.Dot(pose.Pad - point, normal);
+                var tipHeight = Vector3.Dot(Tip(pose) - point, normal);
+                var height = Mathf.Min(padHeight, tipHeight);
+                if (_thumb)
+                {
+                    var joint = _root + pose.Root * _first;
+                    height = Mathf.Min(height, Vector3.Dot(joint - point, normal));
+                    if (height >= 0) break;
+                }
+                if (Mathf.Abs(height) < 0.0002f) break;
+                var axis = _thumb ? _openAxis : _bendAxis;
+                var slope = Vector3.Dot(Vector3.Cross(axis, pose.Pad - _root), normal);
+                if (slope >= -0.001f) break;
+                var step = Mathf.Clamp(-height / slope * Mathf.Rad2Deg, -20f, 20f);
+                if (_thumb) angles.x = Mathf.Clamp(angles.x + step, -35f, 8f);
+                else angles.y = Mathf.Clamp(angles.y + step, -12f, 36f);
+                pose = Evaluate(angles);
+            }
+            return pose;
+        }
 
         public Pose Evaluate(Vector4 angles)
         {

@@ -345,7 +345,7 @@ namespace Baku.VMagicMirror.IK
                     var release = Mathf.SmoothStep(0, 1, (state.Phase - 0.5f) * 2);
                     var lift = 0.009f * Mathf.Sin(Mathf.PI * Mathf.Min(1, 2 * state.Phase));
                     var goal = Vector3.Lerp(pad + key.Normal * lift, key.Position + key.Normal * (release * 0.015f), press);
-                    contacts.Reach(i, goal, weight * (1 - release));
+                    contacts.PressKey(i, goal, key.Normal, weight * (1 - release));
                 }
                 else if (_keyboard.TryGetSurface(pad, IsLeftHandOnly, out var point, out var normal))
                 {

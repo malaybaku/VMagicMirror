@@ -137,11 +137,97 @@ namespace Baku.VMagicMirror.Tests
         }
 
         [Test]
+        public void TypingThumbFoldDependsOnOverhangRelativeToPalmWidth()
+        {
+            var wrist = new GameObject().transform;
+            try
+            {
+                Transform Bone(float x, float z)
+                {
+                    var t = new GameObject().transform;
+                    t.SetParent(wrist, false);
+                    t.localPosition = new Vector3(x, 0, z);
+                    return t;
+                }
+                var index = Bone(0.06f, 0.02f);
+                var little = Bone(0.06f, -0.02f);
+                var thumb = Bone(0.01f, 0.01f);
+                var distal = Bone(0.05f, 0.038f);
+                float Fold() => new HandMeasurements(wrist, null, index, little, thumb, distal).TypingThumbFold;
+
+                Assert.That(Fold(), Is.Zero);
+                distal.localPosition = new Vector3(0.05f, -0.015f, 0.05f);
+                Assert.That(Fold(), Is.EqualTo(0.5f).Within(1e-5f));
+                wrist.localScale = new Vector3(-1, 1, 1) * 0.7f;
+                wrist.rotation = Quaternion.Euler(20, -65, 10);
+                Assert.That(Fold(), Is.EqualTo(0.5f).Within(1e-5f));
+                distal.localPosition = new Vector3(0.05f, -0.015f, 0.065f);
+                Assert.That(Fold(), Is.EqualTo(1));
+                Assert.That(new HandMeasurements(wrist, null, index, null, thumb, distal).TypingThumbFold, Is.Zero);
+                Assert.That(new HandMeasurements(wrist, null, index, little, thumb, null).TypingThumbFold, Is.Zero);
+            }
+            finally
+            {
+                Object.DestroyImmediate(wrist.gameObject);
+            }
+        }
+
+        [Test]
         public void MissingHandBonesKeepDefaultScaleAndDisablePalmCorrection()
         {
             var hand = new HandMeasurements(null, null, null, null, null);
             Assert.That(hand.Scale, Is.EqualTo(1f));
             Assert.That(hand.PalmNormal, Is.EqualTo(Vector3.zero));
+        }
+
+        [TestCase(false, false)]
+        [TestCase(false, true)]
+        [TestCase(true, false)]
+        [TestCase(true, true)]
+        public void TypingThumbLowersFromRestWithoutUnfolding(bool left, bool wide)
+        {
+            var side = left ? -1 : 1;
+            var root = wide ? new Vector3(0.002f * side, -0.007f, 0.018f) : new Vector3(0.009f * side, -0.015f, 0.009f);
+            var first = wide ? new Vector3(0.032f * side, -0.003f, 0.033f) : new Vector3(0.021f * side, -0.011f, 0.023f);
+            var second = wide ? new Vector3(0.021f * side, -0.002f, 0.019f) : new Vector3(0.016f * side, -0.006f, 0.006f);
+            var palm = new Vector3(-0.05f * side, 1, -0.02f).normalized;
+            var solver = new FingerIkSolver(root, first, second, true, left, palm);
+            var thumb = new TypingThumb(solver, palm, wide ? 1 : 0, 1f);
+            var rest = thumb.Rest;
+            var previous = rest.Pad;
+            for (var i = 0; i <= 10; i++)
+            {
+                var pose = thumb.Solve(0, thumb.StrikeOffset, Vector3.up, i * 0.1f);
+                Assert.That(pose.Middle, Is.EqualTo(rest.Middle));
+                Assert.That(pose.End, Is.EqualTo(rest.End));
+                Assert.That(Vector3.Dot(pose.Pad - previous, palm), Is.LessThan(0.00001f));
+                Assert.That(Mathf.Abs(pose.Pad.z - rest.Pad.z), Is.LessThan(0.005f));
+                previous = pose.Pad;
+            }
+            Assert.That(rest.Pad.y - previous.y, Is.GreaterThan(0.006f));
+            var hit = thumb.Solve(0, thumb.StrikeOffset, Vector3.up, 1);
+            Assert.That(Vector3.ProjectOnPlane(hit.Pad - thumb.StrikeOffset, Vector3.up).magnitude, Is.LessThan(0.0001f));
+            Assert.That(Mathf.Min(hit.Pad.y, solver.Tip(hit).y) - thumb.StrikeOffset.y, Is.InRange(0.004f, 0.007f));
+        }
+
+        [Test]
+        public void RestingThumbOnlyLiftsAndStaysOnPalmSide()
+        {
+            var root = new Vector3(0.009f, -0.015f, 0.009f);
+            var first = new Vector3(0.021f, -0.011f, 0.023f);
+            var solver = new FingerIkSolver(root, first, new Vector3(0.016f, -0.006f, 0.006f), true, false);
+            var thumb = new TypingThumb(solver, Vector3.up, 0, 1f);
+            var tip = solver.Tip(thumb.Rest);
+            Assert.That(tip.y, Is.GreaterThan(solver.Tip(solver.Evaluate(Vector4.zero)).y));
+            foreach (var sample in new[] { thumb.Rest.Pad, tip })
+            {
+                Assert.That(thumb.ClearanceAngle(sample, sample - Vector3.up * 0.02f, Vector3.up), Is.Zero);
+                var lift = thumb.ClearanceAngle(sample, sample, Vector3.up);
+                var pose = thumb.Solve(lift, Vector3.zero, Vector3.up, 0);
+                Assert.That(pose.Pad.y, Is.GreaterThan(thumb.Rest.Pad.y));
+                Assert.That(solver.Tip(pose).y, Is.InRange(tip.y, root.y));
+                Assert.That((pose.Root * first).y, Is.LessThan(0));
+            }
         }
 
         [Test]

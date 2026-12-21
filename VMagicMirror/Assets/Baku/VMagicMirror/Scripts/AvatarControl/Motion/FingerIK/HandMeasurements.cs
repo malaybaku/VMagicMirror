@@ -9,10 +9,11 @@ namespace Baku.VMagicMirror
         public readonly float Length;
         public readonly float Scale;
         public readonly Vector3 PalmNormal;
+        public readonly float TypingThumbFold;
         private readonly float _thumbDepth;
 
         public HandMeasurements(Transform wrist, Transform middleDistal, Transform indexRoot,
-            Transform littleRoot, Transform thumbRoot)
+            Transform littleRoot, Transform thumbRoot, Transform thumbDistal = null)
         {
             Vector3 Offset(Transform bone) => wrist != null && bone != null
                 ? wrist.InverseTransformDirection(bone.position - wrist.position)
@@ -25,9 +26,20 @@ namespace Baku.VMagicMirror
             _thumbDepth = Mathf.Max(0, -Offset(thumbRoot).y);
 
             // 手首・人差し指・小指の付け根から、手の甲を向く法線を求める。
-            var normal = Vector3.Cross(Offset(indexRoot), Offset(littleRoot)).normalized;
+            var index = Offset(indexRoot);
+            var little = Offset(littleRoot);
+            var normal = Vector3.Cross(index, little).normalized;
             if (normal.y < 0) normal = -normal;
             PalmNormal = normal.y > 0.7f ? normal : Vector3.zero;
+
+            // 手幅方向に投影した親指末節の張り出し。半幅以内なら元のFKをそのまま使う。
+            var width = index - little;
+            TypingThumbFold = 0;
+            if (PalmNormal != Vector3.zero && thumbDistal != null && width.sqrMagnitude > 0.000025f)
+            {
+                var overhang = Vector3.Dot(Offset(thumbDistal) - index, width) / width.sqrMagnitude;
+                TypingThumbFold = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.5f, 1f, overhang));
+            }
         }
 
         public float KeyApproachLift => 0.009f * Scale;

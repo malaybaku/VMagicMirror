@@ -45,6 +45,9 @@ namespace Baku.VMagicMirror
         public Vector4 Strike => _thumb ? new Vector4(38, 5, 10, 10) : new Vector4(0, 15, 24, 14);
         public static readonly Vector4 Touch = new(0, 16, 8, 5);
 
+        internal Vector3 Root => _root;
+        internal Vector3 First => _first;
+
         public Vector3 Tip(Pose pose) =>
             pose.Pad + pose.Root * (pose.Middle * (pose.End * (_tip - _pad)));
 

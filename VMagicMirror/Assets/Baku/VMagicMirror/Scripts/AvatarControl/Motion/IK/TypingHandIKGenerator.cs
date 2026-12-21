@@ -327,22 +327,36 @@ namespace Baku.VMagicMirror.IK
             }
         }
 
+        private float WristLift(float phase) => phase > 0.5f
+            ? YOffsetAfterKeyDown * (1 - verticalApproachCurve.Evaluate(phase))
+            : 0;
+
         internal void ApplyContacts(FingerContacts contacts, bool left, float weight)
         {
             var state = left ? _leftHandState : _rightHandState;
             weight *= Mathf.SmoothStep(0, 1, left ? _leftHandBlendRate : _rightHandBlendRate);
-            if (weight <= 0 || !state.HasKey) return;
+            if (weight <= 0) return;
 
-            var key = _keyboard.GetKeyTargetData(state.Key);
+            var key = state.HasKey ? _keyboard.GetKeyTargetData(state.Key) : default;
             var first = left ? 0 : 5;
-            for (var i = first; i < first + 5; i++)
+            var press = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.24f, 0.5f, state.Phase));
+            var release = Mathf.SmoothStep(0, 1, (state.Phase - 0.5f) * 2);
+            // 親指は待機姿勢から直接押し下げる。離鍵時は手首と一緒に目標を上げてキーを追わせない。
+            var thumbPress = state.HasKey && key.FingerNumber == first
+                ? Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.1f, 0.5f, state.Phase)) * (1 - release)
+                : 0;
+            var thumbTarget = key.Position + _keyboard.KeyboardUp * WristLift(state.Phase);
+            var thumbApplied = contacts.ApplyTypingThumb(left, _keyboard, IsLeftHandOnly,
+                thumbTarget, key.Normal, thumbPress, weight);
+            if (!state.HasKey) return;
+
+            // 手のひらを計測できないモデルでは、親指にも従来の打鍵IKを使う。
+            for (var i = thumbApplied ? first + 1 : first; i < first + 5; i++)
             {
                 if (contacts.Pad(i) is not { } pad) continue;
                 if (i == key.FingerNumber && state.Phase < 1f)
                 {
                     // 接近中は手と一緒に指を浮かせ、押下直前にだけ打点へ寄せる。
-                    var press = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.24f, 0.5f, state.Phase));
-                    var release = Mathf.SmoothStep(0, 1, (state.Phase - 0.5f) * 2);
                     var hand = contacts.Hand(left);
                     var lift = hand.KeyApproachLift * Mathf.Sin(Mathf.PI * Mathf.Min(1, 2 * state.Phase));
                     var goal = Vector3.Lerp(pad + key.Normal * lift, key.Position + key.Normal * (release * hand.KeyReleaseLift), press);
@@ -419,8 +433,7 @@ namespace Baku.VMagicMirror.IK
                 }
                 else
                 {
-                    var lift = Phase == 0.5f ? 0 : 1 - _parent.verticalApproachCurve.Evaluate(Phase);
-                    hand.Position = target + up * (_parent.YOffsetAfterKeyDown * lift);
+                    hand.Position = target + up * _parent.WristLift(Phase);
                     hand.Rotation = rotation;
                 }
             }

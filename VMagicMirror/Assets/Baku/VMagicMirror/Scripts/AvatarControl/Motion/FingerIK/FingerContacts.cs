@@ -10,9 +10,9 @@ namespace Baku.VMagicMirror
         public FingerContacts(VRMAvatarBones bones, Transform[][] fingers)
         {
             _hands[0] = new HandMeasurements(bones.LeftHand, bones.LeftMiddleDistal,
-                bones.LeftIndexProximal, bones.LeftLittleProximal, bones.LeftThumbProximal);
+                bones.LeftIndexProximal, bones.LeftLittleProximal, bones.LeftThumbProximal, bones.LeftThumbDistal);
             _hands[1] = new HandMeasurements(bones.RightHand, bones.RightMiddleDistal,
-                bones.RightIndexProximal, bones.RightLittleProximal, bones.RightThumbProximal);
+                bones.RightIndexProximal, bones.RightLittleProximal, bones.RightThumbProximal, bones.RightThumbDistal);
 
             for (var i = 0; i < fingers.Length; i++)
             {
@@ -29,7 +29,7 @@ namespace Baku.VMagicMirror
 
                 var hand = _hands[i / 5];
                 var solver = new FingerIkSolver(root, first, second, i % 5 == 0, left, hand.PalmNormal);
-                _chains[i] = new Chain(wrist, f, solver, hand.Scale);
+                _chains[i] = new Chain(wrist, f, solver, hand, i % 5 == 0);
             }
 
             if (_chains[FingerConsts.RightIndex] is { } index)
@@ -66,6 +66,11 @@ namespace Baku.VMagicMirror
         {
             if (weight > 0f) _chains[finger]?.Reach(target, weight, seed);
         }
+
+        public bool ApplyTypingThumb(bool left, KeyboardProvider keyboard, bool leftOnly,
+            Vector3 target, Vector3 normal, float press, float weight)
+            => _chains[left ? FingerConsts.LeftThumb : FingerConsts.RightThumb]
+                ?.ApplyTypingThumb(keyboard, leftOnly, target, normal, press, weight) ?? false;
 
         public void PressKey(int finger, Vector3 target, Vector3 normal, float weight)
         {
@@ -110,6 +115,7 @@ namespace Baku.VMagicMirror
             private readonly FingerIkSolver _solver;
             private readonly Vector3 _padLocal;
             private readonly float _keyScale;
+            private readonly TypingThumb _typingThumb;
             public readonly Vector3 StrikeOffset;
             public readonly Vector3 TouchOffset;
             public Vector3 Pad => _bones[0].TransformPoint(_padLocal);
@@ -140,14 +146,16 @@ namespace Baku.VMagicMirror
             }
 #endif
 
-            public Chain(Transform wrist, Transform[] bones, FingerIkSolver solver, float handScale)
+            public Chain(Transform wrist, Transform[] bones, FingerIkSolver solver, HandMeasurements hand, bool thumb)
             {
                 _wrist = wrist;
                 _bones = bones;
                 _solver = solver;
                 // キーの余裕幅は手首のローカル座標で適用するため、Transformの拡縮分を除く。
-                _keyScale = handScale / Mathf.Max(0.001f, Mathf.Abs(wrist.lossyScale.x));
-                StrikeOffset = Vector3.Scale(wrist.lossyScale, solver.Evaluate(solver.Strike).Pad);
+                _keyScale = hand.Scale / Mathf.Max(0.001f, Mathf.Abs(wrist.lossyScale.x));
+                if (thumb && hand.PalmNormal != Vector3.zero)
+                    _typingThumb = new TypingThumb(solver, hand.PalmNormal, hand.TypingThumbFold, _keyScale);
+                StrikeOffset = Vector3.Scale(wrist.lossyScale, _typingThumb?.StrikeOffset ?? solver.Evaluate(solver.Strike).Pad);
                 TouchOffset = Vector3.Scale(wrist.lossyScale, solver.Evaluate(FingerIkSolver.Touch).Pad);
                 _padLocal = bones[0].InverseTransformPoint(wrist.TransformPoint(solver.Evaluate(Vector4.zero).Pad));
             }
@@ -158,6 +166,26 @@ namespace Baku.VMagicMirror
                 angles.y = 30f;
                 var pose = _solver.Evaluate(angles);
                 return -_wrist.lossyScale.y * Mathf.Min(pose.Pad.y, _solver.Tip(pose).y);
+            }
+
+            public bool ApplyTypingThumb(KeyboardProvider keyboard, bool leftOnly,
+                Vector3 target, Vector3 keyNormal, float press, float weight)
+            {
+                if (_typingThumb == null) return false;
+                var rest = _typingThumb.Rest;
+                var lift = press >= 1 ? 0 : Mathf.Min(Clearance(rest.Pad), Clearance(_solver.Tip(rest)));
+                var pose = _typingThumb.Solve(lift, _wrist.InverseTransformPoint(target),
+                    _wrist.InverseTransformDirection(keyNormal), press);
+                Apply(pose, weight, press > 0 ? target : _wrist.TransformPoint(pose.Pad));
+                return true;
+
+                float Clearance(Vector3 sample)
+                {
+                    if (!keyboard.TryGetSurface(_wrist.TransformPoint(sample), leftOnly, out var point, out var normal))
+                        return 0;
+                    return _typingThumb.ClearanceAngle(sample, _wrist.InverseTransformPoint(point),
+                        _wrist.InverseTransformDirection(normal));
+                }
             }
 
             public void Touch(Vector3 target, Vector3 normal, float weight)

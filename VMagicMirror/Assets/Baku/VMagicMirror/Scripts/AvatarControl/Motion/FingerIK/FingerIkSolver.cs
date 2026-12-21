@@ -57,7 +57,7 @@ namespace Baku.VMagicMirror
         }
 
         // パッドでは指を伸ばし気味に保ち、面内で指腹が少し滑るのを許す。
-        // 親指は接触させず、必要な分だけ対立方向の回転を戻して浮かせる。
+        // 親指はパッドに埋まっても、対立を初期姿勢の0度までしか戻さず手の甲側に反らさない。
         public Pose SolveTouch(Vector3 point, Vector3 normal)
         {
             var angles = _thumb ? new Vector4(8, -8, 8, 6) : Touch;
@@ -71,14 +71,14 @@ namespace Baku.VMagicMirror
                 {
                     var joint = _root + pose.Root * _first;
                     height = Mathf.Min(height, Vector3.Dot(joint - point, normal));
-                    if (height >= 0) break;
+                    if (height >= 0 || angles.x <= 0) break;
                 }
                 if (Mathf.Abs(height) < 0.0002f) break;
                 var axis = _thumb ? _openAxis : _bendAxis;
                 var slope = Vector3.Dot(Vector3.Cross(axis, pose.Pad - _root), normal);
                 if (slope >= -0.001f) break;
                 var step = Mathf.Clamp(-height / slope * Mathf.Rad2Deg, -20f, 20f);
-                if (_thumb) angles.x = Mathf.Clamp(angles.x + step, -35f, 8f);
+                if (_thumb) angles.x = Mathf.Clamp(angles.x + step, 0f, 8f);
                 else angles.y = Mathf.Clamp(angles.y + step, -12f, 36f);
                 pose = Evaluate(angles);
             }

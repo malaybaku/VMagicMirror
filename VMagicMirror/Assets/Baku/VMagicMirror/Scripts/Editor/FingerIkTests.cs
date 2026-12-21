@@ -65,13 +65,24 @@ namespace Baku.VMagicMirror.Tests
         }
 
         [Test]
-        public void TouchpadRaisesThumbAbovePlane()
+        public void TouchpadRaisesThumbWhenPlaneIsReachable()
+        {
+            var thumb = new FingerIkSolver(new Vector3(0.01f, -0.014f, 0.009f),
+                new Vector3(0.022f, -0.004f, 0.024f), new Vector3(0.014f, -0.003f, 0.013f), true, false);
+            var point = Vector3.down * 0.024f;
+            var pose = thumb.SolveTouch(point, Vector3.up);
+            Assert.That(Mathf.Min(pose.Pad.y, thumb.Tip(pose).y), Is.EqualTo(point.y).Within(0.0005f));
+        }
+
+        [Test]
+        public void TouchpadStopsThumbAtNeutralEvenWhenItPenetratesPlane()
         {
             var thumb = new FingerIkSolver(new Vector3(0.01f, -0.014f, 0.009f),
                 new Vector3(0.022f, -0.004f, 0.024f), new Vector3(0.014f, -0.003f, 0.013f), true, false);
             var point = Vector3.down * 0.012f;
             var pose = thumb.SolveTouch(point, Vector3.up);
-            Assert.That(Mathf.Min(pose.Pad.y, thumb.Tip(pose).y), Is.GreaterThanOrEqualTo(point.y - 0.0005f));
+            Assert.That(Vector3.Angle(pose.Root * Vector3.up, Vector3.up), Is.LessThan(0.01f));
+            Assert.That(thumb.Tip(pose).y, Is.LessThan(point.y));
         }
 
         [Test]

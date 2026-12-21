@@ -5,7 +5,7 @@ using static System.Windows.Forms.Keys;
 
 namespace Baku.VMagicMirror
 {
-    internal readonly struct KeyboardKey
+    public readonly struct KeyboardKey
     {
         public readonly Keys Id;
         public readonly Keys LeftHandId;
@@ -18,7 +18,7 @@ namespace Baku.VMagicMirror
             => (Id, LeftHandId, Finger, Row, Column) = (id, leftHandId, finger, row, column);
     }
 
-    internal static class KeyboardLayout
+    public static class KeyboardLayout
     {
         public const int ColumnsPerSide = 7;
         public const int RowCount = 6;

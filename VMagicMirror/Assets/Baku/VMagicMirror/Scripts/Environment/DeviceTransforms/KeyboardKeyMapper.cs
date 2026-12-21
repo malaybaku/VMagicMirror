@@ -5,7 +5,7 @@ using System.Windows.Forms;
 namespace Baku.VMagicMirror
 {
     // ランダム化済みのキー名から、アバターが叩くキーだけを決める。入力イベントの識別には元の名前を使う。
-    internal static class KeyboardKeyMapper
+    public static class KeyboardKeyMapper
     {
         private static readonly Dictionary<string, Keys> KeyNames = CreateKeyNames();
 

@@ -83,7 +83,7 @@ namespace Baku.VMagicMirror
         }
 #endif
 
-        internal Pose GetLocalPose(KeyboardKey key, bool split)
+        public Pose GetLocalPose(KeyboardKey key, bool split)
             => KeyboardGeometry.GetLocalPose(key, pitch, split ? splitShape : unifiedShape, split);
 
         private void InitializeKeys()

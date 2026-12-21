@@ -505,6 +505,9 @@ namespace Baku.VMagicMirror
                 if (weight <= 0f) return;
                 switch (type)
                 {
+                    case HandTargetType.Gamepad:
+                        GamepadHand.ApplyContacts(contacts, left, weight);
+                        break;
                     case HandTargetType.PenTablet when EnableHidArmMotion:
                         _pen.ApplyContacts(contacts, weight);
                         break;

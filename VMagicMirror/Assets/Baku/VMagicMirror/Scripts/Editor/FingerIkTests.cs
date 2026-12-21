@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 
 namespace Baku.VMagicMirror.Tests
@@ -19,6 +20,32 @@ namespace Baku.VMagicMirror.Tests
             var result = solver.Solve(target, solver.Strike, out var weight);
             Assert.That(weight, Is.EqualTo(1));
             Assert.That(Vector3.Distance(result.Pad, target), Is.LessThan(0.002f));
+        }
+
+        [Test]
+        public void GamepadTargetsFollowModelScaleAndStickInput()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Baku/VMagicMirror/Prefabs/Devices/GamePad.prefab");
+            var pad = Object.Instantiate(prefab).GetComponent<GamepadProvider>();
+            try
+            {
+                var left = pad.Contacts(true);
+                var right = pad.Contacts(false);
+                Assert.That(left.Thumb(GamepadKey.UP, Vector2.zero).z, Is.GreaterThan(left.down.z));
+                Assert.That(right.Thumb(GamepadKey.A, Vector2.up), Is.EqualTo(right.down));
+                Assert.That(right.Thumb(GamepadKey.Unknown, Vector2.right).x, Is.GreaterThan(right.stick.x));
+                var wrist = pad.GetRightHand();
+                var distance = Vector3.Distance(pad.ContactPosition(left.stick), pad.ContactPosition(right.stick));
+                Assert.That(distance, Is.GreaterThan(0.03f));
+                pad.ModelScaleTarget.localScale *= 1.5f;
+                Assert.That(Vector3.Distance(pad.ContactPosition(left.stick), pad.ContactPosition(right.stick)),
+                    Is.EqualTo(1.5f * distance).Within(1e-5f));
+                Assert.That(pad.GetRightHand(), Is.EqualTo(wrist));
+            }
+            finally
+            {
+                Object.DestroyImmediate(pad.gameObject);
+            }
         }
 
         [Test]

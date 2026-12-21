@@ -203,6 +203,9 @@ namespace Baku.VMagicMirror.IK
             
         }
         
+        internal void ApplyContacts(FingerContacts contacts, bool left, float weight)
+            => Dependency.Reactions.GamepadFinger.ApplyContacts(_gamePad, left, contacts, weight);
+
         public void SetGamepadLeanMode(string leanModeName)
         {
             _leanMode =
@@ -259,12 +262,12 @@ namespace Baku.VMagicMirror.IK
             //調整後のコントローラ位置に合わせて手を持っていく
             var (leftPos, leftRot) = _gamePad.GetLeftHand();
             var (rightPos,rightRot) = _gamePad.GetRightHand();
-            _leftHand.Position = leftPos;
+            var contacts = Dependency.Reactions.FingerController.Contacts;
+            _leftHand.Position = _gamePad.FitGrip(leftPos, true, contacts);
             _leftHand.Rotation = leftRot;
-            _rightHand.Position = rightPos;
+            _rightHand.Position = _gamePad.FitGrip(rightPos, false, contacts);
             _rightHand.Rotation = rightRot;
         }
-
 
         private void ButtonDown(GamepadKey key)
         {

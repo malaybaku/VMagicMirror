@@ -35,6 +35,7 @@ namespace Baku.VMagicMirror
         private static bool Valid(Vector3 segment) => segment.sqrMagnitude is > 1e-6f and < 0.04f;
 
         public Vector3? StrikeOffset(int finger) => _chains[finger]?.StrikeOffset;
+        public float HandLength(bool left) => _handLength[left ? 0 : 1];
         public Vector3? Pad(int finger) => _chains[finger]?.Pad;
 
         // 設定の基準は手首～中指Distalが114mmのモデルで長さ12cm、高さ3cm。

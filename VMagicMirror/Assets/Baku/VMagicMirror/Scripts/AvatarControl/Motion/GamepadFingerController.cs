@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 ﻿using UnityEngine;
 
 namespace Baku.VMagicMirror
@@ -6,77 +7,102 @@ namespace Baku.VMagicMirror
     {
         [SerializeField] private FingerController fingerController = null;
 
-        //どの指が何個のキーを押しているか、という値の一覧。親指の同時押しとかをちゃんとモニタリングするために使う
-        private readonly int[] _fingerPressButtonCounts = new int[10];
-        //NOTE: 親指のスティック操作に対して何が出来るか考えないといけないんですよね…
+        private readonly Grip _left = new();
+        private readonly Grip _right = new();
+        private Grip GetGrip(int finger) => finger < 5 ? _left : _right;
 
-        public void ButtonDown(GamepadKey key)
+        // 1本の親指が複数ボタンを担当する。直近のボタンを離したら、その前から保持中のボタンへ戻す。
+        private sealed class Grip
         {
-            int fingerNumber = KeyToFingerNumber(key);
-            _fingerPressButtonCounts[fingerNumber]++;
-            fingerController.Hold(fingerNumber, GetBendingAngle(fingerNumber, true));
-        }
+            private readonly List<GamepadKey> _buttons = new(7);
+            private GamepadKey _lastThumb = GamepadKey.Unknown;
+            private float _lastRelease;
+            public Vector2 Stick;
+            private Vector3 _thumb;
+            private bool _initialized;
+            private float _shoulder, _trigger;
 
-        public void ButtonUp(GamepadKey key)
-        {
-            int fingerNumber = KeyToFingerNumber(key);
-            _fingerPressButtonCounts[fingerNumber]--;
-            if (_fingerPressButtonCounts[fingerNumber] < 0)
+            public void SetButton(GamepadKey key, bool down)
             {
-                _fingerPressButtonCounts[fingerNumber] = 0;
+                var removed = _buttons.Remove(key);
+                if (down) _buttons.Add(key);
+                else if (removed && !GamepadProvider.IsSideKey(key))
+                {
+                    _lastThumb = key;
+                    _lastRelease = Time.time;
+                }
             }
-            
-            fingerController.Hold(
-                fingerNumber,
-                GetBendingAngle(fingerNumber, _fingerPressButtonCounts[fingerNumber] > 0)
-                );
-        }
 
-        public void LeftStick(Vector2 stickPos)
-        {
-            //とりあえず何もしない: 親指のIKした方がいい可能性はある
-        }
+            public bool Pressed(int finger) => Latest(finger) != GamepadKey.Unknown;
 
-        public void RightStick(Vector2 stickPos)
-        {
-            //とりあえず何もしない: 親指のIKした方がいい可能性はある
-        }
-
-        /// <summary>右手でコントローラを握ります。</summary>
-        public void GripRightHand()
-        {
-            foreach (int fingerNumber in new[]
+            private GamepadKey Latest(int finger)
             {
-                FingerConsts.RightThumb,
-                FingerConsts.RightIndex,
-                FingerConsts.RightMiddle,
-                FingerConsts.RightRing,
-                FingerConsts.RightLittle,
-            })
+                for (var i = _buttons.Count - 1; i >= 0; i--)
+                {
+                    if (KeyToFingerNumber(_buttons[i]) == finger) return _buttons[i];
+                }
+                return GamepadKey.Unknown;
+            }
+
+            public void ResetPose() => _initialized = false;
+
+            public void Apply(GamepadProvider pad, bool left, FingerContacts contacts, float weight)
             {
-                fingerController.Hold(
-                    fingerNumber,
-                    GetBendingAngle(fingerNumber, _fingerPressButtonCounts[fingerNumber] > 0)
-                );
+                var layout = pad.Contacts(left);
+                var first = left ? FingerConsts.LeftThumb : FingerConsts.RightThumb;
+                var key = Latest(first);
+                var pressing = key != GamepadKey.Unknown;
+                if (!pressing && Stick.sqrMagnitude < 0.01f && Time.time - _lastRelease < 0.16f)
+                {
+                    key = _lastThumb;
+                }
+
+                var goal = layout.Thumb(key, Vector2.ClampMagnitude(Stick, 1));
+                if (!pressing && key != GamepadKey.Unknown) goal.y += 0.005f;
+                // ローカル空間で補間することで本体の揺れに遅れず追従する。
+                _thumb = _initialized ? Vector3.MoveTowards(_thumb, goal, Time.deltaTime * 0.85f) : goal;
+                _initialized = true;
+                _shoulder = Mathf.MoveTowards(_shoulder, Pressed(first + 1) ? 1 : 0, 18 * Time.deltaTime);
+                _trigger = Mathf.MoveTowards(_trigger, Pressed(first + 2) ? 1 : 0, 18 * Time.deltaTime);
+                var shoulder = layout.shoulder + Vector3.forward * (0.006f * (1 - _shoulder));
+                var trigger = layout.trigger + Vector3.forward * (0.008f * (1 - _trigger));
+
+                contacts.Reach(first, pad.ContactPosition(_thumb), weight, new Vector4(55, -5, 24, 15));
+                contacts.Reach(first + 1, pad.ContactPosition(shoulder), weight, new Vector4(0, 10, 65, 35));
+                contacts.Reach(first + 2, pad.ContactPosition(trigger), weight, new Vector4(0, 15, 65, 35));
+                var grip = new Vector4(0, 75, 80, 50);
+                contacts.Reach(first + 3, pad.ContactPosition(layout.ring), weight, grip);
+                contacts.Reach(first + 4, pad.ContactPosition(layout.little), weight, grip);
             }
         }
 
-        /// <summary>左手でコントローラを握ります。</summary>
-        public void GripLeftHand()
+        public void ButtonDown(GamepadKey key) => SetButton(key, true);
+        public void ButtonUp(GamepadKey key) => SetButton(key, false);
+
+        private void SetButton(GamepadKey key, bool down)
         {
-            foreach (int fingerNumber in new[]
+            var finger = KeyToFingerNumber(key);
+            var grip = GetGrip(finger);
+            grip.SetButton(key, down);
+            fingerController.Hold(finger, GetBendingAngle(finger, grip.Pressed(finger)));
+        }
+
+        public void LeftStick(Vector2 stickPos) => _left.Stick = stickPos;
+        public void RightStick(Vector2 stickPos) => _right.Stick = stickPos;
+
+        internal void ApplyContacts(GamepadProvider pad, bool left, FingerContacts contacts, float weight)
+            => (left ? _left : _right).Apply(pad, left, contacts, weight);
+
+        public void GripRightHand() => HoldHand(FingerConsts.RightThumb);
+        public void GripLeftHand() => HoldHand(FingerConsts.LeftThumb);
+
+        private void HoldHand(int first)
+        {
+            var grip = GetGrip(first);
+            grip.ResetPose();
+            for (var finger = first; finger < first + 5; finger++)
             {
-                FingerConsts.LeftThumb,
-                FingerConsts.LeftIndex,
-                FingerConsts.LeftMiddle,
-                FingerConsts.LeftRing,
-                FingerConsts.LeftLittle,
-            })
-            {
-                fingerController.Hold(
-                    fingerNumber,
-                    GetBendingAngle(fingerNumber, _fingerPressButtonCounts[fingerNumber] > 0)
-                );
+                fingerController.Hold(finger, GetBendingAngle(finger, grip.Pressed(finger)));
             }
         }
 

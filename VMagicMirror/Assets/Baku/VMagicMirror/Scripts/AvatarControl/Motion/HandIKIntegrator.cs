@@ -445,6 +445,8 @@ namespace Baku.VMagicMirror
         
         private void Update()
         {
+            typing.UpdateHands(_leftHandStateBlendCount >= TransitionDuration(_prevLeftHand),
+                _rightHandStateBlendCount >= TransitionDuration(_prevRightHand));
             MouseMove.Update();
             Presentation.Update();
             GamepadHand.Update();
@@ -481,6 +483,9 @@ namespace Baku.VMagicMirror
             PenTabletHand.LateUpdate();
         }
 
+        private static float TransitionDuration(IHandIkState previous) =>
+            previous?.TargetType == HandTargetType.ClapMotion ? HandIkToggleDurationAfterClap : HandIkToggleDuration;
+
         // TargetTypeは遷移開始時に変わる。持ち替え中は手がデバイスに近づいてから接触を強める。
         internal void ApplyFingerContacts()
         {
@@ -491,12 +496,14 @@ namespace Baku.VMagicMirror
 
             void Apply(HandTargetType type, bool left, float elapsed, IHandIkState previous)
             {
-                var duration = previous?.TargetType == HandTargetType.ClapMotion
-                    ? HandIkToggleDurationAfterClap : HandIkToggleDuration;
+                var duration = TransitionDuration(previous);
                 var weight = fingerController.ContactWeight * Mathf.SmoothStep(0, 1, (elapsed / duration - 0.5f) * 2);
                 if (weight <= 0f) return;
                 switch (type)
                 {
+                    case HandTargetType.Keyboard when EnableHidArmMotion:
+                        typing.ApplyContacts(contacts, left, weight);
+                        break;
                     case HandTargetType.Mouse when EnableHidArmMotion:
                         MouseMove.ApplyContacts(contacts, weight);
                         break;
@@ -511,9 +518,7 @@ namespace Baku.VMagicMirror
                 _leftHandIkChangeCoolDown -= Time.deltaTime;
             }
 
-            var duration = _prevLeftHand?.TargetType == HandTargetType.ClapMotion
-                ? HandIkToggleDurationAfterClap
-                : HandIkToggleDuration;
+            var duration = TransitionDuration(_prevLeftHand);
             //普通の状態: 複数ステートのブレンドはせず、今のモードをそのまま通す
             if (_leftHandStateBlendCount >= duration)
             {
@@ -547,9 +552,7 @@ namespace Baku.VMagicMirror
                 _rightHandIkChangeCoolDown -= Time.deltaTime;
             }
 
-            var duration = _prevRightHand?.TargetType == HandTargetType.ClapMotion
-                ? HandIkToggleDurationAfterClap
-                : HandIkToggleDuration;
+            var duration = TransitionDuration(_prevRightHand);
             //普通の状態: 複数ステートのブレンドはせず、今のモードをそのまま通す
             if (_rightHandStateBlendCount >= duration)
             {

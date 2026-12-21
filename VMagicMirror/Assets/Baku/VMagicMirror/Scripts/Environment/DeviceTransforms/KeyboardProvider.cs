@@ -122,11 +122,12 @@ namespace Baku.VMagicMirror
         public Vector3 KeyboardUp => transform.up;
 
         public KeyTargetData GetKeyTargetData(string key, bool isLeftHandOnly = false)
-            => GetKeyTargetData(KeyboardKeyMapper.Resolve(key, isLeftHandOnly));
+            => GetKeyTargetData(KeyboardKeyMapper.Resolve(key, isLeftHandOnly).Id);
 
-        internal KeyTargetData GetKeyTargetData(KeyboardKey key)
+        internal KeyTargetData GetKeyTargetData(Keys id)
         {
-            var pose = _keys[key.Id];
+            var key = KeyboardLayout.KeysById[id];
+            var pose = _keys[id];
             var t = transform;
             return new KeyTargetData(key.Id, key.Finger, t.TransformPoint(pose.position), t.rotation * pose.rotation);
         }
@@ -149,16 +150,16 @@ namespace Baku.VMagicMirror
         public readonly struct KeyTargetData
         {
             public readonly Keys Id;
-            public readonly int fingerNumber;
-            public readonly Vector3 position;
+            public readonly int FingerNumber;
+            public readonly Vector3 Position;
             public readonly Quaternion Rotation;
             public Vector3 Normal => Rotation * Vector3.up;
             public Vector3 Forward => Rotation * Vector3.forward;
-            public Vector3 positionWithOffset => position + FingerNumberToOffset(fingerNumber);
-            public bool IsLeftHandPreffered => fingerNumber < FingerConsts.RightThumb;
+            public Vector3 PositionWithOffset => Position + FingerNumberToOffset(FingerNumber);
+            public bool IsLeftHand => FingerNumber < FingerConsts.RightThumb;
 
             public KeyTargetData(Keys id, int finger, Vector3 position, Quaternion rotation)
-                => (Id, fingerNumber, this.position, Rotation) = (id, finger, position, rotation);
+                => (Id, FingerNumber, Position, Rotation) = (id, finger, position, rotation);
         }
     }
 }

@@ -9,8 +9,9 @@ namespace Baku.VMagicMirror
         [SerializeField] private Vector3 refKeyboardPosition = new Vector3(0, 0.9f, 0.28f);
         [SerializeField] private float refKeyboardScale = 0.5f;
 
-        [SerializeField] private Vector3 refTouchpadPosition = new Vector3(0.25f, 0.98f, 0.25f);
-        [SerializeField] private Vector3 refTouchpadRotation = new Vector3(60, 30, 0);
+        [SerializeField] private Vector3 refTouchpadPosition = new Vector3(0.225f, 0.98f, 0.25f);
+        // パッドはローカルXY平面なので、X回転40度で水平面から50度起きる。
+        [SerializeField] private Vector3 refTouchpadRotation = new Vector3(40, 30, 0);
         [SerializeField] private Vector3 refTouchpadScale = new Vector3(0.15f, 0.15f, 1.0f);
 
         [SerializeField] private Vector3 refMidiPosition = new Vector3(0, 0.85f, 0.3f);

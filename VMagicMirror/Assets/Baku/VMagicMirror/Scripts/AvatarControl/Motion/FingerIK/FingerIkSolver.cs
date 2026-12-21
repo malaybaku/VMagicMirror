@@ -53,7 +53,9 @@ namespace Baku.VMagicMirror
             var best = Evaluate(angles);
             var bestError = (target - best.Pad).sqrMagnitude;
             var pose = best;
-            for (var i = 0; i < 5 && bestError > 0.00000025f; i++)
+            // スティックと十字キーを行き来する親指は、他の指より探索する角度が大きい。
+            var iterations = _thumb ? 8 : 5;
+            for (var i = 0; i < iterations && bestError > 0.00000025f; i++)
             {
                 var middle = _root + pose.Root * _first;
                 var end = middle + pose.Root * (pose.Middle * _second);
@@ -65,7 +67,7 @@ namespace Baku.VMagicMirror
                 var delta = Step(a, b, c, d, target - pose.Pad, _length * 0.075f);
                 angles += delta * Mathf.Min(Mathf.Rad2Deg, 28f / Mathf.Max(0.001f, delta.magnitude));
                 angles.x = Mathf.Clamp(angles.x, _thumb ? -15 : -20, _thumb ? 105 : 20);
-                angles.y = Mathf.Clamp(angles.y, _thumb ? -40 : -12, _thumb ? 55 : 90);
+                angles.y = Mathf.Clamp(angles.y, _thumb ? -56 : -12, _thumb ? 55 : 90);
                 angles.z = Mathf.Clamp(angles.z, 0, _thumb ? 65 : 105);
                 angles.w = Mathf.Clamp(angles.w, 0, _thumb ? 70 : Mathf.Min(75, 12 + angles.z * 0.9f));
                 pose = Evaluate(angles);

@@ -23,6 +23,33 @@ namespace Baku.VMagicMirror.Tests
         }
 
         [Test]
+        public void ThumbCanMoveAcrossPalmForDPad()
+        {
+            // 手が小さいと十字キーの手前側で、親指の付け根を大きく開く必要がある。
+            var solver = new FingerIkSolver(new Vector3(0.022f, -0.009f, 0.023f),
+                new Vector3(0.013f, -0.003f, 0.009f), new Vector3(0.014f, -0.003f, 0.012f), true, false);
+            var goal = solver.Evaluate(new Vector4(65, -54, 10, 6)).Pad;
+            var result = solver.Solve(goal, new Vector4(55, -5, 24, 15), out var weight);
+            Assert.That(weight, Is.EqualTo(1));
+            Assert.That(Vector3.Distance(goal, result.Pad), Is.LessThan(0.002f));
+        }
+
+        [Test]
+        public void MissingIndexRootFallsBackToDefaultThumbAxis()
+        {
+            var t = new GameObject().transform;
+            try
+            {
+                var fingers = new[] { new[] { t, t, t }, new[] { t, t, null } };
+                Assert.That(FingerRotationAxisGetter.GetFingerBendRotationAxis(0, fingers), Is.EqualTo(Vector3.down));
+            }
+            finally
+            {
+                Object.DestroyImmediate(t.gameObject);
+            }
+        }
+
+        [Test]
         public void GamepadTargetsFollowModelScaleAndStickInput()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Baku/VMagicMirror/Prefabs/Devices/GamePad.prefab");

@@ -58,6 +58,9 @@ namespace Baku.VMagicMirror
         private bool _hasModel;
         internal FingerContacts Contacts { get; private set; }
         internal float ContactWeight => _isGameInputMode || !isActiveAndEnabled ? 0 : ApplyRate;
+#if UNITY_EDITOR
+        private void OnDrawGizmosSelected() => Contacts?.DrawContacts();
+#endif
 
         //左手親指 = 0,
         //左手人差し指 = 1,

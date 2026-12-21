@@ -68,6 +68,13 @@ namespace Baku.VMagicMirror
 
         private readonly float[] _handLength = new float[2];
 
+#if UNITY_EDITOR
+        public void DrawContacts()
+        {
+            foreach (var chain in _chains) chain?.DrawContact();
+        }
+#endif
+
         private sealed class Chain
         {
             private readonly Transform _wrist;
@@ -83,6 +90,25 @@ namespace Baku.VMagicMirror
             private float _confidence;
             private bool _cached;
 
+#if UNITY_EDITOR
+            private int _frame = -1;
+            private Vector3 _target;
+            private Vector3 _fk;
+
+            public void DrawContact()
+            {
+                if (_frame < Time.frameCount - 1) return;
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawWireSphere(_fk, 0.002f);
+                Gizmos.color = Color.green;
+                Gizmos.DrawWireSphere(_target, 0.003f);
+                Gizmos.color = Color.white;
+                Gizmos.DrawSphere(Pad, 0.0015f);
+                Gizmos.color = Color.red;
+                Gizmos.DrawLine(Pad, _target);
+            }
+#endif
+
             public Chain(Transform wrist, Transform[] bones, FingerIkSolver solver)
             {
                 _wrist = wrist;
@@ -94,6 +120,11 @@ namespace Baku.VMagicMirror
 
             public void Reach(Vector3 target, float weight, Vector4? seed)
             {
+#if UNITY_EDITOR
+                _frame = Time.frameCount;
+                _target = target;
+                _fk = Pad;
+#endif
                 var local = _wrist.InverseTransformPoint(target);
                 var initial = seed ?? _solver.Strike;
                 // 握り続けているときなど、手首に対して0.25mm未満の変化は無視する。

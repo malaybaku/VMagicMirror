@@ -58,6 +58,11 @@ namespace Baku.VMagicMirror
                 }
 
                 var goal = layout.Thumb(key, Vector2.ClampMagnitude(Stick, 1));
+                // 中央の小さいボタンは親指に近い縁を狙う。
+                if (key is GamepadKey.Start or GamepadKey.Select)
+                {
+                    goal += new Vector3(left ? -0.003f : 0.003f, 0, -0.002f);
+                }
                 if (!pressing && key != GamepadKey.Unknown) goal.y += 0.005f;
                 // ローカル空間で補間することで本体の揺れに遅れず追従する。
                 _thumb = _initialized ? Vector3.MoveTowards(_thumb, goal, Time.deltaTime * 0.85f) : goal;

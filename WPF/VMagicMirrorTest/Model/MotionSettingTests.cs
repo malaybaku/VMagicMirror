@@ -42,6 +42,16 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(MessageDeserializer.ToBool(ipc.Messages[3].Data), Is.False);
         }
 
+        [Test]
+        public void DirectLayoutChangeStillSendsOnlyTheLayout()
+        {
+            var ipc = new TestIpc();
+            var layout = new LayoutSettingModel(ipc, ipc);
+            layout.DeviceLayout.Value = "{}";
+            Assert.That(ipc.Messages.ConvertAll(m => m.Command), Is.EqualTo(new[] { VmmCommands.SetDeviceLayout }));
+            Assert.That(MessageDeserializer.ToString(ipc.Messages[0].Data), Is.EqualTo("{}"));
+        }
+
         [TestCase("")]
         [TestCase("{\"keyboard\":{\"pos\":{\"x\":-0.23}}}")]
         public void LoadingSettingsAppliesSavedLayoutWithoutMirroring(string saved)

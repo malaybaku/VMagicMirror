@@ -434,12 +434,6 @@
     <sys:String x:Key="Motion_Arm_GamepadMode_CarHandle">方向盘</sys:String>
     <sys:String x:Key="Motion_Arm_GamepadMode_GunController">枪型控制器</sys:String>
 
-    <!-- Motion : Hand -->
-    <sys:String x:Key="Motion_Hand">手与手指</sys:String>
-    <sys:String x:Key="Motion_Hand_WristToHandTip">从手腕到指尖的长度[cm]</sys:String>
-    <sys:String x:Key="Motion_Hand_HandYOffsetBasic">手的高度调整[cm]</sys:String>
-    <sys:String x:Key="Motion_Hand_HandYOffsetAfterKeyDown">(打字后)手的高度调整[cm]</sys:String>
-
     <!-- Motion : Wait -->
     <sys:String x:Key="Motion_Wait">待机动作</sys:String>
     <sys:String x:Key="Motion_Wait_EnableWaitMotion">启动待机动作</sys:String>

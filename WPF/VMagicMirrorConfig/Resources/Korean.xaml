@@ -434,12 +434,6 @@ PNG 이미지와 GLB/GLTF 3D 모델을 사용할 수 있습니다.</sys:String>
     <sys:String x:Key="Motion_Arm_GamepadMode_CarHandle">운전대</sys:String>
     <sys:String x:Key="Motion_Arm_GamepadMode_GunController">총형 컨트롤러</sys:String>
 
-    <!-- Motion : Hand -->
-    <sys:String x:Key="Motion_Hand">손·손가락</sys:String>
-    <sys:String x:Key="Motion_Hand_WristToHandTip">손목부터 손끝까지의 길이 (cm)</sys:String>
-    <sys:String x:Key="Motion_Hand_HandYOffsetBasic">손 높이 조정 (cm)</sys:String>
-    <sys:String x:Key="Motion_Hand_HandYOffsetAfterKeyDown">키 입력 후 손 높이 조정 (cm)</sys:String>
-
     <!-- Motion : Wait -->
     <sys:String x:Key="Motion_Wait">대기 모션</sys:String>
     <sys:String x:Key="Motion_Wait_EnableWaitMotion">대기 모션 켜기</sys:String>

@@ -58,6 +58,7 @@ namespace Baku.VMagicMirror.IK
     public class HandIkRuntimeConfigs
     {
         public HandIkRuntimeConfigs(
+            BodyMotionModeController motionMode,
             ReactiveProperty<bool> isAlwaysHandDown, 
             ReactiveProperty<HandTargetType> leftTarget,
             ReactiveProperty<HandTargetType> rightTarget,
@@ -68,6 +69,8 @@ namespace Baku.VMagicMirror.IK
             Func<bool> checkKeyboardAndMouseHandsCanMoveDown
             )
         {     
+            IsLeftHanded = motionMode.IsLeftHanded;
+            MotionMode = motionMode.MotionMode;
             IsAlwaysHandDown = isAlwaysHandDown;
             LeftTarget = leftTarget;
             RightTarget = rightTarget;
@@ -81,6 +84,8 @@ namespace Baku.VMagicMirror.IK
         private readonly Func<ReactedHand, HandTargetType, bool> _checkCooldownFunc;
         private readonly Func<bool> _checkKeyboardAndMouseHandsCanMoveDown;
 
+        public ReadOnlyReactiveProperty<bool> IsLeftHanded { get; }
+        public ReadOnlyReactiveProperty<BodyMotionMode> MotionMode { get; }
         public ReadOnlyReactiveProperty<HandTargetType> LeftTarget { get; }
         public ReadOnlyReactiveProperty<HandTargetType> RightTarget { get; }
         public ReadOnlyReactiveProperty<bool> IsAlwaysHandDown { get; }

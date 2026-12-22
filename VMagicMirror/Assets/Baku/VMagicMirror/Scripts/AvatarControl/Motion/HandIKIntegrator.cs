@@ -151,7 +151,8 @@ namespace Baku.VMagicMirror
         
         [Inject]
         public void Initialize(
-            IVRMLoadable vrmLoadable, 
+            IVRMLoadable vrmLoadable,
+            BodyMotionModeController motionMode,
             IKTargetTransforms ikTargets, 
             Camera cam,
             ParticleStore particleStore,
@@ -179,6 +180,7 @@ namespace Baku.VMagicMirror
                 arcadeStickFinger
             );
             var runtimeConfig = new HandIkRuntimeConfigs(
+                motionMode,
                 AlwaysHandDown,
                 _leftTargetType,
                 _rightTargetType,

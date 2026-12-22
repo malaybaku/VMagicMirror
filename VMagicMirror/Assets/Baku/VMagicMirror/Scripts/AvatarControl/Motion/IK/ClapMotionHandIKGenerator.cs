@@ -28,6 +28,7 @@ namespace Baku.VMagicMirror.IK
         private HandPoses _referencePoses;
         private HandPoses _worldPoses;
         private Coroutine _clapCoroutine;
+        private bool _leftLeads;
 
         public bool ClapMotionRunning { get; private set; }
         
@@ -84,10 +85,13 @@ namespace Baku.VMagicMirror.IK
             // 手下げなどの開始姿勢には既に体の移動が含まれる。再実行時は補正前の軌道をそのまま引き継ぐ。
             if (!isAlreadyRunning)
             {
+                // 連続再生中は構え、指、肘をまとめて同じ利き手に保つ。
+                _leftLeads = Dependency.Config.IsLeftHanded.CurrentValue &&
+                    Dependency.Config.MotionMode.CurrentValue != BodyMotionMode.GameInputLocomotion;
                 _referencePoses = _bodyFollow.ToReference(
                     Dependency.HandIkGetter.GetLeft(), Dependency.HandIkGetter.GetRight());
             }
-            _poseInterpolator.Refresh(_referencePoses, isAlreadyRunning, clapCount);
+            _poseInterpolator.Refresh(_referencePoses, isAlreadyRunning, clapCount, _leftLeads);
 
             _timeTableGenerator.Calculate(
                 _referencePoses,
@@ -135,7 +139,7 @@ namespace Baku.VMagicMirror.IK
 
         private void OnEnterState()
         {
-            _fingerController.Enable();
+            _fingerController.Enable(_leftLeads);
         }
 
         private void OnQuitState()
@@ -148,7 +152,7 @@ namespace Baku.VMagicMirror.IK
         private IEnumerator ClapCoroutine()
         {
             // 拍手中の再リクエストではステートに入り直さないため、毎回ここで肘の開始位置を取る。
-            _elbowController.Begin(_poseInterpolator.FirstCenterPoses);
+            _elbowController.Begin(_poseInterpolator.FirstCenterPoses, _leftLeads);
             _clapTime = 0f;
             var stateExited = false;
             while (!stateExited || _clapTime < _timeTableGenerator.TotalDuration)

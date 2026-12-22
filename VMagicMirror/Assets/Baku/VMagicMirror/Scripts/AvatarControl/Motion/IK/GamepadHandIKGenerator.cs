@@ -93,13 +93,28 @@ namespace Baku.VMagicMirror.IK
                 _posOffsetScale = Mathf.Clamp(height / ReferenceHeight, 0.1f, 5f);
             };
 
+            // 別モードで離したボタンはUpが届かない。ゲームパッドを持ったままの手だけFKも握り直す。
+            var config = dependency.Config;
+            var enabled = false;
+            Observable.CombineLatest(config.IsAlwaysHandDown, config.GamepadMotionMode, config.WordToMotionDevice,
+                    (down, mode, device) => !down && mode == GamepadMotionModes.Gamepad && device != WordToMotionDeviceAssign.Gamepad)
+                .DistinctUntilChanged()
+                .Subscribe(active =>
+                {
+                    enabled = active;
+                    if (active) return;
+                    _buttonDownCount = 0;
+                    _rawStickPos = Vector2.zero;
+                    var fingers = dependency.Reactions.GamepadFinger;
+                    fingers.ClearInput();
+                    if (config.LeftTarget.CurrentValue == HandTargetType.Gamepad) fingers.GripLeftHand();
+                    if (config.RightTarget.CurrentValue == HandTargetType.Gamepad) fingers.GripRightHand();
+                })
+                .AddTo(dependency.Component);
+
             dependency.Events.MoveLeftGamepadStick += v =>
             {
-                if (dependency.Config.IsAlwaysHandDown.CurrentValue || 
-                    dependency.Config.GamepadMotionMode.CurrentValue != GamepadMotionModes.Gamepad)
-                {
-                    return;
-                }
+                if (!enabled) return;
 
                 LeftStick(v);
                 dependency.Reactions.GamepadFinger.LeftStick(v);
@@ -108,11 +123,7 @@ namespace Baku.VMagicMirror.IK
 
             dependency.Events.MoveRightGamepadStick += v =>
             {
-                if (dependency.Config.IsAlwaysHandDown.CurrentValue || 
-                    dependency.Config.GamepadMotionMode.CurrentValue != GamepadMotionModes.Gamepad)
-                {
-                    return;
-                }
+                if (!enabled) return;
 
                 RightStick(v);
                 dependency.Reactions.GamepadFinger.RightStick(v);
@@ -121,12 +132,8 @@ namespace Baku.VMagicMirror.IK
 
             dependency.Events.GamepadButtonDown += key =>
             {
+                if (!enabled) return;
                 ButtonDown(key);
-                if (dependency.Config.IsAlwaysHandDown.CurrentValue || 
-                    dependency.Config.GamepadMotionMode.CurrentValue != GamepadMotionModes.Gamepad)
-                {
-                    return;
-                }
                 
                 var hand = GamepadProvider.GetPreferredReactionHand(key);
                 if (hand == ReactedHand.Left)
@@ -151,12 +158,8 @@ namespace Baku.VMagicMirror.IK
 
             dependency.Events.GamepadButtonUp += key =>
             {
+                if (!enabled) return;
                 ButtonUp(key);
-                if (dependency.Config.IsAlwaysHandDown.CurrentValue || 
-                    dependency.Config.GamepadMotionMode.CurrentValue != GamepadMotionModes.Gamepad)
-                {
-                    return;
-                }
                 
                 var hand = GamepadProvider.GetPreferredReactionHand(key);
                 if (hand == ReactedHand.Left)
@@ -173,11 +176,7 @@ namespace Baku.VMagicMirror.IK
 
             dependency.Events.GamepadButtonStick += pos =>
             {
-                if (dependency.Config.IsAlwaysHandDown.CurrentValue || 
-                    dependency.Config.GamepadMotionMode.CurrentValue != GamepadMotionModes.Gamepad)
-                {
-                    return;
-                }
+                if (!enabled) return;
 
                 ButtonStick(pos);
                 _leftHandState.RaiseRequest();

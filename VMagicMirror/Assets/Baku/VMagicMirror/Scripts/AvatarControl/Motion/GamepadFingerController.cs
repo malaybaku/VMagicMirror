@@ -1,5 +1,5 @@
-using System.Collections.Generic;
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 namespace Baku.VMagicMirror
 {
@@ -46,6 +46,14 @@ namespace Baku.VMagicMirror
 
             public void ResetPose() => _initialized = false;
 
+            public void ClearInput()
+            {
+                _buttons.Clear();
+                _lastThumb = GamepadKey.Unknown;
+                Stick = Vector2.zero;
+                _shoulder = _trigger = 0f;
+            }
+
             public void Apply(GamepadProvider pad, bool left, FingerContacts contacts, float weight)
             {
                 var layout = pad.Contacts(left);
@@ -83,6 +91,12 @@ namespace Baku.VMagicMirror
 
         public void ButtonDown(GamepadKey key) => SetButton(key, true);
         public void ButtonUp(GamepadKey key) => SetButton(key, false);
+
+        internal void ClearInput()
+        {
+            _left.ClearInput();
+            _right.ClearInput();
+        }
 
         private void SetButton(GamepadKey key, bool down)
         {

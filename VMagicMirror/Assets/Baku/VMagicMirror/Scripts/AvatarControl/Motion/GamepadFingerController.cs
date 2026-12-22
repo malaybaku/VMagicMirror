@@ -14,7 +14,8 @@ namespace Baku.VMagicMirror
         // 1本の親指が複数ボタンを担当する。直近のボタンを離したら、その前から保持中のボタンへ戻す。
         private sealed class Grip
         {
-            private const float ThumbReturnDelay = 0.16f;
+            private const float ThumbReturnDelay = 0.48f;
+            private const float ThumbReturnSpeedFactor = 0.5f;
             private readonly List<GamepadKey> _buttons = new(7);
             private GamepadKey _lastThumb = GamepadKey.Unknown;
             private float _thumbReturnTime;
@@ -56,7 +57,7 @@ namespace Baku.VMagicMirror
                 _shoulder = _trigger = 0f;
             }
 
-            private GamepadKey UnpressedThumbTarget(bool left)
+            private (GamepadKey key, bool returning) UnpressedThumbTarget(bool left)
             {
                 if (Stick.sqrMagnitude >= 0.01f)
                 {
@@ -66,11 +67,11 @@ namespace Baku.VMagicMirror
                         _lastThumb = GamepadKey.Unknown;
                         _thumbReturnTime = Time.time + ThumbReturnDelay;
                     }
-                    return GamepadKey.Unknown;
+                    return (GamepadKey.Unknown, false);
                 }
 
-                if (Time.time < _thumbReturnTime) return _lastThumb;
-                return left ? GamepadKey.Unknown : GamepadKey.A;
+                if (Time.time < _thumbReturnTime) return (_lastThumb, false);
+                return (left ? GamepadKey.Unknown : GamepadKey.A, true);
             }
 
             public void Apply(GamepadProvider pad, bool left, FingerContacts contacts, float weight)
@@ -79,7 +80,8 @@ namespace Baku.VMagicMirror
                 var first = left ? FingerConsts.LeftThumb : FingerConsts.RightThumb;
                 var key = Latest(first);
                 var pressing = key != GamepadKey.Unknown;
-                if (!pressing) key = UnpressedThumbTarget(left);
+                var returning = false;
+                if (!pressing) (key, returning) = UnpressedThumbTarget(left);
 
                 var goal = layout.Thumb(key, Vector2.ClampMagnitude(Stick, 1));
                 // 中央の小さいボタンは親指に近い縁を狙う。
@@ -88,15 +90,17 @@ namespace Baku.VMagicMirror
                     goal += new Vector3(left ? -0.003f : 0.003f, 0, -0.002f);
                 }
                 if (!pressing && key != GamepadKey.Unknown) goal.y += 0.005f;
+                // 待機位置に戻るときだけ、目標位置の補間とIKの関節回転を同じ比率で遅くする。
+                var thumbDeltaTime = Time.deltaTime * (returning ? ThumbReturnSpeedFactor : 1f);
                 // ローカル空間で補間することで本体の揺れに遅れず追従する。
-                _thumb = _initialized ? Vector3.MoveTowards(_thumb, goal, Time.deltaTime * 0.85f) : goal;
+                _thumb = _initialized ? Vector3.MoveTowards(_thumb, goal, thumbDeltaTime * 0.85f) : goal;
                 _initialized = true;
                 _shoulder = Mathf.MoveTowards(_shoulder, Pressed(first + 1) ? 1 : 0, 18 * Time.deltaTime);
                 _trigger = Mathf.MoveTowards(_trigger, Pressed(first + 2) ? 1 : 0, 18 * Time.deltaTime);
                 var shoulder = layout.shoulder + Vector3.forward * (0.006f * (1 - _shoulder));
                 var trigger = layout.trigger + Vector3.forward * (0.008f * (1 - _trigger));
 
-                contacts.ApplyGamepadThumb(left, pad.ContactPosition(_thumb), weight);
+                contacts.ApplyGamepadThumb(left, pad.ContactPosition(_thumb), weight, thumbDeltaTime);
                 contacts.Reach(first + 1, pad.ContactPosition(shoulder), weight, new Vector4(0, 10, 65, 35));
                 contacts.Reach(first + 2, pad.ContactPosition(trigger), weight, new Vector4(0, 15, 65, 35));
                 var grip = new Vector4(0, 75, 80, 50);

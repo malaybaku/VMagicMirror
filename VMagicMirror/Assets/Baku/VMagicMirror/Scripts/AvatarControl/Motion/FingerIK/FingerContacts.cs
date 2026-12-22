@@ -59,8 +59,8 @@ namespace Baku.VMagicMirror
             if (weight > 0f) _chains[finger]?.Reach(target, weight, seed);
         }
 
-        public void ApplyGamepadThumb(bool left, Vector3 target, float weight)
-            => _chains[left ? FingerConsts.LeftThumb : FingerConsts.RightThumb]?.ApplyGamepadThumb(target, weight);
+        public void ApplyGamepadThumb(bool left, Vector3 target, float weight, float deltaTime)
+            => _chains[left ? FingerConsts.LeftThumb : FingerConsts.RightThumb]?.ApplyGamepadThumb(target, weight, deltaTime);
 
         public bool ApplyTypingThumb(bool left, KeyboardProvider keyboard, bool leftOnly,
             Vector3 target, Vector3 normal, float press, float weight)
@@ -193,10 +193,10 @@ namespace Baku.VMagicMirror
                 Apply(pose, weight, pad + normal * Vector3.Dot(target - pad, normal));
             }
 
-            public void ApplyGamepadThumb(Vector3 target, float weight)
+            public void ApplyGamepadThumb(Vector3 target, float weight, float deltaTime)
             {
                 // キーボード等から持ち替えたときは前の握り方を引き継がない。
-                var pose = _gamepadThumb.Update(_wrist.InverseTransformPoint(target), Time.deltaTime,
+                var pose = _gamepadThumb.Update(_wrist.InverseTransformPoint(target), deltaTime,
                     _lastGamepadFrame != Time.frameCount - 1);
                 _lastGamepadFrame = Time.frameCount;
                 Apply(pose, weight, target);

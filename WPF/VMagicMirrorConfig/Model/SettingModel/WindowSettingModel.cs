@@ -220,6 +220,8 @@ namespace Baku.VMagicMirrorConfig
             //NOTE: 画像形式を絞らないと辛いのでAll Filesとかは無しです。
             var dialog = new OpenFileDialog()
             {
+                ClientGuid = FileDialogClientGuids.BackgroundImage,
+                DefaultDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
                 Title = "Select Background Image",
                 Filter = "Image files (*.png;*.jpg)|*.png;*.jpg",
                 Multiselect = false,

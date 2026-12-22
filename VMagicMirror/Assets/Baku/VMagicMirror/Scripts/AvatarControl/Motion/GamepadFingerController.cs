@@ -80,7 +80,7 @@ namespace Baku.VMagicMirror
                 var shoulder = layout.shoulder + Vector3.forward * (0.006f * (1 - _shoulder));
                 var trigger = layout.trigger + Vector3.forward * (0.008f * (1 - _trigger));
 
-                contacts.Reach(first, pad.ContactPosition(_thumb), weight, new Vector4(55, -5, 24, 15));
+                contacts.ApplyGamepadThumb(left, pad.ContactPosition(_thumb), weight);
                 contacts.Reach(first + 1, pad.ContactPosition(shoulder), weight, new Vector4(0, 10, 65, 35));
                 contacts.Reach(first + 2, pad.ContactPosition(trigger), weight, new Vector4(0, 15, 65, 35));
                 var grip = new Vector4(0, 75, 80, 50);

@@ -59,6 +59,9 @@ namespace Baku.VMagicMirror
             if (weight > 0f) _chains[finger]?.Reach(target, weight, seed);
         }
 
+        public void ApplyGamepadThumb(bool left, Vector3 target, float weight)
+            => _chains[left ? FingerConsts.LeftThumb : FingerConsts.RightThumb]?.ApplyGamepadThumb(target, weight);
+
         public bool ApplyTypingThumb(bool left, KeyboardProvider keyboard, bool leftOnly,
             Vector3 target, Vector3 normal, float press, float weight)
             => _chains[left ? FingerConsts.LeftThumb : FingerConsts.RightThumb]
@@ -108,6 +111,8 @@ namespace Baku.VMagicMirror
             private readonly Vector3 _padLocal;
             private readonly float _keyScale;
             private readonly TypingThumb _typingThumb;
+            private readonly GamepadThumb _gamepadThumb;
+            private int _lastGamepadFrame = -1;
             public readonly Vector3 StrikeOffset;
             public readonly Vector3 TouchOffset;
             public Vector3 Pad => _bones[0].TransformPoint(_padLocal);
@@ -143,6 +148,7 @@ namespace Baku.VMagicMirror
                 _wrist = wrist;
                 _bones = bones;
                 _solver = solver;
+                if (thumb) _gamepadThumb = new GamepadThumb(solver);
                 // キーの余裕幅は手首のローカル座標で適用するため、Transformの拡縮分を除く。
                 _keyScale = hand.Scale / Mathf.Max(0.001f, Mathf.Abs(wrist.lossyScale.x));
                 if (thumb && hand.PalmNormal != Vector3.zero)
@@ -185,6 +191,15 @@ namespace Baku.VMagicMirror
                 var pose = _solver.SolveTouch(_wrist.InverseTransformPoint(target), _wrist.InverseTransformDirection(normal));
                 var pad = _wrist.TransformPoint(pose.Pad);
                 Apply(pose, weight, pad + normal * Vector3.Dot(target - pad, normal));
+            }
+
+            public void ApplyGamepadThumb(Vector3 target, float weight)
+            {
+                // キーボード等から持ち替えたときは前の握り方を引き継がない。
+                var pose = _gamepadThumb.Update(_wrist.InverseTransformPoint(target), Time.deltaTime,
+                    _lastGamepadFrame != Time.frameCount - 1);
+                _lastGamepadFrame = Time.frameCount;
+                Apply(pose, weight, target);
             }
 
             public void Reach(Vector3 target, float weight, Vector4? seed, Vector3 keyNormal = default)

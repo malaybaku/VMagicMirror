@@ -351,6 +351,75 @@ namespace Baku.VMagicMirror.Tests
         }
 
         [Test]
+        public void GamepadThumbKeepsReachingWhenOrdinaryContactWouldDropOut()
+        {
+            var root = new Vector3(0.022f, -0.009f, 0.023f);
+            var solver = new FingerIkSolver(root, new Vector3(0.013f, -0.003f, 0.009f),
+                new Vector3(0.014f, -0.003f, 0.012f), true, false);
+            var thumb = new GamepadThumb(solver);
+            var direction = solver.Evaluate(new Vector4(35, 10, 0, 0)).Pad - root;
+            var far = root + direction * 4;
+            solver.Solve(far, solver.Strike, out var weight);
+            Assert.That(weight, Is.Zero);
+
+            var pose = thumb.Update(far, 1f / 60f);
+            Assert.That(Vector3.Angle(pose.Pad - root, direction), Is.LessThan(5f));
+            Assert.That((pose.Pad - root).magnitude, Is.GreaterThan(direction.magnitude * 0.95f));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void GamepadThumbTracksSmallStickMotionsAtJointLimit(bool left)
+        {
+            // 親指が掌側に下がり気味で、スティックを回す間に対立方向の回転が下限に達する手。
+            var side = left ? -1 : 1;
+            var solver = new FingerIkSolver(new Vector3(side * 0.009f, -0.015f, 0.009f),
+                new Vector3(side * 0.021f, -0.010f, 0.023f), new Vector3(side * 0.016f, -0.006f, 0.006f), true, left);
+            var thumb = new GamepadThumb(solver);
+            var center = new Vector3(side * 0.058f, -0.022f, 0.032f);
+            var first = thumb.Update(center + Vector3.right * 0.005f, 1f / 60f);
+            var previous = first;
+            var travel = 0f;
+            for (var i = 1; i <= 120; i++)
+            {
+                var angle = i * Mathf.PI / 60f;
+                var target = center + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0) * 0.005f;
+                var pose = thumb.Update(target, 1f / 60f);
+                Assert.That(Vector3.Distance(pose.Pad, previous.Pad), Is.LessThan(0.001f));
+                Assert.That(Quaternion.Angle(pose.Root, previous.Root), Is.LessThan(3f));
+                travel = Mathf.Max(travel, Vector3.Distance(first.Pad, pose.Pad));
+                previous = pose;
+            }
+            Assert.That(travel, Is.GreaterThan(0.007f));
+        }
+
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void GamepadThumbFinishesButtonTransitionAndResetsOnRegrip(int fps)
+        {
+            var solver = new FingerIkSolver(new Vector3(0.022f, -0.009f, 0.023f),
+                new Vector3(0.013f, -0.003f, 0.009f), new Vector3(0.014f, -0.003f, 0.012f), true, false);
+            var thumb = new GamepadThumb(solver);
+            var start = solver.Evaluate(new Vector4(55, -5, 24, 15)).Pad;
+            var target = solver.Evaluate(new Vector4(65, -54, 10, 6)).Pad;
+            var dt = 1f / fps;
+            var previous = thumb.Update(start, dt);
+            for (var i = 0; i < fps / 2; i++)
+            {
+                var pose = thumb.Update(target, dt);
+                var limit = 720f * dt + 0.01f;
+                Assert.That(Quaternion.Angle(previous.Root, pose.Root), Is.LessThan(limit));
+                Assert.That(Quaternion.Angle(previous.Middle, pose.Middle), Is.LessThan(limit));
+                Assert.That(Quaternion.Angle(previous.End, pose.End), Is.LessThan(limit));
+                previous = pose;
+            }
+            Assert.That(Vector3.Distance(previous.Pad, target), Is.LessThan(0.001f));
+            Assert.That(thumb.Update(target, dt).Pad, Is.EqualTo(previous.Pad));
+            Assert.That(Vector3.Distance(thumb.Update(start, dt, reset: true).Pad, start), Is.LessThan(0.001f));
+        }
+
+        [Test]
         public void FullyExtendedFingerStaysFiniteAndDropsUnreachableContact()
         {
             var solver = new FingerIkSolver(Vector3.zero, Vector3.right * 0.03f, Vector3.right * 0.02f, false, false);

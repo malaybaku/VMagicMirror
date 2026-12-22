@@ -44,9 +44,12 @@ namespace Baku.VMagicMirror
 
         public Vector4 Strike => _thumb ? new Vector4(38, 5, 10, 10) : new Vector4(0, 15, 24, 14);
         public static readonly Vector4 Touch = new(0, 16, 8, 5);
+        private static readonly Vector4 ThumbMin = new(-15, -56, 0, 0);
+        private static readonly Vector4 ThumbMax = new(105, 55, 65, 70);
 
         internal Vector3 Root => _root;
         internal Vector3 First => _first;
+        internal float Length => _length;
 
         public Vector3 Tip(Pose pose) =>
             pose.Pad + pose.Root * (pose.Middle * (pose.End * (_tip - _pad)));
@@ -124,13 +127,28 @@ namespace Baku.VMagicMirror
 
         public Pose Solve(Vector3 target, Vector4 seed, out float weight)
         {
+            var pose = FindPose(target, seed, false, out _, out var errorSquared);
+            // 通常の接触は、大きく外れるときにFKへ戻す。
+            weight = Mathf.InverseLerp(0.65f, 0.12f, Mathf.Sqrt(errorSquared) / _length);
+            return pose;
+        }
+
+        // 次の探索を続けられるよう、最終反復ではなく採用した姿勢の角度を返す。
+        internal Pose TrackThumb(Vector3 target, Vector4 seed, out Vector4 bestAngles)
+            => FindPose(target, seed, true, out bestAngles, out _);
+
+        private Pose FindPose(Vector3 target, Vector4 seed, bool tracking, out Vector4 bestAngles, out float bestError)
+        {
             var angles = seed;
+            bestAngles = seed;
             var best = Evaluate(angles);
-            var bestError = (target - best.Pad).sqrMagnitude;
+            bestError = (target - best.Pad).sqrMagnitude;
             var pose = best;
             // スティックと十字キーを行き来する親指は、他の指より探索する角度が大きい。
             var iterations = _thumb ? 8 : 5;
-            for (var i = 0; i < iterations && bestError > 0.00000025f; i++)
+            // スティックの微小な移動が数フレーム分まとめて反映されないよう、追従時は早期終了の閾値を下げる。
+            var tolerance = tracking ? 0.00005f : 0.0005f;
+            for (var i = 0; i < iterations && bestError > tolerance * tolerance; i++)
             {
                 var middle = _root + pose.Root * _first;
                 var end = middle + pose.Root * (pose.Middle * _second);
@@ -139,24 +157,47 @@ namespace Baku.VMagicMirror
                 var b = Vector3.Cross(bend, pose.Pad - _root);
                 var c = Vector3.Cross(bend, pose.Pad - middle);
                 var d = Vector3.Cross(bend, pose.Pad - end);
-                var delta = Step(a, b, c, d, target - pose.Pad, _length * 0.075f);
+                var residual = target - pose.Pad;
+                if (tracking)
+                {
+                    // 可動限界の外向きにしか誤差を減らせない軸を除き、残った軸で追う。
+                    // 全軸で解いた後に角度を切り詰めるだけだと、限界付近で指先が跳ねる。
+                    a = MovableAxis(a, residual, angles.x, ThumbMin.x, ThumbMax.x);
+                    b = MovableAxis(b, residual, angles.y, ThumbMin.y, ThumbMax.y);
+                    c = MovableAxis(c, residual, angles.z, ThumbMin.z, ThumbMax.z);
+                    d = MovableAxis(d, residual, angles.w, ThumbMin.w, ThumbMax.w);
+                }
+                var delta = Step(a, b, c, d, residual, _length * 0.075f);
                 angles += delta * Mathf.Min(Mathf.Rad2Deg, 28f / Mathf.Max(0.001f, delta.magnitude));
-                angles.x = Mathf.Clamp(angles.x, _thumb ? -15 : -20, _thumb ? 105 : 20);
-                angles.y = Mathf.Clamp(angles.y, _thumb ? -56 : -12, _thumb ? 55 : 90);
-                angles.z = Mathf.Clamp(angles.z, 0, _thumb ? 65 : 105);
-                angles.w = Mathf.Clamp(angles.w, 0, _thumb ? 70 : Mathf.Min(75, 12 + angles.z * 0.9f));
+                if (_thumb)
+                {
+                    angles = Vector4.Min(ThumbMax, Vector4.Max(ThumbMin, angles));
+                }
+                else
+                {
+                    angles.x = Mathf.Clamp(angles.x, -20, 20);
+                    angles.y = Mathf.Clamp(angles.y, -12, 90);
+                    angles.z = Mathf.Clamp(angles.z, 0, 105);
+                    angles.w = Mathf.Clamp(angles.w, 0, Mathf.Min(75, 12 + angles.z * 0.9f));
+                }
                 pose = Evaluate(angles);
                 var error = (target - pose.Pad).sqrMagnitude;
                 if (error < bestError)
                 {
                     best = pose;
+                    bestAngles = angles;
                     bestError = error;
                 }
             }
-
-            // 自由配置や手の持ち替えで届かないときは、伸ばし切らずにFKへ戻す。
-            weight = Mathf.InverseLerp(0.65f, 0.12f, Mathf.Sqrt(bestError) / _length);
             return best;
+        }
+
+        private static Vector3 MovableAxis(Vector3 derivative, Vector3 residual, float angle, float min, float max)
+        {
+            if (angle > min && angle < max) return derivative;
+            var direction = Vector3.Dot(derivative, residual);
+            return (angle <= min && direction < 0) || (angle >= max && direction > 0)
+                ? Vector3.zero : derivative;
         }
 
         // 減衰最小二乗法。Jの列は各回転軸に対する指腹位置の微分。

@@ -384,7 +384,7 @@ PNG 이미지와 GLB/GLTF 3D 모델을 사용할 수 있습니다.</sys:String>
     <sys:String x:Key="Motion_Header">모션</sys:String>
 
     <!-- Motion : Full Body -->
-    <sys:String x:Key="Motion_FullBody">상체</sys:String>
+    <sys:String x:Key="Motion_FullBody">기본 설정</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode">몸동작 모드</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode_Default">기본</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode_Standing">항상 손 내리기</sys:String>
@@ -411,7 +411,8 @@ PNG 이미지와 GLB/GLTF 3D 모델을 사용할 수 있습니다.</sys:String>
     <sys:String x:Key="Motion_Arm_ShoulderRotationOffset">어깨 들림 조정</sys:String>
     <sys:String x:Key="Motion_Arm_EnableTypingAndMouseTimeout">입력이 없으면 손 내리기</sys:String>
     <sys:String x:Key="Motion_Arm_LeftHanded">아바타를 왼손잡이로 설정</sys:String>
-    <sys:String x:Key="Motion_Arm_LeftHanded_Tooltip">이 설정을 변경하면 키보드, 터치패드, 펜 태블릿의 배치도 좌우로 반전됩니다.</sys:String>
+    <sys:String x:Key="Motion_Arm_LeftHanded_Tooltip" xml:space="preserve">아바타가 주로 쓰는 손을 바꾸면 마우스, 펜 태블릿 등을 조작하는 손이 바뀝니다.
+키보드, 터치패드, 펜 태블릿의 배치도 좌우로 반전됩니다.</sys:String>
     <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">마우스 동작에 FPS 모드 사용</sys:String>
     <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">FPS 게임에서 마우스 동작이 자연스러워지지만 펜 태블릿과 터치스크린의 반응이 느려집니다.</sys:String>
 
@@ -522,7 +523,8 @@ PNG 이미지와 GLB/GLTF 3D 모델을 사용할 수 있습니다.</sys:String>
     <!-- Layout : Devices -->
     <sys:String x:Key="Layout_DeviceLayout">장치 배치</sys:String>
     <sys:String x:Key="Layout_MirrorDeviceLayout">장치 배치 좌우 반전</sys:String>
-    <sys:String x:Key="Layout_MirrorDeviceLayout_Tooltip">주로 쓰는 손을 변경하지 않고 키보드, 터치패드, 펜 태블릿의 배치를 좌우로 반전합니다.</sys:String>
+    <sys:String x:Key="Layout_MirrorDeviceLayout_Tooltip" xml:space="preserve">키보드, 터치패드, 펜 태블릿의 배치를 좌우로 반전합니다.
+기기 배치가 아바타가 주로 쓰는 손과 맞지 않을 때 사용하세요.</sys:String>
     <sys:String x:Key="Layout_DeviceFreeLayout">자유 배치 모드</sys:String>
 
     <!-- Layout : Keyboard / Mouse Pad -->

@@ -384,7 +384,7 @@
     <sys:String x:Key="Motion_Header">动作设置</sys:String>
 
     <!-- Motion : Full Body -->
-    <sys:String x:Key="Motion_FullBody">上半身</sys:String>
+    <sys:String x:Key="Motion_FullBody">基本设置</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode">全身动作模式</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode_Default">默认</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode_Standing">仅站立</sys:String>
@@ -411,7 +411,8 @@
     <sys:String x:Key="Motion_Arm_ShoulderRotationOffset">肩部抬升偏移</sys:String>
     <sys:String x:Key="Motion_Arm_EnableTypingAndMouseTimeout">（打字、鼠标）没有输入时放下手</sys:String>
     <sys:String x:Key="Motion_Arm_LeftHanded">让虚拟形象使用左手作为惯用手</sys:String>
-    <sys:String x:Key="Motion_Arm_LeftHanded_Tooltip">切换此设置时，键盘、触控板和数位板的布局也会左右翻转。</sys:String>
+    <sys:String x:Key="Motion_Arm_LeftHanded_Tooltip" xml:space="preserve">更改虚拟形象的惯用手后，操作鼠标、数位板等设备的手也会随之切换。
+键盘、触控板和数位板的布局也会左右翻转。</sys:String>
     <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">为鼠标动作启用 FPS 模式</sys:String>
     <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">启用后，玩 FPS 游戏时的鼠标动作更自然，但数位板和触摸屏操作的响应会变慢。</sys:String>
 
@@ -522,7 +523,8 @@
     <!-- Layout : Devices -->
     <sys:String x:Key="Layout_DeviceLayout">设备的布局</sys:String>
     <sys:String x:Key="Layout_MirrorDeviceLayout">左右翻转设备布局</sys:String>
-    <sys:String x:Key="Layout_MirrorDeviceLayout_Tooltip">左右翻转键盘、触控板和数位板的布局，不改变惯用手。</sys:String>
+    <sys:String x:Key="Layout_MirrorDeviceLayout_Tooltip" xml:space="preserve">左右翻转键盘、触控板和数位板的布局。
+当设备布局与虚拟形象的惯用手不匹配时，请使用此功能。</sys:String>
     <sys:String x:Key="Layout_DeviceFreeLayout">自由布局模式</sys:String>
 
     <!-- Layout : Keyboard / Mouse Pad -->

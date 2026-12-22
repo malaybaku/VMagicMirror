@@ -386,7 +386,7 @@ Reinicia el personaje (desactívalo y actívalo) para obtener registros más det
     <sys:String x:Key="Motion_Header">Movimiento</sys:String>
 
     <!-- Motion : Full Body -->
-    <sys:String x:Key="Motion_FullBody">Tren superior</sys:String>
+    <sys:String x:Key="Motion_FullBody">Ajustes básicos</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode">Modo de movimiento</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode_Default">Por defecto</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode_Standing">Solo de pie</sys:String>
@@ -413,7 +413,8 @@ Reinicia el personaje (desactívalo y actívalo) para obtener registros más det
     <sys:String x:Key="Motion_Arm_ShoulderRotationOffset">Elevación del hombro</sys:String>
     <sys:String x:Key="Motion_Arm_EnableTypingAndMouseTimeout">Bajar la mano si no hay actividad</sys:String>
     <sys:String x:Key="Motion_Arm_LeftHanded">Hacer que el avatar sea zurdo</sys:String>
-    <sys:String x:Key="Motion_Arm_LeftHanded_Tooltip">Al cambiar este ajuste, también se invierte horizontalmente la disposición del teclado, el panel táctil y la tableta gráfica.</sys:String>
+    <sys:String x:Key="Motion_Arm_LeftHanded_Tooltip" xml:space="preserve">Al cambiar la mano dominante del avatar, cambia la mano con la que usa el ratón, la tableta gráfica y otros dispositivos.
+También se invierte horizontalmente la disposición del teclado, el panel táctil y la tableta gráfica.</sys:String>
     <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">Adaptar el ratón para juegos FPS</sys:String>
     <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">Hace más natural el movimiento del ratón en juegos FPS, pero reduce la respuesta de la tableta gráfica y de la pantalla táctil.</sys:String>
 
@@ -525,7 +526,8 @@ Desplazar (dos opciones):
     <!-- Layout : Devices -->
     <sys:String x:Key="Layout_DeviceLayout">Dispositivos</sys:String>
     <sys:String x:Key="Layout_MirrorDeviceLayout">Invertir disposición de dispositivos</sys:String>
-    <sys:String x:Key="Layout_MirrorDeviceLayout_Tooltip">Invierte horizontalmente la disposición del teclado, el panel táctil y la tableta gráfica sin cambiar la mano dominante.</sys:String>
+    <sys:String x:Key="Layout_MirrorDeviceLayout_Tooltip" xml:space="preserve">Invierte horizontalmente la disposición del teclado, el panel táctil y la tableta gráfica.
+Usa esta opción si la disposición no coincide con la mano dominante del avatar.</sys:String>
     <sys:String x:Key="Layout_DeviceFreeLayout">Diseño libre</sys:String>
 
     <!-- Layout : Keyboard / Mouse Pad -->

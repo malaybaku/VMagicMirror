@@ -6,7 +6,6 @@
   "Layout.Coordinate": "Coordinate",
   "Layout.Local": "Local",
   "Layout.World": "World",
-  "Layout.GamepadScale": "Gamepad Scale\n(0.1 ~ 3.0)",
   "Vrm10.Title": "Name: ",
   "Vrm10.Version": "Version: ",
   "Vrm10.Authors": "Authors: ",

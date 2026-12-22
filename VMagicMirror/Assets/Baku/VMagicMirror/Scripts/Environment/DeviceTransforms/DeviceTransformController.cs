@@ -1,6 +1,5 @@
 ﻿using System;
 using UnityEngine;
-using UnityEngine.UI;
 using Zenject;
 using mattatz.TransformControl;
 using R3;
@@ -32,7 +31,6 @@ namespace Baku.VMagicMirror
         
         [SerializeField] private DeviceTransformControlCanvas canvasPrefab;
 
-        public Slider GamepadModelScaleSlider { get; set; }
         public Canvas RawCanvas { get; set; }
         
         private IMessageSender _sender;
@@ -241,7 +239,6 @@ namespace Baku.VMagicMirror
             {
                 var canvas = Instantiate(canvasPrefab, transform);
                 canvas.Connect(this, _language);
-                GamepadModelScaleSlider.value = _gamepadModelScale;
                 _hasCanvas = true;
             }
         }
@@ -342,10 +339,6 @@ namespace Baku.VMagicMirror
                 );
                 
                 _gamepadModelScaleTarget.localScale = _gamepadModelScale * Vector3.one;
-                if (_hasCanvas)
-                {
-                    GamepadModelScaleSlider.value = _gamepadModelScale;
-                }
                 
                 //タイミングバグを踏むと嫌 + Setによって実際にレイアウトが変わるので、
                 //「確かに受け取ったよ」という主旨で受信値をエコーバック
@@ -410,9 +403,6 @@ namespace Baku.VMagicMirror
             _carHandle.SetLayoutParameter(parameters);
             SendDeviceLayoutData();
         }
-
-        public void GamepadScaleChanged(float scale) 
-            => _gamepadModelScaleTarget.localScale = scale * Vector3.one;
 
         //ラジオボタンのイベントハンドラっぽいやつ
         

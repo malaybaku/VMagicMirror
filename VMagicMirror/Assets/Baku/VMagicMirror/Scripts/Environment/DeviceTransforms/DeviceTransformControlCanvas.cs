@@ -14,7 +14,6 @@ namespace Baku.VMagicMirror
         [SerializeField] private Toggle scaleModeToggle = null;
         [SerializeField] private Toggle localCoordinateToggle = null;
         [SerializeField] private Toggle worldCoordinateToggle = null;
-        [SerializeField] private Slider gamepadModelScaleSlider = null;
  
         [SerializeField] private UiTextDictionarySet dictionaries = null;
         [SerializeField] private UiFontSet fonts = null;
@@ -25,7 +24,6 @@ namespace Baku.VMagicMirror
         [SerializeField] private TMP_Text coordinateLabel = null;
         [SerializeField] private TMP_Text localLabel = null;
         [SerializeField] private TMP_Text worldLabel = null;
-        [SerializeField] private TMP_Text gamepadScaleLabel = null;
 
         //NOTE: こういう設計なのは、もともとreceiverが直にUIを触る挙動だったのを地続きで遅延初期化するようにいじくったため。
         public void Connect(DeviceTransformController controller, LanguageSettingRepository language)
@@ -41,12 +39,9 @@ namespace Baku.VMagicMirror
                 coordinateLabel.text = texts[UiTextKeys.Layout.Coordinate];
                 localLabel.text = texts[UiTextKeys.Layout.Local];
                 worldLabel.text = texts[UiTextKeys.Layout.World];
-                gamepadScaleLabel.text = texts[UiTextKeys.Layout.GamepadScale];
             }).AddTo(this);
 
             controller.RawCanvas = canvas;
-            controller.GamepadModelScaleSlider = gamepadModelScaleSlider;
-            gamepadModelScaleSlider.onValueChanged.AddListener(controller.GamepadScaleChanged);
             localCoordinateToggle.onValueChanged.AddListener(controller.EnableLocalCoordinate);
             worldCoordinateToggle.onValueChanged.AddListener(controller.EnableWorldCoordinate);
             translateModeToggle.onValueChanged.AddListener(controller.EnableTranslateMode);

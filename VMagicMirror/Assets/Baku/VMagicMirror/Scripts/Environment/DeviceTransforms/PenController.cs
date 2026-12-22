@@ -110,7 +110,7 @@ namespace Baku.VMagicMirror
 
         public Vector3 GetTipPosition() => penRoot.position + penRoot.up * ExactPenHalfLength;
 
-        // ペン先の面内位置をカーソルに合わせる。面からの高さは従来どおり手の設定で決める。
+        // 手首の高さを保ったまま、ペン先の面内位置をカーソルに合わせる。
         internal Vector3 WristOffset(Quaternion rotation, Vector3 normal, float height)
         {
             if (!_hasValidFinger) return normal * height;

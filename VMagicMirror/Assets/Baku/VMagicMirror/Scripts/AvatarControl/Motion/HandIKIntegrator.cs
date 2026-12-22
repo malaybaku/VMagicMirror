@@ -141,18 +141,6 @@ namespace Baku.VMagicMirror
         public Vector3 RightHandPosition => _rightHandTarget.position;
         public Vector3 LeftHandPosition => _leftHandTarget.position;
 
-        public float YOffsetAlways
-        {
-            get => Typing.YOffsetAlways;
-            set
-            {
-                Typing.YOffsetAlways = value;
-                MouseMove.YOffset = value;
-                PenTabletHand.YOffset = value;
-                MidiHand.HandOffsetAlways = value;
-            }
-        }
-
         #endregion
 
         private HandIkReactionSources _reactionSources;

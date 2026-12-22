@@ -32,15 +32,6 @@ namespace Baku.VMagicMirror.IK
         
         #region settings (WPFから飛んでくる想定のもの)
 
-        /// <summary>手首から指先までの距離[m]。キーボードを打ってる位置をそれらしく補正するために使う。</summary>
-        public float HandToTipLength { get; set; } = 0.12f;
-
-        /// <summary>キーボードに対する手のY方向オフセット[m]。大きくするとタイピング動作が大げさになる。</summary>
-        public float YOffsetAlways { get; set; } = 0.03f;
-
-        /// <summary>打鍵直後のキーボードに対する手のY方向オフセット[m]。</summary>
-        public float YOffsetAfterKeyDown { get; set; } = 0.02f;
-
         /// <summary> 一定時間タイピングしなかった場合に手降ろし姿勢に遷移すべきかどうか </summary>
         public bool EnableHandDownTimeout { get; set; } = true;
 
@@ -316,7 +307,7 @@ namespace Baku.VMagicMirror.IK
         }
 
         private float WristLift(float phase) => phase > 0.5f
-            ? YOffsetAfterKeyDown * (1 - verticalApproachCurve.Evaluate(phase))
+            ? HandMeasurements.KeyWristLift * (1 - verticalApproachCurve.Evaluate(phase))
             : 0;
 
         internal void ApplyContacts(FingerContacts contacts, bool left, float weight)
@@ -398,13 +389,11 @@ namespace Baku.VMagicMirror.IK
                 var key = keyboard.GetKeyTargetData(id);
                 var face = Quaternion.Slerp(keyboard.GetKeyboardRotation(), key.Rotation, 0.2f);
                 var rotation = face * Quaternion.AngleAxis(key.IsLeftHand ? 90 : -90, Vector3.up);
-                var up = keyboard.KeyboardUp;
-                var length = _parent.HandToTipLength;
-                var height = _parent.YOffsetAlways;
-                var fallback = key.PositionWithOffset - key.Position + up * height - keyboard.KeyboardForward * length;
-                var contacts = _parent.Dependency.Reactions.FingerController.Contacts;
-                var target = key.Position + (contacts?.WristOffset(key.FingerNumber, rotation, up,
-                    keyboard.KeyboardForward, length, height, fallback) ?? fallback);
+                var fingers = _parent.Dependency.Reactions.FingerController;
+                var target = fingers.Contacts?.StrikeOffset(key.FingerNumber) is { } strike
+                    ? key.Position - rotation * strike
+                    : key.PositionWithOffset + keyboard.KeyboardUp * HandMeasurements.DefaultWristHeight
+                        - keyboard.KeyboardForward * fingers.EstimatedWristToTip(key.IsLeftHand);
                 return new Pose(target, rotation);
             }
 

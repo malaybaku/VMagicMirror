@@ -48,18 +48,10 @@ namespace Baku.VMagicMirror
         public float HandLength(bool left) => Hand(left).Length;
         public Vector3? Pad(int finger) => _chains[finger]?.Pad;
 
-        // 設定の基準は手首～中指Distalが114mmのモデルで長さ12cm、高さ3cm。
-        // 自動調整済みの長さを二重に補正しないよう、設定と体格基準の差分だけを残す。
-        public Vector3 WristOffset(int finger, Quaternion rotation, Vector3 normal, Vector3 forward,
-            float length, float height, Vector3 fallback, bool touchPad = false)
+        public Vector3? TouchpadWristOffset(Quaternion rotation, Vector3 normal)
         {
-            if (_chains[finger] is not { } chain) return fallback;
-            var offset = touchPad ? chain.TouchOffset : chain.StrikeOffset;
-            var referenceLength = _hands[finger / 5].Scale * 0.12f;
-            if (Mathf.Abs(length - 0.12f) < Mathf.Abs(length - referenceLength)) referenceLength = 0.12f;
-            var correction = forward * (referenceLength - length) + normal * (height - 0.03f);
-            if (touchPad) correction += normal * _touchpadLift;
-            return -(rotation * offset) + correction;
+            if (_chains[FingerConsts.RightIndex] is not { } index) return null;
+            return -(rotation * index.TouchOffset) + normal * _touchpadLift;
         }
 
         public void Reach(int finger, Vector3 target, float weight, Vector4? seed = null)

@@ -122,6 +122,7 @@ namespace Baku.VMagicMirror.Tests
                     Bone(new Vector3(0.06f, 0, 0.022f)), Bone(new Vector3(0.05f, 0, -0.02f)),
                     Bone(Vector3.down * 0.013f));
                 Assert.That(hand.PalmNormal.y, Is.EqualTo(1f).Within(1e-5f));
+                Assert.That(hand.EstimatedWristToTip, Is.EqualTo(0.12f * expected).Within(1e-6f));
                 Assert.That(hand.KeyApproachLift, Is.EqualTo(0.009f * expected).Within(1e-6f));
                 Assert.That(hand.KeyReleaseLift, Is.EqualTo(0.015f * expected).Within(1e-6f));
                 Assert.That(hand.TouchpadWristLift(0.06f, 0.08f), Is.EqualTo(0.006f * expected).Within(1e-6f));
@@ -177,6 +178,7 @@ namespace Baku.VMagicMirror.Tests
         {
             var hand = new HandMeasurements(null, null, null, null, null);
             Assert.That(hand.Scale, Is.EqualTo(1f));
+            Assert.That(hand.EstimatedWristToTip, Is.EqualTo(0.12f));
             Assert.That(hand.PalmNormal, Is.EqualTo(Vector3.zero));
         }
 

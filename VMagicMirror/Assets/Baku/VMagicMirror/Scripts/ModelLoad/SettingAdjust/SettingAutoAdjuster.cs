@@ -11,22 +11,17 @@ namespace Baku.VMagicMirror
 
         //UpperArm to Hand
         public const float ReferenceArmLength = 0.378f;
-        //Hand (Wrist) to Middle Distal
-        private const float ReferenceHandLength = 0.114f;
         private const float ReferenceChestHeight = 0.89008f;
         private const float ReferenceSpineHeight = 0.78448f;
 
         public SettingAutoAdjuster(
             IVRMLoadable vrmLoadable,
             IMessageReceiver receiver,
-            IMessageSender sender, 
             IMessageDispatcher dispatcher, 
             Camera mainCam
             )
         {
             _mainCam = mainCam.transform;
-            
-            _sender = sender;
             _dispatcher = dispatcher;
             
             receiver.AssignCommandHandler(
@@ -52,7 +47,6 @@ namespace Baku.VMagicMirror
             };
         }
         
-        private readonly IMessageSender _sender;
         private readonly IMessageDispatcher _dispatcher;
         private readonly Transform _mainCam;
 
@@ -106,25 +100,14 @@ namespace Baku.VMagicMirror
                 return;
             }
 
-            var parameters = new AutoAdjustParameters();
-            //やること: 
-            //1. いま読まれてるモデルの体型からいろんなパラメータを決めてparametersに入れていく
-            //2. 決定したパラメータが疑似的にメッセージハンドラから飛んできたことにして適用
-            //3. 決定したパラメータをコンフィグ側に送る
-
             try
             {
-                // Adjust対象の部位である程度分けられるので分けておく
-                SetHandSizeRelatedParameters(_avatarBones, parameters);
                 AdjustCameraPosition(_avatarBones);
                 
                 //デバイスレイアウト調整: これは別途調整が終わるとメッセージが飛ぶ
                 _dispatcher.ReceiveCommand(new ReceivedCommand(
                     MessageSerializer.None((ushort) VmmCommands.ResetDeviceLayout)
                     ));
-                
-                //3. 決定したパラメータをコンフィグ側に送る
-                _sender.SendCommand(MessageFactory.AutoAdjustResults(parameters));
             }
             catch(Exception ex)
             {
@@ -138,18 +121,6 @@ namespace Baku.VMagicMirror
             _mainCam.GetComponent<CameraTransformController>().CancelPendingMotion();
             _mainCam.position = new Vector3(0, head.position.y, 1.3f);
             _mainCam.rotation = Quaternion.Euler(0, 180, 0);
-        }
-        
-        private void SetHandSizeRelatedParameters(VRMAvatarBones avatarBones, AutoAdjustParameters parameters)
-        {
-            var tip = avatarBones.RightMiddleDistal;
-            if (tip == null) { return; }
-
-            var wrist = avatarBones.RightHand;
-            var distance = Vector3.Distance(tip.position, wrist.position);
-
-            var factor = distance / ReferenceHandLength;
-            parameters.LengthFromWristToTip = (int)(parameters.LengthFromWristToTip * factor);
         }
     }
 }

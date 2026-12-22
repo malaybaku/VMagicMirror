@@ -35,9 +35,6 @@ namespace Baku.VMagicMirror.IK
         
         #endregion
 
-        //消したい！が、消せなさそう
-        public float YOffset { get; set; } = 0.03f;
-
         public bool EnableUpdate { get; set; } = true;
 
         private readonly PenController _pen;
@@ -158,7 +155,7 @@ namespace Baku.VMagicMirror.IK
                 Quaternion.AngleAxis(-90f, Vector3.up);
             
             _targetPosition = _penTablet.GetPosFromScreenPoint() +
-                _pen.WristOffset(rot, _penTablet.Normal, _wristDefaultFloat + YOffset);
+                _pen.WristOffset(rot, _penTablet.Normal, _wristDefaultFloat + HandMeasurements.DefaultWristHeight);
             _rightHand.Position = Vector3.Lerp(_rightHand.Position, _targetPosition, SpeedFactor * Time.deltaTime);
             _rightHand.Rotation = Quaternion.Slerp(
                 _rightHand.Rotation, rot, WristYawSpeedFactor * Time.deltaTime

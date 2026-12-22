@@ -45,10 +45,6 @@ namespace Baku.VMagicMirror.IK
         
         #endregion
         
-        public float HandToTipLength { get; set; } = 0.12f;
-
-        public float YOffset { get; set; } = 0.03f;
-
         public bool EnableUpdate { get; set; } = true;
         
         /// <summary> 直近で参照したタッチパッドのワールド座標。 </summary>
@@ -58,8 +54,6 @@ namespace Baku.VMagicMirror.IK
         public bool EnableHandDownTimeout { get; set; } = true;
         
         private readonly TouchPadProvider _touchPad;
-
-        private Vector3 YOffsetAlwaysVec => YOffset * Vector3.up;
 
         //NOTE: HandIkIntegratorから初期化で入れてもらう
         public AlwaysDownHandIkGenerator DownHand { get; set; }
@@ -162,7 +156,7 @@ namespace Baku.VMagicMirror.IK
         public override void Start()
         {
             //NOTE: この値は初期値が大外れしていないことを保証するものなので、多少ズレていてもOK
-            _rightHand.Position = _touchPad.GetHandTipPosFromScreenPoint() + YOffsetAlwaysVec;
+            _rightHand.Position = _touchPad.GetHandTipPosFromScreenPoint() + HandMeasurements.DefaultWristHeight * Vector3.up;
             _targetPosition = _rightHand.Position;
         }
             
@@ -174,13 +168,10 @@ namespace Baku.VMagicMirror.IK
             }
 
             ReferenceTouchpadPosition = _touchPad.GetHandTipPosFromScreenPoint();
-            var offset = _touchPad.GetOffsetVector(YOffset, HandToTipLength);
-            var contacts = Dependency.Reactions.FingerController.Contacts;
-            if (contacts != null)
-            {
-                offset = contacts.WristOffset(FingerConsts.RightIndex, _touchPad.GetWristRotation(ReferenceTouchpadPosition),
-                    -_touchPad.transform.forward, _touchPad.transform.up, HandToTipLength, YOffset, offset, touchPad: true);
-            }
+            var fingers = Dependency.Reactions.FingerController;
+            var offset = fingers.Contacts?.TouchpadWristOffset(
+                _touchPad.GetWristRotation(ReferenceTouchpadPosition), -_touchPad.transform.forward)
+                ?? _touchPad.GetOffsetVector(HandMeasurements.DefaultWristHeight, fingers.EstimatedWristToTip(false));
             _targetPosition = ReferenceTouchpadPosition + offset;
             
             _rightHand.Position = Vector3.Lerp(

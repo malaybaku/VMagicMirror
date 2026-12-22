@@ -6,6 +6,9 @@ namespace Baku.VMagicMirror
     public readonly struct HandMeasurements
     {
         public const float ReferenceLength = 0.114f;
+        public const float ReferenceWristToTip = 0.12f;
+        public const float DefaultWristHeight = 0.03f;
+        public const float KeyWristLift = 0.02f;
         public readonly float Length;
         public readonly float Scale;
         public readonly Vector3 PalmNormal;
@@ -21,7 +24,7 @@ namespace Baku.VMagicMirror
 
             var length = Offset(middleDistal).magnitude;
             Length = length > 0.001f ? length : ReferenceLength;
-            // 既存の手の長さ設定 (標準12cm、8～17cm) と同じ倍率の範囲に収める。
+            // 手首から指先までの推定長を標準12cm、8～17cmの範囲に収める。
             Scale = Mathf.Clamp(Length / ReferenceLength, 8f / 12f, 17f / 12f);
             _thumbDepth = Mathf.Max(0, -Offset(thumbRoot).y);
 
@@ -42,6 +45,7 @@ namespace Baku.VMagicMirror
             }
         }
 
+        public float EstimatedWristToTip => ReferenceWristToTip * Scale;
         public float KeyApproachLift => 0.009f * Scale;
         public float KeyReleaseLift => 0.015f * Scale;
 

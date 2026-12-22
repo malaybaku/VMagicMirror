@@ -41,8 +41,6 @@ namespace Baku.VMagicMirror
 
         private float _mouseActionCount = 0f;
 
-        private HandTargetType RightHandTargetType => handIKIntegrator.RightTargetType.CurrentValue;
-        
         [Inject]
         public void Initialize(
             IVRMLoadable vrmLoadable, 
@@ -159,7 +157,7 @@ namespace Baku.VMagicMirror
             var pos = _mouseBasedLookAt.Position;
 
             //TODO: この処理をオンオフできてもいいかも？
-            if (RightHandTargetType == HandTargetType.PenTablet)
+            if (handIKIntegrator.IsUsingPenTablet)
             {
                 var rate = Mathf.Clamp01(_mouseActionCount / penTabletFocusCount);
                 pos = CreatePenTabletLookAt(pos, _penTabletProvider.GetPosFromScreenPoint(), rate);

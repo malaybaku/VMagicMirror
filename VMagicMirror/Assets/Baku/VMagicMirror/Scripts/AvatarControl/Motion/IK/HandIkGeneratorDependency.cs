@@ -85,6 +85,8 @@ namespace Baku.VMagicMirror.IK
         private readonly Func<bool> _checkKeyboardAndMouseHandsCanMoveDown;
 
         public ReadOnlyReactiveProperty<bool> IsLeftHanded { get; }
+        public ReactedHand DominantHand => IsLeftHanded.CurrentValue ? ReactedHand.Left : ReactedHand.Right;
+        public HandTargetType DominantTarget => (IsLeftHanded.CurrentValue ? LeftTarget : RightTarget).CurrentValue;
         public ReadOnlyReactiveProperty<BodyMotionMode> MotionMode { get; }
         public ReadOnlyReactiveProperty<HandTargetType> LeftTarget { get; }
         public ReadOnlyReactiveProperty<HandTargetType> RightTarget { get; }

@@ -136,18 +136,11 @@ namespace Baku.VMagicMirror.IK
                 return;
             }
 
-            if (key.IsLeftHand)
+            // 拍手やトラッキング中に遷移を断られた手には、押下状態を残さない。
+            if (MoveHand(key, true) && !Dependency.Config.IsAlwaysHandDown.CurrentValue)
             {
-                _leftCurrentKey = (keyName, key.Id);
-            }
-            else
-            {
-                _rightCurrentKey = (keyName, key.Id);
-            }
-
-            MoveHand(key, true);
-            if (!Dependency.Config.IsAlwaysHandDown.CurrentValue)
-            {
+                if (key.IsLeftHand) _leftCurrentKey = (keyName, key.Id);
+                else _rightCurrentKey = (keyName, key.Id);
                 Dependency.Reactions.FingerController.HoldTypingKey(key.FingerNumber);
             }
 
@@ -199,16 +192,17 @@ namespace Baku.VMagicMirror.IK
             }
         }
 
-        private void MoveHand(KeyboardProvider.KeyTargetData key, bool isDown)
+        private bool MoveHand(KeyboardProvider.KeyTargetData key, bool isDown)
         {
             var state = key.IsLeftHand ? _leftHandState : _rightHandState;
             state.RaiseRequest();
             var active = key.IsLeftHand ? Dependency.Config.LeftTarget : Dependency.Config.RightTarget;
-            if (active.CurrentValue != HandTargetType.Keyboard) return;
+            if (active.CurrentValue != HandTargetType.Keyboard) return false;
 
             if (key.IsLeftHand) ResetLeftHandDownTimeout(false);
             else ResetRightHandDownTimeout(false);
             state.SetKey(key.Id, isDown);
+            return true;
         }
 
         public void ResetLeftHandDownTimeout(bool refreshIkImmediate)
@@ -477,6 +471,8 @@ namespace Baku.VMagicMirror.IK
 
             public void Quit(IHandIkState nextState)
             {
+                if (Hand == ReactedHand.Left) _parent._leftCurrentKey = default;
+                else _parent._rightCurrentKey = default;
                 HasKey = false;
                 CancelStroke();
             }

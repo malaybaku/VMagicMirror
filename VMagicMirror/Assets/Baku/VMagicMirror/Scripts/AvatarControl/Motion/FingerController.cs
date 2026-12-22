@@ -1,5 +1,4 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using R3;
 using Unity.Mathematics;
 using UnityEngine;
@@ -35,22 +34,23 @@ namespace Baku.VMagicMirror
 
         //NOTE: 曲げ角度の符号に注意。親指の第1、第2関節だけ符号が違うのはそもそも回転軸が異なるため
         //またPointingとPenGripでは親指の第3関節の曲げ方向が異なるので、これも符号が異なる
-        private static readonly Dictionary<int, float[]> FingerIdToPointingAngle = new()
+        // 親指から小指の順。右手を基準に、左手では Y/Z 軸まわりの回転を反転する。
+        private static readonly Vector3[] PointingAngles =
         {
-            [FingerConsts.RightThumb] = new float[] { 20, 20, 20 },
-            [FingerConsts.RightIndex] = new float[] { -10, -10, -10 },
-            [FingerConsts.RightMiddle] = new float[] { -80, -80, -80 },
-            [FingerConsts.RightRing] = new float[] { -80, -80, -80 },
-            [FingerConsts.RightLittle] = new float[] { -80, -80, -80 },
+            new(20, 20, 20),
+            new(-10, -10, -10),
+            new(-80, -80, -80),
+            new(-80, -80, -80),
+            new(-80, -80, -80),
         };
 
-        private static readonly Dictionary<int, float[]> FingerIdToPenGripAngle = new()
+        private static readonly Vector3[] PenGripAngles =
         {
-            [FingerConsts.RightThumb] = new float[] { 30, 40, -20 },
-            [FingerConsts.RightIndex] = new float[] { -30, -30, -40 },
-            [FingerConsts.RightMiddle] = new float[] { -40, -30, -50 },
-            [FingerConsts.RightRing] = new float[] { -80, -80, -70 },
-            [FingerConsts.RightLittle] = new float[] { -85, -85, -75 },
+            new(30, 40, -20),
+            new(-30, -30, -40),
+            new(-40, -30, -50),
+            new(-80, -80, -70),
+            new(-85, -85, -75),
         };
 
         #endregion
@@ -115,8 +115,8 @@ namespace Baku.VMagicMirror
         public void FadeInWeight(float duration) => SetCoroutine(FadeFingerRate(1.0f, duration));
         public void FadeOutWeight(float duration) => SetCoroutine(FadeFingerRate(0.0f, duration));
 
-        public bool RightHandPresentationMode { get; set; } = false;
-        public bool RightHandPenTabletMode { get; set; } = false;
+        internal ReactedHand PresentationHand { get; set; }
+        internal ReactedHand PenTabletHand { get; set; }
 
         public void Initialize(VRMAvatarBones avatarBones)
         {
@@ -250,32 +250,21 @@ namespace Baku.VMagicMirror
             _isTypingReleasing[fingerNumber] = true;
         }
 
-        public void OnMouseButton(string info)
+        public void OnMouseButton(string info, bool left)
         {
+            var index = left ? FingerConsts.LeftIndex : FingerConsts.RightIndex;
+            var middle = left ? FingerConsts.LeftMiddle : FingerConsts.RightMiddle;
             if (info == RDown || info == MDown || info == LDown)
             {
-                var downFinger = (info == RDown) ? FingerConsts.RightMiddle : FingerConsts.RightIndex;
-                _isTypingBending[downFinger] = true;
-                _isTypingReleasing[downFinger] = false;
-                for (var i = 5; i < 10; i++)
-                {
-                    //NOTE: 親指とかの関係ない指にまでこの処理をかけるのはキーボードとの行き来のときに破綻を防ぐため
-                    if (i != downFinger && _isTypingBending[i])
-                    {
-                        _isTypingBending[i] = false;
-                        _isTypingReleasing[i] = true;
-                    }
-                }
+                HoldTypingKey(info == RDown ? middle : index);
             }
             else if (info == RUp)
             {
-                _isTypingBending[FingerConsts.RightMiddle] = false;
-                _isTypingReleasing[FingerConsts.RightMiddle] = true;
+                ReleaseTypingKey(middle);
             }
-            else if (info == MUp || info == LUp) 
+            else if (info == MUp || info == LUp)
             {
-                _isTypingBending[FingerConsts.RightIndex] = false;
-                _isTypingReleasing[FingerConsts.RightIndex] = true;
+                ReleaseTypingKey(index);
             }
         }
 
@@ -382,18 +371,13 @@ namespace Baku.VMagicMirror
             
             for (var i = 0; i < 10; i++)
             {
-                //プレゼンモード中、右手の形はギュッと握った状態
-                if (i > 4 && RightHandPresentationMode)
+                var hand = i < 5 ? ReactedHand.Left : ReactedHand.Right;
+                if (hand == PresentationHand || hand == PenTabletHand)
                 {
-                    FixPointingHand(i);
+                    ApplyPointerPose(i, hand == PenTabletHand);
                     continue;
                 }
-                else if (i > 4 && RightHandPenTabletMode)
-                {
-                    FixToPenGripHand(i);
-                    continue;
-                }
-                
+
                 var angle = DefaultBendingAngle;
                 var currentAngle = _holdOperationBendingAngle[i];
 
@@ -472,37 +456,17 @@ namespace Baku.VMagicMirror
             }
         }
 
-        //指差し姿勢の手をつくる
-        private void FixPointingHand(int index) => FixToDictionaryBasedHand(index, FingerIdToPointingAngle, false);
-
-        //ペンを握った状態の手をつくる
-        private void FixToPenGripHand(int index) => FixToDictionaryBasedHand(index, FingerIdToPenGripAngle, true);
-
-        //Dictionaryで決め打ちした手の曲げ角度を適用する
-        private void FixToDictionaryBasedHand(int index, Dictionary<int, float[]> anglesDic, bool zRotForThumbProximal)
+        private void ApplyPointerPose(int index, bool pen)
         {
-            var angles = anglesDic[index];
-            var targets = _fingers[index];
-
-            for (var i = 0; i < angles.Length; i++)
+            var finger = index % 5;
+            var angles = (pen ? PenGripAngles : PointingAngles)[finger];
+            var sign = index < 5 ? -1f : 1f;
+            for (var i = 0; i < 3; i++)
             {
-                if (!_hasFinger[index][i])
-                {
-                    continue;
-                }
-
-                //親指の先端側の関節はy軸中心で回す。根本はz軸のままにする
-                var axis = (index == FingerConsts.RightThumb) ?
-                    Vector3.up :
-                    Vector3.forward;
-
-                //親指の根本については作りたい姿勢によってz回転とy回転が分かれるよ、という話
-                if (index == FingerConsts.RightThumb && i == 2 && zRotForThumbProximal)
-                {
-                    axis = Vector3.forward;
-                }
-
-                targets[i].localRotation = Quaternion.AngleAxis(angles[i], axis);
+                if (!_hasFinger[index][i]) continue;
+                // ペンを握るときだけ親指の根元の曲げ軸が異なる。
+                var axis = finger == 0 && !(pen && i == 2) ? Vector3.up : Vector3.forward;
+                SetRotation(_fingers[index][i], Quaternion.AngleAxis(sign * angles[i], axis));
             }
         }
 

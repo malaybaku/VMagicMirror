@@ -1,52 +1,38 @@
-﻿using System;
-using R3;
+﻿using R3;
 using UnityEngine;
 
 namespace Baku.VMagicMirror.IK
 {
-    /// <summary>マウス位置を元に、右手のあるべき姿勢を求めるやつ</summary>
-    /// <remarks>
-    /// マウス位置は右手のみを管理してるのを踏まえて、わかりやすさのためクラス自体でIHandIkStateを実装してます
-    /// </remarks>
-    public class MouseMoveHandIKGenerator : HandIkGeneratorBase, IHandIkState
+    /// <summary>タッチパッドを操作する手首と指の姿勢を求める。</summary>
+    public class MouseMoveHandIKGenerator : PointerHandIkGenerator
     {
-        //手をあまり厳格にキーボードに沿わせると曲がり過ぎるのでゼロ回転側に寄せるファクター
-        private const float WristYawApplyFactor = 0f; //0.5f;
-        private const float WristYawSpeedFactor = 12f;
         private const float SpeedFactor = 12f;
-        
-        private readonly IKDataRecord _rightHand = new();
-        private readonly IKDataRecord _blendedRightHand = new();
+        private readonly IKDataRecord _hand = new();
 
         private readonly Subject<string> _mouseClickMotionStarted = new();
         public Observable<string> MouseClickMotionStarted => _mouseClickMotionStarted;
-        
-        #region IHandIkState
 
-        public bool SkipEnterIkBlend => false;
-        public Vector3 Position => _blendedRightHand.Position;
-        public Quaternion Rotation => _blendedRightHand.Rotation;
-        public ReactedHand Hand => ReactedHand.Right;
-        public HandTargetType TargetType => HandTargetType.Mouse;
-        public event Action<IHandIkState> RequestToUse;
-        public void Enter(IHandIkState prevState)
+        protected override void OnEnter(bool left) => ResetHandDownTimeout(true);
+
+        protected override void OnQuit(bool left, HandTargetType next)
         {
-            ResetHandDownTimeout(true);
+            _index = _middle = default;
+            if (next != HandTargetType.Keyboard) ReleaseFingers(left);
         }
-
-        public void Quit(IHandIkState nextState) => CancelClick(nextState.TargetType != HandTargetType.Keyboard);
 
         internal void CancelClick(bool releaseFingers)
         {
             _index = _middle = default;
-            if (releaseFingers)
-            {
-                Dependency.Reactions.FingerController.ReleaseRightHandTyping();
-            }
+            if (releaseFingers) ReleaseFingers(IsLeft);
         }
-        
-        #endregion
-        
+
+        private void ReleaseFingers(bool left)
+        {
+            var fingers = Dependency.Reactions.FingerController;
+            if (left) fingers.ReleaseLeftHandTyping();
+            else fingers.ReleaseRightHandTyping();
+        }
+
         public bool EnableUpdate { get; set; } = true;
         
         /// <summary> 直近で参照したタッチパッドのワールド座標。 </summary>
@@ -60,14 +46,9 @@ namespace Baku.VMagicMirror.IK
         //NOTE: HandIkIntegratorから初期化で入れてもらう
         public AlwaysDownHandIkGenerator DownHand { get; set; }
 
-        
-        public override IHandIkState LeftHandState => null;
-        public override IHandIkState RightHandState => this;
-
         /// <summary> マウス入力が一定時間以上ないと立つフラグ </summary>
         public bool IsNoInputTimeOutReached => _noInputCount > HandIKIntegrator.AutoHandDownDuration;
 
-        private Vector3 _targetPosition = Vector3.zero;
         private Click _index, _middle;
 
         // 短いクリックも手がパッドに着いた後に1フレームは接触させる。別の指の押下で中断できる。
@@ -96,39 +77,27 @@ namespace Baku.VMagicMirror.IK
         private float _handBlendRate = 1f;
 
         public MouseMoveHandIKGenerator(HandIkGeneratorDependency dependency, TouchPadProvider touchPadProvider)
-            : base(dependency)
+            : base(dependency, HandTargetType.Mouse)
         {
             _touchPad = touchPadProvider;
             
             //読み方はそのままで、タッチパッドを使いたいときマウス移動イベントが届いたらマウスに切り替えたくなる
             dependency.Events.MoveMouse += _ =>
             {
-                if (dependency.Config.KeyboardAndMouseMotionMode.CurrentValue ==
-                      KeyboardAndMouseMotionModes.KeyboardAndTouchPad)
+                if (dependency.Config.KeyboardAndMouseMotionMode.CurrentValue == KeyboardAndMouseMotionModes.KeyboardAndTouchPad &&
+                    RequestHand())
                 {
-                    RequestToUse?.Invoke(this);
-
-                    if (dependency.Config.RightTarget.CurrentValue == HandTargetType.Mouse)
-                    {
-                        dependency.Reactions.ParticleStore.RequestMouseMoveParticle(ReferenceTouchpadPosition);
-                        ResetHandDownTimeout(false);
-                    }
+                    dependency.Reactions.ParticleStore.RequestMouseMoveParticle(ReferenceTouchpadPosition);
+                    ResetHandDownTimeout(false);
                 }
             };
 
             dependency.Events.OnMouseButton += eventName =>
             {
-                if (dependency.Config.KeyboardAndMouseMotionMode.CurrentValue ==
-                    KeyboardAndMouseMotionModes.KeyboardAndTouchPad)
+                if (dependency.Config.KeyboardAndMouseMotionMode.CurrentValue == KeyboardAndMouseMotionModes.KeyboardAndTouchPad &&
+                    RequestHandForButton(eventName))
                 {
-                    RequestToUse?.Invoke(this);
-                }
-
-                //マウスはButtonUpでもエフェクトを出す。
-                //ちょっとうるさくなるが、意味的にはMouseのButtonUpはけっこうデカいアクションなので
-                if (dependency.Config.RightTarget.CurrentValue == HandTargetType.Mouse)
-                {
-                    dependency.Reactions.FingerController.OnMouseButton(eventName);
+                    dependency.Reactions.FingerController.OnMouseButton(eventName, IsLeft);
                     switch (eventName)
                     {
                         case MouseButtonEventNames.LDown:
@@ -155,55 +124,29 @@ namespace Baku.VMagicMirror.IK
             };
         }
 
-        public override void Start()
-        {
-            //NOTE: この値は初期値が大外れしていないことを保証するものなので、多少ズレていてもOK
-            _rightHand.Position = _touchPad.GetHandTipPosFromScreenPoint() + HandMeasurements.DefaultWristHeight * Vector3.up;
-            _targetPosition = _rightHand.Position;
-        }
-            
         public override void Update()
         {
-            if (!EnableUpdate)
-            {
-                return;
-            }
+            if (!EnableUpdate) return;
 
             ReferenceTouchpadPosition = _touchPad.GetHandTipPosFromScreenPoint();
             var fingers = Dependency.Reactions.FingerController;
-            var offset = fingers.Contacts?.TouchpadWristOffset(
-                _touchPad.GetWristRotation(ReferenceTouchpadPosition), -_touchPad.transform.forward)
-                ?? _touchPad.GetOffsetVector(HandMeasurements.DefaultWristHeight, fingers.EstimatedWristToTip(false));
-            _targetPosition = ReferenceTouchpadPosition + offset;
-            
-            _rightHand.Position = Vector3.Lerp(
-                _rightHand.Position,
-                _targetPosition,
-                SpeedFactor * Time.deltaTime
-                );
-
-            //体の中心、手首、中指の先が1直線になるような向きへ水平に手首を曲げたい
-            var rot = Quaternion.Slerp(
-                _touchPad.GetWristRotation(_rightHand.Position),
-                Quaternion.Euler(Vector3.up * (-90)),
-                WristYawApplyFactor
-                );
-
-            _rightHand.Rotation = Quaternion.Slerp(
-                _rightHand.Rotation, rot, WristYawSpeedFactor * Time.deltaTime
-                );
-            
-
+            var rotation = _touchPad.GetWristRotation(IsLeft);
+            var offset = fingers.Contacts?.TouchpadWristOffset(IsLeft, rotation, -_touchPad.transform.forward)
+                ?? _touchPad.GetOffsetVector(HandMeasurements.DefaultWristHeight, fingers.EstimatedWristToTip(IsLeft));
+            var t = NeedsReset ? 1f : SpeedFactor * Time.deltaTime;
+            _hand.Position = Vector3.Lerp(_hand.Position, ReferenceTouchpadPosition + offset, t);
+            _hand.Rotation = Quaternion.Slerp(_hand.Rotation, rotation, t);
+            NeedsReset = false;
             UpdateTimeout();
         }
 
-        internal void ApplyContacts(FingerContacts contacts, float weight)
+        internal void ApplyContacts(FingerContacts contacts, bool left, float weight)
         {
             weight *= Mathf.SmoothStep(0, 1, _handBlendRate);
             var t = _touchPad.transform;
             var indexLift = _index.Lift(0.006f, weight >= 0.99f);
             var middleLift = _middle.Lift(0.011f, weight >= 0.99f);
-            contacts.TouchPad(t.position, -t.forward, indexLift, middleLift, weight);
+            contacts.TouchPad(left, t.position, -t.forward, indexLift, middleLift, weight);
         }
 
         private void UpdateTimeout()
@@ -227,41 +170,20 @@ namespace Baku.VMagicMirror.IK
                 _handBlendRate = Mathf.Min(1f, _handBlendRate + HandIKIntegrator.HandUpBlendSpeed * Time.deltaTime);
             }
 
-            //NOTE: 多くの場合ブレンド計算は不要。
-            if (_handBlendRate > 0.999f)
-            {
-                _blendedRightHand.Position = _rightHand.Position;
-                _blendedRightHand.Rotation = _rightHand.Rotation;
-            }
-            else if (_handBlendRate < 0.001f)
-            {
-                _blendedRightHand.Position = DownHand.RightHand.Position;
-                _blendedRightHand.Rotation = DownHand.RightHand.Rotation;
-            }
-            else
-            {
-                var rate = Mathf.SmoothStep(0, 1, _handBlendRate);
-                _blendedRightHand.Position = Vector3.Lerp(
-                    DownHand.RightHand.Position, _rightHand.Position, rate
-                );
-                _blendedRightHand.Rotation = Quaternion.Slerp(
-                    DownHand.RightHand.Rotation, _rightHand.Rotation, rate
-                );
-            }
+            var down = IsLeft ? DownHand.LeftHand : DownHand.RightHand;
+            var rate = Mathf.SmoothStep(0, 1, _handBlendRate);
+            HandPose.Position = Vector3.Lerp(down.Position, _hand.Position, rate);
+            HandPose.Rotation = Quaternion.Slerp(down.Rotation, _hand.Rotation, rate);
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="refreshIkImmediate"></param>
         public void ResetHandDownTimeout(bool refreshIkImmediate)
         {
             _noInputCount = 0;
             if (refreshIkImmediate)
             {
                 _handBlendRate = 1f;
-                _blendedRightHand.Position = _rightHand.Position;
-                _blendedRightHand.Rotation = _rightHand.Rotation;
+                HandPose.Position = _hand.Position;
+                HandPose.Rotation = _hand.Rotation;
             }
         }
     }

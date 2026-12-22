@@ -1,15 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Baku.VMagicMirror.IK
 {
-    /// <summary>プレゼンテーション動作時に右手があるべき場所を求めるやつ</summary>
-    /// <remarks>
-    /// 右手のみを管理している事を踏まえて、わかりやすさのためクラス自体でIHandIkStateを実装してます
-    /// </remarks>
-    public class PresentationHandIKGenerator : HandIkGeneratorBase, IHandIkState
+    /// <summary>プレゼンテーション時、利き手でカーソルを指す。</summary>
+    public class PresentationHandIKGenerator : PointerHandIkGenerator
     {
         private const float PresentationArmRollFixedAngle = 25.0f;
         //シグモイドの最大値: 1.0fより小さくすることで腕がピンと伸びるのを防ぐ
@@ -22,183 +16,105 @@ namespace Baku.VMagicMirror.IK
         //Time.deltaTimeを掛けた値をLerpに適用する
         private const float SpeedFactor = 12f;
         
-        private readonly IKDataRecord _rightHand = new IKDataRecord();
+        protected override void OnEnter(bool left) =>
+            Dependency.Reactions.FingerController.PresentationHand = left ? ReactedHand.Left : ReactedHand.Right;
 
-        #region IHandIkState
+        protected override void OnQuit(bool left, HandTargetType next) =>
+            Dependency.Reactions.FingerController.PresentationHand = ReactedHand.None;
 
-        public bool SkipEnterIkBlend => false;
-        public Vector3 Position => _rightHand.Position;
-        public Quaternion Rotation => _rightHand.Rotation;
-        public ReactedHand Hand => ReactedHand.Right;
-        public HandTargetType TargetType => HandTargetType.Presentation;
-        public event Action<IHandIkState> RequestToUse;
-        public void Enter(IHandIkState prevState)
-        {
-            Dependency.Reactions.FingerController.RightHandPresentationMode = true;
-        }
-
-        public void Quit(IHandIkState nextState)
-        {
-            Dependency.Reactions.FingerController.RightHandPresentationMode = false;
-        }
-        
-        #endregion        
-        
-        //VRMの肩から手首までの長さ
-        private float _lengthFromShoulderToWrist = 0.4f;
-
-        /// <summary>腕がめり込まないための、胴体を円柱とみなした時の半径に相当する値[m]</summary>
         public float PresentationArmRadiusMin { get; set; } = 0.2f;
-        
+
         private readonly Camera _camera;
+        private Transform _head;
+        private Arm _leftArm;
+        private Arm _rightArm;
+        private Arm ActiveArm => IsLeft ? _leftArm : _rightArm;
+        private Vector3 _targetPosition;
 
-        //プレゼンの腕位置をいい感じに計算するために用いる。
-        private Transform _head = null;
-        private Transform _rightShoulder = null;
-        
-        // ソフト起動後に一度でもIK位置が設定されたかどうか
-        private bool _waitFirstUpdate = true;
+        private readonly struct Arm
+        {
+            public readonly Transform Shoulder;
+            public readonly float Length;
 
-        private bool _hasModel = false;
-        private Vector3 _targetPosition = Vector3.zero;
-        
-        public override IHandIkState LeftHandState => null;
-        public override IHandIkState RightHandState => this;
-        
+            public Arm(Transform shoulder, Transform upper, Transform lower, Transform wrist)
+            {
+                Shoulder = shoulder != null ? shoulder : upper;
+                Length = Vector3.Distance(Shoulder.position, upper.position) +
+                         Vector3.Distance(upper.position, lower.position) +
+                         Vector3.Distance(lower.position, wrist.position);
+            }
+        }
+
         public PresentationHandIKGenerator(HandIkGeneratorDependency dependency, IVRMLoadable vrmLoadable, Camera cam)
-            :base(dependency)
+            : base(dependency, HandTargetType.Presentation)
         {
             _camera = cam;
             vrmLoadable.VrmLoaded += info =>
             {
-                //NOTE: Shoulderが必須ボーンでは無い事に注意
-                var bones = new List<Transform>()
-                    {
-                        info.AvatarBones.RightShoulder,
-                        info.AvatarBones.RightUpperArm,
-                        info.AvatarBones.RightLowerArm,
-                        info.AvatarBones.RightHand,
-                    }
-                    .Where(t => t != null)
-                    .ToArray();
-
-                float sum = 0;
-                for (int i = 0; i < bones.Length - 1; i++)
-                {
-                    sum += Vector3.Distance(bones[i].position, bones[i + 1].position);
-                }
-                _lengthFromShoulderToWrist = sum;
-                
-                _head = info.AvatarBones.Head;
-                //NOTE: ここも肩ボーンはオプションなことに注意
-                _rightShoulder = info.AvatarBones.RightShoulder ??
-                                 info.AvatarBones.RightUpperArm;
-                
-                _hasModel = true;
+                var bones = info.AvatarBones;
+                _leftArm = new Arm(bones.LeftShoulder, bones.LeftUpperArm, bones.LeftLowerArm, bones.LeftHand);
+                _rightArm = new Arm(bones.RightShoulder, bones.RightUpperArm, bones.RightLowerArm, bones.RightHand);
+                _head = bones.Head;
+                ResetPointer();
             };
-
             vrmLoadable.VrmDisposing += () =>
             {
-                _hasModel = false;
                 _head = null;
-                _rightShoulder = null;
+                _leftArm = _rightArm = default;
             };
 
             dependency.Events.MoveMouse += pos =>
             {
+                if (_head == null) return;
                 MoveMouse(pos);
-                if (dependency.Config.KeyboardAndMouseMotionMode.CurrentValue ==
-                    KeyboardAndMouseMotionModes.Presentation)
-                {
-                    RequestToUse?.Invoke(this);
-                }
+                if (dependency.Config.KeyboardAndMouseMotionMode.CurrentValue == KeyboardAndMouseMotionModes.Presentation)
+                    RequestHand();
             };
         }
 
         private void MoveMouse(Vector3 mousePosition)
         {
-            if (!_hasModel)
+            mousePosition.z = Vector3.Distance(_camera.transform.position, _head.position);
+            var target = _camera.ScreenToWorldPoint(mousePosition);
+            _targetPosition = GetTarget(target, ActiveArm.Shoulder.position, ActiveArm.Length, IsLeft, PresentationArmRadiusMin);
+            if (NeedsReset)
             {
-                return;
+                HandPose.Position = _targetPosition;
+                NeedsReset = false;
             }
-            
-            Vector3 rightShoulderPosition = _rightShoulder.position;
-
-            float camToHeadDistance = Vector3.Distance(_camera.transform.position, _head.position);
-            Vector3 mousePositionWithDepth = new Vector3(
-                mousePosition.x,
-                mousePosition.y,
-                camToHeadDistance
-                );
-            
-            //指先がここに合って欲しい、という位置
-            var idealFingerTargetPosition = _camera.ScreenToWorldPoint(mousePositionWithDepth);
-
-            var diff = idealFingerTargetPosition - rightShoulderPosition;
-            float lengthRatio = diff.magnitude / _lengthFromShoulderToWrist;
-
-            //向きは揃えつつ、シグモイドでいい感じにサチって頂く
-            var targetPosition =
-                rightShoulderPosition +
-                diff.normalized * (_lengthFromShoulderToWrist * Sigmoid(lengthRatio));
-
-            //右腕を強引に左側に引っ張らないためのガード
-            if (targetPosition.x <= 0)
-            {
-                targetPosition = new Vector3(0.01f, targetPosition.y, targetPosition.z);
-            }
-
-            //NOTE: 手を肩よりも後ろに回すのはあまり自然じゃないのでガード
-            if (targetPosition.z < 0)
-            {
-                targetPosition = new Vector3(targetPosition.x, targetPosition.y, 0);
-            }
-
-            //手が体に近すぎるとめり込むのをガード
-            var horizontalVec = new Vector2(targetPosition.x, targetPosition.z);
-            if (horizontalVec.magnitude < PresentationArmRadiusMin)
-            {
-                if (horizontalVec.magnitude < Mathf.Epsilon)
-                {
-                    horizontalVec = new Vector2(1, 0);
-                }
-                horizontalVec = PresentationArmRadiusMin * horizontalVec.normalized;
-
-                targetPosition = new Vector3(
-                    horizontalVec.x,
-                    targetPosition.y,
-                    horizontalVec.y
-                    );
-            }
-
-            _targetPosition = targetPosition;
         }
-        
+
+        public static Vector3 GetTarget(Vector3 target, Vector3 shoulder, float length, bool left, float radius)
+        {
+            var diff = target - shoulder;
+            var pos = shoulder + diff.normalized * (length * Sigmoid(diff.magnitude / Mathf.Max(length, 0.001f)));
+
+            // 反対側・背中側に腕が回らないようにし、胴体から指定半径を確保する。
+            var side = left ? -1f : 1f;
+            if (pos.x * side <= 0f) pos.x = 0.01f * side;
+            pos.z = Mathf.Max(0f, pos.z);
+            var horizontal = new Vector2(pos.x, pos.z);
+            if (horizontal.magnitude < radius)
+            {
+                horizontal = radius * horizontal.normalized;
+                pos.x = horizontal.x;
+                pos.z = horizontal.y;
+            }
+            return pos;
+        }
+
         public override void Update()
         {
-            if (!_hasModel)
-            {
-                return;
-            }
+            if (_head == null || NeedsReset) return;
 
-            float lerpFactor = _waitFirstUpdate ? 1.0f : (SpeedFactor * Time.deltaTime);
-
-            _rightHand.Position = Vector3.Lerp(
-                _rightHand.Position,
-                _targetPosition,
-                lerpFactor
-                );
-            
-            //NOTE: 追加で回しているのは手の甲を内側にひねる成分(プレゼン的な動作として見栄えがよい…はず…)
-            _rightHand.Rotation = Quaternion.FromToRotation(
-                Vector3.right,
-                (_rightHand.Position - _rightShoulder.position).normalized
-                ) * Quaternion.AngleAxis(PresentationArmRollFixedAngle, Vector3.right);
-
-
-            _waitFirstUpdate = false;
+            var hand = HandPose;
+            hand.Position = Vector3.Lerp(hand.Position, _targetPosition, SpeedFactor * Time.deltaTime);
+            // X 平面の反射では X 軸まわりのひねりは同じ符号になる。
+            hand.Rotation = Quaternion.FromToRotation(IsLeft ? Vector3.left : Vector3.right,
+                (hand.Position - ActiveArm.Shoulder.position).normalized) *
+                Quaternion.AngleAxis(PresentationArmRollFixedAngle, Vector3.right);
         }
-        
+
         //普通のシグモイド関数
         private static float Sigmoid(float x) 
             => SigmoidMax / (1.0f + Mathf.Exp(-(x - SigmoidSlide) * SigmoidGain));

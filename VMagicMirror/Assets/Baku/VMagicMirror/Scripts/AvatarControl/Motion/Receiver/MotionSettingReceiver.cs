@@ -116,9 +116,9 @@ namespace Baku.VMagicMirror
         None = -1,
         /// <summary> デフォルトのキーボード+タッチパッド </summary>
         KeyboardAndTouchPad = 0,
-        /// <summary> 右手はプレゼン指差し + 左手でキーボード </summary>
+        /// <summary> 利き手で指差し、反対の手でキーボード </summary>
         Presentation = 1,
-        /// <summary> ペンタブ + 左手は左手デバイスっぽい何か </summary>
+        /// <summary> 利き手でペンタブ、反対の手でキーボード </summary>
         PenTablet = 2,
         /// <summary> 不明なため未サポート </summary>
         Unknown,

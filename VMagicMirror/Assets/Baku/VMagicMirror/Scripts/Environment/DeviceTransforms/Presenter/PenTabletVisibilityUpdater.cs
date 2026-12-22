@@ -36,13 +36,14 @@ namespace Baku.VMagicMirror
                 _deviceVisibilityRepository.HideUnusedDevices.AsUnitWithoutLatest(),
                 _bodyMotionModeController.MotionMode.AsUnitWithoutLatest(),
                 _bodyMotionModeController.KeyboardAndMouseMotionMode.AsUnitWithoutLatest(),
+                _handIkIntegrator.LeftTargetType.AsUnitWithoutLatest(),
                 _handIkIntegrator.RightTargetType.AsUnitWithoutLatest()
                 )
-                .Subscribe(_ => _view.SetVisibility(IsTouchpadVisible()))
+                .Subscribe(_ => _view.SetVisibility(IsPenTabletVisible()))
                 .AddTo(this);
         }
 
-        private bool IsTouchpadVisible()
+        private bool IsPenTabletVisible()
         {
             // 設定の組み合わせに基づいたvisibilityがオフならその時点で非表示にする。ただし手下げモードのときは表示するほうに寄せておく
             var settingBasedResult =
@@ -62,7 +63,7 @@ namespace Baku.VMagicMirror
             
             return 
                 _bodyMotionModeController.MotionMode.CurrentValue is BodyMotionMode.Default && 
-                _handIkIntegrator.RightTargetType.CurrentValue is HandTargetType.PenTablet;
+                _handIkIntegrator.IsUsingPenTablet;
         }
     }
 }

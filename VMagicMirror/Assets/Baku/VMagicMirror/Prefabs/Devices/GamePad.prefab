@@ -144,7 +144,6 @@ MonoBehaviour:
   baseRotation: {x: -15, y: 0, z: 0}
   baseScale: 0.8
   bodyRenderer: {fileID: 2569459266424081521}
-  modelScaleTarget: {fileID: 3335174451244510248}
   leftContacts:
     stick: {x: -0.0386, y: 0.039, z: 0.055}
     up: {x: -0.0168, y: 0.0284, z: 0.035}

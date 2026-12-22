@@ -273,16 +273,16 @@ namespace Baku.VMagicMirror.Tests
         }
 
         [Test]
-        public void GamepadSizeUsesHandMeasurementsAndPreservesManualMultiplier()
+        public void GamepadSizeResetsToHandMeasurementsOnAllAxes()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Baku/VMagicMirror/Prefabs/Devices/GamePad.prefab");
             var pad = Object.Instantiate(prefab).GetComponent<GamepadProvider>();
             try
             {
-                pad.ModelScaleTarget.localScale = Vector3.one * 1.3f;
                 pad.SetLayoutByParameter(new DeviceLayoutAutoAdjustParameters());
                 var scale = pad.transform.localScale.x;
                 var position = pad.transform.localPosition;
+                pad.transform.localScale *= 1.3f;
                 var size = DeviceLayoutAutoAdjustParameters.HandSizeFactor(0.096f, 0.0344f);
                 Assert.That(size.Value, Is.EqualTo(0.8f).Within(1e-5f));
                 Assert.That(DeviceLayoutAutoAdjustParameters.HandSizeFactor(0.096f, 0), Is.EqualTo(size.Value).Within(1e-5f));
@@ -292,9 +292,8 @@ namespace Baku.VMagicMirror.Tests
                 {
                     ArmLengthFactor = 1.2f, GamepadSizeFactor = size.Value,
                 });
-                Assert.That(pad.transform.localScale.x, Is.EqualTo(scale * 0.8f).Within(1e-5f));
+                Assert.That(pad.transform.localScale, Is.EqualTo(Vector3.one * (scale * 0.8f)));
                 Assert.That(pad.transform.localPosition.z, Is.EqualTo(position.z * 1.2f).Within(1e-5f));
-                Assert.That(pad.ModelScaleTarget.localScale.x, Is.EqualTo(1.3f));
             }
             finally
             {
@@ -303,7 +302,29 @@ namespace Baku.VMagicMirror.Tests
         }
 
         [Test]
-        public void GamepadTargetsFollowModelScaleAndStickInput()
+        public void LegacyGamepadWidthIsAppliedOnceAcrossLayoutRoundTrips()
+        {
+            const string json = "{\"gamepad\":{\"scale\":{\"x\":0.8,\"y\":0.7,\"z\":1}},\"gamepadModelScale\":1.5}";
+            var data = DeviceLayoutsData.FromJson(json);
+            Assert.That(data.gamepad.scale, Is.EqualTo(Vector3.one * 1.2f));
+            var saved = JsonUtility.ToJson(data);
+            Assert.That(DeviceLayoutsData.FromJson(saved).gamepad.scale, Is.EqualTo(data.gamepad.scale));
+        }
+
+        [Test]
+        public void MissingGamepadMultiplierKeepsWidthAndOtherDevicesKeepTheirOwnScale()
+        {
+            const string json = "{\"gamepad\":{\"scale\":{\"x\":0.8,\"y\":1,\"z\":1}},"
+                + "\"keyboard\":{\"scale\":{\"x\":0.5,\"y\":1,\"z\":0.5}},"
+                + "\"touchPad\":{\"scale\":{\"x\":1,\"y\":2,\"z\":3}}}";
+            var data = DeviceLayoutsData.FromJson(json);
+            Assert.That(data.gamepad.scale, Is.EqualTo(Vector3.one * 0.8f));
+            Assert.That(data.keyboard.scale, Is.EqualTo(Vector3.one * 0.5f));
+            Assert.That(data.touchPad.scale, Is.EqualTo(new Vector3(1, 2, 3)));
+        }
+
+        [Test]
+        public void GamepadScaleMovesBothWristAnchorsAndFingerTargets()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Baku/VMagicMirror/Prefabs/Devices/GamePad.prefab");
             var pad = Object.Instantiate(prefab).GetComponent<GamepadProvider>();
@@ -314,13 +335,14 @@ namespace Baku.VMagicMirror.Tests
                 Assert.That(left.Thumb(GamepadKey.UP, Vector2.zero).z, Is.GreaterThan(left.down.z));
                 Assert.That(right.Thumb(GamepadKey.A, Vector2.up), Is.EqualTo(right.down));
                 Assert.That(right.Thumb(GamepadKey.Unknown, Vector2.right).x, Is.GreaterThan(right.stick.x));
-                var wrist = pad.GetRightHand();
+                float WristSpacing() => Vector3.Distance(pad.GetLeftHand().Item1, pad.GetRightHand().Item1);
+                var spacing = WristSpacing();
                 var distance = Vector3.Distance(pad.ContactPosition(left.stick), pad.ContactPosition(right.stick));
                 Assert.That(distance, Is.GreaterThan(0.03f));
-                pad.ModelScaleTarget.localScale *= 1.5f;
+                pad.transform.localScale *= 1.5f;
                 Assert.That(Vector3.Distance(pad.ContactPosition(left.stick), pad.ContactPosition(right.stick)),
                     Is.EqualTo(1.5f * distance).Within(1e-5f));
-                Assert.That(pad.GetRightHand(), Is.EqualTo(wrist));
+                Assert.That(WristSpacing(), Is.EqualTo(1.5f * spacing).Within(1e-5f));
             }
             finally
             {

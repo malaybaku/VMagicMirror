@@ -27,10 +27,7 @@ namespace Baku.VMagicMirror
 
         [SerializeField] private MeshRenderer bodyRenderer = null;
         
-        [SerializeField] private Transform modelScaleTarget = null;
-        public Transform ModelScaleTarget => modelScaleTarget;
-
-        // 手首用のGamepadCenterとは別に、表示サイズ変更の対象になるmodelRoot基準で定義する。
+        // 接触点は表示モデルと一緒に動くmodelRootのローカル座標で定義する。
         [System.Serializable]
         public class ContactLayout
         {
@@ -104,7 +101,7 @@ namespace Baku.VMagicMirror
                 basePosition.y * parameters.HeightFactor,
                 basePosition.z * parameters.ArmLengthFactor
                 );
-            // 手首とモデルを一緒に補正する。モデル単体に対するユーザー指定の倍率は維持する。
+            // 手首の基準位置・表示モデル・指の接触点をまとめて拡縮する。
             t.localScale = (baseScale * parameters.GamepadSizeFactor) * Vector3.one;
         }
 
@@ -136,20 +133,20 @@ namespace Baku.VMagicMirror
         public (Vector3, Quaternion) GetRightHand() => (rightHand.position, rightHand.rotation);
         public (Vector3, Quaternion) GetLeftHand() => (leftHand.position, leftHand.rotation);
 
-        // 左右の手首間隔と表示倍率は別設定。モデル中心のずれを含め、手が小さいほど
-        // グリップ側へ寄せる。自由配置で大きく拡縮しても補正だけで手が飛ばないよう制限する。
+        // モデル中心のずれを考慮し、手が小さいほどグリップ側へ寄せる。
+        // 自由配置で大きく拡縮しても補正だけで手が飛ばないよう制限する。
         internal Vector3 FitGrip(Vector3 position, bool left, FingerContacts contacts)
         {
             var middle = left ? FingerConsts.LeftMiddle : FingerConsts.RightMiddle;
             if (contacts?.StrikeOffset(middle) == null) return position;
-            var scale = ModelScaleTarget.lossyScale.x;
+            var scale = modelRoot.lossyScale.x;
             var shortfall = Mathf.Max(0f, 0.133f * scale - contacts.HandLength(left));
             var inward = 0.015f * scale + shortfall * 0.75f;
             var offset = new Vector3(left ? inward : -inward, 0.003f * scale + shortfall * 0.2f,
                 -0.003f * scale - shortfall * 0.5f);
             var localCenter = (leftContacts.ring + rightContacts.ring) * 0.5f;
             offset.x += localCenter.x * scale;
-            return position + ModelScaleTarget.rotation * Vector3.ClampMagnitude(offset, 0.03f);
+            return position + modelRoot.rotation * Vector3.ClampMagnitude(offset, 0.03f);
         }
 
 

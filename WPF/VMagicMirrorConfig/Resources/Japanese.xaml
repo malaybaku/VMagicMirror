@@ -417,7 +417,9 @@ png画像やglb/gltfモデルが利用可能です。</sys:String>
     <sys:String x:Key="Motion_Arm_EnableShoulderModify">肩モーションの補正を有効化</sys:String>
     <sys:String x:Key="Motion_Arm_ShoulderRotationOffset">肩の上がり具合を調整</sys:String>
     <sys:String x:Key="Motion_Arm_EnableTypingAndMouseTimeout">入力がないとき手をおろす</sys:String>
-    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">右手のマウス動作をFPS対策モードにする</sys:String>
+    <sys:String x:Key="Motion_Arm_LeftHanded">アバターを左利きにする</sys:String>
+    <sys:String x:Key="Motion_Arm_LeftHanded_Tooltip">切り替えると、キーボード、タッチパッド、ペンタブの配置も左右反転します。</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">マウス動作をFPS対策モードにする</sys:String>
     <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">オンにするとPC用のFPSを遊ぶときのマウス動作が自然になりますが、ペンタブ作業や画面タッチへの反応が悪くなります。</sys:String>
     
     <sys:String x:Key="Motion_Arm_WaistWidth">脇をしめる幅 [cm]</sys:String>
@@ -528,6 +530,8 @@ png画像やglb/gltfモデルが利用可能です。</sys:String>
 
     <!-- Layout : Devices -->
     <sys:String x:Key="Layout_DeviceLayout">デバイスのレイアウト</sys:String>
+    <sys:String x:Key="Layout_MirrorDeviceLayout">デバイス配置を左右反転</sys:String>
+    <sys:String x:Key="Layout_MirrorDeviceLayout_Tooltip">利き手を変えずに、キーボード、タッチパッド、ペンタブの配置を左右反転します。</sys:String>
     <sys:String x:Key="Layout_DeviceFreeLayout">フリーレイアウトモード</sys:String>
 
     <!-- Layout : Keyboard / Mouse Pad -->
@@ -923,7 +927,7 @@ webカメラでの顔トラッキングを有効にする場合は
     <sys:String x:Key="DialogMessage_DisableAutomation">オートメーションを無効化しますか？</sys:String>
     
     <sys:String x:Key="DialogTitle_PenUnavailable">VRMがペン表示に未対応です</sys:String>
-    <sys:String x:Key="DialogMessage_PenUnavailable">ペンを表示するにはモデルに人差し指ボーンが必要です。モデルの設定を確認して下さい。</sys:String>    
+    <sys:String x:Key="DialogMessage_PenUnavailable">ペンを表示するには利き手の人差し指と親指のボーンが必要です。モデルの設定を確認してください。</sys:String>
 
     <sys:String x:Key="DialogTitle_AlreadyLatestVersion">最新バージョンです</sys:String>
     <sys:String x:Key="DialogMessage_AlreadyLatestVersion">現在のバージョン({0})は最新です。</sys:String>    

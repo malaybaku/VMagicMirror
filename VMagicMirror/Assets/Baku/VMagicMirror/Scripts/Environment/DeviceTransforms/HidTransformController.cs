@@ -60,11 +60,11 @@ namespace Baku.VMagicMirror
         /// 指定されたパラメータベースを用いてタッチパッドとキーボードの位置を初期化します。
         /// </summary>
         /// <param name="parameters"></param>
-        public void SetHidLayoutByParameter(DeviceLayoutAutoAdjustParameters parameters)
+        public void SetHidLayoutByParameter(DeviceLayoutAutoAdjustParameters parameters, DeviceLayoutAutoAdjustParameters midiParameters)
         {
             SetKeyboardLayout(parameters);
             SetTouchPadLayout(parameters);
-            SetMidiControllerLayout(parameters);
+            SetMidiControllerLayout(midiParameters);
             
             void SetKeyboardLayout(DeviceLayoutAutoAdjustParameters p)
             {

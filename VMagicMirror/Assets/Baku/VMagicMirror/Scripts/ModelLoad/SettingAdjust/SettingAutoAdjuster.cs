@@ -68,7 +68,7 @@ namespace Baku.VMagicMirror
         /// VRMがロードされていない場合はnullを返します。
         /// </summary>
         /// <returns></returns>
-        public DeviceLayoutAutoAdjustParameters GetDeviceLayoutParameters()
+        public DeviceLayoutAutoAdjustParameters GetDeviceLayoutParameters(bool useLeftArm = false)
         {
             if (!_hasModel)
             {
@@ -83,9 +83,9 @@ namespace Baku.VMagicMirror
                     chest.position.y / ReferenceChestHeight :
                     _avatarBones.Spine.position.y / ReferenceSpineHeight;
             
-            var upperArm = _avatarBones.RightUpperArm.position;
-            var lowerArm = _avatarBones.RightLowerArm.position;
-            var wrist = _avatarBones.RightHand.position;
+            var upperArm = (useLeftArm ? _avatarBones.LeftUpperArm : _avatarBones.RightUpperArm).position;
+            var lowerArm = (useLeftArm ? _avatarBones.LeftLowerArm : _avatarBones.RightLowerArm).position;
+            var wrist = (useLeftArm ? _avatarBones.LeftHand : _avatarBones.RightHand).position;
             var armLength = Vector3.Distance(upperArm, lowerArm) + Vector3.Distance(lowerArm, wrist);
             result.ArmLengthFactor = armLength / ReferenceArmLength;
             result.GamepadSizeFactor = _gamepadSizeFactor ?? result.ArmLengthFactor;

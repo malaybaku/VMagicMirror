@@ -102,6 +102,7 @@ namespace Baku.VMagicMirrorConfig
         public static Message EnableFpsAssumedRightHand(bool enable) => BoolContent(VmmCommands.EnableFpsAssumedRightHand, enable);
         public static Message PresentationArmRadiusMin(int radiusMinCentimeter) => IntContent(VmmCommands.PresentationArmRadiusMin, radiusMinCentimeter);
 
+        public static Message SetLeftHanded(bool value) => BoolContent(VmmCommands.SetLeftHanded, value);
         public static Message SetKeyboardAndMouseMotionMode(int modeIndex) => IntContent(VmmCommands.SetKeyboardAndMouseMotionMode, modeIndex);
         public static Message SetGamepadMotionMode(int modeIndex) => IntContent(VmmCommands.SetGamepadMotionMode, modeIndex);
 
@@ -243,6 +244,7 @@ namespace Baku.VMagicMirrorConfig
 
         public static Message SetDeviceLayout(string data) => StringContent(VmmCommands.SetDeviceLayout, data);
 
+        public static Message MirrorDeviceLayout() => None(VmmCommands.MirrorDeviceLayout);
         public static Message ResetDeviceLayout() => None(VmmCommands.ResetDeviceLayout);
 
         /// <summary>

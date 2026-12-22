@@ -24,6 +24,9 @@ namespace Baku.VMagicMirror
         }
 
         private readonly IMessageReceiver _receiver;
+        private readonly ReactiveProperty<bool> _isLeftHanded = new(false);
+        public ReadOnlyReactiveProperty<bool> IsLeftHanded => _isLeftHanded;
+
         private readonly ReactiveProperty<bool> _enableNoHandTrackMode = new(false);
         private readonly ReactiveProperty<bool> _enableGameInputLocomotionMode = new(false);
 
@@ -49,6 +52,7 @@ namespace Baku.VMagicMirror
 
         public void Initialize()
         {
+            _receiver.BindBoolProperty(VmmCommands.SetLeftHanded, _isLeftHanded);
             _receiver.AssignCommandHandler(
                 VmmCommands.SetGamepadMotionMode,
                 command =>

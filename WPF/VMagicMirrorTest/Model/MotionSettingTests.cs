@@ -1,4 +1,9 @@
+using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Threading.Tasks;
+using Baku.VMagicMirror;
+using Baku.VMagicMirror.IpcMessage;
 using System.Xml.Serialization;
 using NUnit.Framework;
 
@@ -6,6 +11,52 @@ namespace Baku.VMagicMirrorConfig.Test
 {
     public class MotionSettingTests
     {
+        private sealed class TestIpc : IMessageSender, IMessageReceiver
+        {
+            public List<Message> Messages { get; } = new();
+            public void SendMessage(Message message) => Messages.Add(message);
+            public Task<string> QueryMessageAsync(Message message) => throw new NotSupportedException();
+            public void Start() { }
+            public void Stop() { }
+            public event Action<CommandReceivedData> ReceivedCommand { add { } remove { } }
+            public event EventHandler<QueryReceivedEventArgs> ReceivedQuery { add { } remove { } }
+        }
+
+        [Test]
+        public void UserChangesMirrorOnceAndManualMirroringKeepsHandedness()
+        {
+            var ipc = new TestIpc();
+            var motion = new MotionSettingModel(ipc, ipc);
+            var layout = new LayoutSettingModel(ipc, ipc);
+            motion.IsLeftHanded.Value = true;
+            motion.IsLeftHanded.Value = true;
+            layout.MirrorDeviceLayout();
+            Assert.That(motion.Save().IsLeftHanded, Is.True);
+            motion.ResetArmSetting();
+            Assert.That(ipc.Messages.ConvertAll(m => m.Command), Is.EqualTo(new[]
+            {
+                VmmCommands.SetLeftHanded, VmmCommands.MirrorDeviceLayout, VmmCommands.MirrorDeviceLayout,
+                VmmCommands.SetLeftHanded, VmmCommands.MirrorDeviceLayout,
+            }));
+            Assert.That(MessageDeserializer.ToBool(ipc.Messages[0].Data), Is.True);
+            Assert.That(MessageDeserializer.ToBool(ipc.Messages[3].Data), Is.False);
+        }
+
+        [TestCase("")]
+        [TestCase("{\"keyboard\":{\"pos\":{\"x\":-0.23}}}")]
+        public void LoadingSettingsAppliesSavedLayoutWithoutMirroring(string saved)
+        {
+            var ipc = new TestIpc();
+            var motion = new MotionSettingModel(ipc, ipc);
+            var layout = new LayoutSettingModel(ipc, ipc);
+            motion.Load(new MotionSetting { IsLeftHanded = true });
+            layout.Load(new LayoutSetting { DeviceLayout = saved });
+            Assert.That(ipc.Messages.ConvertAll(m => m.Command),
+                Is.EqualTo(new[] { VmmCommands.SetLeftHanded, VmmCommands.SetDeviceLayout }));
+            Assert.That(MessageDeserializer.ToString(ipc.Messages[1].Data), Is.EqualTo(saved));
+            Assert.That(layout.Save().DeviceLayout, Is.EqualTo(saved));
+        }
+
         [Test]
         public void LegacyHandAdjustmentsAreIgnoredAndNotSavedAgain()
         {
@@ -23,6 +74,7 @@ namespace Baku.VMagicMirrorConfig.Test
             var serializer = new XmlSerializer(typeof(SaveData));
             using var input = new StringReader(xml);
             var data = (SaveData)serializer.Deserialize(input);
+            Assert.That(data.MotionSetting.IsLeftHanded, Is.False);
             Assert.That(data.MotionSetting.PresentationArmRadiusMin, Is.EqualTo(27));
             Assert.That(data.MotionSetting.WaitMotionScale, Is.EqualTo(80));
 

@@ -169,6 +169,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         public RProperty<bool> EnableHandDownTimeout => _model.EnableHandDownTimeout;
         public RProperty<int> WaistWidth => _model.WaistWidth;
         public RProperty<int> ElbowCloseStrength => _model.ElbowCloseStrength;
+        public RProperty<bool> IsLeftHanded => _model.IsLeftHanded;
         public RProperty<bool> EnableFpsAssumedRightHand => _model.EnableFpsAssumedRightHand;
 
 

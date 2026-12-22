@@ -125,6 +125,12 @@ namespace Baku.VMagicMirrorConfig
             WaistWidth = new RProperty<int>(setting.WaistWidth, v => SendMessage(MessageFactory.SetWaistWidth(v)));
             ElbowCloseStrength = new RProperty<int>(setting.ElbowCloseStrength, v => SendMessage(MessageFactory.SetElbowCloseStrength(v)));
 
+            IsLeftHanded = new RProperty<bool>(setting.IsLeftHanded, left =>
+            {
+                SendMessage(MessageFactory.SetLeftHanded(left));
+                // ロード時は保存済みの配置をそのまま適用する。操作で変更したときだけ現在の配置を反転する。
+                if (!IsLoading) SendMessage(MessageFactory.MirrorDeviceLayout());
+            });
             EnableFpsAssumedRightHand = new RProperty<bool>(setting.EnableFpsAssumedRightHand, v => SendMessage(MessageFactory.EnableFpsAssumedRightHand(v)));
 
             ShowPresentationPointer = new RProperty<bool>(setting.ShowPresentationPointer);
@@ -261,6 +267,7 @@ namespace Baku.VMagicMirrorConfig
 
         public RProperty<int> WaistWidth { get; }
         public RProperty<int> ElbowCloseStrength { get; }
+        public RProperty<bool> IsLeftHanded { get; }
         public RProperty<bool> EnableFpsAssumedRightHand { get; }
 
         public RProperty<bool> ShowPresentationPointer { get; }
@@ -340,6 +347,7 @@ namespace Baku.VMagicMirrorConfig
             EnableHandDownTimeout.Value = setting.EnableHandDownTimeout;
             WaistWidth.Value = setting.WaistWidth;
             ElbowCloseStrength.Value = setting.ElbowCloseStrength;
+            IsLeftHanded.Value = setting.IsLeftHanded;
             EnableFpsAssumedRightHand.Value = setting.EnableFpsAssumedRightHand;
             ShowPresentationPointer.Value = setting.ShowPresentationPointer;
             PresentationArmRadiusMin.Value = setting.PresentationArmRadiusMin;

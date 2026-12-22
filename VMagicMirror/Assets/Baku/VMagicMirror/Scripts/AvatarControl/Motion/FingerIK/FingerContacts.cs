@@ -62,10 +62,10 @@ namespace Baku.VMagicMirror
         public void ApplyGamepadThumb(bool left, Vector3 target, float weight, float deltaTime)
             => _chains[left ? FingerConsts.LeftThumb : FingerConsts.RightThumb]?.ApplyGamepadThumb(target, weight, deltaTime);
 
-        public bool ApplyTypingThumb(bool left, KeyboardProvider keyboard, bool leftOnly,
+        public bool ApplyTypingThumb(bool left, KeyboardProvider keyboard, KeyboardUsage usage,
             Vector3 target, Vector3 normal, float press, float weight)
             => _chains[left ? FingerConsts.LeftThumb : FingerConsts.RightThumb]
-                ?.ApplyTypingThumb(keyboard, leftOnly, target, normal, press, weight) ?? false;
+                ?.ApplyTypingThumb(keyboard, usage, target, normal, press, weight) ?? false;
 
         public void PressKey(int finger, Vector3 target, Vector3 normal, float weight)
         {
@@ -166,7 +166,7 @@ namespace Baku.VMagicMirror
                 return -_wrist.lossyScale.y * Mathf.Min(pose.Pad.y, _solver.Tip(pose).y);
             }
 
-            public bool ApplyTypingThumb(KeyboardProvider keyboard, bool leftOnly,
+            public bool ApplyTypingThumb(KeyboardProvider keyboard, KeyboardUsage usage,
                 Vector3 target, Vector3 keyNormal, float press, float weight)
             {
                 if (_typingThumb == null) return false;
@@ -179,7 +179,7 @@ namespace Baku.VMagicMirror
 
                 float Clearance(Vector3 sample)
                 {
-                    if (!keyboard.TryGetSurface(_wrist.TransformPoint(sample), leftOnly, out var point, out var normal))
+                    if (!keyboard.TryGetSurface(_wrist.TransformPoint(sample), usage, out var point, out var normal))
                         return 0;
                     return _typingThumb.ClearanceAngle(sample, _wrist.InverseTransformPoint(point),
                         _wrist.InverseTransformDirection(normal));

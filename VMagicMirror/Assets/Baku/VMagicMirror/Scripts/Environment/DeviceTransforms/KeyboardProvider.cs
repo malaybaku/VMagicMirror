@@ -109,8 +109,8 @@ namespace Baku.VMagicMirror
         // 隣り合う列の中心間隔を1単位とし、現在のキーボードの拡縮と回転を反映する。
         public Vector3 KeyUnitsToWorldOffset(Vector3 offset) => transform.TransformVector(offset * geometry.pitch.x);
 
-        public KeyTargetData GetKeyTargetData(string key, bool isLeftHandOnly = false)
-            => GetKeyTargetData(KeyboardKeyMapper.Resolve(key, isLeftHandOnly).Id);
+        public KeyTargetData GetKeyTargetData(string key, KeyboardUsage usage = KeyboardUsage.BothHands)
+            => GetKeyTargetData(KeyboardKeyMapper.Resolve(key, usage).Id);
 
         internal KeyTargetData GetKeyTargetData(Keys id)
         {
@@ -121,7 +121,7 @@ namespace Baku.VMagicMirror
         }
 
         // 非打鍵指の直下にあるキーを探す。キー間の隙間は近い側の面として扱う。
-        internal bool TryGetSurface(Vector3 pad, bool leftOnly, out Vector3 point, out Vector3 normal)
+        internal bool TryGetSurface(Vector3 pad, KeyboardUsage usage, out Vector3 point, out Vector3 normal)
         {
             var t = transform;
             var local = t.InverseTransformPoint(pad);
@@ -131,7 +131,7 @@ namespace Baku.VMagicMirror
             {
                 var delta = pair.Value.position - local;
                 var distance = delta.x * delta.x + delta.z * delta.z;
-                if (distance >= nearest || (leftOnly && !KeyboardLayout.KeysById[pair.Key].IsLeft)) continue;
+                if (distance >= nearest || !usage.Includes(KeyboardLayout.KeysById[pair.Key].IsLeft)) continue;
                 nearest = distance;
                 surface = pair.Value;
             }

@@ -10,7 +10,7 @@ namespace Baku.VMagicMirror.Tests
     public class KeyboardLayoutTests
     {
         [Test]
-        public void EveryKeyHasAVisibleLeftHandTarget()
+        public void EveryKeyHasVisibleTargetsOnBothHalves()
         {
             var keys = KeyboardLayout.KeysById;
             Assert.That(keys.Count, Is.EqualTo(KeyboardLayout.RowCount * KeyboardLayout.ColumnsPerSide * 2));
@@ -20,13 +20,38 @@ namespace Baku.VMagicMirror.Tests
                 var input = key.Id.ToString();
                 Assert.That(slots.Add((key.IsLeft, key.Row, key.Column)), Is.True, input);
                 Assert.That(key.Finger, Is.InRange(key.IsLeft ? 0 : 5, key.IsLeft ? 4 : 9), input);
-                Assert.That(KeyboardKeyMapper.Resolve(input, false).Id, Is.EqualTo(key.Id), input);
+                Assert.That(KeyboardKeyMapper.Resolve(input).Id, Is.EqualTo(key.Id), input);
 
-                var left = KeyboardKeyMapper.Resolve(input, true);
+                var left = KeyboardKeyMapper.Resolve(input, KeyboardUsage.LeftHandOnly);
                 Assert.That(left.IsLeft, Is.True, input);
                 Assert.That(left.Row, Is.EqualTo(key.Row), input);
                 Assert.That(left.Column, Is.EqualTo(key.Column), input);
+
+                var right = KeyboardKeyMapper.Resolve(input, KeyboardUsage.RightHandOnly);
+                Assert.That(right.IsLeft, Is.False, input);
+                Assert.That(right.Finger, Is.InRange(5, 9), input);
+                Assert.That(right.LeftHandId, Is.EqualTo(left.Id), input);
+                Assert.That(right.Row, Is.EqualTo(key.Row), input);
+                Assert.That(right.Column, Is.EqualTo(key.Column), input);
             }
+        }
+
+        [TestCase(KeyboardAndMouseMotionModes.KeyboardAndTouchPad, false, KeyboardUsage.BothHands)]
+        [TestCase(KeyboardAndMouseMotionModes.KeyboardAndTouchPad, true, KeyboardUsage.BothHands)]
+        [TestCase(KeyboardAndMouseMotionModes.Presentation, true, KeyboardUsage.RightHandOnly)]
+        [TestCase(KeyboardAndMouseMotionModes.Presentation, false, KeyboardUsage.LeftHandOnly)]
+        [TestCase(KeyboardAndMouseMotionModes.PenTablet, true, KeyboardUsage.RightHandOnly)]
+        [TestCase(KeyboardAndMouseMotionModes.PenTablet, false, KeyboardUsage.LeftHandOnly)]
+        public void KeyboardFollowsTheFreeHand(KeyboardAndMouseMotionModes mode, bool left, KeyboardUsage expected)
+            => Assert.That(mode.GetKeyboardUsage(left), Is.EqualTo(expected));
+
+        [Test]
+        public void OneHandedTypingUsesTheFingerOfTheDestinationKey()
+        {
+            var key = KeyboardKeyMapper.Resolve("NumPad5", KeyboardUsage.RightHandOnly);
+            Assert.That(key.Id, Is.EqualTo(Keys.D8));
+            Assert.That(key.Finger, Is.EqualTo(FingerConsts.RightMiddle));
+            Assert.That(KeyboardKeyMapper.Resolve("unknown", KeyboardUsage.RightHandOnly).IsLeft, Is.False);
         }
 
         [Test]
@@ -34,13 +59,13 @@ namespace Baku.VMagicMirror.Tests
         {
             foreach (var input in RandomKeyboardKeys.RandomKeyNames)
             {
-                Assert.That(KeyboardKeyMapper.Resolve(input, false).Id.ToString(), Is.EqualTo(input));
+                Assert.That(KeyboardKeyMapper.Resolve(input).Id.ToString(), Is.EqualTo(input));
             }
             for (var i = 0; i < 10; i++)
             {
-                var target = KeyboardKeyMapper.Resolve("NumPad" + i, false);
+                var target = KeyboardKeyMapper.Resolve("NumPad" + i);
                 Assert.That(target.Id, Is.EqualTo(Keys.D0 + i));
-                Assert.That(KeyboardKeyMapper.Resolve("NumPad" + i, true).Id, Is.EqualTo(target.LeftHandId));
+                Assert.That(KeyboardKeyMapper.Resolve("NumPad" + i, KeyboardUsage.LeftHandOnly).Id, Is.EqualTo(target.LeftHandId));
             }
         }
 
@@ -55,7 +80,7 @@ namespace Baku.VMagicMirror.Tests
         [TestCase("Clear", Keys.D5)]
         [TestCase("Unknown", Keys.LControlKey)]
         public void MapsInputToKey(string input, Keys expected)
-            => Assert.That(KeyboardKeyMapper.Resolve(input, false).Id, Is.EqualTo(expected));
+            => Assert.That(KeyboardKeyMapper.Resolve(input).Id, Is.EqualTo(expected));
 
         [Test]
         public void ExtraCenterGapPreservesOneContinuousBowl()

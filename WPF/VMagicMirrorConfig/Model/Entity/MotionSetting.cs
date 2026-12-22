@@ -213,7 +213,6 @@
             EnableHandDownTimeout = true;
             WaistWidth = 30;
             ElbowCloseStrength = 30;
-            IsLeftHanded = false;
             EnableFpsAssumedRightHand = false;
             ShowPresentationPointer = false;
             PresentationArmRadiusMin = 20;
@@ -239,6 +238,7 @@
             EnableGameInputLocomotionMode = false;
             EnableTwistBodyMotion = false;
             TwistBodyMotionStrength = 100;
+            IsLeftHanded = false;
             EnableCustomHandDownPose = false;
             CustomHandDownPose = "";
             ResetFaceBasicSetting();

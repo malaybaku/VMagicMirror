@@ -347,7 +347,6 @@ namespace Baku.VMagicMirrorConfig
             EnableHandDownTimeout.Value = setting.EnableHandDownTimeout;
             WaistWidth.Value = setting.WaistWidth;
             ElbowCloseStrength.Value = setting.ElbowCloseStrength;
-            IsLeftHanded.Value = setting.IsLeftHanded;
             EnableFpsAssumedRightHand.Value = setting.EnableFpsAssumedRightHand;
             ShowPresentationPointer.Value = setting.ShowPresentationPointer;
             PresentationArmRadiusMin.Value = setting.PresentationArmRadiusMin;
@@ -376,6 +375,7 @@ namespace Baku.VMagicMirrorConfig
             EnableGameInputLocomotionMode.Value = setting.EnableGameInputLocomotionMode;
             EnableTwistBodyMotion.Value = setting.EnableTwistBodyMotion;
             TwistBodyMotionStrength.Value = setting.TwistBodyMotionStrength;
+            IsLeftHanded.Value = setting.IsLeftHanded;
             EnableCustomHandDownPose.Value = setting.EnableCustomHandDownPose;
             ResetFaceBasicSetting();
             ResetFaceEyeSetting();

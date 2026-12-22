@@ -391,7 +391,7 @@ png画像やglb/gltfモデルが利用可能です。</sys:String>
     <sys:String x:Key="Motion_Header">モーション</sys:String>   
     
     <!-- Motion : Full Body -->
-    <sys:String x:Key="Motion_FullBody">上半身</sys:String>
+    <sys:String x:Key="Motion_FullBody">基本設定</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode">動きかた</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode_Default">デフォルト</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode_Standing">つねに手下げ</sys:String>
@@ -418,7 +418,8 @@ png画像やglb/gltfモデルが利用可能です。</sys:String>
     <sys:String x:Key="Motion_Arm_ShoulderRotationOffset">肩の上がり具合を調整</sys:String>
     <sys:String x:Key="Motion_Arm_EnableTypingAndMouseTimeout">入力がないとき手をおろす</sys:String>
     <sys:String x:Key="Motion_Arm_LeftHanded">アバターを左利きにする</sys:String>
-    <sys:String x:Key="Motion_Arm_LeftHanded_Tooltip">切り替えると、キーボード、タッチパッド、ペンタブの配置も左右反転します。</sys:String>
+    <sys:String x:Key="Motion_Arm_LeftHanded_Tooltip" xml:space="preserve">アバターの利き腕を変更し、マウス、ペンタブレットなどを操作する腕が切り替わります。
+利き腕を変更するとキーボード、タッチパッド、ペンタブレットの配置も左右反転します。</sys:String>
     <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">マウス動作をFPS対策モードにする</sys:String>
     <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">オンにするとPC用のFPSを遊ぶときのマウス動作が自然になりますが、ペンタブ作業や画面タッチへの反応が悪くなります。</sys:String>
     
@@ -531,7 +532,8 @@ png画像やglb/gltfモデルが利用可能です。</sys:String>
     <!-- Layout : Devices -->
     <sys:String x:Key="Layout_DeviceLayout">デバイスのレイアウト</sys:String>
     <sys:String x:Key="Layout_MirrorDeviceLayout">デバイス配置を左右反転</sys:String>
-    <sys:String x:Key="Layout_MirrorDeviceLayout_Tooltip">利き手を変えずに、キーボード、タッチパッド、ペンタブの配置を左右反転します。</sys:String>
+    <sys:String x:Key="Layout_MirrorDeviceLayout_Tooltip" xml:space="preserve">キーボード、タッチパッド、ペンタブレットの配置を左右反転します。
+アバターの利き手とレイアウトが食い違っている場合に実行します</sys:String>
     <sys:String x:Key="Layout_DeviceFreeLayout">フリーレイアウトモード</sys:String>
 
     <!-- Layout : Keyboard / Mouse Pad -->

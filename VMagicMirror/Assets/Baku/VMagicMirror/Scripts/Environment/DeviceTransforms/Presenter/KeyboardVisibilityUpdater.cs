@@ -44,9 +44,9 @@ namespace Baku.VMagicMirror
 
             _bodyMotionModeController
                 .KeyboardAndMouseMotionMode
-                .Subscribe(mode => _view.SetRightHandMeshRendererActive(
-                    mode is KeyboardAndMouseMotionModes.KeyboardAndTouchPad
-                ))
+                .CombineLatest(_bodyMotionModeController.IsLeftHanded, (mode, left) => mode.GetKeyboardUsage(left))
+                .DistinctUntilChanged()
+                .Subscribe(_view.SetUsage)
                 .AddTo(this);
         }
 
@@ -69,11 +69,9 @@ namespace Baku.VMagicMirror
             }
 
             // NOTE: マウスパッド操作中は「キーマウ操作」という括りで考えてキーボードも表示する
-            // ペンタブやプレゼンテーションモードの右手はマウスの一種とは見なさない (このケースではキー入力が全部左手扱いになっているはず)
-            return
-                _bodyMotionModeController.MotionMode.CurrentValue is BodyMotionMode.Default && 
-                _handIkIntegrator.LeftTargetType.CurrentValue is HandTargetType.Keyboard ||
-                _handIkIntegrator.RightTargetType.CurrentValue is HandTargetType.Keyboard or HandTargetType.Mouse;
+            return _bodyMotionModeController.MotionMode.CurrentValue == BodyMotionMode.Default &&
+                (_handIkIntegrator.LeftTargetType.CurrentValue is HandTargetType.Keyboard or HandTargetType.Mouse ||
+                 _handIkIntegrator.RightTargetType.CurrentValue is HandTargetType.Keyboard or HandTargetType.Mouse);
         }
     }
 }

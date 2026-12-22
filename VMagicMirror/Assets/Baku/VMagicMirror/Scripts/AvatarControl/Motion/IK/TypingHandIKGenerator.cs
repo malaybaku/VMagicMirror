@@ -117,8 +117,8 @@ namespace Baku.VMagicMirror.IK
             _rightHand.Rotation = Quaternion.Euler(0, -90, 0);
         }
 
-        private bool IsLeftHandOnly => Dependency.Config.KeyboardAndMouseMotionMode.CurrentValue
-            is KeyboardAndMouseMotionModes.Presentation or KeyboardAndMouseMotionModes.PenTablet;
+        private KeyboardUsage Usage => Dependency.Config.KeyboardAndMouseMotionMode.CurrentValue
+            .GetKeyboardUsage(Dependency.Config.IsLeftHanded.CurrentValue);
 
         internal void CancelInput()
         {
@@ -129,25 +129,18 @@ namespace Baku.VMagicMirror.IK
 
         private void OnKeyDown(string keyName)
         {
-            var key = _keyboard.GetKeyTargetData(keyName, IsLeftHandOnly);
+            var key = _keyboard.GetKeyTargetData(keyName, Usage);
             var hand = key.IsLeftHand ? ReactedHand.Left : ReactedHand.Right;
             if (!Dependency.Config.CheckCoolDown(hand, HandTargetType.Keyboard))
             {
                 return;
             }
 
-            if (key.IsLeftHand)
+            // 拍手やトラッキング中に遷移を断られた手には、押下状態を残さない。
+            if (MoveHand(key, true) && !Dependency.Config.IsAlwaysHandDown.CurrentValue)
             {
-                _leftCurrentKey = (keyName, key.Id);
-            }
-            else
-            {
-                _rightCurrentKey = (keyName, key.Id);
-            }
-
-            MoveHand(key, true);
-            if (!Dependency.Config.IsAlwaysHandDown.CurrentValue)
-            {
+                if (key.IsLeftHand) _leftCurrentKey = (keyName, key.Id);
+                else _rightCurrentKey = (keyName, key.Id);
                 Dependency.Reactions.FingerController.HoldTypingKey(key.FingerNumber);
             }
 
@@ -187,27 +180,29 @@ namespace Baku.VMagicMirror.IK
                 Dependency.Reactions.FingerController.ReleaseTypingKey(key.FingerNumber);
             }
 
-            // 押下中にペンタブ等へ切り替わったら、右手をキーボードへ呼び戻さない。
-            if (key.IsLeftHand || !IsLeftHandOnly)
+            // 押下中にペンタブ等へ切り替わったら、利き手をキーボードへ呼び戻さない。
+            if (Usage.Includes(key.IsLeftHand))
             {
                 MoveHand(key, false);
             }
-            else if (_rightHandState.HasKey)
+            else
             {
-                _rightHandState.SetKey(id, false);
+                var state = key.IsLeftHand ? _leftHandState : _rightHandState;
+                if (state.HasKey) state.SetKey(id, false);
             }
         }
 
-        private void MoveHand(KeyboardProvider.KeyTargetData key, bool isDown)
+        private bool MoveHand(KeyboardProvider.KeyTargetData key, bool isDown)
         {
             var state = key.IsLeftHand ? _leftHandState : _rightHandState;
             state.RaiseRequest();
             var active = key.IsLeftHand ? Dependency.Config.LeftTarget : Dependency.Config.RightTarget;
-            if (active.CurrentValue != HandTargetType.Keyboard) return;
+            if (active.CurrentValue != HandTargetType.Keyboard) return false;
 
             if (key.IsLeftHand) ResetLeftHandDownTimeout(false);
             else ResetRightHandDownTimeout(false);
             state.SetKey(key.Id, isDown);
+            return true;
         }
 
         public void ResetLeftHandDownTimeout(bool refreshIkImmediate)
@@ -322,6 +317,7 @@ namespace Baku.VMagicMirror.IK
 
         internal void ApplyContacts(FingerContacts contacts, bool left, float weight)
         {
+            if (!Usage.Includes(left)) return;
             var state = left ? _leftHandState : _rightHandState;
             weight *= Mathf.SmoothStep(0, 1, left ? _leftHandBlendRate : _rightHandBlendRate);
             if (weight <= 0) return;
@@ -335,7 +331,7 @@ namespace Baku.VMagicMirror.IK
                 ? Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.1f, 0.5f, state.Phase)) * (1 - release)
                 : 0;
             var thumbTarget = key.Position + _keyboard.KeyboardUp * WristLift(state.Phase);
-            var thumbApplied = contacts.ApplyTypingThumb(left, _keyboard, IsLeftHandOnly,
+            var thumbApplied = contacts.ApplyTypingThumb(left, _keyboard, Usage,
                 thumbTarget, key.Normal, thumbPress, weight);
             if (!state.HasKey) return;
 
@@ -351,7 +347,7 @@ namespace Baku.VMagicMirror.IK
                     var goal = Vector3.Lerp(pad + key.Normal * lift, key.Position + key.Normal * (release * hand.KeyReleaseLift), press);
                     contacts.PressKey(i, goal, key.Normal, weight * (1 - release));
                 }
-                else if (_keyboard.TryGetSurface(pad, IsLeftHandOnly, out var point, out var normal))
+                else if (_keyboard.TryGetSurface(pad, Usage, out var point, out var normal))
                 {
                     contacts.ClearSurface(i, point, normal, weight);
                 }
@@ -475,6 +471,8 @@ namespace Baku.VMagicMirror.IK
 
             public void Quit(IHandIkState nextState)
             {
+                if (Hand == ReactedHand.Left) _parent._leftCurrentKey = default;
+                else _parent._rightCurrentKey = default;
                 HasKey = false;
                 CancelStroke();
             }

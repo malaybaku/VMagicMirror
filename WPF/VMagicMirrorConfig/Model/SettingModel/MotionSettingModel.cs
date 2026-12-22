@@ -125,6 +125,7 @@ namespace Baku.VMagicMirrorConfig
             WaistWidth = new RProperty<int>(setting.WaistWidth, v => SendMessage(MessageFactory.SetWaistWidth(v)));
             ElbowCloseStrength = new RProperty<int>(setting.ElbowCloseStrength, v => SendMessage(MessageFactory.SetElbowCloseStrength(v)));
 
+            IsLeftHanded = new RProperty<bool>(setting.IsLeftHanded, v => SendMessage(MessageFactory.SetLeftHanded(v)));
             EnableFpsAssumedRightHand = new RProperty<bool>(setting.EnableFpsAssumedRightHand, v => SendMessage(MessageFactory.EnableFpsAssumedRightHand(v)));
 
             ShowPresentationPointer = new RProperty<bool>(setting.ShowPresentationPointer);
@@ -261,6 +262,7 @@ namespace Baku.VMagicMirrorConfig
 
         public RProperty<int> WaistWidth { get; }
         public RProperty<int> ElbowCloseStrength { get; }
+        public RProperty<bool> IsLeftHanded { get; }
         public RProperty<bool> EnableFpsAssumedRightHand { get; }
 
         public RProperty<bool> ShowPresentationPointer { get; }
@@ -368,6 +370,7 @@ namespace Baku.VMagicMirrorConfig
             EnableGameInputLocomotionMode.Value = setting.EnableGameInputLocomotionMode;
             EnableTwistBodyMotion.Value = setting.EnableTwistBodyMotion;
             TwistBodyMotionStrength.Value = setting.TwistBodyMotionStrength;
+            IsLeftHanded.Value = setting.IsLeftHanded;
             EnableCustomHandDownPose.Value = setting.EnableCustomHandDownPose;
             ResetFaceBasicSetting();
             ResetFaceEyeSetting();

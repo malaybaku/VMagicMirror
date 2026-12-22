@@ -1,54 +1,37 @@
-﻿using System;
-using R3;
+﻿using R3;
 using UnityEngine;
 
 namespace Baku.VMagicMirror.IK
 {
-    /// <summary>マウス位置に基づいてペンタブ用の、右手っぽい動きをするやつ</summary>
-    public class PenTabletHandIKGenerator : HandIkGeneratorBase, IHandIkState
+    /// <summary>ペン先の目標から利き手の手首の姿勢を求める。</summary>
+    public class PenTabletHandIKGenerator : PointerHandIkGenerator
     {
-        private const float WristYawSpeedFactor = 12f;
         private const float SpeedFactor = 12f;
         private const float PressOffset = 0.01f;
-        
-        private readonly IKDataRecord _rightHand = new IKDataRecord();
 
-        #region IHandIkState
-
-        public bool SkipEnterIkBlend => false;
-        public Vector3 Position => _rightHand.Position;
-        public Quaternion Rotation => _rightHand.Rotation;
-        public ReactedHand Hand => ReactedHand.Right;
-        public HandTargetType TargetType => HandTargetType.PenTablet;
-        public event Action<IHandIkState> RequestToUse;
-        public void Enter(IHandIkState prevState)
+        protected override void OnEnter(bool left)
         {
             _penTablet.SetHandOnPenTablet(true);
-            Dependency.Reactions.FingerController.RightHandPenTabletMode = true;
+            Dependency.Reactions.FingerController.PenTabletHand = left ? ReactedHand.Left : ReactedHand.Right;
         }
 
-        public void Quit(IHandIkState nextState)
+        protected override void OnQuit(bool left, HandTargetType next)
         {
+            CancelClick();
             _penTablet.SetHandOnPenTablet(false);
-            Dependency.Reactions.FingerController.RightHandPenTabletMode = false;
+            Dependency.Reactions.FingerController.PenTabletHand = ReactedHand.None;
         }
-        
-        #endregion
 
         public bool EnableUpdate { get; set; } = true;
 
         private readonly PenController _pen;
-        private float _wristDefaultFloat = 0f;
+        private float _leftWristHeight;
+        private float _rightWristHeight;
         
         private readonly PenTabletProvider _penTablet;
         
-        public override IHandIkState LeftHandState => null;
-        public override IHandIkState RightHandState => this;
-
         private readonly Subject<string> _mouseClickMotionStarted = new();
         public Observable<string> MouseClickMotionStarted => _mouseClickMotionStarted;
-
-        private Vector3 _targetPosition = Vector3.zero;
 
         //左クリック中かどうか。trueの場合、押し込み動作が発生
         private bool _isLeftButtonDown = false;
@@ -60,47 +43,38 @@ namespace Baku.VMagicMirror.IK
         
         public PenTabletHandIKGenerator(
             HandIkGeneratorDependency dependency, IVRMLoadable vrmLoadable, PenTabletProvider penTabletProvider, PenController pen
-            ) : base(dependency)
+            ) : base(dependency, HandTargetType.PenTablet)
         {
             _penTablet = penTabletProvider;
             _pen = pen;
 
-            vrmLoadable.VrmLoaded += info =>
+            vrmLoadable.PreVrmLoaded += info =>
             {
-                var wrist = info.AvatarBones.RightHand;
-                var wristPosition = wrist.position;
-                var littleDistal = info.AvatarBones.RightLittleDistal;
-
-                //小指がめり込まないように…みたいな措置。
-                //やや余裕を取りすぎてる節はあるが、まあ良いでしょう
-                _wristDefaultFloat = littleDistal != null 
-                    ? (wristPosition.z - littleDistal.position.z) + PressOffset
-                    : 0.05f + PressOffset;
+                var bones = info.AvatarBones;
+                _leftWristHeight = WristHeight(bones.LeftHand, bones.LeftLittleDistal);
+                _rightWristHeight = WristHeight(bones.RightHand, bones.RightLittleDistal);
+                ResetPointer();
             };
-            
-            //読み方はそのままで、ペンタブを使いたいときマウス移動イベントが届いたらペンタブのIKを適用したがる
+
+            // 小指がペンタブにめり込まない高さを T ポーズで計測する。
+            static float WristHeight(Transform wrist, Transform little) =>
+                (little != null ? wrist.position.z - little.position.z : 0.05f) +
+                PressOffset + HandMeasurements.DefaultWristHeight;
+
             dependency.Events.MoveMouse += _ =>
             {
-                if (dependency.Config.KeyboardAndMouseMotionMode.CurrentValue == KeyboardAndMouseMotionModes.PenTablet)
-                {
-                    RequestToUse?.Invoke(this);
-                }
-
-                if (dependency.Config.RightTarget.CurrentValue == HandTargetType.PenTablet)
+                if (dependency.Config.KeyboardAndMouseMotionMode.CurrentValue == KeyboardAndMouseMotionModes.PenTablet &&
+                    RequestHand())
                 {
                     dependency.Reactions.ParticleStore.RequestPenTabletMoveParticle(
-                        _penTablet.GetPenTipPosition(),
-                        _penTablet.GetRawRotation()
-                        );
+                        _penTablet.GetPenTipPosition(), _penTablet.GetRawRotation());
                 }
             };
 
             dependency.Events.OnMouseButton += eventName =>
             {
-                if (dependency.Config.KeyboardAndMouseMotionMode.CurrentValue == KeyboardAndMouseMotionModes.PenTablet)
-                {
-                    RequestToUse?.Invoke(this);
-                }
+                if (dependency.Config.KeyboardAndMouseMotionMode.CurrentValue != KeyboardAndMouseMotionModes.PenTablet ||
+                    !RequestHandForButton(eventName)) return;
 
                 switch (eventName)
                 {
@@ -124,44 +98,31 @@ namespace Baku.VMagicMirror.IK
                         break;
                 }
 
-                //ButtonUpでもエフェクトを出す。波紋系のエフェクトだとしっくり来るはず
-                if (dependency.Config.RightTarget.CurrentValue == HandTargetType.PenTablet)
-                {
-                    dependency.Reactions.ParticleStore.RequestPenTabletClickParticle();
-                    _mouseClickMotionStarted.OnNext(eventName);
-                }
+                dependency.Reactions.ParticleStore.RequestPenTabletClickParticle();
+                _mouseClickMotionStarted.OnNext(eventName);
             };
         }
 
-        public override void Start()
-        {
-            //NOTE: この値は初期値が大外れしていないことを保証するものなので、多少ズレていてもOK
-            _targetPosition = _rightHand.Position = _penTablet.GetPosFromScreenPoint();
-        }
-            
         public override void Update()
         {
-            if (!EnableUpdate)
-            {
-                return;
-            }
-            
-            var baseRot = _penTablet.GetBaseRotation();
-            
-            //NOTE:手を完全に立てるのも変なので70度くらいにしておく。移動中に傾くような動作があっても良い…のかもしれない。
-            var wristRoll = (_isRightButtonDown || _isMidButtonDown) ? -35f : -40f;
-            var rot =
-                baseRot *
-                Quaternion.AngleAxis(_isLeftButtonDown ? 0f : -10f, Vector3.right) *
-                Quaternion.AngleAxis(wristRoll, Vector3.forward) *
+            if (!EnableUpdate) return;
+
+            var rotation = _penTablet.GetBaseRotation() *
+                WristRotation(IsLeft, _isLeftButtonDown, _isRightButtonDown || _isMidButtonDown);
+            var height = IsLeft ? _leftWristHeight : _rightWristHeight;
+            var target = _penTablet.GetPosFromScreenPoint() + _pen.WristOffset(rotation, _penTablet.Normal, height);
+            var t = NeedsReset ? 1f : SpeedFactor * Time.deltaTime;
+            HandPose.Position = Vector3.Lerp(HandPose.Position, target, t);
+            HandPose.Rotation = Quaternion.Slerp(HandPose.Rotation, rotation, t);
+            NeedsReset = false;
+        }
+
+        public static Quaternion WristRotation(bool left, bool pressed, bool tilt)
+        {
+            var rotation = Quaternion.AngleAxis(pressed ? 0f : -10f, Vector3.right) *
+                Quaternion.AngleAxis(tilt ? -35f : -40f, Vector3.forward) *
                 Quaternion.AngleAxis(-90f, Vector3.up);
-            
-            _targetPosition = _penTablet.GetPosFromScreenPoint() +
-                _pen.WristOffset(rot, _penTablet.Normal, _wristDefaultFloat + HandMeasurements.DefaultWristHeight);
-            _rightHand.Position = Vector3.Lerp(_rightHand.Position, _targetPosition, SpeedFactor * Time.deltaTime);
-            _rightHand.Rotation = Quaternion.Slerp(
-                _rightHand.Rotation, rot, WristYawSpeedFactor * Time.deltaTime
-                );
+            return left ? MathUtil.MirrorX(rotation) : rotation;
         }
     }
 }

@@ -111,6 +111,8 @@ namespace Baku.VMagicMirror
             {
                 var mode = (KeyboardAndMouseMotionModes) modeIndex;
                 //NOTE: オプションを変えた直後は手は動かさず、変更後の入力によって手が動く
+                // 変更後は別デバイスに ButtonUp が届くので、元の指とペンの押下を解放する。
+                CancelClicks();
                 _keyboardAndMouseMotionMode.Value = mode;
                 //Noneは歴史的経緯によって扱いが特殊なので注意
                 EnableHidArmMotion = mode != KeyboardAndMouseMotionModes.None;
@@ -138,6 +140,9 @@ namespace Baku.VMagicMirror
         //NOTE: これはすごく特別なフラグで、これが立ってると手のIKに何か入った場合でも手が下がりっぱなしになる
         public ReactiveProperty<bool> AlwaysHandDown { get; } = new(false);
 
+        public bool IsUsingPenTablet => _leftTargetType.Value == HandTargetType.PenTablet ||
+                                        _rightTargetType.Value == HandTargetType.PenTablet;
+
         public bool IsLeftHandGripGamepad => _leftTargetType.Value == HandTargetType.Gamepad;
         public bool IsRightHandGripGamepad => _rightTargetType.Value == HandTargetType.Gamepad;
         
@@ -146,12 +151,15 @@ namespace Baku.VMagicMirror
 
         #endregion
 
+        private HandIkRuntimeConfigs _config;
+        private bool _leftHandedAtClapStart;
         private HandIkReactionSources _reactionSources;
         private readonly HandIkInputEvents _inputEvents = new HandIkInputEvents();
         
         [Inject]
         public void Initialize(
-            IVRMLoadable vrmLoadable, 
+            IVRMLoadable vrmLoadable,
+            BodyMotionModeController motionMode,
             IKTargetTransforms ikTargets, 
             Camera cam,
             ParticleStore particleStore,
@@ -178,7 +186,8 @@ namespace Baku.VMagicMirror
                 gamepadFinger,
                 arcadeStickFinger
             );
-            var runtimeConfig = new HandIkRuntimeConfigs(
+            _config = new HandIkRuntimeConfigs(
+                motionMode,
                 AlwaysHandDown,
                 _leftTargetType,
                 _rightTargetType,
@@ -189,7 +198,7 @@ namespace Baku.VMagicMirror
                 CheckTypingOrMouseHandsCanMoveDown
             );
             var dependency = new HandIkGeneratorDependency(
-                this, _reactionSources, runtimeConfig, _inputEvents, this
+                this, _reactionSources, _config, _inputEvents, this
                 );
 
             _rightHandTarget = ikTargets.RightHand;
@@ -242,6 +251,56 @@ namespace Baku.VMagicMirror
             Typing.RightHand.RequestToUse += SetRightHandState;
             _mediaPipeHand.LeftHandState.RequestToUse += SetLeftHandState;
             _mediaPipeHand.RightHandState.RequestToUse += SetRightHandState;
+
+            _config.IsLeftHanded.AsUnitWithoutLatest().Subscribe(_ => OnHandednessChanged()).AddTo(this);
+        }
+
+        private static bool UsesKeyboardOrPointer(HandTargetType type) =>
+            type is HandTargetType.Keyboard or HandTargetType.Mouse or HandTargetType.PenTablet or HandTargetType.Presentation;
+
+        private void OnHandednessChanged()
+        {
+            typing.CancelInput();
+            CancelClicks();
+            MouseMove.ResetPointer();
+            PenTabletHand.ResetPointer();
+            Presentation.ResetPointer();
+            if (_currentLeftHand == null || _currentRightHand == null) return;
+
+            // Quit は切り替え前の手に対して実行する。次の入力をクールダウンで取りこぼさない。
+            if (UsesKeyboardOrPointer(_leftTargetType.Value))
+            {
+                SetLeftHandState(_downHand.LeftHandState);
+                _leftHandStateBlendCount = MaxHandIkToggleDuration;
+                _leftHandIkChangeCoolDown = 0f;
+            }
+            if (UsesKeyboardOrPointer(_rightTargetType.Value))
+            {
+                SetRightHandState(_downHand.RightHandState);
+                _rightHandStateBlendCount = MaxHandIkToggleDuration;
+                _rightHandIkChangeCoolDown = 0f;
+            }
+        }
+
+        // 拍手は開始前のステートを再要求する。拍手中に利き手が変わった場合は旧配置に戻さない。
+        private IHandIkState ResolveClapTransition(HandTargetType current, IHandIkState requested, IHandIkState down)
+        {
+            if (current != HandTargetType.ClapMotion)
+            {
+                if (requested.TargetType == HandTargetType.ClapMotion)
+                {
+                    _leftHandedAtClapStart = _config.IsLeftHanded.CurrentValue;
+                }
+                return requested;
+            }
+
+            if (ClapMotion.ClapMotionRunning) return requested;
+            if (AlwaysHandDown.Value && requested.TargetType != HandTargetType.ImageBaseHand) return down;
+
+            var handChanged = _leftHandedAtClapStart != _config.IsLeftHanded.CurrentValue;
+            return UsesKeyboardOrPointer(requested.TargetType) && (handChanged || !EnableHidArmMotion)
+                ? down
+                : requested;
         }
 
         //NOTE: prevのStateは初めて手がキーボードから離れるまではnull
@@ -288,7 +347,7 @@ namespace Baku.VMagicMirror
                 (_keyboardAndMouseMotionMode.Value == KeyboardAndMouseMotionModes.Presentation) ? HandTargetType.Presentation :
                     HandTargetType.PenTablet;
 
-            if (!EnableHidArmMotion || !CheckCoolDown(ReactedHand.Right, targetType))
+            if (!EnableHidArmMotion || !CheckCoolDown(_config.DominantHand, targetType))
             {
                 return;
             }
@@ -300,7 +359,7 @@ namespace Baku.VMagicMirror
 
         private void CancelClicks()
         {
-            MouseMove.CancelClick(_rightTargetType.Value == HandTargetType.Mouse);
+            MouseMove.CancelClick(_config.DominantTarget == HandTargetType.Mouse);
             PenTabletHand.CancelClick();
         }
 
@@ -510,13 +569,13 @@ namespace Baku.VMagicMirror
                         GamepadHand.ApplyContacts(contacts, left, weight);
                         break;
                     case HandTargetType.PenTablet when EnableHidArmMotion:
-                        _pen.ApplyContacts(contacts, weight);
+                        _pen.ApplyContacts(contacts, left, weight);
                         break;
                     case HandTargetType.Keyboard when EnableHidArmMotion:
                         typing.ApplyContacts(contacts, left, weight);
                         break;
                     case HandTargetType.Mouse when EnableHidArmMotion:
-                        MouseMove.ApplyContacts(contacts, weight);
+                        MouseMove.ApplyContacts(contacts, left, weight);
                         break;
                 }
             }
@@ -628,6 +687,7 @@ namespace Baku.VMagicMirror
         
         private void SetLeftHandState(IHandIkState state)
         {
+            state = ResolveClapTransition(_leftTargetType.Value, state, _downHand.LeftHandState);
             if (!CanChangeState(_leftTargetType.Value, state.TargetType, true))
             {
                 return;
@@ -651,6 +711,7 @@ namespace Baku.VMagicMirror
 
         private void SetRightHandState(IHandIkState state)
         {
+            state = ResolveClapTransition(_rightTargetType.Value, state, _downHand.RightHandState);
             if (!CanChangeState(_rightTargetType.Value, state.TargetType, false))
             {
                 return;
@@ -695,28 +756,18 @@ namespace Baku.VMagicMirror
             var left = _leftTargetType.Value;
             var right = _rightTargetType.Value;
             
-            if (left != HandTargetType.Keyboard &&
-                right != HandTargetType.Keyboard &&
-                right != HandTargetType.Mouse)
+            if (IsUsingPenTablet) return false;
+            if (left is not (HandTargetType.Keyboard or HandTargetType.Mouse) &&
+                right is not (HandTargetType.Keyboard or HandTargetType.Mouse)) return false;
+
+            return Ready(left, typing.LeftHandTimeOutReached) && Ready(right, typing.RightHandTimeOutReached);
+
+            bool Ready(HandTargetType type, bool typingTimedOut) => type switch
             {
-                //この場合は特に意味がない
-                return false;
-            }
-
-            //NOTE: ペンタブモードの場合、ペンを持った右手+左手(キーボード上であることが多い)のいずれも降ろさせない。
-            if (right == HandTargetType.PenTablet)
-            {
-                return false;
-            }
-
-            bool leftHandIsReady = left != HandTargetType.Keyboard || typing.LeftHandTimeOutReached;
-
-            bool rightHandIsReady =
-                (right == HandTargetType.Keyboard && typing.RightHandTimeOutReached) ||
-                (right == HandTargetType.Mouse && MouseMove.IsNoInputTimeOutReached) ||
-                (right != HandTargetType.Keyboard && right != HandTargetType.Mouse);
-
-            return leftHandIsReady && rightHandIsReady;
+                HandTargetType.Keyboard => typingTimedOut,
+                HandTargetType.Mouse => MouseMove.IsNoInputTimeOutReached,
+                _ => true,
+            };
         }
 
         // x in [0, 1] を y in [0, 1]へ3次補間する
@@ -729,12 +780,10 @@ namespace Baku.VMagicMirror
     /// </summary>
     public enum HandTargetType
     {
-        // NOTE: 右手にのみ使う
+        // マウス、プレゼン、ペンタブは利き手で操作する。
         Mouse,
         Keyboard,
-        // NOTE: 右手にのみ使う。「プレゼンモードの場合の左手」とそうでない左手はどちらもKeyboardで統一的に扱う
         Presentation,
-        // NOTE: 右手にのみ使う。
         PenTablet,
         Gamepad,
         ArcadeStick,

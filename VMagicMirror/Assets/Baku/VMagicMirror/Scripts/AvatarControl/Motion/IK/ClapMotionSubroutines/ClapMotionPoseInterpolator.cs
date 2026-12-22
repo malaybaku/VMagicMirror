@@ -28,7 +28,7 @@ namespace Baku.VMagicMirror.IK
         /// <summary>
         /// 開始位置を指定することで、それ以降のキー姿勢を生成して補間可能にする
         /// </summary>
-        public void Refresh(HandPoses startPose, bool isAlreadyRunning, int clapCount)
+        public void Refresh(HandPoses startPose, bool isAlreadyRunning, int clapCount, bool leftLeads)
         {
             StartPoses = startPose;
             _beats.Clear();
@@ -61,8 +61,17 @@ namespace Baku.VMagicMirror.IK
                 }
 
                 var distant = _keyPoseCalculator.GetClapDistantPoses(center, yaw, distance, rightBias);
-                _beats.Add((distant, center));
+                // 体の移動を適用する前の構えと打点だけ反転。開始時の実際の手の位置は保つ。
+                _beats.Add(leftLeads ? (Mirror(distant), Mirror(center)) : (distant, center));
             }
+        }
+
+        private static HandPoses Mirror(HandPoses poses)
+        {
+            static HandPose Reflect(HandPose pose) =>
+                new(MathUtil.MirrorX(pose.Position), MathUtil.MirrorX(pose.Rotation));
+
+            return new HandPoses(Reflect(poses.Right), Reflect(poses.Left));
         }
 
         //拍手の動作スタートから、1回目の拍手の予備動作の位置に手を持っていくまでの補間

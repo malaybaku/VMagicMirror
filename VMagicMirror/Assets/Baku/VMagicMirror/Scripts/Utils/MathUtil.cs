@@ -4,6 +4,10 @@ namespace Baku.VMagicMirror
 {
     public static class MathUtil
     {
+        // X=0 の平面について姿勢を反転する。回転は反射行列 S に対する S R S。
+        public static Vector3 MirrorX(Vector3 v) => new(-v.x, v.y, v.z);
+        public static Quaternion MirrorX(Quaternion q) => new(q.x, -q.y, -q.z, q.w);
+
         public static float Sqrt(float v) => v > 0f ? Mathf.Sqrt(v) : 0f;
 
         /// <summary>

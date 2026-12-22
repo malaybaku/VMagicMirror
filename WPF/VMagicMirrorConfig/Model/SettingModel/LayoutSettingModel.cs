@@ -27,7 +27,10 @@ namespace Baku.VMagicMirrorConfig
                 );
 
             CameraPosition = new RProperty<string>(s.CameraPosition, v => SendMessage(MessageFactory.SetCustomCameraPosition(v)));
-            DeviceLayout = new RProperty<string>(s.DeviceLayout, v => SendMessage(MessageFactory.SetDeviceLayout(v)));
+            DeviceLayout = new RProperty<string>(s.DeviceLayout, v =>
+            {
+                if (!IsLoading) SendMessage(MessageFactory.SetDeviceLayout(v));
+            });
 
             //NOTE: ここは初期値が空なのであんまり深い意味はない。
             QuickSave1 = new RProperty<string>(s.QuickSave1);
@@ -168,6 +171,12 @@ namespace Baku.VMagicMirrorConfig
                 }
             }
         }
+
+        // 空文字同士でも利き手によって初期配置が異なる。MotionSetting のロード後に必ず送る。
+        protected override void AfterLoad(LayoutSetting entity)
+            => SendMessage(MessageFactory.SetDeviceLayout(entity.DeviceLayout));
+
+        public void MirrorDeviceLayout() => SendMessage(MessageFactory.MirrorDeviceLayout());
 
         #region Reset API
 

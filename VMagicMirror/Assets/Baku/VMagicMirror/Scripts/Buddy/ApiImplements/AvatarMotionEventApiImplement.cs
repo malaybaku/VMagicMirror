@@ -222,11 +222,9 @@ namespace Baku.VMagicMirror.Buddy
         {
             return type switch
             {
-                // 右手でのみ使う値がいくつかある
                 HandTargetType.Mouse => "Mouse",
                 HandTargetType.Presentation => "Presentation",
                 HandTargetType.PenTablet => "PenTablet",
-                // ここから下は両手で発生しうる
                 HandTargetType.Keyboard => "Keyboard",
                 HandTargetType.Gamepad => "Gamepad",
                 HandTargetType.ArcadeStick => "ArcadeStick",

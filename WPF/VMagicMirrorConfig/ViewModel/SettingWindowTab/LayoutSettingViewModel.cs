@@ -37,6 +37,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
                 () => SettingResetUtils.ResetSingleCategoryAsync(_model.ResetCameraSetting)
                 );
 
+            MirrorDeviceLayoutCommand = new ActionCommand(_model.MirrorDeviceLayout);
             ResetDeviceLayoutCommand = new ActionCommand(
                 () => SettingResetUtils.ResetSingleCategoryAsync(_model.ResetDeviceLayout)
                 );
@@ -143,6 +144,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         public ActionCommand OpenTextureReplaceTipsUrlCommand { get; }
 
+        public ActionCommand MirrorDeviceLayoutCommand { get; }
         public ActionCommand ResetDeviceLayoutCommand { get; }
         public ActionCommand ResetDeviceVisibilityAndEffectCommand { get; }
         public ActionCommand ResetCameraSettingCommand { get; }

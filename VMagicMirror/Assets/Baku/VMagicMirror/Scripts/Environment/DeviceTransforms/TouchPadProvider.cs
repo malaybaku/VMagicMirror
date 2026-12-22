@@ -45,15 +45,10 @@ namespace Baku.VMagicMirror
             return transform.TransformPoint(cursorPosInVirtualScreen * 0.95f);
         }
 
-        /// <summary>
-        /// <see cref="GetHandTipPosFromScreenPoint"/>の結果、またはその結果をローパスした座標を指定することで、
-        /// その座標にVRMの右手を持っていくときの望ましいワールド回転値を計算し、取得します。
-        /// </summary>
-        /// <returns></returns>
-        public Quaternion GetWristRotation(Vector3 pos)
+        public Quaternion GetWristRotation(bool left)
             => transform.rotation *
-               Quaternion.AngleAxis(-90, Vector3.right) * 
-               Quaternion.AngleAxis(-90, Vector3.up);
+               Quaternion.AngleAxis(-90, Vector3.right) *
+               Quaternion.AngleAxis(left ? 90 : -90, Vector3.up);
 
         /// <summary>
         /// 手首から指までの位置を考慮するオフセットベクトルを、オフセットの量を指定して取得します。

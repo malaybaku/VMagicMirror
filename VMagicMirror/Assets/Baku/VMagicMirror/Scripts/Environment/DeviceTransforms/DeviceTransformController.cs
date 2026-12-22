@@ -35,6 +35,7 @@ namespace Baku.VMagicMirror
         
         private bool _hasCanvas;
         
+        private BodyMotionModeController _motionMode;
         private SettingAutoAdjuster _settingAutoAdjuster;
         private RuntimeTransformControlFactory _transformControlFactory;
         private HidTransformController _hidTransformController;
@@ -113,6 +114,7 @@ namespace Baku.VMagicMirror
             IMessageReceiver receiver,
             IMessageSender sender,
             LanguageSettingRepository language,
+            BodyMotionModeController motionMode,
             SettingAutoAdjuster settingAutoAdjuster,
             RuntimeTransformControlFactory transformControlFactory,
             HidTransformController hidTransformController,
@@ -127,6 +129,7 @@ namespace Baku.VMagicMirror
         {
             _sender = sender;
             _language = language;
+            _motionMode = motionMode;
             _settingAutoAdjuster = settingAutoAdjuster;
             _transformControlFactory = transformControlFactory;
 
@@ -170,7 +173,15 @@ namespace Baku.VMagicMirror
             );
             receiver.AssignCommandHandler(
                 VmmCommands.ResetDeviceLayout,
-                command => ResetDeviceLayout()
+                command => ResetDeviceLayout(adjustToAvatar: true)
+            );
+            receiver.AssignCommandHandler(
+                VmmCommands.MirrorDeviceLayout,
+                _ =>
+                {
+                    MirrorDeviceLayout();
+                    SendDeviceLayoutData();
+                }
             );
         }
 
@@ -303,7 +314,7 @@ namespace Baku.VMagicMirror
         {
             if (string.IsNullOrEmpty(content))
             {
-                SetInitialDeviceLayout();
+                ResetDeviceLayout(adjustToAvatar: false);
                 return;
             }
         
@@ -346,41 +357,34 @@ namespace Baku.VMagicMirror
             }
         }
         
-        private void ResetDeviceLayout()
-        {
-            //NOTE: キャラロードしてないとnullになることがあるのでガード
-            var parameters = 
-                _settingAutoAdjuster.GetDeviceLayoutParameters() ??
-                new DeviceLayoutAutoAdjustParameters()
-                {
-                    ArmLengthFactor = 1.0f,
-                    HeightFactor = 1.0f,
-                };
+        private void MirrorDeviceLayout() =>
+            MirrorDeviceLayout(_keyboardTransform, _touchPadTransform, _penTabletTransform);
 
-            _hidTransformController.SetHidLayoutByParameter(parameters);
-            _gamepad.SetLayoutByParameter(parameters);
-            _arcadeStick.SetLayoutByParameter(parameters);
-            _penTable.SetLayoutParameter(parameters);
-            _carHandle.SetLayoutParameter(parameters);
-            //デバイス移動が入るので必ず送信
-            SendDeviceLayoutData();
+        public static void MirrorDeviceLayout(Transform keyboard, Transform touchPad, Transform penTablet)
+        {
+            Mirror(keyboard);
+            Mirror(touchPad);
+            Mirror(penTablet);
+
+            static void Mirror(Transform t) =>
+                t.SetPositionAndRotation(MathUtil.MirrorX(t.position), MathUtil.MirrorX(t.rotation));
         }
 
-        //NOTE: これが呼ばれるケースはかなりレアで、
-        //「デバイスレイアウトの変更後、初期レイアウトのままでセーブしたデータをロードした」時だけ呼ばれる
-        private void SetInitialDeviceLayout()
+        private void ResetDeviceLayout(bool adjustToAvatar)
         {
-            var parameters = new DeviceLayoutAutoAdjustParameters()
-            {
-                ArmLengthFactor = 1.0f,
-                HeightFactor = 1.0f,
-            };
-
-            _hidTransformController.SetHidLayoutByParameter(parameters);
+            var left = _motionMode.IsLeftHanded.CurrentValue;
+            var parameters = adjustToAvatar ? _settingAutoAdjuster.GetDeviceLayoutParameters() : null;
+            parameters ??= new DeviceLayoutAutoAdjustParameters();
+            // キーボード、タッチパッド、ペンタブだけ利き腕を基準にする。
+            var handParameters = left && adjustToAvatar
+                ? _settingAutoAdjuster.GetDeviceLayoutParameters(useLeftArm: true) ?? parameters
+                : parameters;
+            _hidTransformController.SetHidLayoutByParameter(handParameters, parameters);
             _gamepad.SetLayoutByParameter(parameters);
             _arcadeStick.SetLayoutByParameter(parameters);
-            _penTable.SetLayoutParameter(parameters);
+            _penTable.SetLayoutParameter(handParameters);
             _carHandle.SetLayoutParameter(parameters);
+            if (left) MirrorDeviceLayout();
             SendDeviceLayoutData();
         }
 

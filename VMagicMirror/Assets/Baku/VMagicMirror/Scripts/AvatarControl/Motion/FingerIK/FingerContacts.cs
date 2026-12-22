@@ -32,12 +32,14 @@ namespace Baku.VMagicMirror
                 _chains[i] = new Chain(wrist, f, solver, hand, i % 5 == 0);
             }
 
-            if (_chains[FingerConsts.RightIndex] is { } index)
+            for (var side = 0; side < _hands.Length; side++)
             {
+                var first = side * 5;
+                if (_chains[first + 1] is not { } index) continue;
                 var maxHeight = index.TouchReach();
-                if (_chains[FingerConsts.RightMiddle] is { } middle)
+                if (_chains[first + 2] is { } middle)
                     maxHeight = Mathf.Min(maxHeight, middle.TouchReach());
-                _touchpadLift = _hands[1].TouchpadWristLift(-index.TouchOffset.y, maxHeight);
+                _touchpadLift[side] = _hands[side].TouchpadWristLift(-index.TouchOffset.y, maxHeight);
             }
         }
 
@@ -48,10 +50,10 @@ namespace Baku.VMagicMirror
         public float HandLength(bool left) => Hand(left).Length;
         public Vector3? Pad(int finger) => _chains[finger]?.Pad;
 
-        public Vector3? TouchpadWristOffset(Quaternion rotation, Vector3 normal)
+        public Vector3? TouchpadWristOffset(bool left, Quaternion rotation, Vector3 normal)
         {
-            if (_chains[FingerConsts.RightIndex] is not { } index) return null;
-            return -(rotation * index.TouchOffset) + normal * _touchpadLift;
+            if (_chains[left ? FingerConsts.LeftIndex : FingerConsts.RightIndex] is not { } index) return null;
+            return -(rotation * index.TouchOffset) + normal * _touchpadLift[left ? 0 : 1];
         }
 
         public void Reach(int finger, Vector3 target, float weight, Vector4? seed = null)
@@ -62,24 +64,25 @@ namespace Baku.VMagicMirror
         public void ApplyGamepadThumb(bool left, Vector3 target, float weight, float deltaTime)
             => _chains[left ? FingerConsts.LeftThumb : FingerConsts.RightThumb]?.ApplyGamepadThumb(target, weight, deltaTime);
 
-        public bool ApplyTypingThumb(bool left, KeyboardProvider keyboard, bool leftOnly,
+        public bool ApplyTypingThumb(bool left, KeyboardProvider keyboard, KeyboardUsage usage,
             Vector3 target, Vector3 normal, float press, float weight)
             => _chains[left ? FingerConsts.LeftThumb : FingerConsts.RightThumb]
-                ?.ApplyTypingThumb(keyboard, leftOnly, target, normal, press, weight) ?? false;
+                ?.ApplyTypingThumb(keyboard, usage, target, normal, press, weight) ?? false;
 
         public void PressKey(int finger, Vector3 target, Vector3 normal, float weight)
         {
             if (weight > 0f) _chains[finger]?.Reach(target, weight, null, normal);
         }
 
-        public void TouchPad(Vector3 point, Vector3 normal, float indexLift, float middleLift, float weight)
+        public void TouchPad(bool left, Vector3 point, Vector3 normal, float indexLift, float middleLift, float weight)
         {
             if (weight <= 0) return;
-            _chains[FingerConsts.RightIndex]?.Touch(point + normal * indexLift, normal, weight);
-            _chains[FingerConsts.RightMiddle]?.Touch(point + normal * middleLift, normal, weight);
-            _chains[FingerConsts.RightThumb]?.Touch(point + normal * (0.009f * _hands[1].Scale), normal, weight);
-            ClearSurface(FingerConsts.RightRing, point, normal, weight);
-            ClearSurface(FingerConsts.RightLittle, point, normal, weight);
+            var first = left ? FingerConsts.LeftThumb : FingerConsts.RightThumb;
+            _chains[first + 1]?.Touch(point + normal * indexLift, normal, weight);
+            _chains[first + 2]?.Touch(point + normal * middleLift, normal, weight);
+            _chains[first]?.Touch(point + normal * (0.009f * Hand(left).Scale), normal, weight);
+            ClearSurface(first + 3, point, normal, weight);
+            ClearSurface(first + 4, point, normal, weight);
         }
 
         // 接触させない指は貫通している分だけ浮かせる。
@@ -94,7 +97,7 @@ namespace Baku.VMagicMirror
         }
 
         private readonly HandMeasurements[] _hands = new HandMeasurements[2];
-        private readonly float _touchpadLift;
+        private readonly float[] _touchpadLift = new float[2];
 
 #if UNITY_EDITOR
         public void DrawContacts()
@@ -166,7 +169,7 @@ namespace Baku.VMagicMirror
                 return -_wrist.lossyScale.y * Mathf.Min(pose.Pad.y, _solver.Tip(pose).y);
             }
 
-            public bool ApplyTypingThumb(KeyboardProvider keyboard, bool leftOnly,
+            public bool ApplyTypingThumb(KeyboardProvider keyboard, KeyboardUsage usage,
                 Vector3 target, Vector3 keyNormal, float press, float weight)
             {
                 if (_typingThumb == null) return false;
@@ -179,7 +182,7 @@ namespace Baku.VMagicMirror
 
                 float Clearance(Vector3 sample)
                 {
-                    if (!keyboard.TryGetSurface(_wrist.TransformPoint(sample), leftOnly, out var point, out var normal))
+                    if (!keyboard.TryGetSurface(_wrist.TransformPoint(sample), usage, out var point, out var normal))
                         return 0;
                     return _typingThumb.ClearanceAngle(sample, _wrist.InverseTransformPoint(point),
                         _wrist.InverseTransformDirection(normal));

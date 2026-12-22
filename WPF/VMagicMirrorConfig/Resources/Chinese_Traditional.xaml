@@ -384,7 +384,7 @@
     <sys:String x:Key="Motion_Header">動作設定</sys:String>
 
     <!-- Motion : Full Body -->
-    <sys:String x:Key="Motion_FullBody">上半身</sys:String>
+    <sys:String x:Key="Motion_FullBody">基本設定</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode">全身動作模式</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode_Default">預設</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode_Standing">站立（雙手放下）</sys:String>
@@ -410,8 +410,11 @@
     <sys:String x:Key="Motion_Arm_EnableShoulderModify">啟用肩部動作補正</sys:String>
     <sys:String x:Key="Motion_Arm_ShoulderRotationOffset">肩部抬升偏移</sys:String>
     <sys:String x:Key="Motion_Arm_EnableTypingAndMouseTimeout">未偵測到輸入時放下手</sys:String>
-    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">右手採用 FPS 滑鼠動作</sys:String>
-    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">啟用後，玩 FPS 遊戲時的右手動作更自然，但觸控與數位板的反應會變慢。</sys:String>
+    <sys:String x:Key="Motion_Arm_LeftHanded">將虛擬角色的慣用手設為左手</sys:String>
+    <sys:String x:Key="Motion_Arm_LeftHanded_Tooltip" xml:space="preserve">變更虛擬角色的慣用手後，操作滑鼠、數位板等裝置的手也會隨之切換。
+鍵盤、觸控板和數位板的配置也會左右翻轉。</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">為滑鼠動作啟用 FPS 模式</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">啟用後，玩 FPS 遊戲時的滑鼠動作更自然，但數位板和觸控螢幕的反應會變慢。</sys:String>
 
     <sys:String x:Key="Motion_Arm_WaistWidth">腰部寬度 (cm)</sys:String>
     <sys:String x:Key="Motion_Arm_ElbowCloseStrength">上臂貼近身體的力度 (%)</sys:String>
@@ -519,6 +522,9 @@
 
     <!-- Layout : Devices -->
     <sys:String x:Key="Layout_DeviceLayout">裝置配置</sys:String>
+    <sys:String x:Key="Layout_MirrorDeviceLayout">左右翻轉裝置配置</sys:String>
+    <sys:String x:Key="Layout_MirrorDeviceLayout_Tooltip" xml:space="preserve">左右翻轉鍵盤、觸控板和數位板的配置。
+當裝置配置與虛擬角色的慣用手不符時，請使用此功能。</sys:String>
     <sys:String x:Key="Layout_DeviceFreeLayout">自由配置模式</sys:String>
 
     <!-- Layout : Keyboard / Mouse Pad -->
@@ -904,7 +910,7 @@
     <sys:String x:Key="DialogMessage_DisableAutomation">確定要停用自動化嗎？</sys:String>
 
     <sys:String x:Key="DialogTitle_PenUnavailable">此 VRM 不支援顯示筆</sys:String>
-    <sys:String x:Key="DialogMessage_PenUnavailable">顯示筆需要右手食指骨骼。請檢查模型設定。</sys:String>
+    <sys:String x:Key="DialogMessage_PenUnavailable">顯示筆需要慣用手的食指和拇指骨骼。請檢查模型設定。</sys:String>
 
     <sys:String x:Key="DialogTitle_AlreadyLatestVersion">已是最新版本</sys:String>
     <sys:String x:Key="DialogMessage_AlreadyLatestVersion">目前版本（{0}）已是最新版本。</sys:String>

@@ -107,7 +107,7 @@ namespace Baku.VMagicMirror
         }
 
         /// <summary>
-        /// いま右手がペンタブの上にあるかどうかを設定します。
+        /// いま利き手がペンタブの上にあるかどうかを設定します。
         /// ペンの表示判定に使います。
         /// </summary>
         /// <param name="isOn"></param>

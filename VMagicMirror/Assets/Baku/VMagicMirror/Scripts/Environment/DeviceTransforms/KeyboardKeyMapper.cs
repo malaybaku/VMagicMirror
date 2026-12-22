@@ -4,10 +4,41 @@ using System.Windows.Forms;
 
 namespace Baku.VMagicMirror
 {
+    public enum KeyboardUsage
+    {
+        BothHands,
+        LeftHandOnly,
+        RightHandOnly,
+    }
+
+    public static class KeyboardUsageExtensions
+    {
+        public static KeyboardUsage GetKeyboardUsage(this KeyboardAndMouseMotionModes mode, bool leftHanded) =>
+            mode is KeyboardAndMouseMotionModes.Presentation or KeyboardAndMouseMotionModes.PenTablet
+                ? leftHanded ? KeyboardUsage.RightHandOnly : KeyboardUsage.LeftHandOnly
+                : KeyboardUsage.BothHands;
+
+        public static bool Includes(this KeyboardUsage usage, bool left) =>
+            usage == KeyboardUsage.BothHands || usage == (left ? KeyboardUsage.LeftHandOnly : KeyboardUsage.RightHandOnly);
+    }
+
     // ランダム化済みのキー名から、アバターが叩くキーだけを決める。入力イベントの識別には元の名前を使う。
     public static class KeyboardKeyMapper
     {
         private static readonly Dictionary<string, Keys> KeyNames = CreateKeyNames();
+
+        // レイアウト定義の各ペアを逆引きする。左右で担当する指が違うキーもある。
+        private static readonly Dictionary<Keys, Keys> RightHandIds = CreateRightHandIds();
+
+        private static Dictionary<Keys, Keys> CreateRightHandIds()
+        {
+            var result = new Dictionary<Keys, Keys>();
+            foreach (var key in KeyboardLayout.KeysById.Values)
+            {
+                if (!key.IsLeft) result.Add(key.LeftHandId, key.Id);
+            }
+            return result;
+        }
 
         private static Dictionary<string, Keys> CreateKeyNames()
         {
@@ -20,14 +51,19 @@ namespace Baku.VMagicMirror
             return names;
         }
 
-        public static KeyboardKey Resolve(string name, bool leftHandOnly)
+        public static KeyboardKey Resolve(string name, KeyboardUsage usage = KeyboardUsage.BothHands)
         {
             var keys = KeyboardLayout.KeysById;
             if (!KeyNames.TryGetValue(name, out var input) || !keys.TryGetValue(Map(input), out var key))
             {
                 key = keys[Keys.LControlKey];
             }
-            return leftHandOnly ? keys[key.LeftHandId] : key;
+            return usage switch
+            {
+                KeyboardUsage.LeftHandOnly => keys[key.LeftHandId],
+                KeyboardUsage.RightHandOnly => keys[RightHandIds[key.LeftHandId]],
+                _ => key,
+            };
         }
 
         private static Keys Map(Keys key) => key switch

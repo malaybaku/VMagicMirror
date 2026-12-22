@@ -386,7 +386,7 @@ Reinicia el personaje (desactívalo y actívalo) para obtener registros más det
     <sys:String x:Key="Motion_Header">Movimiento</sys:String>
 
     <!-- Motion : Full Body -->
-    <sys:String x:Key="Motion_FullBody">Tren superior</sys:String>
+    <sys:String x:Key="Motion_FullBody">Ajustes básicos</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode">Modo de movimiento</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode_Default">Por defecto</sys:String>
     <sys:String x:Key="Motion_FullBody_BaseMode_Standing">Solo de pie</sys:String>
@@ -412,8 +412,11 @@ Reinicia el personaje (desactívalo y actívalo) para obtener registros más det
     <sys:String x:Key="Motion_Arm_EnableShoulderModify">Ajustar el movimiento del hombro</sys:String>
     <sys:String x:Key="Motion_Arm_ShoulderRotationOffset">Elevación del hombro</sys:String>
     <sys:String x:Key="Motion_Arm_EnableTypingAndMouseTimeout">Bajar la mano si no hay actividad</sys:String>
+    <sys:String x:Key="Motion_Arm_LeftHanded">Hacer que el avatar sea zurdo</sys:String>
+    <sys:String x:Key="Motion_Arm_LeftHanded_Tooltip" xml:space="preserve">Al cambiar la mano dominante del avatar, cambia la mano con la que usa el ratón, la tableta gráfica y otros dispositivos.
+También se invierte horizontalmente la disposición del teclado, el panel táctil y la tableta gráfica.</sys:String>
     <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">Adaptar el ratón para juegos FPS</sys:String>
-    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">Hace más natural el movimiento de la mano derecha al jugar en primera persona, pero ralentiza la respuesta a la pantalla táctil o a la tableta gráfica.</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">Hace más natural el movimiento del ratón en juegos FPS, pero reduce la respuesta de la tableta gráfica y de la pantalla táctil.</sys:String>
 
     <sys:String x:Key="Motion_Arm_WaistWidth">Ancho de cintura (cm)</sys:String>
     <sys:String x:Key="Motion_Arm_ElbowCloseStrength">Fuerza al acercar el brazo al cuerpo (%)</sys:String>
@@ -522,6 +525,9 @@ Desplazar (dos opciones):
 
     <!-- Layout : Devices -->
     <sys:String x:Key="Layout_DeviceLayout">Dispositivos</sys:String>
+    <sys:String x:Key="Layout_MirrorDeviceLayout">Invertir disposición de dispositivos</sys:String>
+    <sys:String x:Key="Layout_MirrorDeviceLayout_Tooltip" xml:space="preserve">Invierte horizontalmente la disposición del teclado, el panel táctil y la tableta gráfica.
+Usa esta opción si la disposición no coincide con la mano dominante del avatar.</sys:String>
     <sys:String x:Key="Layout_DeviceFreeLayout">Diseño libre</sys:String>
 
     <!-- Layout : Keyboard / Mouse Pad -->
@@ -910,7 +916,7 @@ Esta función permite cambiar de avatar y de ajustes sin usar la interfaz.
     <sys:String x:Key="DialogMessage_DisableAutomation">¿Quieres desactivar la automatización?</sys:String>
 
     <sys:String x:Key="DialogTitle_PenUnavailable">El VRM no admite el lápiz</sys:String>
-    <sys:String x:Key="DialogMessage_PenUnavailable">Para mostrar el lápiz, el modelo necesita huesos en el dedo índice derecho. Comprueba la configuración del modelo.</sys:String>
+    <sys:String x:Key="DialogMessage_PenUnavailable">Para mostrar el lápiz, se necesitan huesos en el índice y el pulgar de la mano dominante. Comprueba la configuración del modelo.</sys:String>
 
     <sys:String x:Key="DialogTitle_AlreadyLatestVersion">Última versión</sys:String>
     <sys:String x:Key="DialogMessage_AlreadyLatestVersion">La versión actual ({0}) es la más reciente.</sys:String>

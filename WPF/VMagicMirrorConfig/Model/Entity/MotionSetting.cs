@@ -131,6 +131,7 @@
 
         public int WaistWidth { get; set; } = 30;
         public int ElbowCloseStrength { get; set; } = 30;
+        public bool IsLeftHanded { get; set; }
         public bool EnableFpsAssumedRightHand { get; set; } = false;
 
         public bool ShowPresentationPointer { get; set; } = false;
@@ -237,6 +238,7 @@
             EnableGameInputLocomotionMode = false;
             EnableTwistBodyMotion = false;
             TwistBodyMotionStrength = 100;
+            IsLeftHanded = false;
             EnableCustomHandDownPose = false;
             CustomHandDownPose = "";
             ResetFaceBasicSetting();

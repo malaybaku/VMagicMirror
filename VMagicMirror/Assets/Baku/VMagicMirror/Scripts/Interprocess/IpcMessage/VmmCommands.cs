@@ -75,6 +75,7 @@
         EnableFpsAssumedRightHand,
         PresentationArmRadiusMin,
 
+        SetLeftHanded,
         SetKeyboardAndMouseMotionMode,
         SetGamepadMotionMode,
         EnableCustomHandDownPose,
@@ -173,6 +174,7 @@
         HideUnusedDevices,
         SetDeviceLayout,
         ResetDeviceLayout,
+        MirrorDeviceLayout,
         
         // Layout, HID (keyboard and mousepad)
         HidVisibility,

@@ -52,6 +52,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
@@ -126,17 +127,26 @@
                             </ComboBox.ItemTemplate>
                         </ComboBox>
 
-                        <CheckBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"
+                        <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="5,5,5,0">
+                            <CheckBox Margin="0,0,5,0"
+                                      VerticalContentAlignment="Center"
+                                      IsChecked="{Binding IsLeftHanded.Value, Mode=OneWay}"
+                                      Command="{Binding ToggleLeftHandedCommand}"
+                                      Content="{DynamicResource Motion_Arm_LeftHanded}"/>
+                            <view:HelpButton DataContext="{DynamicResource Motion_Arm_LeftHanded_Tooltip}"/>
+                        </StackPanel>
+
+                        <CheckBox Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"
                                   Margin="5,15,5,0"
                                   IsChecked="{Binding EnableCustomHandDownPose.Value}"
                                   Content="{DynamicResource Motion_FullBody_EnableCustomHandDownPose}"/>
-                        <CheckBox Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"
+                        <CheckBox Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2"
                                   Margin="20,2,15,5"
                                   Visibility="{Binding EnableCustomHandDownPose.Value,
                                                       Converter={StaticResource BooleanToVisibilityConverter}}"
                                   IsChecked="{Binding EnableDeviceFreeLayout.Value}"
                                   Content="{DynamicResource Layout_DeviceFreeLayout}"/>
-                        <Button Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2"
+                        <Button Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2"
                                 Width="NaN"
                                 HorizontalAlignment="Left"
                                 Margin="20,5"
@@ -145,7 +155,7 @@
                                 Content="{DynamicResource Motion_FullBody_EnableCustomHandDownPose_Reset}"
                                 Command="{Binding ResetCustomHandDownPoseCommand}"
                                 />
-                        <Border Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2"
+                        <Border Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2"
                                 Style="{StaticResource SideMarginSectionBorder}"
                                 HorizontalAlignment="Left"
                                 Margin="20,5,10,5"
@@ -165,7 +175,7 @@
                             </StackPanel>
                         </Border>
 
-                        <Button Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2"
+                        <Button Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2"
                                 Width="NaN"
                                 HorizontalAlignment="Left"
                                 Margin="20,5"

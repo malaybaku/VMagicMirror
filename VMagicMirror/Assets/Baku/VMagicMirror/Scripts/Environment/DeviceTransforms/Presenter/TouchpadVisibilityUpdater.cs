@@ -62,11 +62,9 @@ namespace Baku.VMagicMirror
             }
             
             //NOTE: キーボードに左右どっちかの手が乗ってる場合、キーマウ操作の一環と見なして表示してもOKにする。
-            // 特に右手のキーボードを許容しないとキーマウの行き来でデバイスが出入りしてうるさいので、その対策をしている
-            return
-                _bodyMotionModeController.MotionMode.CurrentValue is BodyMotionMode.Default && 
-                _handIkIntegrator.LeftTargetType.CurrentValue is HandTargetType.Keyboard || 
-                _handIkIntegrator.RightTargetType.CurrentValue is HandTargetType.Mouse or HandTargetType.Keyboard;
+            return _bodyMotionModeController.MotionMode.CurrentValue == BodyMotionMode.Default &&
+                (_handIkIntegrator.LeftTargetType.CurrentValue is HandTargetType.Keyboard or HandTargetType.Mouse ||
+                 _handIkIntegrator.RightTargetType.CurrentValue is HandTargetType.Keyboard or HandTargetType.Mouse);
         }
     }
 }

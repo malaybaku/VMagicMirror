@@ -14,9 +14,10 @@ namespace Baku.VMagicMirror
         // 1本の親指が複数ボタンを担当する。直近のボタンを離したら、その前から保持中のボタンへ戻す。
         private sealed class Grip
         {
+            private const float ThumbReturnDelay = 0.16f;
             private readonly List<GamepadKey> _buttons = new(7);
             private GamepadKey _lastThumb = GamepadKey.Unknown;
-            private float _lastRelease;
+            private float _thumbReturnTime;
             public Vector2 Stick;
             private Vector3 _thumb;
             private bool _initialized;
@@ -29,7 +30,7 @@ namespace Baku.VMagicMirror
                 else if (removed && !GamepadProvider.IsSideKey(key))
                 {
                     _lastThumb = key;
-                    _lastRelease = Time.time;
+                    _thumbReturnTime = Time.time + ThumbReturnDelay;
                 }
             }
 
@@ -50,8 +51,26 @@ namespace Baku.VMagicMirror
             {
                 _buttons.Clear();
                 _lastThumb = GamepadKey.Unknown;
+                _thumbReturnTime = 0f;
                 Stick = Vector2.zero;
                 _shoulder = _trigger = 0f;
+            }
+
+            private GamepadKey UnpressedThumbTarget(bool left)
+            {
+                if (Stick.sqrMagnitude >= 0.01f)
+                {
+                    // スティックを反対側に倒す途中で中央を通っても、すぐにAボタンに戻らないようにする。
+                    if (!left)
+                    {
+                        _lastThumb = GamepadKey.Unknown;
+                        _thumbReturnTime = Time.time + ThumbReturnDelay;
+                    }
+                    return GamepadKey.Unknown;
+                }
+
+                if (Time.time < _thumbReturnTime) return _lastThumb;
+                return left ? GamepadKey.Unknown : GamepadKey.A;
             }
 
             public void Apply(GamepadProvider pad, bool left, FingerContacts contacts, float weight)
@@ -60,10 +79,7 @@ namespace Baku.VMagicMirror
                 var first = left ? FingerConsts.LeftThumb : FingerConsts.RightThumb;
                 var key = Latest(first);
                 var pressing = key != GamepadKey.Unknown;
-                if (!pressing && Stick.sqrMagnitude < 0.01f && Time.time - _lastRelease < 0.16f)
-                {
-                    key = _lastThumb;
-                }
+                if (!pressing) key = UnpressedThumbTarget(left);
 
                 var goal = layout.Thumb(key, Vector2.ClampMagnitude(Stick, 1));
                 // 中央の小さいボタンは親指に近い縁を狙う。

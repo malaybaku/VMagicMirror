@@ -410,8 +410,10 @@
     <sys:String x:Key="Motion_Arm_EnableShoulderModify">启用肩部运动补偿</sys:String>
     <sys:String x:Key="Motion_Arm_ShoulderRotationOffset">肩部抬升偏移</sys:String>
     <sys:String x:Key="Motion_Arm_EnableTypingAndMouseTimeout">（打字、鼠标）没有输入时放下手</sys:String>
-    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">将右手的鼠标动作设为FPS模式</sys:String>
-    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">启用后，玩 FPS 游戏时的右手动作更自然，但触控和数位板操作的响应会变慢。</sys:String>
+    <sys:String x:Key="Motion_Arm_LeftHanded">让虚拟形象使用左手作为惯用手</sys:String>
+    <sys:String x:Key="Motion_Arm_LeftHanded_Tooltip">切换此设置时，键盘、触控板和数位板的布局也会左右翻转。</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">为鼠标动作启用 FPS 模式</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">启用后，玩 FPS 游戏时的鼠标动作更自然，但数位板和触摸屏操作的响应会变慢。</sys:String>
 
     <sys:String x:Key="Motion_Arm_WaistWidth">腰部宽度 (cm)</sys:String>
     <sys:String x:Key="Motion_Arm_ElbowCloseStrength">上臂贴近身体的力度 (%)</sys:String>
@@ -519,6 +521,8 @@
 
     <!-- Layout : Devices -->
     <sys:String x:Key="Layout_DeviceLayout">设备的布局</sys:String>
+    <sys:String x:Key="Layout_MirrorDeviceLayout">左右翻转设备布局</sys:String>
+    <sys:String x:Key="Layout_MirrorDeviceLayout_Tooltip">左右翻转键盘、触控板和数位板的布局，不改变惯用手。</sys:String>
     <sys:String x:Key="Layout_DeviceFreeLayout">自由布局模式</sys:String>
 
     <!-- Layout : Keyboard / Mouse Pad -->
@@ -904,7 +908,7 @@
     <sys:String x:Key="DialogMessage_DisableAutomation">确定要禁用自动化吗？</sys:String>
 
     <sys:String x:Key="DialogTitle_PenUnavailable">此 VRM 不支持显示笔</sys:String>
-    <sys:String x:Key="DialogMessage_PenUnavailable">显示笔需要右手食指骨骼。请检查模型设置。</sys:String>
+    <sys:String x:Key="DialogMessage_PenUnavailable">显示笔需要惯用手的食指和拇指骨骼。请检查模型设置。</sys:String>
 
     <sys:String x:Key="DialogTitle_AlreadyLatestVersion">已是最新版本</sys:String>
     <sys:String x:Key="DialogMessage_AlreadyLatestVersion">当前版本（{0}）已是最新版本。</sys:String>

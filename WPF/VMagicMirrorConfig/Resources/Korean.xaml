@@ -410,8 +410,10 @@ PNG 이미지와 GLB/GLTF 3D 모델을 사용할 수 있습니다.</sys:String>
     <sys:String x:Key="Motion_Arm_EnableShoulderModify">어깨 모션 보정</sys:String>
     <sys:String x:Key="Motion_Arm_ShoulderRotationOffset">어깨 들림 조정</sys:String>
     <sys:String x:Key="Motion_Arm_EnableTypingAndMouseTimeout">입력이 없으면 손 내리기</sys:String>
-    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">FPS용 마우스 모션 사용</sys:String>
-    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">FPS 게임 중 오른손 움직임이 자연스러워지지만 화면 터치나 펜 태블릿에 대한 반응이 느려집니다.</sys:String>
+    <sys:String x:Key="Motion_Arm_LeftHanded">아바타를 왼손잡이로 설정</sys:String>
+    <sys:String x:Key="Motion_Arm_LeftHanded_Tooltip">이 설정을 변경하면 키보드, 터치패드, 펜 태블릿의 배치도 좌우로 반전됩니다.</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">마우스 동작에 FPS 모드 사용</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">FPS 게임에서 마우스 동작이 자연스러워지지만 펜 태블릿과 터치스크린의 반응이 느려집니다.</sys:String>
 
     <sys:String x:Key="Motion_Arm_WaistWidth">허리 너비 (cm)</sys:String>
     <sys:String x:Key="Motion_Arm_ElbowCloseStrength">위팔을 몸에 붙이는 강도 (%)</sys:String>
@@ -519,6 +521,8 @@ PNG 이미지와 GLB/GLTF 3D 모델을 사용할 수 있습니다.</sys:String>
 
     <!-- Layout : Devices -->
     <sys:String x:Key="Layout_DeviceLayout">장치 배치</sys:String>
+    <sys:String x:Key="Layout_MirrorDeviceLayout">장치 배치 좌우 반전</sys:String>
+    <sys:String x:Key="Layout_MirrorDeviceLayout_Tooltip">주로 쓰는 손을 변경하지 않고 키보드, 터치패드, 펜 태블릿의 배치를 좌우로 반전합니다.</sys:String>
     <sys:String x:Key="Layout_DeviceFreeLayout">자유 배치 모드</sys:String>
 
     <!-- Layout : Keyboard / Mouse Pad -->
@@ -904,7 +908,7 @@ VMCP를 사용하지 않으면 「메인 창에서 VMCP 탭 숨기기」를 선�
     <sys:String x:Key="DialogMessage_DisableAutomation">자동화를 끌까요?</sys:String>
 
     <sys:String x:Key="DialogTitle_PenUnavailable">VRM이 펜을 지원하지 않습니다</sys:String>
-    <sys:String x:Key="DialogMessage_PenUnavailable">펜을 표시하려면 오른손 검지 본이 필요합니다. 모델 설정을 확인하세요.</sys:String>
+    <sys:String x:Key="DialogMessage_PenUnavailable">펜을 표시하려면 주로 쓰는 손의 검지와 엄지 본이 필요합니다. 모델 설정을 확인하세요.</sys:String>
 
     <sys:String x:Key="DialogTitle_AlreadyLatestVersion">최신 버전</sys:String>
     <sys:String x:Key="DialogMessage_AlreadyLatestVersion">현재 버전({0})이 최신 버전입니다.</sys:String>

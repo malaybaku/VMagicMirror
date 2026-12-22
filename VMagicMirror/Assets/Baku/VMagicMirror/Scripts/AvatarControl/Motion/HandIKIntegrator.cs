@@ -78,6 +78,9 @@ namespace Baku.VMagicMirror
                 _enableHidArmMotion = value;
                 MouseMove.EnableUpdate = value;
                 PenTabletHand.EnableUpdate = value;
+                // 無反応中は離鍵が通知されないので、手の移動先は変えず押下だけ解除する。
+                if (!value) typing.CancelInput();
+                if (!AcceptMouseButtons) CancelClicks();
             }
         }
 
@@ -213,6 +216,8 @@ namespace Baku.VMagicMirror
 
             typing.SetUp(keyboardProvider, dependency);
 
+            AlwaysHandDown.Where(down => down).Subscribe(_ => CancelClicks()).AddTo(this);
+
             MouseMove.DownHand = _downHand;
             typing.DownHand = _downHand;
 
@@ -291,9 +296,17 @@ namespace Baku.VMagicMirror
             _inputEvents.RaiseMoveMouse(mousePosition);
         }
 
+        private bool AcceptMouseButtons => !EnablePresentationMode && EnableHidArmMotion && !AlwaysHandDown.Value;
+
+        private void CancelClicks()
+        {
+            MouseMove.CancelClick(_rightTargetType.Value == HandTargetType.Mouse);
+            PenTabletHand.CancelClick();
+        }
+
         public void OnMouseButton(string button)
         {
-            if (!EnablePresentationMode && EnableHidArmMotion && !AlwaysHandDown.Value)
+            if (AcceptMouseButtons)
             {
                 _inputEvents.RaiseOnMouseButton(button);
             }

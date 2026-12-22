@@ -34,10 +34,12 @@ namespace Baku.VMagicMirror.IK
             ResetHandDownTimeout(true);
         }
 
-        public void Quit(IHandIkState nextState)
+        public void Quit(IHandIkState nextState) => CancelClick(nextState.TargetType != HandTargetType.Keyboard);
+
+        internal void CancelClick(bool releaseFingers)
         {
             _index = _middle = default;
-            if (nextState.TargetType != HandTargetType.Keyboard)
+            if (releaseFingers)
             {
                 Dependency.Reactions.FingerController.ReleaseRightHandTyping();
             }

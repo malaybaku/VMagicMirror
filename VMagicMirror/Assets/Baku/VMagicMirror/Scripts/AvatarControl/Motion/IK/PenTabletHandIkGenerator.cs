@@ -55,6 +55,8 @@ namespace Baku.VMagicMirror.IK
         //右、中クリック中かどうか。どちらかがtrueの場合、回転として反映
         private bool _isRightButtonDown = false;
         private bool _isMidButtonDown = false;
+
+        internal void CancelClick() => _isLeftButtonDown = _isRightButtonDown = _isMidButtonDown = false;
         
         public PenTabletHandIKGenerator(
             HandIkGeneratorDependency dependency, IVRMLoadable vrmLoadable, PenTabletProvider penTabletProvider, PenController pen

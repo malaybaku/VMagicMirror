@@ -120,6 +120,13 @@ namespace Baku.VMagicMirror.IK
         private bool IsLeftHandOnly => Dependency.Config.KeyboardAndMouseMotionMode.CurrentValue
             is KeyboardAndMouseMotionModes.Presentation or KeyboardAndMouseMotionModes.PenTablet;
 
+        internal void CancelInput()
+        {
+            _leftCurrentKey = _rightCurrentKey = default;
+            _leftHandState.CancelStroke();
+            _rightHandState.CancelStroke();
+        }
+
         private void OnKeyDown(string keyName)
         {
             var key = _keyboard.GetKeyTargetData(keyName, IsLeftHandOnly);
@@ -230,7 +237,10 @@ namespace Baku.VMagicMirror.IK
             _leftHandNoInputCount = EnableHandDownTimeout ? _leftHandNoInputCount + Time.deltaTime : 0f;
             _rightHandNoInputCount = EnableHandDownTimeout ? _rightHandNoInputCount + Time.deltaTime : 0f;
             var lowering = Dependency.Config.CheckKeyboardAndMouseHandsCanMoveDown();
-            _idle.Update(Time.deltaTime, _leftHandState.IsTyping, _rightHandState.IsTyping, lowering);
+            if (Dependency.Config.KeyboardAndMouseMotionMode.CurrentValue != KeyboardAndMouseMotionModes.None)
+            {
+                _idle.Update(Time.deltaTime, _leftHandState.IsTyping, _rightHandState.IsTyping, lowering);
+            }
 
             _leftHandState.UpdateStroke(_leftHand, leftReady && _leftHandBlendRate >= 0.99f);
             _rightHandState.UpdateStroke(_rightHand, rightReady && _rightHandBlendRate >= 0.99f);
@@ -466,6 +476,14 @@ namespace Baku.VMagicMirror.IK
             public void Quit(IHandIkState nextState)
             {
                 HasKey = false;
+                CancelStroke();
+            }
+
+            public void CancelStroke()
+            {
+                // 接近中なら打鍵を中止する。すでに押していたら離鍵まで進め、手首を低い位置に残さない。
+                if (Phase < 0.5f) HasKey = false;
+                _released = true;
                 if (Hand == ReactedHand.Right)
                 {
                     _parent.Dependency.Reactions.FingerController.ReleaseRightHandTyping();

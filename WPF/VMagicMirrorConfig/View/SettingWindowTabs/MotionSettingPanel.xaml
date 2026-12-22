@@ -130,7 +130,8 @@
                         <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="5,5,5,0">
                             <CheckBox Margin="0,0,5,0"
                                       VerticalContentAlignment="Center"
-                                      IsChecked="{Binding IsLeftHanded.Value}"
+                                      IsChecked="{Binding IsLeftHanded.Value, Mode=OneWay}"
+                                      Command="{Binding ToggleLeftHandedCommand}"
                                       Content="{DynamicResource Motion_Arm_LeftHanded}"/>
                             <view:HelpButton DataContext="{DynamicResource Motion_Arm_LeftHanded_Tooltip}"/>
                         </StackPanel>

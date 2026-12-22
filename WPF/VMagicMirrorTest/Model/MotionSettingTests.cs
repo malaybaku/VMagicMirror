@@ -4,6 +4,7 @@ using System.IO;
 using System.Threading.Tasks;
 using Baku.VMagicMirror;
 using Baku.VMagicMirror.IpcMessage;
+using Baku.VMagicMirrorConfig.ViewModel;
 using System.Xml.Serialization;
 using NUnit.Framework;
 
@@ -23,23 +24,51 @@ namespace Baku.VMagicMirrorConfig.Test
         }
 
         [Test]
-        public void UserChangesMirrorOnceAndManualMirroringKeepsHandedness()
+        public void ToggleLeftHandedCommandSetsHandednessBeforeMirroringOnce()
+        {
+            var ipc = new TestIpc();
+            var motion = new MotionSettingModel(ipc, ipc);
+            var layout = new LayoutSettingModel(ipc, ipc);
+            var toggle = MotionSettingViewModel.CreateToggleLeftHandedCommand(motion, layout);
+
+            toggle.Execute(null);
+            Assert.That(motion.Save().IsLeftHanded, Is.True);
+            toggle.Execute(null);
+            Assert.That(motion.Save().IsLeftHanded, Is.False);
+            Assert.That(ipc.Messages.ConvertAll(m => m.Command), Is.EqualTo(new[]
+            {
+                VmmCommands.SetLeftHanded, VmmCommands.MirrorDeviceLayout,
+                VmmCommands.SetLeftHanded, VmmCommands.MirrorDeviceLayout,
+            }));
+            Assert.That(MessageDeserializer.ToBool(ipc.Messages[0].Data), Is.True);
+            Assert.That(MessageDeserializer.ToBool(ipc.Messages[2].Data), Is.False);
+        }
+
+        [Test]
+        public void ProgrammaticHandednessChangesDoNotMirrorLayout()
+        {
+            var ipc = new TestIpc();
+            var motion = new MotionSettingModel(ipc, ipc);
+            motion.IsLeftHanded.Value = true;
+            motion.IsLeftHanded.Value = true;
+            motion.IsLeftHanded.Value = false;
+            Assert.That(ipc.Messages.ConvertAll(m => m.Command),
+                Is.EqualTo(new[] { VmmCommands.SetLeftHanded, VmmCommands.SetLeftHanded }));
+        }
+
+        [Test]
+        public void ManualMirroringKeepsHandedness()
         {
             var ipc = new TestIpc();
             var motion = new MotionSettingModel(ipc, ipc);
             var layout = new LayoutSettingModel(ipc, ipc);
             motion.IsLeftHanded.Value = true;
-            motion.IsLeftHanded.Value = true;
+            ipc.Messages.Clear();
+
             layout.MirrorDeviceLayout();
             Assert.That(motion.Save().IsLeftHanded, Is.True);
-            motion.IsLeftHanded.Value = false;
-            Assert.That(ipc.Messages.ConvertAll(m => m.Command), Is.EqualTo(new[]
-            {
-                VmmCommands.SetLeftHanded, VmmCommands.MirrorDeviceLayout, VmmCommands.MirrorDeviceLayout,
-                VmmCommands.SetLeftHanded, VmmCommands.MirrorDeviceLayout,
-            }));
-            Assert.That(MessageDeserializer.ToBool(ipc.Messages[0].Data), Is.True);
-            Assert.That(MessageDeserializer.ToBool(ipc.Messages[3].Data), Is.False);
+            Assert.That(ipc.Messages.ConvertAll(m => m.Command),
+                Is.EqualTo(new[] { VmmCommands.MirrorDeviceLayout }));
         }
 
         [Test]
@@ -62,7 +91,7 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(motion.IsLeftHanded.Value, Is.False);
             Assert.That(saved.IsLeftHanded, Is.False);
             Assert.That(ipc.Messages.ConvertAll(m => m.Command),
-                Is.EqualTo(new[] { VmmCommands.SetLeftHanded, VmmCommands.MirrorDeviceLayout }));
+                Is.EqualTo(new[] { VmmCommands.SetLeftHanded }));
         }
 
         [Test]

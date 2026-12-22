@@ -125,12 +125,7 @@ namespace Baku.VMagicMirrorConfig
             WaistWidth = new RProperty<int>(setting.WaistWidth, v => SendMessage(MessageFactory.SetWaistWidth(v)));
             ElbowCloseStrength = new RProperty<int>(setting.ElbowCloseStrength, v => SendMessage(MessageFactory.SetElbowCloseStrength(v)));
 
-            IsLeftHanded = new RProperty<bool>(setting.IsLeftHanded, left =>
-            {
-                SendMessage(MessageFactory.SetLeftHanded(left));
-                // ロード時は保存済みの配置をそのまま適用する。操作で変更したときだけ現在の配置を反転する。
-                if (!IsLoading) SendMessage(MessageFactory.MirrorDeviceLayout());
-            });
+            IsLeftHanded = new RProperty<bool>(setting.IsLeftHanded, v => SendMessage(MessageFactory.SetLeftHanded(v)));
             EnableFpsAssumedRightHand = new RProperty<bool>(setting.EnableFpsAssumedRightHand, v => SendMessage(MessageFactory.EnableFpsAssumedRightHand(v)));
 
             ShowPresentationPointer = new RProperty<bool>(setting.ShowPresentationPointer);

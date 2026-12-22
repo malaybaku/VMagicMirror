@@ -19,6 +19,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             _model = model;
             _layoutModel = layoutModel;
 
+            ToggleLeftHandedCommand = CreateToggleLeftHandedCommand(model, layoutModel);
             ResetCustomHandDownPoseCommand = new ActionCommand(
                 () => _model.ResetCustomHandDownPose()
                 );
@@ -179,6 +180,16 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         public RProperty<bool> EnableWaitMotion => _model.EnableWaitMotion;
         public RProperty<int> WaitMotionScale => _model.WaitMotionScale;
         public RProperty<int> WaitMotionPeriod => _model.WaitMotionPeriod;
+
+        public ActionCommand ToggleLeftHandedCommand { get; }
+
+        // チェックボックスは OneWay で表示し、ユーザーが切り替えたときだけ配置も反転する。
+        internal static ActionCommand CreateToggleLeftHandedCommand(MotionSettingModel motion, LayoutSettingModel layout)
+            => new ActionCommand(() =>
+            {
+                motion.IsLeftHanded.Value = !motion.IsLeftHanded.Value;
+                layout.MirrorDeviceLayout();
+            });
 
         public ActionCommand OpenGameInputSettingWindowCommand { get; }
         public ActionCommand ResetCustomHandDownPoseCommand { get; }

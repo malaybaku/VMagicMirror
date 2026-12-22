@@ -158,6 +158,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             {
                 var dialog = new OpenFileDialog()
                 {
+                    ClientGuid = FileDialogClientGuids.Avatar,
                     Title = "Open VRM file",
                     Filter = "VRM files (*.vrm;*.mouv)|*.vrm;*.mouv|All files (*.*)|*.*",
                     Multiselect = false,

@@ -106,6 +106,9 @@ namespace Baku.VMagicMirror
         /// <summary>キーボード座標での上方向をワールド座標ベースで取得します。</summary>
         public Vector3 KeyboardUp => transform.up;
 
+        // 隣り合う列の中心間隔を1単位とし、現在のキーボードの拡縮と回転を反映する。
+        public Vector3 KeyUnitsToWorldOffset(Vector3 offset) => transform.TransformVector(offset * geometry.pitch.x);
+
         public KeyTargetData GetKeyTargetData(string key, bool isLeftHandOnly = false)
             => GetKeyTargetData(KeyboardKeyMapper.Resolve(key, isLeftHandOnly).Id);
 

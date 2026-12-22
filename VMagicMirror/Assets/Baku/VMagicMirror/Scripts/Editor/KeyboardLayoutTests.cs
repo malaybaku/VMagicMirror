@@ -89,15 +89,15 @@ namespace Baku.VMagicMirror.Tests
             Assert.That(idle.HomeWeight(left), Is.Zero);
             idle.Update(0.5f, false, false, false);
             Assert.That(idle.HomeWeight(left), Is.EqualTo(0.5f));
-            var interrupted = idle.LocalOffset(!left);
+            var interrupted = idle.OffsetInKeys(!left);
             idle.Update(0.1f, left, !left, false);
             idle.Update(6f, left, !left, false);
             Assert.That(idle.HomeWeight(left), Is.Zero);
-            Assert.That(idle.LocalOffset(left), Is.EqualTo(Vector3.zero));
-            Assert.That(idle.LocalOffset(!left), Is.EqualTo(interrupted));
+            Assert.That(idle.OffsetInKeys(left), Is.EqualTo(Vector3.zero));
+            Assert.That(idle.OffsetInKeys(!left), Is.EqualTo(interrupted));
             idle.Update(2.5f, false, false, false);
             Assert.That(idle.HomeWeight(!left), Is.EqualTo(0.5f));
-            Assert.That(idle.LocalOffset(!left), Is.EqualTo(interrupted));
+            Assert.That(idle.OffsetInKeys(!left), Is.EqualTo(interrupted));
             idle.Update(1f, false, false, false);
             Assert.That(idle.HomeWeight(left), Is.EqualTo(1f));
             Assert.That(idle.HomeWeight(!left), Is.EqualTo(1f));
@@ -115,7 +115,7 @@ namespace Baku.VMagicMirror.Tests
             normal.Update(0.1f, false, true, false);
             normal.Update(2.5f, false, false, false);
             void AssertSamePosition() => Assert.That(
-                Vector3.Distance(idle.LocalOffset(true), normal.LocalOffset(true)), Is.LessThan(0.000001f));
+                Vector3.Distance(idle.OffsetInKeys(true), normal.OffsetInKeys(true)), Is.LessThan(0.000001f));
 
             // 3～4秒は平均0.7倍、以降は0.4倍。
             for (var i = 0; i < 8; i++) idle.Update(0.125f, false, false, false);
@@ -135,15 +135,15 @@ namespace Baku.VMagicMirror.Tests
         {
             var idle = new TypingIdleMotion();
             idle.Update(4f, false, false, false);
-            var start = idle.LocalOffset(true);
+            var start = idle.OffsetInKeys(true);
             idle.Update(0.25f, false, false, true);
-            Assert.That(idle.LocalOffset(true), Is.EqualTo(start * 0.5f));
+            Assert.That(idle.OffsetInKeys(true), Is.EqualTo(start * 0.5f));
             idle.Update(0.25f, false, false, true);
-            Assert.That(idle.LocalOffset(true), Is.EqualTo(Vector3.zero));
-            Assert.That(idle.LocalOffset(false), Is.EqualTo(Vector3.zero));
+            Assert.That(idle.OffsetInKeys(true), Is.EqualTo(Vector3.zero));
+            Assert.That(idle.OffsetInKeys(false), Is.EqualTo(Vector3.zero));
             Assert.That(idle.HomeWeight(true), Is.EqualTo(1f));
             idle.Update(5f, false, false, true);
-            Assert.That(idle.LocalOffset(true), Is.EqualTo(Vector3.zero));
+            Assert.That(idle.OffsetInKeys(true), Is.EqualTo(Vector3.zero));
         }
 
         [TestCase(true)]
@@ -155,19 +155,48 @@ namespace Baku.VMagicMirror.Tests
             var idle = new TypingIdleMotion();
             idle.Update(3.5f, false, false, false);
             // ホーム到着から自動手下げまでの約7秒間で、横方向にも十分な移動があること。
-            var min = Mathf.Abs(idle.LocalOffset(left).x);
+            var min = Mathf.Abs(idle.OffsetInKeys(left).x);
             var max = min;
             for (var i = 0; i < 70; i++)
             {
                 idle.Update(0.1f, false, false, false);
-                var offset = idle.LocalOffset(left);
-                Assert.That(left ? -offset.x : offset.x, Is.InRange(0.002f, 0.034f));
-                Assert.That(offset.y, Is.InRange(0.002f, 0.017f));
+                var offset = idle.OffsetInKeys(left);
+                Assert.That(left ? -offset.x : offset.x, Is.InRange(0.12f, 2.06f));
+                Assert.That(offset.y, Is.InRange(0.12f, 1.03f));
                 Assert.That(Vector3.Dot(offset, outer.up), Is.Positive);
                 min = Mathf.Min(min, Mathf.Abs(offset.x));
                 max = Mathf.Max(max, Mathf.Abs(offset.x));
             }
-            Assert.That(max - min, Is.InRange(0.016f, 0.032f));
+            Assert.That(max - min, Is.InRange(1f, 2f));
+        }
+
+        [Test]
+        public void IdleOffsetFollowsScaledKeySpacingAndKeyboardRotation()
+        {
+            var parent = new GameObject();
+            try
+            {
+                parent.transform.localScale = Vector3.one * 1.5f;
+                var keyboard = Object.Instantiate(LoadKeyboard(), parent.transform);
+                var t = keyboard.transform;
+                t.rotation = Quaternion.Euler(-40f, 15f, 5f);
+                var f = keyboard.GetLocalPose(KeyboardLayout.KeysById[Keys.F]).position;
+                var g = keyboard.GetLocalPose(KeyboardLayout.KeysById[Keys.G]).position;
+                var idle = new TypingIdleMotion();
+                idle.Update(3.5f, false, false, false);
+                var offset = idle.OffsetInKeys(true);
+                foreach (var scale in new[] { 0.25f, 0.5f, 1f })
+                {
+                    t.localScale = Vector3.one * scale;
+                    var pitch = Vector3.Dot(t.TransformPoint(g) - t.TransformPoint(f), t.right);
+                    var expected = (t.right * offset.x + t.up * offset.y) * pitch;
+                    Assert.That(Vector3.Distance(keyboard.KeyUnitsToWorldOffset(offset), expected), Is.LessThan(1e-6f));
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(parent);
+            }
         }
 
         [Test]

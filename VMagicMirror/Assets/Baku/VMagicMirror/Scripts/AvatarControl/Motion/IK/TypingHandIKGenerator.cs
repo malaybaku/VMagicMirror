@@ -427,8 +427,7 @@ namespace Baku.VMagicMirror.IK
                         pose.position = Vector3.Lerp(pose.position, home.position, homeWeight);
                         pose.rotation = Quaternion.Slerp(pose.rotation, home.rotation, homeWeight);
                     }
-                    var scale = _parent.Dependency.Reactions.FingerController.Contacts?.Hand(left).Scale ?? 1f;
-                    pose.position += keyboard.GetKeyboardRotation() * idle.LocalOffset(left) * scale;
+                    pose.position += keyboard.KeyUnitsToWorldOffset(idle.OffsetInKeys(left));
                 }
                 var target = pose.position;
                 var rotation = pose.rotation;

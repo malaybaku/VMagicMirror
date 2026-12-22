@@ -45,15 +45,15 @@ namespace Baku.VMagicMirror.IK
 
         public float HomeWeight(bool left) => Mathf.SmoothStep(0f, 1f, left ? _leftHome : _rightHome);
 
-        // キーボード座標系、標準体格でのメートル値。外寄りほど凹面が高くなる分も浮かせる。
-        public Vector3 LocalOffset(bool left)
+        // 横方向のキー間隔を基準に、外寄りほど凹面が高くなる分も浮かせる。
+        public Vector3 OffsetInKeys(bool left)
         {
             var weight = HomeWeight(left) * Mathf.SmoothStep(0f, 1f, _amplitude);
             if (weight <= 0f) return Vector3.zero;
             var seed = left ? 1.3f : 7.6f;
             // ノイズが中央付近に偏っても、待機中にキー1～2個分ほど動くようにする。
-            var outward = Mathf.SmoothStep(0.002f, 0.034f, Mathf.PerlinNoise(_noiseTime * 0.43f, seed));
-            var lift = Mathf.SmoothStep(0.002f, 0.017f, Mathf.PerlinNoise(_noiseTime * 0.32f, seed + 3f));
+            var outward = Mathf.SmoothStep(0.12f, 2.06f, Mathf.PerlinNoise(_noiseTime * 0.43f, seed));
+            var lift = Mathf.SmoothStep(0.12f, 1.03f, Mathf.PerlinNoise(_noiseTime * 0.32f, seed + 3f));
             return new Vector3(left ? -outward : outward, Mathf.Max(lift, outward * 0.5f), 0f) * weight;
         }
     }

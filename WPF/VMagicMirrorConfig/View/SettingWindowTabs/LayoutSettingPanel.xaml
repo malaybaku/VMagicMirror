@@ -181,11 +181,6 @@
                                 />
                     </StackPanel>
 
-                    <Button Margin="20,5" HorizontalAlignment="Left"
-                            Command="{Binding MirrorDeviceLayoutCommand}"
-                            Content="{DynamicResource Layout_MirrorDeviceLayout}"
-                            ToolTip="{DynamicResource Layout_MirrorDeviceLayout_Tooltip}"/>
-
                     <CheckBox Margin="20,2"
                               VerticalContentAlignment="Center"
                               IsChecked="{Binding EnableDeviceFreeLayout.Value}">
@@ -193,6 +188,12 @@
                             <TextBlock Text="{DynamicResource Layout_DeviceFreeLayout}"/>
                         </CheckBox.Content>
                     </CheckBox>
+
+                    <Button Margin="20,5" HorizontalAlignment="Left"
+                            Width="NaN"
+                            Command="{Binding MirrorDeviceLayoutCommand}"
+                            Content="{DynamicResource Layout_MirrorDeviceLayout}"
+                            ToolTip="{DynamicResource Layout_MirrorDeviceLayout_Tooltip}"/>
                 </StackPanel>
             </Border>
 

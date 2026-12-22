@@ -1,6 +1,7 @@
 ﻿using MaterialDesignThemes.Wpf;
 using System.ComponentModel;
 using System.Linq;
+using Baku.VMagicMirror;
 
 namespace Baku.VMagicMirrorConfig.ViewModel
 {
@@ -23,6 +24,16 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             _loadedAvatar = loadedAvatar;
             _model = model;
             _gamepadModel = gamepadModel;
+
+            DeviceTextureViewModel[] Rows(params DeviceTexture[] types) => types
+                .Select(type => new DeviceTextureViewModel(model.DeviceTextures.Single(t => t.Type == type)))
+                .ToArray();
+            KeyboardTextures = Rows(DeviceTexture.Key, DeviceTexture.Pad);
+            GamepadTextures = Rows(DeviceTexture.GamepadBody, DeviceTexture.ArcadeStick);
+            PenTextures = Rows(DeviceTexture.Pen, DeviceTexture.PenTablet);
+            MidiTextures = Rows(DeviceTexture.MidiNote, DeviceTexture.MidiKnob);
+            MangaTextures = Rows(DeviceTexture.MangaKeyDown, DeviceTexture.MangaEnterKeyDown,
+                DeviceTexture.MangaClick, DeviceTexture.MangaGamepadButton, DeviceTexture.MangaGamepadStick);
 
             QuickSaveViewPointCommand = new ActionCommand<string>(async s => await _model.QuickSaveViewPoint(s));
             QuickLoadViewPointCommand = new ActionCommand<string>(_model.QuickLoadViewPoint);
@@ -143,6 +154,11 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         #endregion
 
         public ActionCommand OpenTextureReplaceTipsUrlCommand { get; }
+        public DeviceTextureViewModel[] KeyboardTextures { get; }
+        public DeviceTextureViewModel[] GamepadTextures { get; }
+        public DeviceTextureViewModel[] PenTextures { get; }
+        public DeviceTextureViewModel[] MidiTextures { get; }
+        public DeviceTextureViewModel[] MangaTextures { get; }
 
         public ActionCommand MirrorDeviceLayoutCommand { get; }
         public ActionCommand ResetDeviceLayoutCommand { get; }

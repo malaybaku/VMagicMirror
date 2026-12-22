@@ -29,9 +29,6 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             ResetShoulderAndBackMotionSettingCommand = new ActionCommand(
                  () => SettingResetUtils.ResetSingleCategoryAsync(_model.ResetShoulderAndBackSetting)
                  );
-            ResetHandMotionSettingCommand = new ActionCommand(
-                () => SettingResetUtils.ResetSingleCategoryAsync(_model.ResetHandSetting)
-                );
             ResetWaitMotionSettingCommand = new ActionCommand(
                 () => SettingResetUtils.ResetSingleCategoryAsync(_model.ResetWaitMotionSetting)
                 );
@@ -178,11 +175,6 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         public RProperty<bool> ShowPresentationPointer => _model.ShowPresentationPointer;
         public RProperty<int> PresentationArmRadiusMin => _model.PresentationArmRadiusMin;
 
-        public RProperty<int> LengthFromWristToTip => _model.LengthFromWristToTip;
-        public RProperty<int> HandYOffsetBasic => _model.HandYOffsetBasic;
-        public RProperty<int> HandYOffsetAfterKeyDown => _model.HandYOffsetAfterKeyDown;
-       
-
         public RProperty<bool> EnableWaitMotion => _model.EnableWaitMotion;
         public RProperty<int> WaitMotionScale => _model.WaitMotionScale;
         public RProperty<int> WaitMotionPeriod => _model.WaitMotionPeriod;
@@ -191,7 +183,6 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         public ActionCommand ResetCustomHandDownPoseCommand { get; }
         public ActionCommand ResetArmMotionSettingCommand { get; }
         public ActionCommand ResetShoulderAndBackMotionSettingCommand { get; }
-        public ActionCommand ResetHandMotionSettingCommand { get; }
         public ActionCommand ResetWaitMotionSettingCommand { get; }
     }
 

@@ -1,6 +1,4 @@
 ﻿using Baku.VMagicMirror;
-using Newtonsoft.Json;
-using System;
 
 namespace Baku.VMagicMirrorConfig
 {
@@ -131,10 +129,6 @@ namespace Baku.VMagicMirrorConfig
 
             ShowPresentationPointer = new RProperty<bool>(setting.ShowPresentationPointer);
             PresentationArmRadiusMin = new RProperty<int>(setting.PresentationArmRadiusMin, v => SendMessage(MessageFactory.PresentationArmRadiusMin(v)));
-
-            LengthFromWristToTip = new RProperty<int>(setting.LengthFromWristToTip, v => SendMessage(MessageFactory.LengthFromWristToTip(v)));
-            HandYOffsetBasic = new RProperty<int>(setting.HandYOffsetBasic, v => SendMessage(MessageFactory.HandYOffsetBasic(v)));
-            HandYOffsetAfterKeyDown = new RProperty<int>(setting.HandYOffsetAfterKeyDown, v => SendMessage(MessageFactory.HandYOffsetAfterKeyDown(v)));
 
             EnableWaitMotion = new RProperty<bool>(setting.EnableWaitMotion, v => SendMessage(MessageFactory.EnableWaitMotion(v)));
             WaitMotionScale = new RProperty<int>(setting.WaitMotionScale, v => SendMessage(MessageFactory.WaitMotionScale(v)));
@@ -278,15 +272,6 @@ namespace Baku.VMagicMirrorConfig
 
         #endregion
 
-        #region Hand
-
-        /// <summary> Unit: [cm] </summary>
-        public RProperty<int> LengthFromWristToTip { get; }
-        public RProperty<int> HandYOffsetBasic { get; }
-        public RProperty<int> HandYOffsetAfterKeyDown { get; }
-
-        #endregion
-
         #region Wait
 
         public RProperty<bool> EnableWaitMotion { get; }
@@ -368,14 +353,6 @@ namespace Baku.VMagicMirrorConfig
             ShoulderRotationOffset.Value = setting.ShoulderRotationOffset;
         }
 
-        public void ResetHandSetting()
-        {
-            var setting = MotionSetting.Default;
-            LengthFromWristToTip.Value = setting.LengthFromWristToTip;
-            HandYOffsetBasic.Value = setting.HandYOffsetBasic;
-            HandYOffsetAfterKeyDown.Value = setting.HandYOffsetAfterKeyDown;
-        }
-
         public void ResetWaitMotionSetting()
         {
             var setting = MotionSetting.Default;
@@ -398,37 +375,11 @@ namespace Baku.VMagicMirrorConfig
             ResetPerfectSyncSetting();
             ResetShoulderAndBackSetting();
             ResetArmSetting();
-            ResetHandSetting();
             ResetWaitMotionSetting();
             ResetTrackingLostFaceSwitchSetting();
         }
 
         #endregion
-
-        /// <summary>
-        /// AutoAdjustParametersがシリアライズされた文字列を渡すことで、自動調整パラメータのうち
-        /// モーションに関係のある値を適用します。
-        /// </summary>
-        /// <param name="data"></param>
-        /// <remarks>
-        /// ここで適用した値はUnityに対してメッセージ送信されません
-        /// (そもそもUnity側から来る値だから)
-        /// </remarks>
-        public void SetAutoAdjustResults(string data)
-        {
-            try
-            {
-                var parameters = JsonConvert.DeserializeObject<AutoAdjustParameters>(data);
-                if (parameters != null)
-                {
-                    LengthFromWristToTip.SilentSet(parameters.LengthFromWristToTip);
-                }
-            }
-            catch (Exception)
-            {
-                //何もしない: データ形式が悪いので諦める
-            }
-        }
 
         protected override void AfterLoad(MotionSetting entity)
         {

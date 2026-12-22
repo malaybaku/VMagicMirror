@@ -65,15 +65,6 @@
         //NOTE: 「GUIの初期読み込みが終了した」という、1回だけ呼ばれるタイプのやつ
         StartupEnded,
 
-        // Motion
-
-        // Motion, Enable
-        
-        // Motion, Hand
-        LengthFromWristToTip,
-        HandYOffsetBasic,
-        HandYOffsetAfterKeyDown,
-
         // Motion, Arm
         EnableHidRandomTyping,
         EnableShoulderMotionModify,

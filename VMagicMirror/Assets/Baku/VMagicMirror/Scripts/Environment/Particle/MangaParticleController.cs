@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using R3;
 using UnityEngine;
 using Zenject;
@@ -62,8 +61,6 @@ namespace Baku.VMagicMirror
         
         public override void Initialize()
         {
-            ReplaceTextureIfExists();
-            
             _particleModeController.MangaEffectActive
                 .Subscribe(active =>
                 {
@@ -185,56 +182,6 @@ namespace Baku.VMagicMirror
             if (DoRandom(GamepadButtonStickProbability))
             {
                 _runGamepadStickParticle.OnNext(Unit.Default);
-            }
-        }
-
-        private void ReplaceTextureIfExists()
-        {
-            if (LoadTexture("manga_keydown.png") is { } keyDownTexture)
-            {
-                _view.SetKeyDownTexture(keyDownTexture);
-            }
-
-            if (LoadTexture("manga_enter_keydown.png") is { } enterKeyDownTexture)
-            {
-                _view.SetEnterKeyDownTexture(enterKeyDownTexture);
-            }
-
-            if (LoadTexture("manga_click.png") is { } clickTexture)
-            {
-                _view.SetMouseClickTexture(clickTexture);
-            }
-            
-            if (LoadTexture("manga_gamepad_button.png") is { } gamepadButtonTexture)
-            {
-                _view.SetGamepadButtonDownTexture(gamepadButtonTexture);
-            }
-
-            if (LoadTexture("manga_gamepad_stick.png") is { } gamepadStickTexture)
-            {
-                _view.SetGamepadStickTexture(gamepadStickTexture);
-            }
-        }
-
-        //NOTE: 破棄についてはケアしない (アプリ起動中に1回だけ読み込んでずっと使うため)
-        private static Texture2D LoadTexture(string fileName)
-        {
-            var filePath = SpecialFiles.GetTextureReplacementPath(fileName);
-            if (!File.Exists(filePath))
-            {
-                return null;
-            }
-
-            try
-            {
-                var texture = new Texture2D(32, 32);
-                texture.LoadImage(File.ReadAllBytes(filePath), true);
-                return texture;
-            }
-            catch (Exception e)
-            {
-                LogOutput.Instance.Write(e);
-                return null;
             }
         }
 

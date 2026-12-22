@@ -40,7 +40,13 @@ namespace Baku.VMagicMirror
         private RectTransform _rt;
         private RectTransform RectTransform => _rt ??= GetComponent<RectTransform>();
 
-        public void SetTexture(Texture2D texture) => image.texture = texture;
+        private Texture _defaultTexture;
+
+        public void SetTexture(Texture2D texture)
+        {
+            _defaultTexture ??= image.texture;
+            image.texture = texture != null ? texture : _defaultTexture;
+        }
         
         public Vector2 GenerateAnchorPosition()
         {

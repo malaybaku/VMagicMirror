@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Zenject;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -7,6 +8,8 @@ namespace Baku.VMagicMirror
     /// <summary> アケコンのスティックやボタンの位置情報を提供するやつ </summary>
     public class ArcadeStickProvider : MonoBehaviour
     {
+        [Inject] private DeviceTextureController _textures;
+
         //NOTE: スティック先端ではなくスティックの付け根を指定する。つまりボタン群とだいたい同じ平面上。
         [SerializeField] private Transform stickBase = default;
 
@@ -55,7 +58,7 @@ namespace Baku.VMagicMirror
             
             foreach (var r in renderers)
             {
-                r.material = HIDMaterialUtil.Instance.GetArcadeStickMaterial();
+                r.sharedMaterial = _textures.GetMaterial(DeviceTexture.ArcadeStick);
             }
         }
 

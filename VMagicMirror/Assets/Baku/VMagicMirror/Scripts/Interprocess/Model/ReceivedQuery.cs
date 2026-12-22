@@ -17,7 +17,7 @@ namespace Baku.VMagicMirror
         public VmmCommands Command { get; }
         public MessageValueTypes ValueType { get; }
 
-        // NOTE: Bool以外へのデシリアライズがないのは単に使ってる場所がないからで、追加はしてよい
+        public int ToInt() => MessageDeserializer.ToInt(RawData);
         public bool ToBoolean() => MessageDeserializer.ToBool(RawData);
         
         // NOTE: Queryのレスポンスはstringじゃなくても良いのだが、

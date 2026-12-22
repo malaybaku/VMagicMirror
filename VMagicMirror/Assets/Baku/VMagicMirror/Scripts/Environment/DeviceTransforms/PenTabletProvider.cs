@@ -13,6 +13,8 @@ namespace Baku.VMagicMirror
     /// </summary>
     public class PenTabletProvider : MonoBehaviour
     {
+        [Inject] private DeviceTextureController _textures;
+
         private MousePositionProvider _mousePositionProvider = null;
 
         [SerializeField] private Vector3 basePosition = new Vector3(.15f, .98f, 0.12f);
@@ -44,9 +46,9 @@ namespace Baku.VMagicMirror
         {
             foreach (var meshRenderer in GetComponentsInChildren<MeshRenderer>())
             {
-                meshRenderer.material = HIDMaterialUtil.Instance.GetPenTabletMaterial();
+                meshRenderer.sharedMaterial = _textures.GetMaterial(DeviceTexture.PenTablet);
             }
-            _penController.GetComponentInChildren<MeshRenderer>().material = HIDMaterialUtil.Instance.GetPenMaterial();
+            _penController.GetComponentInChildren<MeshRenderer>().sharedMaterial = _textures.GetMaterial(DeviceTexture.Pen);
         }
 
         /// <summary>

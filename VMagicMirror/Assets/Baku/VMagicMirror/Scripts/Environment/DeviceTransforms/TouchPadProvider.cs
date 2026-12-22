@@ -6,6 +6,8 @@ namespace Baku.VMagicMirror
 {
     public class TouchPadProvider : MonoBehaviour
     {
+        [Inject] private DeviceTextureController _textures;
+
         private MousePositionProvider _mousePositionProvider = null;
 
         private TouchpadVisibilityView _visibilityView = null;
@@ -31,7 +33,7 @@ namespace Baku.VMagicMirror
         {
             foreach (var meshRenderer in GetComponentsInChildren<MeshRenderer>())
             {
-                meshRenderer.material = HIDMaterialUtil.Instance.GetPadMaterial();
+                meshRenderer.sharedMaterial = _textures.GetMaterial(DeviceTexture.Pad);
             }
         }
 

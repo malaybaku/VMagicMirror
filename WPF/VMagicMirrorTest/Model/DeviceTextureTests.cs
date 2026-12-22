@@ -112,6 +112,33 @@ namespace Baku.VMagicMirrorConfig.Test
         }
 
         [Test]
+        public void TypedColorComponentsAreClampedIndependently()
+        {
+            Key.R.Value = -1;
+            Key.G.Value = 256;
+            Key.B.Value = 20;
+            Assert.That(Key.Rgb, Is.EqualTo(0x00FF14));
+            Assert.That(_layout.Save().DeviceTextures.Single().Rgb, Is.EqualTo(0x00FF14));
+            Key.SetColor(0x00FF14);
+            Assert.That(Key.R.Value, Is.Zero);
+            Assert.That(Key.G.Value, Is.EqualTo(255));
+        }
+
+        [Test]
+        public async Task ConfirmedOverwriteReplacesExistingFileAndResetsTint()
+        {
+            Directory.CreateDirectory(TextureDir);
+            File.WriteAllText(Key.FilePath, "old");
+            Key.SetColor(0x112233);
+            var confirmed = false;
+            await Key.ChangeImageAsync(Source, () => Task.FromResult(confirmed = true));
+            Assert.That(confirmed, Is.True);
+            Assert.That(Key.Rgb, Is.EqualTo(0xFFFFFF));
+            Assert.That(File.ReadAllBytes(Key.FilePath), Is.EqualTo(File.ReadAllBytes(Source)));
+            Assert.That(Directory.GetFiles(TextureDir), Has.Length.EqualTo(1));
+        }
+
+        [Test]
         public async Task FailedReloadAndInvalidPngPreserveOldFileAndColor()
         {
             Directory.CreateDirectory(TextureDir);

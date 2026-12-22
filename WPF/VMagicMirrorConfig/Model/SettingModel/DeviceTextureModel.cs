@@ -19,7 +19,10 @@ namespace Baku.VMagicMirrorConfig
         public RProperty<int> R { get; }
         public RProperty<int> G { get; }
         public RProperty<int> B { get; }
-        public int Rgb => (R.Value << 16) | (G.Value << 8) | B.Value;
+        // 色編集ウィンドウの数値欄には範囲外の値も入力できる。プレビューと同じ範囲に丸める。
+        public int Rgb => (Math.Clamp(R.Value, 0, 255) << 16) |
+                          (Math.Clamp(G.Value, 0, 255) << 8) |
+                          Math.Clamp(B.Value, 0, 255);
 
         public DeviceTextureModel(DeviceTexture type, string directory, IMessageSender sender)
         {
@@ -34,7 +37,8 @@ namespace Baku.VMagicMirrorConfig
 
         public void SetColor(int rgb)
         {
-            if (!HasColor || rgb == Rgb) return;
+            if (!HasColor) return;
+            var previous = Rgb;
             _settingColor = true;
             try
             {
@@ -46,7 +50,7 @@ namespace Baku.VMagicMirrorConfig
             {
                 _settingColor = false;
             }
-            SendColor();
+            if (Rgb != previous) SendColor();
         }
 
         private void SendColor()
@@ -129,7 +133,18 @@ namespace Baku.VMagicMirrorConfig
                 else File.Delete(FilePath);
                 throw;
             }
-            if (exists) File.Delete(backup);
+            // ここでは既にUnityへの反映が完了している。後片付けの失敗でUIだけ元の状態にしない。
+            if (exists)
+            {
+                try
+                {
+                    File.Delete(backup);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    LogOutput.Instance.Write(ex);
+                }
+            }
         }
 
         private async Task ReloadAsync()

@@ -291,12 +291,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 341389b6ae6ed4246b3a21c4b359912b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!4 &935302418 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7220499518765536739, guid: a0e0d039c3aebf041adced68e3830d55,
-    type: 3}
-  m_PrefabInstance: {fileID: 7220499517934239985}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &953451441 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 464634161239495476, guid: 310af0090b9f7c24bb51c8b8523fc826,
@@ -325,18 +319,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8d2f32d7cf22d8747a1d444f46639d3b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1629460657 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1574337991341618303, guid: 74b68522ff1e6a64ab9ccb23c66175b9,
-    type: 3}
-  m_PrefabInstance: {fileID: 1574337990821293262}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8fac3e0a69c22e347ab8a8e7135c3cae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!20 &1629460661 stripped
@@ -1016,11 +998,6 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 914461298883566549, guid: 8089eb7a4f09ec147961c4ed8f093c27,
         type: 3}
-      propertyPath: m_RootOrder
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 914461298883566549, guid: 8089eb7a4f09ec147961c4ed8f093c27,
-        type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
@@ -1034,51 +1011,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4403582645119910154, guid: 8089eb7a4f09ec147961c4ed8f093c27,
-        type: 3}
-      propertyPath: cam
-      value: 
-      objectReference: {fileID: 1629460662}
-    - target: {fileID: 4403582645119910154, guid: 8089eb7a4f09ec147961c4ed8f093c27,
-        type: 3}
-      propertyPath: blendShapeAssignReceiver
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 4403582645890784489, guid: 8089eb7a4f09ec147961c4ed8f093c27,
-        type: 3}
-      propertyPath: previewCanvas
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 4403582645890784489, guid: 8089eb7a4f09ec147961c4ed8f093c27,
-        type: 3}
-      propertyPath: windowStyleController
-      value: 
-      objectReference: {fileID: 1629460657}
-    - target: {fileID: 4403582645890784489, guid: 8089eb7a4f09ec147961c4ed8f093c27,
-        type: 3}
-      propertyPath: loadSetting.bodyTarget
-      value: 
-      objectReference: {fileID: 1134663116}
-    - target: {fileID: 4403582645890784489, guid: 8089eb7a4f09ec147961c4ed8f093c27,
-        type: 3}
-      propertyPath: loadSetting.headTarget
-      value: 
-      objectReference: {fileID: 638373946}
-    - target: {fileID: 4403582645890784489, guid: 8089eb7a4f09ec147961c4ed8f093c27,
-        type: 3}
-      propertyPath: loadSetting.leftHandTarget
-      value: 
-      objectReference: {fileID: 1842530517}
-    - target: {fileID: 4403582645890784489, guid: 8089eb7a4f09ec147961c4ed8f093c27,
-        type: 3}
-      propertyPath: loadSetting.rightHandTarget
-      value: 
-      objectReference: {fileID: 500754461}
-    - target: {fileID: 4403582645890784489, guid: 8089eb7a4f09ec147961c4ed8f093c27,
-        type: 3}
-      propertyPath: loadSetting.rightIndexTarget
-      value: 
-      objectReference: {fileID: 935302418}
     - target: {fileID: 7807009399437655955, guid: 8089eb7a4f09ec147961c4ed8f093c27,
         type: 3}
       propertyPath: m_Name

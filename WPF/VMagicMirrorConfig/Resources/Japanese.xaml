@@ -533,7 +533,7 @@ png画像やglb/gltfモデルが利用可能です。</sys:String>
     <sys:String x:Key="Layout_DeviceLayout">デバイスのレイアウト</sys:String>
     <sys:String x:Key="Layout_MirrorDeviceLayout">デバイス配置を左右反転</sys:String>
     <sys:String x:Key="Layout_MirrorDeviceLayout_Tooltip" xml:space="preserve">キーボード、タッチパッド、ペンタブレットの配置を左右反転します。
-アバターの利き手とレイアウトが食い違っている場合に実行します</sys:String>
+アバターの利き手とレイアウトが食い違っている場合に実行します。</sys:String>
     <sys:String x:Key="Layout_DeviceFreeLayout">フリーレイアウトモード</sys:String>
 
     <!-- Layout : Keyboard / Mouse Pad -->

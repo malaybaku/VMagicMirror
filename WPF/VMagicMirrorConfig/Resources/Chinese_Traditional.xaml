@@ -549,8 +549,37 @@
 
     <sys:String x:Key="Layout_Gamepad">遊戲手把</sys:String>
 
-    <sys:String x:Key="Layout_Texture_Tips_Notice">提示：如需更換裝置外觀，請查看下方說明。</sys:String>
-    <sys:String x:Key="Layout_Texture_Tips_ButtonText">查看詳細資訊（開啟網頁）</sys:String>
+    <sys:String x:Key="Layout_Texture_Header">裝置外觀</sys:String>
+    <sys:String x:Key="Layout_Texture_Tips_Notice">所有存檔欄位共用同一組 PNG 圖片。顏色依存檔欄位分別儲存。</sys:String>
+    <sys:String x:Key="Layout_Texture_Tips_ButtonText">查看圖片製作指南和 UV 範本</sys:String>
+    <sys:String x:Key="Layout_Texture_GameControllers">遊戲手把與大型電玩搖桿</sys:String>
+    <sys:String x:Key="Layout_Texture_Manga">漫畫特效</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaHint">建議使用長寬比為 4:3 的橫向圖片。</sys:String>
+    <sys:String x:Key="Layout_Texture_Pad">觸控板</sys:String>
+    <sys:String x:Key="Layout_Texture_Pen">筆</sys:String>
+    <sys:String x:Key="Layout_Texture_MidiNote">音符</sys:String>
+    <sys:String x:Key="Layout_Texture_MidiKnob">旋鈕</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaKeyDown">按下按鍵</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaEnterKeyDown">按下 Enter 鍵</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaClick">點擊滑鼠</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadButton">遊戲手把按鈕</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadStick">移動搖桿</sys:String>
+    <sys:String x:Key="Layout_Texture_Select">選擇圖片</sys:String>
+    <sys:String x:Key="Layout_Texture_Restore">還原預設</sys:String>
+    <sys:String x:Key="Layout_Texture_ResetColor">重設顏色</sys:String>
+    <sys:String x:Key="Layout_Texture_Overwrite" xml:space="preserve">將覆寫以下圖片檔案。如有需要，請先備份。
+
+{0}
+
+是否覆寫？</sys:String>
+    <sys:String x:Key="Layout_Texture_Delete" xml:space="preserve">將刪除以下圖片檔案並還原預設圖片。如有需要，請先備份。
+
+{0}
+
+是否刪除？</sys:String>
+    <sys:String x:Key="Layout_Texture_Error" xml:space="preserve">無法變更圖片。請檢查 PNG 圖片是否有效，以及是否可以修改目標檔案。
+
+{0}</sys:String>
 
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">裝置連接</sys:String>

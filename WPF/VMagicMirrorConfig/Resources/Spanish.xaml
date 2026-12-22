@@ -552,8 +552,37 @@ Usa esta opción si la disposición no coincide con la mano dominante del avatar
 
     <sys:String x:Key="Layout_Gamepad">Mando</sys:String>
 
-    <sys:String x:Key="Layout_Texture_Tips_Notice">Para cambiar el aspecto de los dispositivos, consulta la guía de abajo.</sys:String>
-    <sys:String x:Key="Layout_Texture_Tips_ButtonText">Ver detalles (abrir web)</sys:String>
+    <sys:String x:Key="Layout_Texture_Header">Aspecto de los dispositivos</sys:String>
+    <sys:String x:Key="Layout_Texture_Tips_Notice">Todas las ranuras de guardado comparten los mismos archivos PNG. Los colores se guardan por separado en cada ranura.</sys:String>
+    <sys:String x:Key="Layout_Texture_Tips_ButtonText">Guía de imágenes y plantillas UV</sys:String>
+    <sys:String x:Key="Layout_Texture_GameControllers">Mando y palanca arcade</sys:String>
+    <sys:String x:Key="Layout_Texture_Manga">Efectos de manga</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaHint">Se recomienda una imagen horizontal en formato 4:3.</sys:String>
+    <sys:String x:Key="Layout_Texture_Pad">Panel táctil</sys:String>
+    <sys:String x:Key="Layout_Texture_Pen">Lápiz digital</sys:String>
+    <sys:String x:Key="Layout_Texture_MidiNote">Notas</sys:String>
+    <sys:String x:Key="Layout_Texture_MidiKnob">Perillas</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaKeyDown">Pulsación de tecla</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaEnterKeyDown">Tecla Intro</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaClick">Clic del ratón</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadButton">Botón del mando</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadStick">Movimiento de la palanca</sys:String>
+    <sys:String x:Key="Layout_Texture_Select">Elegir PNG</sys:String>
+    <sys:String x:Key="Layout_Texture_Restore">Restaurar</sys:String>
+    <sys:String x:Key="Layout_Texture_ResetColor">Restablecer color</sys:String>
+    <sys:String x:Key="Layout_Texture_Overwrite" xml:space="preserve">Se sobrescribirá el siguiente archivo de imagen. Si lo necesitas, haz antes una copia de seguridad.
+
+{0}
+
+¿Sobrescribir el archivo?</sys:String>
+    <sys:String x:Key="Layout_Texture_Delete" xml:space="preserve">Se eliminará el siguiente archivo de imagen y se restaurará la imagen predeterminada. Si lo necesitas, haz antes una copia de seguridad.
+
+{0}
+
+¿Eliminar el archivo?</sys:String>
+    <sys:String x:Key="Layout_Texture_Error" xml:space="preserve">No se pudo cambiar la imagen. Comprueba que el PNG sea válido y que puedas modificar el archivo de destino.
+
+{0}</sys:String>
 
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">Dispositivos</sys:String>

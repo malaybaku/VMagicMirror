@@ -18,43 +18,42 @@
         <view:BooleanReverseConverter x:Key="BooleanReverseConverter"/>
         <BooleanToVisibilityConverter x:Key="TextureVisibility"/>
         <Style x:Key="TextureButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
-            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="Padding" Value="4,0"/>
             <Setter Property="Margin" Value="2,0"/>
             <Setter Property="MinWidth" Value="0"/>
             <Setter Property="Height" Value="28"/>
             <Setter Property="FontSize" Value="12"/>
         </Style>
         <DataTemplate DataType="{x:Type vm:DeviceTextureViewModel}">
-            <Grid Margin="8,4" IsEnabled="{Binding IsBusy.Value, Converter={StaticResource BooleanReverseConverter}}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Text="{Binding Name}" ToolTip="{Binding FilePath}" Margin="0,0,4,0"
+            <WrapPanel Margin="6,4" IsEnabled="{Binding IsBusy.Value, Converter={StaticResource BooleanReverseConverter}}">
+                <TextBlock Text="{Binding Name}" ToolTip="{Binding FilePath}" Width="138" Margin="2,3,4,3"
                            VerticalAlignment="Center" TextWrapping="Wrap"/>
-                <Button Grid.Column="1" Style="{StaticResource TextureButton}"
-                        Content="{DynamicResource Layout_Texture_Select}" Command="{Binding SelectCommand}"/>
-                <Button Grid.Column="2" Style="{StaticResource TextureButton}"
-                        IsEnabled="{Binding HasCustomImage.Value}" ToolTip="{Binding FilePath}"
-                        Content="{DynamicResource Layout_Texture_Restore}" Command="{Binding RestoreCommand}"/>
-                <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="4,0,0,0"
-                            Visibility="{Binding HasColor, Converter={StaticResource TextureVisibility}}">
-                    <Button Width="32" Style="{StaticResource TextureButton}" Padding="3"
-                            ToolTip="{DynamicResource Setting_EditColor}" Command="{Binding EditColorCommand}">
-                        <Rectangle Width="22" Height="18" RadiusX="2" RadiusY="2">
-                            <Rectangle.Fill>
-                                <SolidColorBrush Color="{Binding Color.Color}"/>
-                            </Rectangle.Fill>
-                        </Rectangle>
+                <StackPanel Orientation="Horizontal">
+                    <Button Style="{StaticResource TextureButton}" Command="{Binding SelectCommand}">
+                        <TextBlock Margin="0" Text="{DynamicResource Layout_Texture_Select}"/>
                     </Button>
-                    <Button Width="28" Style="{StaticResource TextureButton}" Padding="0"
-                            ToolTip="{DynamicResource Layout_Texture_ResetColor}" Command="{Binding ResetColorCommand}">
-                        <md:PackIcon Kind="Refresh"/>
+                    <Button Style="{StaticResource TextureButton}"
+                            IsEnabled="{Binding HasCustomImage.Value}" ToolTip="{Binding FilePath}"
+                            Command="{Binding RestoreCommand}">
+                        <TextBlock Margin="0" Text="{DynamicResource Layout_Texture_Restore}"/>
                     </Button>
+                    <StackPanel Orientation="Horizontal" Margin="4,0,0,0"
+                                Visibility="{Binding HasColor, Converter={StaticResource TextureVisibility}}">
+                        <Button Width="32" Style="{StaticResource TextureButton}" Padding="3"
+                                ToolTip="{DynamicResource Setting_EditColor}" Command="{Binding EditColorCommand}">
+                            <Rectangle Width="22" Height="18" RadiusX="2" RadiusY="2">
+                                <Rectangle.Fill>
+                                    <SolidColorBrush Color="{Binding Color.Color}"/>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                        </Button>
+                        <Button Width="28" Style="{StaticResource TextureButton}" Padding="0"
+                                ToolTip="{DynamicResource Layout_Texture_ResetColor}" Command="{Binding ResetColorCommand}">
+                            <md:PackIcon Kind="Refresh"/>
+                        </Button>
+                    </StackPanel>
                 </StackPanel>
-            </Grid>
+            </WrapPanel>
         </DataTemplate>
         <view:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
         <Style TargetType="md:PackIcon" x:Key="HeaderPackIcon">
@@ -357,8 +356,9 @@
                     </Expander>
                     <Button Style="{StaticResource MaterialDesignOutlinedButton}"
                             Padding="8,0" Margin="10" HorizontalAlignment="Left"
-                            Command="{Binding OpenTextureReplaceTipsUrlCommand}"
-                            Content="{DynamicResource Layout_Texture_Tips_ButtonText}"/>
+                            Height="Auto" MinHeight="30" Command="{Binding OpenTextureReplaceTipsUrlCommand}">
+                        <TextBlock TextWrapping="Wrap" Text="{DynamicResource Layout_Texture_Tips_ButtonText}"/>
+                    </Button>
                 </StackPanel>
             </Border>
 

@@ -2,6 +2,7 @@
 using MahApps.Metro.Controls;
 using MahApps.Metro.Controls.Dialogs;
 using Microsoft.Win32;
+using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Threading.Tasks;
@@ -159,6 +160,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
                 var dialog = new OpenFileDialog()
                 {
                     ClientGuid = FileDialogClientGuids.Avatar,
+                    DefaultDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
                     Title = "Open VRM file",
                     Filter = "VRM files (*.vrm;*.mouv)|*.vrm;*.mouv|All files (*.*)|*.*",
                     Multiselect = false,

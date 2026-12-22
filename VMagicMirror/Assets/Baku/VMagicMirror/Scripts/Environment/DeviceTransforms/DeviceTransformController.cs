@@ -1,6 +1,5 @@
 ﻿using System;
 using UnityEngine;
-using UnityEngine.UI;
 using Zenject;
 using mattatz.TransformControl;
 using R3;
@@ -27,19 +26,14 @@ namespace Baku.VMagicMirror
     /// </summary>
     public class DeviceTransformController : MonoBehaviour
     {
-        private const float GamePadModelMinScale = 0.1f;
-        private const float GamePadModelMaxScale = 3.0f;
-        
         [SerializeField] private DeviceTransformControlCanvas canvasPrefab;
 
-        public Slider GamepadModelScaleSlider { get; set; }
         public Canvas RawCanvas { get; set; }
         
         private IMessageSender _sender;
         private LanguageSettingRepository _language;
         
         private bool _hasCanvas;
-        private float _gamepadModelScale = 1.0f;
         
         private SettingAutoAdjuster _settingAutoAdjuster;
         private RuntimeTransformControlFactory _transformControlFactory;
@@ -64,7 +58,6 @@ namespace Baku.VMagicMirror
         private RuntimeTransformControlHandle _arcadeStickControl;
         private RuntimeTransformControlHandle _carHandleControl;
         private RuntimeTransformControlHandle _penTabletControl;
-        private Transform _gamepadModelScaleTarget;
         
         private bool _preferWorldCoordinate;
         private TransformControl.TransformMode _mode = TransformControl.TransformMode.Translate;
@@ -150,7 +143,6 @@ namespace Baku.VMagicMirror
             _arcadeStickTransform = arcadeStick.transform;
             _carHandleTransform = carHandle.transform;
             _penTabletTransform = penTablet.transform;
-            _gamepadModelScaleTarget = gamepad.ModelScaleTarget;
 
             _transformControlFactory.DisableExisting(_keyboardTransform);
             _transformControlFactory.DisableExisting(_touchPadTransform);
@@ -210,6 +202,7 @@ namespace Baku.VMagicMirror
             }
             
             AdjustUniformScale(_keyboardControl);
+            AdjustUniformScale(_gamepadControl);
             AdjustUniformScale(_carHandleControl);
             
             _controlRequested.OnNext(new TransformControlRequest(_preferWorldCoordinate, _mode));
@@ -241,7 +234,6 @@ namespace Baku.VMagicMirror
             {
                 var canvas = Instantiate(canvasPrefab, transform);
                 canvas.Connect(this, _language);
-                GamepadModelScaleSlider.value = _gamepadModelScale;
                 _hasCanvas = true;
             }
         }
@@ -292,7 +284,6 @@ namespace Baku.VMagicMirror
                 arcadeStick = ToItem(_arcadeStickTransform),
                 carHandle = ToItem(_carHandleTransform),
                 penTablet = ToItem(_penTabletTransform),
-                gamepadModelScale = _gamepadModelScaleTarget.localScale.x,
             };
             _sender?.SendCommand(MessageFactory.UpdateDeviceLayout(data));
 
@@ -320,13 +311,7 @@ namespace Baku.VMagicMirror
             {
                 // TODO: Transform編集に関するコードのトレーサビリティが悪いのを直したい
                 // 具体的には、各ControlなりProviderなりのクラスからSetPosition系のメソッドが生えてると嬉しい
-                var data = JsonUtility.FromJson<DeviceLayoutsData>(content);
-                // 旧バージョンの自動配置は (s, 1, s)。手動で縦横比を変えていた場合も幅を基準にする。
-                // WPFに返すデータにも均一化した値を使う。
-                if (data.keyboard != null)
-                {
-                    data.keyboard.scale = Vector3.one * data.keyboard.scale.x;
-                }
+                var data = DeviceLayoutsData.FromJson(content);
                 ApplyItem(data.keyboard, _keyboardTransform);
                 ApplyItem(data.touchPad, _touchPadTransform);
                 ApplyItem(data.midi, _midiTransform);
@@ -335,18 +320,6 @@ namespace Baku.VMagicMirror
                 ApplyItem(data.carHandle, _carHandleTransform);
                 ApplyItem(data.penTablet, _penTabletTransform);
 
-                _gamepadModelScale = Mathf.Clamp(
-                    data.gamepadModelScale,
-                    GamePadModelMinScale,
-                    GamePadModelMaxScale
-                );
-                
-                _gamepadModelScaleTarget.localScale = _gamepadModelScale * Vector3.one;
-                if (_hasCanvas)
-                {
-                    GamepadModelScaleSlider.value = _gamepadModelScale;
-                }
-                
                 //タイミングバグを踏むと嫌 + Setによって実際にレイアウトが変わるので、
                 //「確かに受け取ったよ」という主旨で受信値をエコーバック
                 _sender?.SendCommand(MessageFactory.UpdateDeviceLayout(data));
@@ -410,9 +383,6 @@ namespace Baku.VMagicMirror
             _carHandle.SetLayoutParameter(parameters);
             SendDeviceLayoutData();
         }
-
-        public void GamepadScaleChanged(float scale) 
-            => _gamepadModelScaleTarget.localScale = scale * Vector3.one;
 
         //ラジオボタンのイベントハンドラっぽいやつ
         
@@ -504,7 +474,28 @@ namespace Baku.VMagicMirror
         public DeviceLayoutItem arcadeStick;
         public DeviceLayoutItem carHandle;
         public DeviceLayoutItem penTablet;
-        public float gamepadModelScale;
+
+        // 旧版は項目がないとモデルを0.1倍にするため、移行後も等倍で書き出す。
+        [SerializeField] private float gamepadModelScale = 1f;
+
+        public static DeviceLayoutsData FromJson(string json)
+        {
+            var data = new DeviceLayoutsData();
+            JsonUtility.FromJsonOverwrite(json, data);
+            // 旧キーボードは (s, 1, s)。どちらも表示幅を基準に縦横比を戻す。
+            if (data.keyboard != null)
+            {
+                data.keyboard.scale = Vector3.one * data.keyboard.scale.x;
+            }
+            if (data.gamepad != null)
+            {
+                // 旧モデル専用スライダーの適用範囲だけを再現し、手首と指の目標にも同じ倍率を使う。
+                var multiplier = Mathf.Clamp(data.gamepadModelScale, 0.1f, 3f);
+                data.gamepad.scale = Vector3.one * (data.gamepad.scale.x * multiplier);
+            }
+            data.gamepadModelScale = 1f;
+            return data;
+        }
     }
 
     [Serializable]

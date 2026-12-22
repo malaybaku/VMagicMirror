@@ -40,9 +40,6 @@ namespace Baku.VMagicMirrorConfig
                     // NOTE: Unity側がすでにこの値を把握しているので、投げ返す必要がない
                     _motionSetting.CalibrateFaceDataHighPower.SilentSet(e.GetStringValue());
                     break;
-                case VmmServerCommands.AutoAdjustResults:
-                    _motionSetting.SetAutoAdjustResults(e.GetStringValue());
-                    break;
                 case VmmServerCommands.ExtraBlendShapeClipNames:
                     try
                     {

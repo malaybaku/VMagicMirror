@@ -436,12 +436,6 @@ Reinicia el personaje (desactívalo y actívalo) para obtener registros más det
     <sys:String x:Key="Motion_Arm_GamepadMode_CarHandle">Volante</sys:String>
     <sys:String x:Key="Motion_Arm_GamepadMode_GunController">Mando de pistola</sys:String>
 
-    <!-- Motion : Hand -->
-    <sys:String x:Key="Motion_Hand">Mano</sys:String>
-    <sys:String x:Key="Motion_Hand_WristToHandTip">Distancia de muñeca a dedos (cm)</sys:String>
-    <sys:String x:Key="Motion_Hand_HandYOffsetBasic">Altura de la mano (cm)</sys:String>
-    <sys:String x:Key="Motion_Hand_HandYOffsetAfterKeyDown">Altura de la mano al pulsar una tecla (cm)</sys:String>
-
     <!-- Motion : Wait -->
     <sys:String x:Key="Motion_Wait">Movimiento en reposo</sys:String>
     <sys:String x:Key="Motion_Wait_EnableWaitMotion">Activar</sys:String>

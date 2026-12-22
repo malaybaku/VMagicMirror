@@ -256,9 +256,8 @@ During this mode the control UI appears at the top-left corner of avatar window.
 
 <div class="doc-ul" markdown="1">
 
-- `Control Mode`: Choose which parameter to change, position, rotation, or scale.
+- `Control Mode` lets you move, rotate, or scale a device.
 - `Coordinate`: Choose the coordinate from device local, or world. If you are not clear about this, use `Local`.
-- `Gamepad Scale`: Adjust gamepad model size. If gamepad is too big for your avatar, then decrease this value.
 
 </div>
 

@@ -16,8 +16,6 @@ namespace Baku.VMagicMirror
 
         public static Message MicrophoneVolumeLevel(int level) => Message.Int(VmmServerCommands.MicrophoneVolumeLevel, level);
         
-        public static Message AutoAdjustResults(AutoAdjustParameters parameters) => Message.String(VmmServerCommands.AutoAdjustResults, JsonUtility.ToJson(parameters));
-        
         public static Message UpdateDeviceLayout(DeviceLayoutsData data) => Message.String(VmmServerCommands.UpdateDeviceLayout, JsonUtility.ToJson(data));
 
         public static Message ExtraBlendShapeClipNames(string names) => Message.String(VmmServerCommands.ExtraBlendShapeClipNames, names);

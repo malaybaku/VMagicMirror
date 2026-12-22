@@ -17,10 +17,6 @@ namespace Baku.VMagicMirror.IK
         private Coroutine _leftHandCoroutine = null;
         private Coroutine _rightHandCoroutine = null;
 
-        public float WristToTipLength { get; set; } = 0.12f;
-        public float HandOffsetAlways { get; set; } = 0.03f;
-        public float HandOffsetAfterKeyDown { get; set; } = 0.02f;
-
         private bool _isLeftHandOnKnob = false;
         private bool _isRightHandOnKnob = false;
         private MidiKnobTargetData _leftHandKnobTarget;
@@ -79,7 +75,7 @@ namespace Baku.VMagicMirror.IK
             {
                 Vector3 leftHandPos =
                     _leftHandKnobTarget.position -
-                    _leftHandKnobTarget.knobTransform.forward * WristToTipLength;
+                    _leftHandKnobTarget.knobTransform.forward * Dependency.Reactions.FingerController.EstimatedWristToTip(true);
                 Quaternion leftHandRot = 
                     _leftHandKnobTarget.knobTransform.rotation * 
                     Quaternion.AngleAxis(90, Vector3.up);
@@ -100,7 +96,7 @@ namespace Baku.VMagicMirror.IK
             {
                 Vector3 rightHandPos =
                     _rightHandKnobTarget.position -
-                    _rightHandKnobTarget.knobTransform.forward * WristToTipLength;
+                    _rightHandKnobTarget.knobTransform.forward * Dependency.Reactions.FingerController.EstimatedWristToTip(false);
                 Quaternion rightHandRot = 
                     _rightHandKnobTarget.knobTransform.rotation * 
                     Quaternion.AngleAxis(-90, Vector3.up);
@@ -157,10 +153,11 @@ namespace Baku.VMagicMirror.IK
         public (ReactedHand, Vector3) NoteOn(int noteNumber)
         {
             var data = _provider.GetNoteTargetData(noteNumber);
+            var length = Dependency.Reactions.FingerController.EstimatedWristToTip(data.IsLeftHandPreffered);
             var notePos = data.positionWithOffset
-                          - data.noteTransform.forward * WristToTipLength
-                          + data.noteTransform.up * HandOffsetAlways;
-            var upDif = data.noteTransform.up * HandOffsetAfterKeyDown;
+                          - data.noteTransform.forward * length
+                          + data.noteTransform.up * HandMeasurements.DefaultWristHeight;
+            var upDif = data.noteTransform.up * HandMeasurements.KeyWristLift;
             
             if (data.IsLeftHandPreffered)
             {

@@ -11,7 +11,6 @@ namespace Baku.VMagicMirror
             public const string Coordinate = "Layout.Coordinate";
             public const string Local = "Layout.Local";
             public const string World = "Layout.World";
-            public const string GamepadScale = "Layout.GamepadScale";
         }
 
         public static class Vrm0

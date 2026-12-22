@@ -138,15 +138,6 @@
 
         #endregion
 
-        #region Hand
-
-        /// <summary> Unit: [cm] </summary>
-        public int LengthFromWristToTip { get; set; } = 12;
-        public int HandYOffsetBasic { get; set; } = 3;
-        public int HandYOffsetAfterKeyDown { get; set; } = 2;
-
-        #endregion
-
         #region Wait
 
         public bool EnableWaitMotion { get; set; } = true;
@@ -233,13 +224,6 @@
             ShoulderRotationOffset = 0;
         }
 
-        public void ResetHandSetting()
-        {
-            LengthFromWristToTip = 12;
-            HandYOffsetBasic = 3;
-            HandYOffsetAfterKeyDown = 2;
-        }
-
         public void ResetWaitMotionSetting()
         {
             EnableWaitMotion = true;
@@ -261,7 +245,6 @@
             ResetPerfectSyncSetting();
             ResetShoulderAndBackSetting();
             ResetArmSetting();
-            ResetHandSetting();
             ResetWaitMotionSetting();
         }
 

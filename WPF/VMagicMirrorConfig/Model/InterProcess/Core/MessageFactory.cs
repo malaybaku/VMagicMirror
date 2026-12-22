@@ -92,12 +92,6 @@ namespace Baku.VMagicMirrorConfig
         public static Message SetHandDownModeCustomPose(string poseJson) => StringContent(VmmCommands.SetHandDownModeCustomPose, poseJson);
         public static Message ResetCustomHandDownPose() => None(VmmCommands.ResetCustomHandDownPose);
 
-
-        public static Message LengthFromWristToTip(int lengthCentimeter) => IntContent(VmmCommands.LengthFromWristToTip, lengthCentimeter);
-
-        public static Message HandYOffsetBasic(int offsetCentimeter) => IntContent(VmmCommands.HandYOffsetBasic, offsetCentimeter);
-        public static Message HandYOffsetAfterKeyDown(int offsetCentimeter) => IntContent(VmmCommands.HandYOffsetAfterKeyDown, offsetCentimeter);
-
         public static Message EnableHidRandomTyping(bool enable) => BoolContent(VmmCommands.EnableHidRandomTyping, enable);
         public static Message EnableShoulderMotionModify(bool enable) => BoolContent(VmmCommands.EnableShoulderMotionModify, enable);
         public static Message ShoulderRotationOffset(int offset) => IntContent(VmmCommands.ShoulderRotationOffset, offset);

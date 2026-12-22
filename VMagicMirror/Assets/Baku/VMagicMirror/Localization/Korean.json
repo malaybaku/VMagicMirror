@@ -6,7 +6,6 @@
   "Layout.Coordinate": "좌표계",
   "Layout.Local": "로컬",
   "Layout.World": "월드",
-  "Layout.GamepadScale": "게임패드 배율\n(0.1 ~ 3.0)",
   "Vrm10.Title": "모델 이름: ",
   "Vrm10.Version": "버전: ",
   "Vrm10.Authors": "제작자: ",

@@ -6,7 +6,6 @@
   "Layout.Coordinate": "座標系",
   "Layout.Local": "局部",
   "Layout.World": "世界",
-  "Layout.GamepadScale": "遊戲手把縮放\n(0.1 ~ 3.0)",
   "Vrm10.Title": "模型名稱：",
   "Vrm10.Version": "版本：",
   "Vrm10.Authors": "作者：",

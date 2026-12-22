@@ -45,18 +45,6 @@ namespace Baku.VMagicMirror
                 message => handIkIntegrator.EnableHandDownTimeout = message.ToBoolean()
                 );
             receiver.AssignCommandHandler(
-                VmmCommands.LengthFromWristToTip,
-                message => SetLengthFromWristToTip(message.ParseAsCentimeter())
-                );
-            receiver.AssignCommandHandler(
-                VmmCommands.HandYOffsetBasic,
-                message => SetHandYOffsetBasic(message.ParseAsCentimeter())
-                );
-            receiver.AssignCommandHandler(
-                VmmCommands.HandYOffsetAfterKeyDown,
-                message => SetHandYOffsetAfterKeyDown(message.ParseAsCentimeter())
-                );
-            receiver.AssignCommandHandler(
                 VmmCommands.PresentationArmRadiusMin,
                 message =>
                     handIkIntegrator.Presentation.PresentationArmRadiusMin = message.ParseAsCentimeter()
@@ -119,28 +107,6 @@ namespace Baku.VMagicMirror
                 (deviceType == DeviceTypeKeyboardTenKey) ? WordToMotionDeviceAssign.KeyboardNumber :
                 (deviceType == DeviceTypeMidiController) ? WordToMotionDeviceAssign.MidiController :
                 WordToMotionDeviceAssign.None;
-        }
-
-        //以下については適用先が1つじゃないことに注意
-
-        private void SetLengthFromWristToTip(float v)
-        {
-            handIkIntegrator.Presentation.HandToTipLength = v;
-            handIkIntegrator.Typing.HandToTipLength = v;
-            handIkIntegrator.MouseMove.HandToTipLength = v;
-            handIkIntegrator.MidiHand.WristToTipLength = v;
-            handIkIntegrator.CarHandle.WristToTipLength = v;
-        }
-        
-        private void SetHandYOffsetBasic(float offset)
-        {
-            handIkIntegrator.YOffsetAlways = offset;
-        }
-
-        private void SetHandYOffsetAfterKeyDown(float offset)
-        {
-            handIkIntegrator.Typing.YOffsetAfterKeyDown = offset;
-            handIkIntegrator.MidiHand.HandOffsetAfterKeyDown = offset;
         }
     }
 

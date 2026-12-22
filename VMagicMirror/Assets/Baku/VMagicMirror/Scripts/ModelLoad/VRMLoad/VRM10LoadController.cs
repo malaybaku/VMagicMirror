@@ -411,15 +411,5 @@ namespace Baku.VMagicMirror
                 ErrorIndicateSender.ErrorLevel.Error
                 );
         }
-
-        [Serializable]
-        public struct VrmLoadSetting
-        {
-            public Transform bodyTarget;
-            public Transform leftHandTarget;
-            public Transform rightHandTarget;
-            public Transform rightIndexTarget;
-            public Transform headTarget;
-        }
     }
 }

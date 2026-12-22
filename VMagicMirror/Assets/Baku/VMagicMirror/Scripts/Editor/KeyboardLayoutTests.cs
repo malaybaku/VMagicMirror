@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Windows.Forms;
+using Baku.VMagicMirror.IK;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -78,6 +79,125 @@ namespace Baku.VMagicMirror.Tests
         private static KeyboardProvider LoadKeyboard()
             => AssetDatabase.LoadAssetAtPath<GameObject>(
                 "Assets/Baku/VMagicMirror/Prefabs/Devices/Keyboard.prefab").GetComponent<KeyboardProvider>();
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void TypingWithEitherHandStopsBothHandsUntilReleaseAndDelay(bool left)
+        {
+            var idle = new TypingIdleMotion();
+            idle.Update(2.5f, false, false, false);
+            Assert.That(idle.HomeWeight(left), Is.Zero);
+            idle.Update(0.5f, false, false, false);
+            Assert.That(idle.HomeWeight(left), Is.EqualTo(0.5f));
+            var interrupted = idle.OffsetInKeys(!left);
+            idle.Update(0.1f, left, !left, false);
+            idle.Update(6f, left, !left, false);
+            Assert.That(idle.HomeWeight(left), Is.Zero);
+            Assert.That(idle.OffsetInKeys(left), Is.EqualTo(Vector3.zero));
+            Assert.That(idle.OffsetInKeys(!left), Is.EqualTo(interrupted));
+            idle.Update(2.5f, false, false, false);
+            Assert.That(idle.HomeWeight(!left), Is.EqualTo(0.5f));
+            Assert.That(idle.OffsetInKeys(!left), Is.EqualTo(interrupted));
+            idle.Update(1f, false, false, false);
+            Assert.That(idle.HomeWeight(left), Is.EqualTo(1f));
+            Assert.That(idle.HomeWeight(!left), Is.EqualTo(1f));
+        }
+
+        [Test]
+        public void IdleSlowsAfterThreeSecondsAndResumesAtFullSpeedWithoutJumping()
+        {
+            var idle = new TypingIdleMotion();
+            var normal = new TypingIdleMotion();
+            idle.Update(2.5f + 3f, false, false, false);
+            normal.Update(2.5f + 3f, false, false, false);
+
+            // 右手の打鍵で比較用の左手を同じ位置から等速で再開させる。
+            normal.Update(0.1f, false, true, false);
+            normal.Update(2.5f, false, false, false);
+            void AssertSamePosition() => Assert.That(
+                Vector3.Distance(idle.OffsetInKeys(true), normal.OffsetInKeys(true)), Is.LessThan(0.000001f));
+
+            // 3～4秒は平均0.7倍、以降は0.4倍。
+            for (var i = 0; i < 8; i++) idle.Update(0.125f, false, false, false);
+            normal.Update(0.7f, false, false, false);
+            AssertSamePosition();
+            idle.Update(2.5f, false, false, false);
+            normal.Update(1f, false, false, false);
+            AssertSamePosition();
+            idle.Update(0.1f, false, true, false);
+            idle.Update(2.5f + 1f, false, false, false);
+            normal.Update(1f, false, false, false);
+            AssertSamePosition();
+        }
+
+        [Test]
+        public void LoweringHandsFadesNoiseWithoutReturningToLastKey()
+        {
+            var idle = new TypingIdleMotion();
+            idle.Update(4f, false, false, false);
+            var start = idle.OffsetInKeys(true);
+            idle.Update(0.25f, false, false, true);
+            Assert.That(idle.OffsetInKeys(true), Is.EqualTo(start * 0.5f));
+            idle.Update(0.25f, false, false, true);
+            Assert.That(idle.OffsetInKeys(true), Is.EqualTo(Vector3.zero));
+            Assert.That(idle.OffsetInKeys(false), Is.EqualTo(Vector3.zero));
+            Assert.That(idle.HomeWeight(true), Is.EqualTo(1f));
+            idle.Update(5f, false, false, true);
+            Assert.That(idle.OffsetInKeys(true), Is.EqualTo(Vector3.zero));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void IdleMotionVariesOutwardAndAwayFromCurvedKeys(bool left)
+        {
+            var keyboard = LoadKeyboard();
+            var outer = keyboard.GetLocalPose(KeyboardLayout.KeysById[left ? Keys.LShiftKey : Keys.Enter]);
+            var idle = new TypingIdleMotion();
+            idle.Update(3.5f, false, false, false);
+            // ホーム到着から自動手下げまでの約7秒間で、横方向にも十分な移動があること。
+            var min = Mathf.Abs(idle.OffsetInKeys(left).x);
+            var max = min;
+            for (var i = 0; i < 70; i++)
+            {
+                idle.Update(0.1f, false, false, false);
+                var offset = idle.OffsetInKeys(left);
+                Assert.That(left ? -offset.x : offset.x, Is.InRange(0.12f, 2.06f));
+                Assert.That(offset.y, Is.InRange(0.12f, 1.03f));
+                Assert.That(Vector3.Dot(offset, outer.up), Is.Positive);
+                min = Mathf.Min(min, Mathf.Abs(offset.x));
+                max = Mathf.Max(max, Mathf.Abs(offset.x));
+            }
+            Assert.That(max - min, Is.InRange(1f, 2f));
+        }
+
+        [Test]
+        public void IdleOffsetFollowsScaledKeySpacingAndKeyboardRotation()
+        {
+            var parent = new GameObject();
+            try
+            {
+                parent.transform.localScale = Vector3.one * 1.5f;
+                var keyboard = Object.Instantiate(LoadKeyboard(), parent.transform);
+                var t = keyboard.transform;
+                t.rotation = Quaternion.Euler(-40f, 15f, 5f);
+                var f = keyboard.GetLocalPose(KeyboardLayout.KeysById[Keys.F]).position;
+                var g = keyboard.GetLocalPose(KeyboardLayout.KeysById[Keys.G]).position;
+                var idle = new TypingIdleMotion();
+                idle.Update(3.5f, false, false, false);
+                var offset = idle.OffsetInKeys(true);
+                foreach (var scale in new[] { 0.25f, 0.5f, 1f })
+                {
+                    t.localScale = Vector3.one * scale;
+                    var pitch = Vector3.Dot(t.TransformPoint(g) - t.TransformPoint(f), t.right);
+                    var expected = (t.right * offset.x + t.up * offset.y) * pitch;
+                    Assert.That(Vector3.Distance(keyboard.KeyUnitsToWorldOffset(offset), expected), Is.LessThan(1e-6f));
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(parent);
+            }
+        }
 
         [Test]
         public void InitialRotationRaisesTheBackAndFacesTheAvatar()

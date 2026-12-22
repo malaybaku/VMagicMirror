@@ -52,6 +52,7 @@ namespace Baku.VMagicMirror
         public CarHandleIkGenerator CarHandle { get; private set; }
         public ArcadeStickHandIKGenerator ArcadeStickHand { get; private set; }
         public PenTabletHandIKGenerator PenTabletHand { get; private set; }
+        private PenController _pen;
 
         private AlwaysDownHandIkGenerator _downHand;
         public ClapMotionHandIKGenerator ClapMotion { get; private set; }
@@ -77,6 +78,9 @@ namespace Baku.VMagicMirror
                 _enableHidArmMotion = value;
                 MouseMove.EnableUpdate = value;
                 PenTabletHand.EnableUpdate = value;
+                // 無反応中は離鍵が通知されないので、手の移動先は変えず押下だけ解除する。
+                if (!value) typing.CancelInput();
+                if (!AcceptMouseButtons) CancelClicks();
             }
         }
 
@@ -140,18 +144,6 @@ namespace Baku.VMagicMirror
         public Vector3 RightHandPosition => _rightHandTarget.position;
         public Vector3 LeftHandPosition => _leftHandTarget.position;
 
-        public float YOffsetAlways
-        {
-            get => Typing.YOffsetAlways;
-            set
-            {
-                Typing.YOffsetAlways = value;
-                MouseMove.YOffset = value;
-                PenTabletHand.YOffset = value;
-                MidiHand.HandOffsetAlways = value;
-            }
-        }
-
         #endregion
 
         private HandIkReactionSources _reactionSources;
@@ -165,6 +157,7 @@ namespace Baku.VMagicMirror
             ParticleStore particleStore,
             KeyboardProvider keyboardProvider,
             GamepadProvider gamepadProvider,
+            PenController pen,
             MidiControllerProvider midiControllerProvider,
             TouchPadProvider touchPadProvider,
             ArcadeStickProvider arcadeStickProvider,
@@ -200,6 +193,7 @@ namespace Baku.VMagicMirror
                 );
 
             _rightHandTarget = ikTargets.RightHand;
+            _pen = pen;
             _leftHandTarget = ikTargets.LeftHand;
 
             vrmLoadable.VrmLoaded += OnVrmLoaded;
@@ -214,13 +208,15 @@ namespace Baku.VMagicMirror
             ArcadeStickHand = new ArcadeStickHandIKGenerator(dependency, vrmLoadable, arcadeStickProvider);
             CarHandle = new CarHandleIkGenerator(dependency, carHandleAngleGenerator, carHandleProvider, carHandleFingerController);
             _downHand = new AlwaysDownHandIkGenerator(dependency, switchableHandDownIk);
-            PenTabletHand = new PenTabletHandIKGenerator(dependency, vrmLoadable, penTabletProvider);
+            PenTabletHand = new PenTabletHandIKGenerator(dependency, vrmLoadable, penTabletProvider, pen);
             ClapMotion = new ClapMotionHandIKGenerator(dependency, vrmLoadable, elbowMotionModifier, colliderBasedAvatarParamLoader);
 
             _mediaPipeHand = mediaPipeHand;
             _mediaPipeHand.SetDependency(dependency, _downHand);
 
             typing.SetUp(keyboardProvider, dependency);
+
+            AlwaysHandDown.Where(down => down).Subscribe(_ => CancelClicks()).AddTo(this);
 
             MouseMove.DownHand = _downHand;
             typing.DownHand = _downHand;
@@ -300,9 +296,17 @@ namespace Baku.VMagicMirror
             _inputEvents.RaiseMoveMouse(mousePosition);
         }
 
+        private bool AcceptMouseButtons => !EnablePresentationMode && EnableHidArmMotion && !AlwaysHandDown.Value;
+
+        private void CancelClicks()
+        {
+            MouseMove.CancelClick(_rightTargetType.Value == HandTargetType.Mouse);
+            PenTabletHand.CancelClick();
+        }
+
         public void OnMouseButton(string button)
         {
-            if (!EnablePresentationMode && EnableHidArmMotion && !AlwaysHandDown.Value)
+            if (AcceptMouseButtons)
             {
                 _inputEvents.RaiseOnMouseButton(button);
             }
@@ -445,6 +449,8 @@ namespace Baku.VMagicMirror
         
         private void Update()
         {
+            typing.UpdateHands(_leftHandStateBlendCount >= TransitionDuration(_prevLeftHand),
+                _rightHandStateBlendCount >= TransitionDuration(_prevRightHand));
             MouseMove.Update();
             Presentation.Update();
             GamepadHand.Update();
@@ -481,6 +487,41 @@ namespace Baku.VMagicMirror
             PenTabletHand.LateUpdate();
         }
 
+        private static float TransitionDuration(IHandIkState previous) =>
+            previous?.TargetType == HandTargetType.ClapMotion ? HandIkToggleDurationAfterClap : HandIkToggleDuration;
+
+        // TargetTypeは遷移開始時に変わる。持ち替え中は手がデバイスに近づいてから接触を強める。
+        internal void ApplyFingerContacts()
+        {
+            _pen.UpdatePose();
+            var contacts = fingerController.Contacts;
+            if (contacts == null || AlwaysHandDown.Value || fingerController.ContactWeight <= 0f) return;
+            Apply(_leftTargetType.Value, true, _leftHandStateBlendCount, _prevLeftHand);
+            Apply(_rightTargetType.Value, false, _rightHandStateBlendCount, _prevRightHand);
+
+            void Apply(HandTargetType type, bool left, float elapsed, IHandIkState previous)
+            {
+                var duration = TransitionDuration(previous);
+                var weight = fingerController.ContactWeight * Mathf.SmoothStep(0, 1, (elapsed / duration - 0.5f) * 2);
+                if (weight <= 0f) return;
+                switch (type)
+                {
+                    case HandTargetType.Gamepad:
+                        GamepadHand.ApplyContacts(contacts, left, weight);
+                        break;
+                    case HandTargetType.PenTablet when EnableHidArmMotion:
+                        _pen.ApplyContacts(contacts, weight);
+                        break;
+                    case HandTargetType.Keyboard when EnableHidArmMotion:
+                        typing.ApplyContacts(contacts, left, weight);
+                        break;
+                    case HandTargetType.Mouse when EnableHidArmMotion:
+                        MouseMove.ApplyContacts(contacts, weight);
+                        break;
+                }
+            }
+        }
+
         private void UpdateLeftHand()
         {
             if (_leftHandIkChangeCoolDown > 0)
@@ -488,9 +529,7 @@ namespace Baku.VMagicMirror
                 _leftHandIkChangeCoolDown -= Time.deltaTime;
             }
 
-            var duration = _prevLeftHand?.TargetType == HandTargetType.ClapMotion
-                ? HandIkToggleDurationAfterClap
-                : HandIkToggleDuration;
+            var duration = TransitionDuration(_prevLeftHand);
             //普通の状態: 複数ステートのブレンドはせず、今のモードをそのまま通す
             if (_leftHandStateBlendCount >= duration)
             {
@@ -524,9 +563,7 @@ namespace Baku.VMagicMirror
                 _rightHandIkChangeCoolDown -= Time.deltaTime;
             }
 
-            var duration = _prevRightHand?.TargetType == HandTargetType.ClapMotion
-                ? HandIkToggleDurationAfterClap
-                : HandIkToggleDuration;
+            var duration = TransitionDuration(_prevRightHand);
             //普通の状態: 複数ステートのブレンドはせず、今のモードをそのまま通す
             if (_rightHandStateBlendCount >= duration)
             {

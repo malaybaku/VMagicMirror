@@ -13,7 +13,6 @@
         CloseConfigWindow,
         SetCalibrationFaceDataHighPower,
         MicrophoneVolumeLevel,
-        AutoAdjustResults,
         UpdateDeviceLayout,
         ExtraBlendShapeClipNames,
         MidiNoteOn,

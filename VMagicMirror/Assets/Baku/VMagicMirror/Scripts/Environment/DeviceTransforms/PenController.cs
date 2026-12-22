@@ -23,8 +23,8 @@ namespace Baku.VMagicMirror
         private bool _hasModel = false;
         private bool _hasValidFinger = false;
         private Transform _rightWrist = null;
-        private Transform _rightIndexProximal = null;
-        private Transform _rightThumbIntermediate = null;
+        private Vector3 _gripOffset;
+        private static readonly Quaternion GripRotation = Quaternion.AngleAxis(200f, Vector3.right);
 
 
         private bool _isVisible = false;
@@ -51,12 +51,19 @@ namespace Baku.VMagicMirror
                 message => SetDeviceVisibility(message.ToBoolean())
                 );
             
-            vrmLoadable.VrmLoaded += info =>
+            vrmLoadable.PreVrmLoaded += info =>
             {
                 _rightWrist = info.AvatarBones.RightHand;
-                _rightIndexProximal = info.AvatarBones.RightIndexIntermediate;
-                _rightThumbIntermediate = info.AvatarBones.RightThumbDistal;
-                _hasValidFinger = (_rightIndexProximal != null && _rightThumbIntermediate != null);
+                var index = info.AvatarBones.RightIndexIntermediate;
+                var thumb = info.AvatarBones.RightThumbDistal;
+                _hasValidFinger = index != null && thumb != null;
+                if (_hasValidFinger)
+                {
+                    // Tポーズで計測。手の奥行きは人差し指、幅と握り込み量は親指を基準にする。
+                    var i = _rightWrist.InverseTransformPoint(index.position);
+                    var t = _rightWrist.InverseTransformPoint(thumb.position);
+                    _gripOffset = new Vector3(i.x * 0.88f, i.y - Mathf.Abs(t.z) * 0.68f, i.z * 0.8f);
+                }
                 _hasModel = true;
                 _sender.SendCommand(MessageFactory.SetModelDoesNotSupportPen(!_hasValidFinger));
             };
@@ -66,8 +73,7 @@ namespace Baku.VMagicMirror
                 _hasModel = false;
                 _hasValidFinger = false;
                 _rightWrist = null;
-                _rightIndexProximal = null;
-                _rightThumbIntermediate = null;
+                _gripOffset = Vector3.zero;
                 //モデルがロードされてないならサポート外警告は不要、とする。分かりやすいので
                 _sender.SendCommand(MessageFactory.SetModelDoesNotSupportPen(false));
             };
@@ -103,6 +109,18 @@ namespace Baku.VMagicMirror
         }
 
         public Vector3 GetTipPosition() => penRoot.position + penRoot.up * ExactPenHalfLength;
+
+        // 手首の高さを保ったまま、ペン先の面内位置をカーソルに合わせる。
+        internal Vector3 WristOffset(Quaternion rotation, Vector3 normal, float height)
+        {
+            if (!_hasValidFinger) return normal * height;
+            var grip = rotation * Vector3.Scale(_rightWrist.lossyScale, _gripOffset);
+            var axis = rotation * GripRotation * Vector3.up;
+            var distance = (height + Vector3.Dot(grip, normal)) / Mathf.Max(0.1f, -Vector3.Dot(axis, normal));
+            var slide = Mathf.Max(0, RaycastPenHalfLength - distance);
+            var tip = grip + axis * (ExactPenHalfLength - slide);
+            return normal * height - Vector3.ProjectOnPlane(tip, normal);
+        }
         
         private void Update()
         {
@@ -126,15 +144,14 @@ namespace Baku.VMagicMirror
                 penMesh.enabled = true;
                 _penMeshDisabledBecauseOfInvalidFinger = false;
             }
+        }
 
-            //上記以外の場合、UpdateVisibilityによってメッシュのvisibilityは制御される
-
-            //手に対して位置を合わせに行く。分かりやすいので
-            var pos = (_rightIndexProximal.position + _rightThumbIntermediate.position) * 0.5f;
-            //NOTE: 200は書き間違いじゃなくて、ペンの上下をほぼひっくり返すためにやってます
-            penRoot.localRotation =
-                _rightWrist.rotation *
-                Quaternion.AngleAxis(200f, Vector3.right);
+        // 手首の最終姿勢からペンを決定する。表示アニメーション中のscaleや前フレームの指IKを参照しない。
+        internal void UpdatePose()
+        {
+            if (!_hasValidFinger || (!_isRightHandOnPenTablet && !penMesh.enabled)) return;
+            var pos = _rightWrist.TransformPoint(_gripOffset);
+            penRoot.rotation = _rightWrist.rotation * GripRotation;
 
             //NOTE: ペン先が明らかに突き抜けていれば手前に戻す。レイキャストの方向にだけ注意
             var up = penRoot.up;
@@ -148,6 +165,22 @@ namespace Baku.VMagicMirror
             {
                 penRoot.position = pos;
             }
+        }
+
+        internal void ApplyContacts(FingerContacts contacts, float weight)
+        {
+            if (!_hasValidFinger) return;
+
+            // 貫通補正でペンが軸方向に動いても握る場所は手元に残す。
+            var axis = penRoot.up;
+            var along = Vector3.Dot(_rightWrist.TransformPoint(_gripOffset) - penRoot.position, axis);
+            var grip = penRoot.position + axis * Mathf.Clamp(along, -0.06f, 0.06f);
+            const float radius = 0.004f; // Hen_Pen.obj
+            var x = penRoot.right * radius;
+            var z = penRoot.forward * radius;
+            contacts.Reach(FingerConsts.RightThumb, grip - x - axis * 0.006f, weight, new Vector4(50, 20, 25, 15));
+            contacts.Reach(FingerConsts.RightIndex, grip + x * 0.6f - z * 0.8f, weight, new Vector4(0, 25, 55, 35));
+            contacts.Reach(FingerConsts.RightMiddle, grip + z + axis * 0.012f, weight, new Vector4(0, 38, 55, 32));
         }
 
         private void UpdateVisibility()

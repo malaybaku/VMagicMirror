@@ -27,8 +27,44 @@ namespace Baku.VMagicMirror
 
         [SerializeField] private MeshRenderer bodyRenderer = null;
         
-        [SerializeField] private Transform modelScaleTarget = null;
-        public Transform ModelScaleTarget => modelScaleTarget;
+        // 接触点は表示モデルと一緒に動くmodelRootのローカル座標で定義する。
+        [System.Serializable]
+        public class ContactLayout
+        {
+            public Vector3 stick, up, down, left, right, menu;
+            public Vector3 shoulder, trigger, ring, little;
+
+            public Vector3 Thumb(GamepadKey key, Vector2 input) => key switch
+            {
+                GamepadKey.A or GamepadKey.DOWN => down,
+                GamepadKey.B or GamepadKey.RIGHT => right,
+                GamepadKey.X or GamepadKey.LEFT => left,
+                GamepadKey.Y or GamepadKey.UP => up,
+                GamepadKey.Start or GamepadKey.Select => menu,
+                _ => stick + new Vector3(input.x, 0, input.y) * 0.007f,
+            };
+        }
+
+        [SerializeField] private ContactLayout leftContacts, rightContacts;
+        public ContactLayout Contacts(bool left) => left ? leftContacts : rightContacts;
+        public Vector3 ContactPosition(Vector3 local) => modelRoot.TransformPoint(local);
+
+#if UNITY_EDITOR
+        private void OnDrawGizmosSelected()
+        {
+            if (modelRoot == null) return;
+            foreach (var layout in new[] { leftContacts, rightContacts })
+            {
+                if (layout == null) continue;
+                Gizmos.color = layout == leftContacts ? Color.cyan : Color.yellow;
+                foreach (var point in new[] { layout.stick, layout.up, layout.down, layout.left, layout.right,
+                             layout.menu, layout.shoulder, layout.trigger, layout.ring, layout.little })
+                {
+                    Gizmos.DrawWireSphere(ContactPosition(point), 0.003f);
+                }
+            }
+        }
+#endif
 
         private GamepadVisibilityView _visibilityView = null;
         public GamepadVisibilityView GetVisibilityView()
@@ -65,7 +101,8 @@ namespace Baku.VMagicMirror
                 basePosition.y * parameters.HeightFactor,
                 basePosition.z * parameters.ArmLengthFactor
                 );
-            t.localScale = (baseScale * parameters.ArmLengthFactor) * Vector3.one;
+            // 手首の基準位置・表示モデル・指の接触点をまとめて拡縮する。
+            t.localScale = (baseScale * parameters.GamepadSizeFactor) * Vector3.one;
         }
 
         /// <summary>
@@ -95,6 +132,23 @@ namespace Baku.VMagicMirror
         //ワールドのを渡す点に注意
         public (Vector3, Quaternion) GetRightHand() => (rightHand.position, rightHand.rotation);
         public (Vector3, Quaternion) GetLeftHand() => (leftHand.position, leftHand.rotation);
+
+        // モデル中心のずれを考慮し、手が小さいほどグリップ側へ寄せる。
+        // 自由配置で大きく拡縮しても補正だけで手が飛ばないよう制限する。
+        internal Vector3 FitGrip(Vector3 position, bool left, FingerContacts contacts)
+        {
+            var middle = left ? FingerConsts.LeftMiddle : FingerConsts.RightMiddle;
+            if (contacts?.StrikeOffset(middle) == null) return position;
+            var scale = modelRoot.lossyScale.x;
+            var shortfall = Mathf.Max(0f, 0.133f * scale - contacts.HandLength(left));
+            var inward = 0.015f * scale + shortfall * 0.75f;
+            var offset = new Vector3(left ? inward : -inward, 0.003f * scale + shortfall * 0.2f,
+                -0.003f * scale - shortfall * 0.5f);
+            var localCenter = (leftContacts.ring + rightContacts.ring) * 0.5f;
+            offset.x += localCenter.x * scale;
+            return position + modelRoot.rotation * Vector3.ClampMagnitude(offset, 0.03f);
+        }
+
 
         public static ReactedHand GetPreferredReactionHand(GamepadKey key)
         {

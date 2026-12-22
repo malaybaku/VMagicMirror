@@ -106,6 +106,9 @@ namespace Baku.VMagicMirror
         /// <summary>キーボード座標での上方向をワールド座標ベースで取得します。</summary>
         public Vector3 KeyboardUp => transform.up;
 
+        // 隣り合う列の中心間隔を1単位とし、現在のキーボードの拡縮と回転を反映する。
+        public Vector3 KeyUnitsToWorldOffset(Vector3 offset) => transform.TransformVector(offset * geometry.pitch.x);
+
         public KeyTargetData GetKeyTargetData(string key, bool isLeftHandOnly = false)
             => GetKeyTargetData(KeyboardKeyMapper.Resolve(key, isLeftHandOnly).Id);
 
@@ -117,7 +120,27 @@ namespace Baku.VMagicMirror
             return new KeyTargetData(key.Id, key.Finger, t.TransformPoint(pose.position), t.rotation * pose.rotation);
         }
 
-        // 現行の手首用の補正はワールド座標で固定。キー表面の姿勢は指先用に別途保持する。
+        // 非打鍵指の直下にあるキーを探す。キー間の隙間は近い側の面として扱う。
+        internal bool TryGetSurface(Vector3 pad, bool leftOnly, out Vector3 point, out Vector3 normal)
+        {
+            var t = transform;
+            var local = t.InverseTransformPoint(pad);
+            var nearest = float.PositiveInfinity;
+            var surface = default(Pose);
+            foreach (var pair in _keys)
+            {
+                var delta = pair.Value.position - local;
+                var distance = delta.x * delta.x + delta.z * delta.z;
+                if (distance >= nearest || (leftOnly && !KeyboardLayout.KeysById[pair.Key].IsLeft)) continue;
+                nearest = distance;
+                surface = pair.Value;
+            }
+            point = t.TransformPoint(surface.position);
+            normal = t.rotation * surface.up;
+            return nearest < geometry.pitch.sqrMagnitude * 0.36f;
+        }
+
+        // 指ボーンがない場合の従来の手首用補正。
         private static Vector3 FingerNumberToOffset(int fingerNumber)
         {
             const float unit = 0.015f;

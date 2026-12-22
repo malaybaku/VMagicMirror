@@ -441,12 +441,6 @@ png画像やglb/gltfモデルが利用可能です。</sys:String>
     <sys:String x:Key="Motion_Arm_GamepadMode_CarHandle">車のハンドル</sys:String>
     <sys:String x:Key="Motion_Arm_GamepadMode_GunController">ガンコントローラ</sys:String>
 
-    <!-- Motion : Hand -->
-    <sys:String x:Key="Motion_Hand">手・指</sys:String>
-    <sys:String x:Key="Motion_Hand_WristToHandTip">手首から指先までの長さ[cm]</sys:String>
-    <sys:String x:Key="Motion_Hand_HandYOffsetBasic">手の高さ調整[cm]</sys:String>
-    <sys:String x:Key="Motion_Hand_HandYOffsetAfterKeyDown">(打鍵後)手の高さ調整[cm]</sys:String>
-    
     <!-- Motion : Wait -->
     <sys:String x:Key="Motion_Wait">待機モーション</sys:String>
     <sys:String x:Key="Motion_Wait_EnableWaitMotion">待機モーションを有効化</sys:String>

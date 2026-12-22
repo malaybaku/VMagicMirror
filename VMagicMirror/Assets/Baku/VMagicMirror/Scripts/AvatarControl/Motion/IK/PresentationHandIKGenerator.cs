@@ -47,9 +47,6 @@ namespace Baku.VMagicMirror.IK
         //VRMの肩から手首までの長さ
         private float _lengthFromShoulderToWrist = 0.4f;
 
-        /// <summary>手首から指先までの距離[m]</summary>
-        public float HandToTipLength { get; set; } = 0.12f;
-        
         /// <summary>腕がめり込まないための、胴体を円柱とみなした時の半径に相当する値[m]</summary>
         public float PresentationArmRadiusMin { get; set; } = 0.2f;
         
@@ -144,10 +141,6 @@ namespace Baku.VMagicMirror.IK
             var targetPosition =
                 rightShoulderPosition +
                 diff.normalized * (_lengthFromShoulderToWrist * Sigmoid(lengthRatio));
-
-            //要るか分かんないが、指先位置は腕を伸ばすのと同じ方向に持って行く
-            var fingerTargetPosition =
-                targetPosition + diff.normalized * HandToTipLength;
 
             //右腕を強引に左側に引っ張らないためのガード
             if (targetPosition.x <= 0)

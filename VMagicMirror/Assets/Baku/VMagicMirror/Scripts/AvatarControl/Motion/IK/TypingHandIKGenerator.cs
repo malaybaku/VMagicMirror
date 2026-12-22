@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using System.Windows.Forms;
 using R3;
 using UnityEngine;
@@ -22,9 +21,7 @@ namespace Baku.VMagicMirror.IK
         // public IIKData RightHand => _blendedRightHand;
         private TypingHandIkState _rightHandState;
         public IHandIkState RightHand => _rightHandState;
-
-        //手を正面方向に向くよう補正するファクター。1に近いほど手が正面向きになる
-        private const float WristForwardFactor = 0.5f;
+        private readonly TypingIdleMotion _idle = new();
 
         //NOTE: HandIkIntegratorから初期化で入れてもらう
         public AlwaysDownHandIkGenerator DownHand { get; set; } 
@@ -34,15 +31,6 @@ namespace Baku.VMagicMirror.IK
         public Observable<(ReactedHand hand, string key)> KeyDownMotionStarted => _keyDownMotionStarted;
         
         #region settings (WPFから飛んでくる想定のもの)
-
-        /// <summary>手首から指先までの距離[m]。キーボードを打ってる位置をそれらしく補正するために使う。</summary>
-        public float HandToTipLength { get; set; } = 0.12f;
-
-        /// <summary>キーボードに対する手のY方向オフセット[m]。大きくするとタイピング動作が大げさになる。</summary>
-        public float YOffsetAlways { get; set; } = 0.03f;
-
-        /// <summary>打鍵直後のキーボードに対する手のY方向オフセット[m]。</summary>
-        public float YOffsetAfterKeyDown { get; set; } = 0.02f;
 
         /// <summary> 一定時間タイピングしなかった場合に手降ろし姿勢に遷移すべきかどうか </summary>
         public bool EnableHandDownTimeout { get; set; } = true;
@@ -88,10 +76,6 @@ namespace Baku.VMagicMirror.IK
 
         private KeyboardProvider _keyboard = null;
         
-        //要るかなコレ。なくてもいいのでは？
-        private Coroutine _leftHandMoveCoroutine = null;
-        private Coroutine _rightHandMoveCoroutine = null;
-
         // 各手の直近の入力と、押下時に解決した打鍵先。NumPad0 と D0 などは打鍵先が同じでも区別する。
         private (string input, Keys id) _leftCurrentKey;
         private (string input, Keys id) _rightCurrentKey;
@@ -135,6 +119,13 @@ namespace Baku.VMagicMirror.IK
 
         private bool IsLeftHandOnly => Dependency.Config.KeyboardAndMouseMotionMode.CurrentValue
             is KeyboardAndMouseMotionModes.Presentation or KeyboardAndMouseMotionModes.PenTablet;
+
+        internal void CancelInput()
+        {
+            _leftCurrentKey = _rightCurrentKey = default;
+            _leftHandState.CancelStroke();
+            _rightHandState.CancelStroke();
+        }
 
         private void OnKeyDown(string keyName)
         {
@@ -201,34 +192,22 @@ namespace Baku.VMagicMirror.IK
             {
                 MoveHand(key, false);
             }
+            else if (_rightHandState.HasKey)
+            {
+                _rightHandState.SetKey(id, false);
+            }
         }
 
         private void MoveHand(KeyboardProvider.KeyTargetData key, bool isDown)
         {
-            var targetPos = key.PositionWithOffset +
-                YOffsetAlways * _keyboard.KeyboardUp -
-                HandToTipLength * _keyboard.KeyboardForward;
-            var target = key.IsLeftHand ? IKTargets.LHand : IKTargets.RHand;
-            var routine = isDown ? KeyDownRoutine(target, targetPos) : KeyUpRoutine(target, targetPos);
+            var state = key.IsLeftHand ? _leftHandState : _rightHandState;
+            state.RaiseRequest();
+            var active = key.IsLeftHand ? Dependency.Config.LeftTarget : Dependency.Config.RightTarget;
+            if (active.CurrentValue != HandTargetType.Keyboard) return;
 
-            if (key.IsLeftHand)
-            {
-                UpdateLeftHandCoroutine(routine);
-                _leftHandState.RaiseRequest();
-                if (Dependency.Config.LeftTarget.CurrentValue == HandTargetType.Keyboard)
-                {
-                    ResetLeftHandDownTimeout(false);
-                }
-            }
-            else
-            {
-                UpdateRightHandCoroutine(routine);
-                _rightHandState.RaiseRequest();
-                if (Dependency.Config.RightTarget.CurrentValue == HandTargetType.Keyboard)
-                {
-                    ResetRightHandDownTimeout(false);
-                }
-            }
+            if (key.IsLeftHand) ResetLeftHandDownTimeout(false);
+            else ResetRightHandDownTimeout(false);
+            state.SetKey(key.Id, isDown);
         }
 
         public void ResetLeftHandDownTimeout(bool refreshIkImmediate)
@@ -253,23 +232,24 @@ namespace Baku.VMagicMirror.IK
             }
         }
 
-        private void Update()
+        internal void UpdateHands(bool leftReady, bool rightReady)
         {
+            _leftHandNoInputCount = EnableHandDownTimeout ? _leftHandNoInputCount + Time.deltaTime : 0f;
+            _rightHandNoInputCount = EnableHandDownTimeout ? _rightHandNoInputCount + Time.deltaTime : 0f;
+            var lowering = Dependency.Config.CheckKeyboardAndMouseHandsCanMoveDown();
+            if (Dependency.Config.KeyboardAndMouseMotionMode.CurrentValue != KeyboardAndMouseMotionModes.None)
+            {
+                _idle.Update(Time.deltaTime, _leftHandState.IsTyping, _rightHandState.IsTyping, lowering);
+            }
+
+            _leftHandState.UpdateStroke(_leftHand, leftReady && _leftHandBlendRate >= 0.99f);
+            _rightHandState.UpdateStroke(_rightHand, rightReady && _rightHandBlendRate >= 0.99f);
             UpdateLeft();
             UpdateRight();
             
             void UpdateLeft()
             {
-                if (EnableHandDownTimeout)
-                {
-                    _leftHandNoInputCount += Time.deltaTime;
-                }
-                else
-                {
-                    _leftHandNoInputCount = 0f;
-                }
-                
-                if (Dependency.Config.CheckKeyboardAndMouseHandsCanMoveDown())
+                if (lowering)
                 {
                     _leftHandBlendRate = Mathf.Max(0f, _leftHandBlendRate - HandDownBlendSpeed * Time.deltaTime);
                 }
@@ -302,17 +282,8 @@ namespace Baku.VMagicMirror.IK
             }
             
             void UpdateRight()
-            {                
-                if (EnableHandDownTimeout)
-                {
-                    _rightHandNoInputCount += Time.deltaTime;
-                }
-                else
-                {
-                    _rightHandNoInputCount = 0f;
-                }
-
-                if (Dependency.Config.CheckKeyboardAndMouseHandsCanMoveDown())
+            {
+                if (lowering)
                 {
                     _rightHandBlendRate = Mathf.Max(0f, _rightHandBlendRate - HandDownBlendSpeed * Time.deltaTime);
                 }
@@ -345,130 +316,46 @@ namespace Baku.VMagicMirror.IK
             }
         }
 
-        private IEnumerator KeyDownRoutine(IKTargets target, Vector3 targetPos)
+        private float WristLift(float phase) => phase > 0.5f
+            ? HandMeasurements.KeyWristLift * (1 - verticalApproachCurve.Evaluate(phase))
+            : 0;
+
+        internal void ApplyContacts(FingerContacts contacts, bool left, float weight)
         {
-            bool isLeftHand = (target == IKTargets.LHand);
-            IKDataRecord ikTarget = isLeftHand ? _leftHand : _rightHand;
-            //NOTE: 第2項は手首を正面に向けるための前処理みたいなファクターです
-            var keyboardRot = 
-                _keyboard.GetKeyboardRotation() * 
-                Quaternion.AngleAxis(isLeftHand ? 90 : -90, Vector3.up);
-            var keyboardRootPos = _keyboard.transform.position;
-            var keyboardUp = _keyboard.KeyboardUp;
+            var state = left ? _leftHandState : _rightHandState;
+            weight *= Mathf.SmoothStep(0, 1, left ? _leftHandBlendRate : _rightHandBlendRate);
+            if (weight <= 0) return;
 
-            float startTime = Time.time;
-            Vector3 startPos = ikTarget.Position;
-            float startVertical = Vector3.Dot(startPos - keyboardRootPos, keyboardUp);
-            float targetVertical = Vector3.Dot(targetPos - keyboardRootPos, keyboardUp);
-            
-            while (Time.time - startTime < keyboardMotionDuration)
+            var key = state.HasKey ? _keyboard.GetKeyTargetData(state.Key) : default;
+            var first = left ? 0 : 5;
+            var press = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.24f, 0.5f, state.Phase));
+            var release = Mathf.SmoothStep(0, 1, (state.Phase - 0.5f) * 2);
+            // 親指は待機姿勢から直接押し下げる。離鍵時は手首と一緒に目標を上げてキーを追わせない。
+            var thumbPress = state.HasKey && key.FingerNumber == first
+                ? Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.1f, 0.5f, state.Phase)) * (1 - release)
+                : 0;
+            var thumbTarget = key.Position + _keyboard.KeyboardUp * WristLift(state.Phase);
+            var thumbApplied = contacts.ApplyTypingThumb(left, _keyboard, IsLeftHandOnly,
+                thumbTarget, key.Normal, thumbPress, weight);
+            if (!state.HasKey) return;
+
+            // 手のひらを計測できないモデルでは、親指にも従来の打鍵IKを使う。
+            for (var i = thumbApplied ? first + 1 : first; i < first + 5; i++)
             {
-                float rate = (Time.time - startTime) / keyboardMotionDuration;
-
-                Vector3 lerpApproach = Vector3.Lerp(startPos, targetPos, horizontalApproachCurve.Evaluate(rate));
-                //Y成分に相当するところをキャンセルしておく
-                lerpApproach -= keyboardUp * Vector3.Dot(lerpApproach - keyboardRootPos, keyboardUp);
-
-                if (rate >= 0.5f)
+                if (contacts.Pad(i) is not { } pad) continue;
+                if (i == key.FingerNumber && state.Phase < 1f)
                 {
-                    break;
+                    // 接近中は手と一緒に指を浮かせ、押下直前にだけ打点へ寄せる。
+                    var hand = contacts.Hand(left);
+                    var lift = hand.KeyApproachLift * Mathf.Sin(Mathf.PI * Mathf.Min(1, 2 * state.Phase));
+                    var goal = Vector3.Lerp(pad + key.Normal * lift, key.Position + key.Normal * (release * hand.KeyReleaseLift), press);
+                    contacts.PressKey(i, goal, key.Normal, weight * (1 - release));
                 }
-
-                //アプローチ中: 垂直方向のカーブのつけかたをいい感じにする。
-                float verticalTarget = Mathf.Lerp(
-                    startVertical, targetVertical, verticalApproachCurve.Evaluate(rate)
-                    );
-                float vertical = Mathf.Lerp(
-                    Vector3.Dot(ikTarget.Position - keyboardRootPos, keyboardUp),
-                    verticalTarget,
-                    keyboardVerticalWeightCurve.Evaluate(rate)
-                    );
-                ikTarget.Position = lerpApproach + keyboardUp * vertical;
-                
-                //一応Lerpしてるけどあんまり必要ないかもね
-                ikTarget.Rotation = Quaternion.Slerp(
-                    ikTarget.Rotation,
-                    keyboardRot,
-                    0.2f
-                );
-
-                yield return null;
-            }
-
-            //最後: キーを押し下げてるときの位置にぴったりあわせて終わり
-            ikTarget.Position = targetPos; 
-            ikTarget.Rotation = keyboardRot;
-            
-        }
-
-        private IEnumerator KeyUpRoutine(IKTargets target, Vector3 targetPos)
-        {
-            bool isLeftHand = (target == IKTargets.LHand);
-            IKDataRecord ikTarget = isLeftHand ? _leftHand : _rightHand;
-            //NOTE: 第2項は手首を正面に向けるための前処理みたいなファクターです
-            var keyboardRot = 
-                _keyboard.GetKeyboardRotation() * 
-                Quaternion.AngleAxis(isLeftHand ? 90 : -90, Vector3.up);
-            var keyboardRootPos = _keyboard.transform.position;
-            var keyboardUp = _keyboard.KeyboardUp;
-
-            float startTime = Time.time;
-            float targetVertical = Vector3.Dot(targetPos - keyboardRootPos, keyboardUp);
-            
-            while (Time.time - startTime < keyboardMotionDuration)
-            {
-                //NOTE: 歴史的経緯により、+0.5することで後半の動作をするように仕向ける
-                float rate = (Time.time - startTime) / keyboardMotionDuration + 0.5f;
-
-                //NOTE: キー上げの時点で水平方向が合ってなかった場合、ぴったり合わせてしまう(あえてlerpしない)
-                Vector3 lerpApproach = targetPos;
-                //Y成分に相当するところをキャンセルしておく
-                lerpApproach -= keyboardUp * Vector3.Dot(lerpApproach - keyboardRootPos, keyboardUp);
-
-                //離れるとき: キーボードから垂直方向に手を引き上げる。Lerpの係数は1から0に戻っていくことに注意
-                float vertical = Mathf.Lerp(
-                    targetVertical + YOffsetAfterKeyDown, 
-                    targetVertical,
-                    verticalApproachCurve.Evaluate(rate));
-                ikTarget.Position = lerpApproach + keyboardUp * vertical;
-                
-                //一応Lerpしてるけどあんまり必要ないかもね
-                ikTarget.Rotation = Quaternion.Slerp(
-                    ikTarget.Rotation,
-                    keyboardRot,
-                    0.2f
-                );
-
-                if (rate >= 1.0f)
+                else if (_keyboard.TryGetSurface(pad, IsLeftHandOnly, out var point, out var normal))
                 {
-                    break;
+                    contacts.ClearSurface(i, point, normal, weight);
                 }
-
-                yield return null;
             }
-
-            //最後: ピッタリ合わせておしまい
-            ikTarget.Position = targetPos + keyboardUp * YOffsetAfterKeyDown; 
-            ikTarget.Rotation = keyboardRot;
-            
-        }
-        
-        private void UpdateLeftHandCoroutine(IEnumerator routine)
-        {
-            if (_leftHandMoveCoroutine != null)
-            {
-                StopCoroutine(_leftHandMoveCoroutine);
-            }
-            _leftHandMoveCoroutine = StartCoroutine(routine);
-        }
-
-        private void UpdateRightHandCoroutine(IEnumerator routine)
-        {
-            if (_rightHandMoveCoroutine != null)
-            {
-                StopCoroutine(_rightHandMoveCoroutine);
-            }
-            _rightHandMoveCoroutine = StartCoroutine(routine);
         }
 
         private sealed class TypingHandIkState : IHandIkState
@@ -482,6 +369,87 @@ namespace Baku.VMagicMirror.IK
 
             private readonly TypingHandIKGenerator _parent;
             private readonly IIKData _data;
+
+            // 前半が接近、0.5で保持、後半が解放。短押しでも一度は接触し、連打時は最新の入力で置き換える。
+            public bool HasKey { get; private set; }
+            public bool IsTyping => HasKey && Phase < 1f;
+            public Keys Key { get; private set; }
+            public float Phase { get; private set; }
+            private bool _released;
+            private Vector3 _startPosition;
+            private Quaternion _startRotation;
+
+            public void SetKey(Keys key, bool down)
+            {
+                if (down || !HasKey || Key != key)
+                {
+                    Key = key;
+                    HasKey = true;
+                    var hand = Hand == ReactedHand.Left ? _parent._leftHand : _parent._rightHand;
+                    _startPosition = hand.Position;
+                    _startRotation = hand.Rotation;
+                    Phase = down ? 0f : 0.5f;
+                }
+                _released = !down;
+            }
+
+            private Pose WristPose(Keys id)
+            {
+                var keyboard = _parent._keyboard;
+                var key = keyboard.GetKeyTargetData(id);
+                var face = Quaternion.Slerp(keyboard.GetKeyboardRotation(), key.Rotation, 0.2f);
+                var rotation = face * Quaternion.AngleAxis(key.IsLeftHand ? 90 : -90, Vector3.up);
+                var fingers = _parent.Dependency.Reactions.FingerController;
+                var target = fingers.Contacts?.StrikeOffset(key.FingerNumber) is { } strike
+                    ? key.Position - rotation * strike
+                    : key.PositionWithOffset + keyboard.KeyboardUp * HandMeasurements.DefaultWristHeight
+                        - keyboard.KeyboardForward * fingers.EstimatedWristToTip(key.IsLeftHand);
+                return new Pose(target, rotation);
+            }
+
+            public void UpdateStroke(IKDataRecord hand, bool ready)
+            {
+                if (!HasKey) return;
+                var keyboard = _parent._keyboard;
+                var up = keyboard.KeyboardUp;
+                var left = Hand == ReactedHand.Left;
+                var idle = _parent._idle;
+                var homeWeight = idle.HomeWeight(left);
+                var homeKey = left ? Keys.F : Keys.J;
+                var pose = WristPose(homeWeight >= 1f ? homeKey : Key);
+                if (homeWeight > 0f)
+                {
+                    // ホームも通常の打鍵と同じ手の計測値・キーボード配置から求める。
+                    if (homeWeight < 1f && Key != homeKey)
+                    {
+                        var home = WristPose(homeKey);
+                        pose.position = Vector3.Lerp(pose.position, home.position, homeWeight);
+                        pose.rotation = Quaternion.Slerp(pose.rotation, home.rotation, homeWeight);
+                    }
+                    pose.position += keyboard.KeyUnitsToWorldOffset(idle.OffsetInKeys(left));
+                }
+                var target = pose.position;
+                var rotation = pose.rotation;
+
+                var step = Time.deltaTime / Mathf.Max(0.001f, _parent.keyboardMotionDuration);
+                if (Phase < 0.5f) Phase = Mathf.Min(0.5f, Phase + step);
+                else if (_released && ready) Phase = Mathf.Min(1f, Phase + step);
+
+                if (Phase < 0.5f)
+                {
+                    var t = _parent.horizontalApproachCurve.Evaluate(Phase);
+                    var position = Vector3.Lerp(_startPosition, target, t);
+                    var vertical = Vector3.Lerp(_startPosition, target, _parent.verticalApproachCurve.Evaluate(Phase));
+                    var filtered = Vector3.Lerp(hand.Position, vertical, _parent.keyboardVerticalWeightCurve.Evaluate(Phase));
+                    hand.Position = position + up * Vector3.Dot(filtered - position, up);
+                    hand.Rotation = Quaternion.Slerp(_startRotation, rotation, t);
+                }
+                else
+                {
+                    hand.Position = target + up * _parent.WristLift(Phase);
+                    hand.Rotation = rotation;
+                }
+            }
 
             public bool SkipEnterIkBlend => false;
             public void RaiseRequest() => RequestToUse?.Invoke(this);
@@ -507,6 +475,15 @@ namespace Baku.VMagicMirror.IK
 
             public void Quit(IHandIkState nextState)
             {
+                HasKey = false;
+                CancelStroke();
+            }
+
+            public void CancelStroke()
+            {
+                // 接近中なら打鍵を中止する。すでに押していたら離鍵まで進め、手首を低い位置に残さない。
+                if (Phase < 0.5f) HasKey = false;
+                _released = true;
                 if (Hand == ReactedHand.Right)
                 {
                     _parent.Dependency.Reactions.FingerController.ReleaseRightHandTyping();

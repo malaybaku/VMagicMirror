@@ -34,9 +34,12 @@ namespace Baku.VMagicMirror.IK
             ResetHandDownTimeout(true);
         }
 
-        public void Quit(IHandIkState nextState)
+        public void Quit(IHandIkState nextState) => CancelClick(nextState.TargetType != HandTargetType.Keyboard);
+
+        internal void CancelClick(bool releaseFingers)
         {
-            if (nextState.TargetType != HandTargetType.Keyboard)
+            _index = _middle = default;
+            if (releaseFingers)
             {
                 Dependency.Reactions.FingerController.ReleaseRightHandTyping();
             }
@@ -44,10 +47,6 @@ namespace Baku.VMagicMirror.IK
         
         #endregion
         
-        public float HandToTipLength { get; set; } = 0.12f;
-
-        public float YOffset { get; set; } = 0.03f;
-
         public bool EnableUpdate { get; set; } = true;
         
         /// <summary> 直近で参照したタッチパッドのワールド座標。 </summary>
@@ -57,8 +56,6 @@ namespace Baku.VMagicMirror.IK
         public bool EnableHandDownTimeout { get; set; } = true;
         
         private readonly TouchPadProvider _touchPad;
-
-        private Vector3 YOffsetAlwaysVec => YOffset * Vector3.up;
 
         //NOTE: HandIkIntegratorから初期化で入れてもらう
         public AlwaysDownHandIkGenerator DownHand { get; set; }
@@ -71,6 +68,26 @@ namespace Baku.VMagicMirror.IK
         public bool IsNoInputTimeOutReached => _noInputCount > HandIKIntegrator.AutoHandDownDuration;
 
         private Vector3 _targetPosition = Vector3.zero;
+        private Click _index, _middle;
+
+        // 短いクリックも手がパッドに着いた後に1フレームは接触させる。別の指の押下で中断できる。
+        private struct Click
+        {
+            private bool _pending;
+            public bool Down;
+            private float _press;
+
+            public void Start() => _pending = Down = true;
+            public void Cancel() => _pending = Down = false;
+
+            public float Lift(float distance, bool ready)
+            {
+                _press = Mathf.MoveTowards(_press, Down || _pending ? 1 : 0, Time.deltaTime * 16);
+                if (ready && _press >= 1) _pending = false;
+                // 指腹の推定よりも少し厚みがあるモデルを考慮する。
+                return Mathf.Lerp(distance, 0.0013f, _press);
+            }
+        }
 
         //入力(マウス移動 or ボタン操作)がない時間のカウント。
         private float _noInputCount = 0f;
@@ -112,6 +129,25 @@ namespace Baku.VMagicMirror.IK
                 if (dependency.Config.RightTarget.CurrentValue == HandTargetType.Mouse)
                 {
                     dependency.Reactions.FingerController.OnMouseButton(eventName);
+                    switch (eventName)
+                    {
+                        case MouseButtonEventNames.LDown:
+                        case MouseButtonEventNames.MDown:
+                            _index.Start();
+                            _middle.Cancel();
+                            break;
+                        case MouseButtonEventNames.RDown:
+                            _middle.Start();
+                            _index.Cancel();
+                            break;
+                        case MouseButtonEventNames.LUp:
+                        case MouseButtonEventNames.MUp:
+                            _index.Down = false;
+                            break;
+                        case MouseButtonEventNames.RUp:
+                            _middle.Down = false;
+                            break;
+                    }
                     dependency.Reactions.ParticleStore.RequestMouseClickParticle();
                     ResetHandDownTimeout(false);
                     _mouseClickMotionStarted.OnNext(eventName);
@@ -122,7 +158,7 @@ namespace Baku.VMagicMirror.IK
         public override void Start()
         {
             //NOTE: この値は初期値が大外れしていないことを保証するものなので、多少ズレていてもOK
-            _rightHand.Position = _touchPad.GetHandTipPosFromScreenPoint() + YOffsetAlwaysVec;
+            _rightHand.Position = _touchPad.GetHandTipPosFromScreenPoint() + HandMeasurements.DefaultWristHeight * Vector3.up;
             _targetPosition = _rightHand.Position;
         }
             
@@ -134,7 +170,11 @@ namespace Baku.VMagicMirror.IK
             }
 
             ReferenceTouchpadPosition = _touchPad.GetHandTipPosFromScreenPoint();
-            _targetPosition = ReferenceTouchpadPosition + _touchPad.GetOffsetVector(YOffset, HandToTipLength);
+            var fingers = Dependency.Reactions.FingerController;
+            var offset = fingers.Contacts?.TouchpadWristOffset(
+                _touchPad.GetWristRotation(ReferenceTouchpadPosition), -_touchPad.transform.forward)
+                ?? _touchPad.GetOffsetVector(HandMeasurements.DefaultWristHeight, fingers.EstimatedWristToTip(false));
+            _targetPosition = ReferenceTouchpadPosition + offset;
             
             _rightHand.Position = Vector3.Lerp(
                 _rightHand.Position,
@@ -155,6 +195,15 @@ namespace Baku.VMagicMirror.IK
             
 
             UpdateTimeout();
+        }
+
+        internal void ApplyContacts(FingerContacts contacts, float weight)
+        {
+            weight *= Mathf.SmoothStep(0, 1, _handBlendRate);
+            var t = _touchPad.transform;
+            var indexLift = _index.Lift(0.006f, weight >= 0.99f);
+            var middleLift = _middle.Lift(0.011f, weight >= 0.99f);
+            contacts.TouchPad(t.position, -t.forward, indexLift, middleLift, weight);
         }
 
         private void UpdateTimeout()

@@ -66,7 +66,7 @@ namespace Baku.VMagicMirror
             // - 「人指 - 親指」の正規化したベクトルを回転軸にする
             // - 必要なボーンが足りない場合、諦めてVector3.upとかVector3.downを返す
             
-            if (!HasValidFingerBone(fingers[0], 3) || !HasValidFingerBone(fingers[1], 2))
+            if (!HasValidFingerBone(fingers[0], 3) || !HasValidFingerBone(fingers[1], 3))
             {
                 return Vector3.down;
             }
@@ -87,7 +87,7 @@ namespace Baku.VMagicMirror
         
         private static Vector3 GetRightThumbRotationAxis(Transform[][] fingers)
         {
-            if (!HasValidFingerBone(fingers[5], 3) || !HasValidFingerBone(fingers[6], 2))
+            if (!HasValidFingerBone(fingers[5], 3) || !HasValidFingerBone(fingers[6], 3))
             {
                 return Vector3.up;
             }

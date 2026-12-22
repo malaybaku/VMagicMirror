@@ -75,7 +75,6 @@ namespace Baku.VMagicMirror.IK
         public override IHandIkState LeftHandState => _leftHandState;
         private readonly HandleHandState _rightHandState;
         public override IHandIkState RightHandState => _rightHandState;
-        public float WristToTipLength { get; set; } = 0.12f;
         
         public override void Start()
         {
@@ -99,10 +98,11 @@ namespace Baku.VMagicMirror.IK
                 return;
             }
 
+            var fingers = Dependency.Reactions.FingerController;
             _leftHandState.HandleRadius = HandleRadius;
-            _leftHandState.WristToPalmLength = WristToTipLength * 0.5f;
+            _leftHandState.WristToPalmLength = fingers.EstimatedWristToTip(true) * 0.5f;
             _rightHandState.HandleRadius = HandleRadius;
-            _rightHandState.WristToPalmLength = WristToTipLength * 0.5f;
+            _rightHandState.WristToPalmLength = fingers.EstimatedWristToTip(false) * 0.5f;
             
             var dt = Time.deltaTime;
             _leftHandState.HandleAngle = CurrentAngle;

@@ -157,11 +157,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6312515010370811259, guid: 948e310483123da43ab4787ee2ac6688,
         type: 3}
-      propertyPath: m_RootOrder
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6312515010370811259, guid: 948e310483123da43ab4787ee2ac6688,
-        type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
@@ -174,46 +169,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6312515010370811263, guid: 948e310483123da43ab4787ee2ac6688,
-        type: 3}
-      propertyPath: previewCanvas
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6312515010370811263, guid: 948e310483123da43ab4787ee2ac6688,
-        type: 3}
-      propertyPath: settingAdjuster
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6312515010370811263, guid: 948e310483123da43ab4787ee2ac6688,
-        type: 3}
-      propertyPath: windowStyleController
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6312515010370811263, guid: 948e310483123da43ab4787ee2ac6688,
-        type: 3}
-      propertyPath: loadSetting.bodyTarget
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6312515010370811263, guid: 948e310483123da43ab4787ee2ac6688,
-        type: 3}
-      propertyPath: loadSetting.headTarget
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6312515010370811263, guid: 948e310483123da43ab4787ee2ac6688,
-        type: 3}
-      propertyPath: loadSetting.leftHandTarget
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6312515010370811263, guid: 948e310483123da43ab4787ee2ac6688,
-        type: 3}
-      propertyPath: loadSetting.rightHandTarget
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6312515010370811263, guid: 948e310483123da43ab4787ee2ac6688,
-        type: 3}
-      propertyPath: loadSetting.rightIndexTarget
-      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

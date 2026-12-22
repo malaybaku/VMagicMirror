@@ -47,5 +47,14 @@
         public int SelectedTypingEffectId { get; set; } = TypingEffectIndexNone;
 
         public bool HideUnusedDevices { get; set; } = false;
+
+        // 画像は全スロット共通の固定パス。色を変更したデバイスだけ保存する。
+        public DeviceTextureColor[] DeviceTextures { get; set; } = [];
+    }
+
+    public class DeviceTextureColor
+    {
+        public VMagicMirror.DeviceTexture Type { get; set; }
+        public int Rgb { get; set; }
     }
 }

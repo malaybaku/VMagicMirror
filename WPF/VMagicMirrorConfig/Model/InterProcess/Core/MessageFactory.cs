@@ -244,6 +244,11 @@ namespace Baku.VMagicMirrorConfig
 
         public static Message SetDeviceLayout(string data) => StringContent(VmmCommands.SetDeviceLayout, data);
 
+        public static Message ReloadDeviceTexture(DeviceTexture type) => IntContent(VmmCommands.ReloadDeviceTexture, (int)type);
+
+        public static Message SetDeviceTextureColor(DeviceTexture type, int rgb)
+            => IntArrayContent(VmmCommands.SetDeviceTextureColor, [(int)type, rgb]);
+
         public static Message MirrorDeviceLayout() => None(VmmCommands.MirrorDeviceLayout);
         public static Message ResetDeviceLayout() => None(VmmCommands.ResetDeviceLayout);
 

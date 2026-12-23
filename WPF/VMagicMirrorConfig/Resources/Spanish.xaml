@@ -560,7 +560,7 @@ Deja la ruta en blanco para usar la imagen predeterminada.</sys:String>
     <sys:String x:Key="Layout_Texture_GameControllers">Dispositivos de juego</sys:String>
     <sys:String x:Key="Layout_Texture_Image">Imagen:</sys:String>
     <sys:String x:Key="Layout_Texture_Color">Color:</sys:String>
-    <sys:String x:Key="Layout_Texture_DefaultImage">(Sin especificar)</sys:String>
+    <sys:String x:Key="Layout_Texture_FilePathHint">Elegir archivo</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">Efectos de manga</sys:String>
     <sys:String x:Key="Layout_Texture_MangaHint">Se recomienda una imagen horizontal en formato 4:3.</sys:String>
     <sys:String x:Key="Layout_Texture_Pad">Panel táctil</sys:String>

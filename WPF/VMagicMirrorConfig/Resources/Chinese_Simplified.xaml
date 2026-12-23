@@ -557,7 +557,7 @@
     <sys:String x:Key="Layout_Texture_GameControllers">游戏设备</sys:String>
     <sys:String x:Key="Layout_Texture_Image">图片：</sys:String>
     <sys:String x:Key="Layout_Texture_Color">颜色：</sys:String>
-    <sys:String x:Key="Layout_Texture_DefaultImage">（未指定）</sys:String>
+    <sys:String x:Key="Layout_Texture_FilePathHint">选择文件</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">漫画特效</sys:String>
     <sys:String x:Key="Layout_Texture_MangaHint">建议使用宽高比为 4:3 的横向图片。</sys:String>
     <sys:String x:Key="Layout_Texture_Pad">触摸板</sys:String>

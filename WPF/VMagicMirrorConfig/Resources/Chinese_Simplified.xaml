@@ -550,7 +550,6 @@
     <sys:String x:Key="Layout_Gamepad">游戏手柄</sys:String>
 
     <sys:String x:Key="Layout_Texture_Header">设备外观</sys:String>
-    <sys:String x:Key="Layout_Texture_Tips_Notice">所有存档槽共用同一组 PNG 图片。颜色按存档槽分别保存。</sys:String>
     <sys:String x:Key="Layout_Texture_Tips_ButtonText">查看图片制作指南和 UV 模板</sys:String>
     <sys:String x:Key="Layout_Texture_GameControllers">手柄和街机摇杆</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">漫画特效</sys:String>
@@ -565,21 +564,9 @@
     <sys:String x:Key="Layout_Texture_MangaGamepadButton">手柄按钮</sys:String>
     <sys:String x:Key="Layout_Texture_MangaGamepadStick">移动摇杆</sys:String>
     <sys:String x:Key="Layout_Texture_Select">选择图片</sys:String>
-    <sys:String x:Key="Layout_Texture_Restore">恢复默认</sys:String>
+    <sys:String x:Key="Layout_Texture_Clear">取消选择图片</sys:String>
     <sys:String x:Key="Layout_Texture_ResetColor">重置颜色</sys:String>
-    <sys:String x:Key="Layout_Texture_Overwrite" xml:space="preserve">将覆盖以下图片文件。如有需要，请先备份。
-
-{0}
-
-是否覆盖？</sys:String>
-    <sys:String x:Key="Layout_Texture_Delete" xml:space="preserve">将删除以下图片文件并恢复默认图片。如有需要，请先备份。
-
-{0}
-
-是否删除？</sys:String>
-    <sys:String x:Key="Layout_Texture_Error" xml:space="preserve">无法更改图片。请检查 PNG 图片是否有效，以及是否可以修改目标文件。
-
-{0}</sys:String>
+    <sys:String x:Key="Layout_Texture_LoadFailed">无法加载图片，正在显示默认图片。</sys:String>
 
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">设备连接</sys:String>

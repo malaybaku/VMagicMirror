@@ -550,7 +550,6 @@ PNG 이미지와 GLB/GLTF 3D 모델을 사용할 수 있습니다.</sys:String>
     <sys:String x:Key="Layout_Gamepad">게임패드</sys:String>
 
     <sys:String x:Key="Layout_Texture_Header">기기 외형</sys:String>
-    <sys:String x:Key="Layout_Texture_Tips_Notice">모든 저장 슬롯에서 같은 PNG 이미지를 사용합니다. 색상은 슬롯별로 저장됩니다.</sys:String>
     <sys:String x:Key="Layout_Texture_Tips_ButtonText">이미지 제작 가이드 및 UV 템플릿 열기</sys:String>
     <sys:String x:Key="Layout_Texture_GameControllers">게임패드 및 아케이드 스틱</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">만화 효과</sys:String>
@@ -565,21 +564,9 @@ PNG 이미지와 GLB/GLTF 3D 모델을 사용할 수 있습니다.</sys:String>
     <sys:String x:Key="Layout_Texture_MangaGamepadButton">게임패드 버튼</sys:String>
     <sys:String x:Key="Layout_Texture_MangaGamepadStick">스틱 움직임</sys:String>
     <sys:String x:Key="Layout_Texture_Select">이미지 선택</sys:String>
-    <sys:String x:Key="Layout_Texture_Restore">기본값 복원</sys:String>
+    <sys:String x:Key="Layout_Texture_Clear">이미지 선택 해제</sys:String>
     <sys:String x:Key="Layout_Texture_ResetColor">색상 초기화</sys:String>
-    <sys:String x:Key="Layout_Texture_Overwrite" xml:space="preserve">다음 이미지 파일을 덮어씁니다. 필요한 경우 먼저 백업하세요.
-
-{0}
-
-덮어쓰시겠습니까?</sys:String>
-    <sys:String x:Key="Layout_Texture_Delete" xml:space="preserve">다음 이미지 파일을 삭제하고 기본 이미지를 복원합니다. 필요한 경우 먼저 백업하세요.
-
-{0}
-
-삭제하시겠습니까?</sys:String>
-    <sys:String x:Key="Layout_Texture_Error" xml:space="preserve">이미지를 변경할 수 없습니다. PNG 이미지가 올바른지, 대상 파일을 수정할 수 있는지 확인하세요.
-
-{0}</sys:String>
+    <sys:String x:Key="Layout_Texture_LoadFailed">이미지를 불러올 수 없어 기본 이미지를 표시합니다.</sys:String>
 
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">장치 연결</sys:String>

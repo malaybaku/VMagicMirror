@@ -45,7 +45,7 @@
                         <TextBlock Text="{DynamicResource Layout_Texture_Image}" Margin="0,0,6,0"/>
                         <TextBox Text="{Binding FilePath, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                  KeyDown="TexturePath_KeyDown" Margin="0" FontSize="12"
-                                 md:HintAssist.Hint="{DynamicResource Layout_Texture_DefaultImage}"
+                                 md:HintAssist.Hint="{DynamicResource Layout_Texture_FilePathHint}"
                                  AutomationProperties.Name="{Binding Name}"/>
                     </DockPanel>
                     <Button x:Name="Browse" Grid.Column="1" Style="{StaticResource TextureButton}"

@@ -563,7 +563,7 @@ Leave the file path blank to use the default image.</sys:String>
     <sys:String x:Key="Layout_Texture_GameControllers">Gaming devices</sys:String>
     <sys:String x:Key="Layout_Texture_Image">Image:</sys:String>
     <sys:String x:Key="Layout_Texture_Color">Color:</sys:String>
-    <sys:String x:Key="Layout_Texture_DefaultImage">(None)</sys:String>
+    <sys:String x:Key="Layout_Texture_FilePathHint">Select a file</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">Manga effects</sys:String>
     <sys:String x:Key="Layout_Texture_MangaHint">Recommended: a landscape image with a 4:3 aspect ratio.</sys:String>
     <sys:String x:Key="Layout_Texture_Pad">Touchpad</sys:String>

@@ -566,7 +566,7 @@ png画像やglb/gltfモデルが利用可能です。</sys:String>
     <sys:String x:Key="Layout_Texture_GameControllers">ゲーム用デバイス</sys:String>
     <sys:String x:Key="Layout_Texture_Image">画像: </sys:String>
     <sys:String x:Key="Layout_Texture_Color">色: </sys:String>
-    <sys:String x:Key="Layout_Texture_DefaultImage">(指定なし)</sys:String>
+    <sys:String x:Key="Layout_Texture_FilePathHint">ファイルを選択</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">マンガ風エフェクト</sys:String>
     <sys:String x:Key="Layout_Texture_MangaHint">※横長の4:3の画像を推奨</sys:String>
     <sys:String x:Key="Layout_Texture_Pad">タッチパッド</sys:String>

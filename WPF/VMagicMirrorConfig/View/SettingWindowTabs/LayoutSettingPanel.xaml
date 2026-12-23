@@ -384,6 +384,11 @@
                                 Command="{Binding ResetDeviceTexturesCommand}"/>
                     </StackPanel>
                     <TextBlock Text="{DynamicResource Layout_Texture_Description}" TextWrapping="Wrap" Margin="10,0,10,6"/>
+                    <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                            Padding="8,0" Margin="10,4,10,10" HorizontalAlignment="Right"
+                            Height="Auto" MinHeight="30" Command="{Binding OpenTextureReplaceTipsUrlCommand}">
+                        <TextBlock TextWrapping="Wrap" Text="{DynamicResource Layout_Texture_Tips_ButtonText}"/>
+                    </Button>
                     <Expander IsExpanded="True">
                         <Expander.Header>
                             <TextBlock Text="{DynamicResource Layout_Texture_BasicDevices}" TextWrapping="Wrap"/>
@@ -402,11 +407,6 @@
                             <ItemsControl ItemsSource="{Binding MangaTextures}"/>
                         </StackPanel>
                     </Expander>
-                    <Button Style="{StaticResource MaterialDesignOutlinedButton}"
-                            Padding="8,0" Margin="10" HorizontalAlignment="Left"
-                            Height="Auto" MinHeight="30" Command="{Binding OpenTextureReplaceTipsUrlCommand}">
-                        <TextBlock TextWrapping="Wrap" Text="{DynamicResource Layout_Texture_Tips_ButtonText}"/>
-                    </Button>
                 </StackPanel>
             </Border>
 

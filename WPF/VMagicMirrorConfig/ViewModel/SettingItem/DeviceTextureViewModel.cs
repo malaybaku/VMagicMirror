@@ -2,7 +2,7 @@ using Baku.VMagicMirror;
 using Microsoft.Win32;
 using System;
 using System.ComponentModel;
-using System.Threading.Tasks;
+using System.IO;
 
 namespace Baku.VMagicMirrorConfig.ViewModel
 {
@@ -25,26 +25,27 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             PropertyChangedEventManager.AddHandler(LanguageSelector.Instance,
                 (_, _) => RaisePropertyChanged(nameof(Name)), nameof(LanguageSelector.LanguageName));
 
+            model.FilePath.AddWeakEventHandler((_, _) => RaisePropertyChanged(nameof(FileName)));
             Color = new RgbColorBinding(model.R, model.G, model.B);
             SelectCommand = new ActionCommand(SelectImage);
-            RestoreCommand = new ActionCommand(async () => await ChangeImageAsync(null));
+            ClearCommand = new ActionCommand(model.ClearImage);
             EditColorCommand = new ActionCommand(() =>
                 View.ColorEditWindow.ShowColorWindow(View.SettingWindow.CurrentWindow, Color, Name));
             ResetColorCommand = new ActionCommand(() => model.SetColor(model.DefaultRgb));
         }
 
         public string Name => LocalizedString.GetString(_nameKey);
-        public string FilePath => _model.FilePath;
-        public RProperty<bool> HasCustomImage => _model.HasCustomImage;
-        public RProperty<bool> IsBusy => _model.IsBusy;
+        public RProperty<string> FilePath => _model.FilePath;
+        public string FileName => Path.GetFileName(FilePath.Value);
+        public RProperty<bool> LoadFailed => _model.LoadFailed;
         public bool HasColor => _model.HasColor;
         public RgbColorBinding Color { get; }
         public ActionCommand SelectCommand { get; }
-        public ActionCommand RestoreCommand { get; }
+        public ActionCommand ClearCommand { get; }
         public ActionCommand EditColorCommand { get; }
         public ActionCommand ResetColorCommand { get; }
 
-        private async void SelectImage()
+        private void SelectImage()
         {
             var dialog = new OpenFileDialog
             {
@@ -55,27 +56,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             };
             if (dialog.ShowDialog(View.SettingWindow.CurrentWindow) == true)
             {
-                await ChangeImageAsync(dialog.FileName);
-            }
-        }
-
-        private async Task ChangeImageAsync(string? source)
-        {
-            try
-            {
-                await _model.ChangeImageAsync(source, () =>
-                {
-                    var key = source == null ? "Layout_Texture_Delete" : "Layout_Texture_Overwrite";
-                    return MessageBoxWrapper.Instance.ShowAsync(Name,
-                        string.Format(LocalizedString.GetString(key), FilePath), MessageBoxWrapper.MessageBoxStyle.OKCancel);
-                });
-            }
-            catch (Exception ex)
-            {
-                LogOutput.Instance.Write(ex);
-                await MessageBoxWrapper.Instance.ShowAsync(Name,
-                    string.Format(LocalizedString.GetString("Layout_Texture_Error"), FilePath),
-                    MessageBoxWrapper.MessageBoxStyle.OK);
+                _model.SelectImage(dialog.FileName);
             }
         }
     }

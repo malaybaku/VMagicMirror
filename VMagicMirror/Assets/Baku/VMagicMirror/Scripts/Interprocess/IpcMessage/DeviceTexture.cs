@@ -2,7 +2,15 @@ using System;
 
 namespace Baku.VMagicMirror
 {
-    // WPFとUnityの両方で固定パスを組み立てる。ユーザーが選択したパスはIPCに渡さない。
+    [Serializable]
+    public struct DeviceTextureRequest
+    {
+        public DeviceTexture Type;
+        public string FilePath;
+        public int Rgb;
+        public int RequestId;
+    }
+
     public enum DeviceTexture
     {
         Key, Pad, GamepadBody, ArcadeStick, Pen, PenTablet, MidiNote, MidiKnob,
@@ -12,7 +20,8 @@ namespace Baku.VMagicMirror
 
     public static class DeviceTextureExtensions
     {
-        public static string FileName(this DeviceTexture type) => type switch
+        // 旧設定の移行と、手動配置のままの車のハンドル用。
+        public static string LegacyFileName(this DeviceTexture type) => type switch
         {
             DeviceTexture.Key => "key.png",
             DeviceTexture.Pad => "pad.png",

@@ -39,6 +39,7 @@
         LocalModelLoadEnded,
 
         EmbeddedAvatarLoaded,
+        DeviceTextureLoadFailed,
 
         // == LastCommandIdは常に最後尾に定義しておく ==
         LastCommandId,

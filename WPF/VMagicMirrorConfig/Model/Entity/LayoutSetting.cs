@@ -48,13 +48,16 @@
 
         public bool HideUnusedDevices { get; set; } = false;
 
-        // 画像は全スロット共通の固定パス。色を変更したデバイスだけ保存する。
-        public DeviceTextureColor[] DeviceTextures { get; set; } = [];
+        // 色だけを保存していたときのXML要素名を維持する。
+        [System.Xml.Serialization.XmlArrayItem("DeviceTextureColor")]
+        public DeviceTextureSetting[] DeviceTextures { get; set; } = [];
     }
 
-    public class DeviceTextureColor
+    public class DeviceTextureSetting
     {
         public VMagicMirror.DeviceTexture Type { get; set; }
-        public int Rgb { get; set; }
+        // nullは旧データ、空文字列は標準画像の明示指定。
+        public string? FilePath { get; set; }
+        public int? Rgb { get; set; }
     }
 }

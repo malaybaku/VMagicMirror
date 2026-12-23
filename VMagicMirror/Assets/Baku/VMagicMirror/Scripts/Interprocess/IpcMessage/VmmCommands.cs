@@ -333,7 +333,7 @@
 
         OpenEmbeddedAvatar,
 
-        ReloadDeviceTexture,
+        SetDeviceTexture,
         SetDeviceTextureColor,
 
         // Unused: 取りうるコマンドIDの最大値が分かるように定義している

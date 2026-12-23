@@ -11,36 +11,48 @@ namespace Baku.VMagicMirror
     public sealed class DeviceTextureController : PresenterBase
     {
         private readonly IMessageReceiver _receiver;
+        private readonly IMessageSender _sender;
         private readonly MangaParticleView _manga;
         private readonly Dictionary<DeviceTexture, Material> _materials = new();
         private readonly Dictionary<DeviceTexture, Texture> _defaults = new();
         private readonly Dictionary<DeviceTexture, Texture2D> _custom = new();
+        private readonly HashSet<DeviceTexture> _failed = new();
 
         [Inject]
-        public DeviceTextureController(IMessageReceiver receiver, MangaParticleView manga)
+        public DeviceTextureController(IMessageReceiver receiver, IMessageSender sender, MangaParticleView manga)
         {
             _receiver = receiver;
+            _sender = sender;
             _manga = manga;
         }
 
         public override void Initialize()
         {
-            foreach (DeviceTexture type in Enum.GetValues(typeof(DeviceTexture)))
+            // 他のデバイスはWPFからパスを受け取るまで標準画像のままにする。
+            const DeviceTexture car = DeviceTexture.CarHandle;
+            var path = SpecialFiles.GetTextureReplacementPath(car.LegacyFileName());
+            if (File.Exists(path))
             {
-                Reload(type);
+                Apply(car, path, car.DefaultRgb(true));
             }
 
-            _receiver.AssignQueryHandler(VmmCommands.ReloadDeviceTexture, query =>
+            _receiver.AssignCommandHandler(VmmCommands.SetDeviceTexture, command =>
             {
-                var type = (DeviceTexture)query.ToInt();
-                query.Result = Reload(type).ToString();
+                var request = JsonUtility.FromJson<DeviceTextureRequest>(command.GetStringValue());
+                if (!Apply(request.Type, request.FilePath, request.Rgb))
+                {
+                    _sender.SendCommand(MessageFactory.DeviceTextureLoadFailed(request.RequestId));
+                }
             });
             _receiver.AssignCommandHandler(VmmCommands.SetDeviceTextureColor, command =>
             {
                 var values = command.ToIntArray();
-                if (values.Length == 2 && _materials.TryGetValue((DeviceTexture)values[0], out var material))
+                if (values.Length != 2) return;
+                var type = (DeviceTexture)values[0];
+                // 参照切れの間はカスタム画像用の色を標準画像に適用しない。
+                if (!_failed.Contains(type) && !type.IsManga())
                 {
-                    material.color = ToColor(values[1]);
+                    GetMaterial(type).color = ToColor(values[1]);
                 }
             });
         }
@@ -60,38 +72,23 @@ namespace Baku.VMagicMirror
             return material;
         }
 
-        private bool Reload(DeviceTexture type)
+        private bool Apply(DeviceTexture type, string path, int rgb)
         {
-            Texture2D next = null;
-            try
-            {
-                var path = SpecialFiles.GetTextureReplacementPath(type.FileName());
-                if (File.Exists(path))
-                {
-                    var bytes = File.ReadAllBytes(path);
-                    next = new Texture2D(2, 2, TextureFormat.RGBA32, type.IsManga());
-                    if (!next.LoadImage(bytes, true))
-                    {
-                        throw new InvalidDataException(path);
-                    }
-                }
+            var custom = !string.IsNullOrEmpty(path);
+            var next = custom ? LoadTexture(path, type.IsManga()) : null;
+            var failed = custom && next == null;
+            if (failed) _failed.Add(type);
+            else _failed.Remove(type);
 
-                if (type.IsManga())
-                {
-                    _manga.SetTexture(type, next);
-                }
-                else
-                {
-                    var material = GetMaterial(type);
-                    material.mainTexture = next != null ? next : _defaults[type];
-                    material.color = ToColor(type.DefaultRgb(next != null));
-                }
-            }
-            catch (Exception ex)
+            if (type.IsManga())
             {
-                Object.Destroy(next);
-                LogOutput.Instance.Write(ex);
-                return false;
+                _manga.SetTexture(type, next);
+            }
+            else
+            {
+                var material = GetMaterial(type);
+                material.mainTexture = next != null ? next : _defaults[type];
+                material.color = ToColor(failed ? type.DefaultRgb(false) : rgb);
             }
 
             // 同じ画像を使う全Renderer/RawImageを更新してから古い画像を破棄する。
@@ -103,7 +100,25 @@ namespace Baku.VMagicMirror
             {
                 _custom.Add(type, next);
             }
-            return true;
+            return !failed;
+        }
+
+        private static Texture2D LoadTexture(string path, bool mipmaps)
+        {
+            Texture2D texture = null;
+            try
+            {
+                var bytes = File.ReadAllBytes(path);
+                texture = new Texture2D(2, 2, TextureFormat.RGBA32, mipmaps);
+                if (!texture.LoadImage(bytes, true)) throw new InvalidDataException(path);
+                return texture;
+            }
+            catch (Exception ex)
+            {
+                Object.Destroy(texture);
+                LogOutput.Instance.Write(ex);
+                return null;
+            }
         }
 
         private static Color32 ToColor(int rgb) => new((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);

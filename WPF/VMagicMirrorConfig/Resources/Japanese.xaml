@@ -559,7 +559,6 @@ png画像やglb/gltfモデルが利用可能です。</sys:String>
     <sys:String x:Key="Layout_Gamepad">ゲームパッド</sys:String>    
 
     <sys:String x:Key="Layout_Texture_Header">デバイスの見た目</sys:String>
-    <sys:String x:Key="Layout_Texture_Tips_Notice">PNG画像は全スロットで共通です。色は設定ごとに保存されます。</sys:String>
     <sys:String x:Key="Layout_Texture_Tips_ButtonText">画像の作り方・UVテンプレートを開く</sys:String>
     <sys:String x:Key="Layout_Texture_GameControllers">ゲームパッド・アーケードスティック</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">マンガ風エフェクト</sys:String>
@@ -574,21 +573,9 @@ png画像やglb/gltfモデルが利用可能です。</sys:String>
     <sys:String x:Key="Layout_Texture_MangaGamepadButton">ゲームパッドのボタン</sys:String>
     <sys:String x:Key="Layout_Texture_MangaGamepadStick">スティック操作</sys:String>
     <sys:String x:Key="Layout_Texture_Select">画像を選択</sys:String>
-    <sys:String x:Key="Layout_Texture_Restore">元に戻す</sys:String>
+    <sys:String x:Key="Layout_Texture_Clear">画像の指定を解除</sys:String>
     <sys:String x:Key="Layout_Texture_ResetColor">色をリセット</sys:String>
-    <sys:String x:Key="Layout_Texture_Overwrite" xml:space="preserve">次の画像ファイルを上書きします。必要な場合は先にバックアップしてください。
-
-{0}
-
-上書きしますか？</sys:String>
-    <sys:String x:Key="Layout_Texture_Delete" xml:space="preserve">次の画像ファイルを削除し、標準の画像に戻します。必要な場合は先にバックアップしてください。
-
-{0}
-
-削除しますか？</sys:String>
-    <sys:String x:Key="Layout_Texture_Error" xml:space="preserve">画像を変更できませんでした。PNG画像が正常で、保存先のファイルを変更できることを確認してください。
-
-{0}</sys:String>
+    <sys:String x:Key="Layout_Texture_LoadFailed">画像を読み込めないため、標準の画像を表示しています。</sys:String>
     
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">デバイス接続</sys:String>

@@ -556,7 +556,6 @@ Use this when the layout doesn’t match the avatar’s dominant hand.</sys:Stri
     <sys:String x:Key="Layout_Gamepad">Gamepad</sys:String>    
     
     <sys:String x:Key="Layout_Texture_Header">Device appearance</sys:String>
-    <sys:String x:Key="Layout_Texture_Tips_Notice">All save slots share the same PNG files. Colors are saved per slot.</sys:String>
     <sys:String x:Key="Layout_Texture_Tips_ButtonText">Image guide and UV templates</sys:String>
     <sys:String x:Key="Layout_Texture_GameControllers">Gamepad and arcade stick</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">Manga effects</sys:String>
@@ -571,21 +570,9 @@ Use this when the layout doesn’t match the avatar’s dominant hand.</sys:Stri
     <sys:String x:Key="Layout_Texture_MangaGamepadButton">Gamepad button</sys:String>
     <sys:String x:Key="Layout_Texture_MangaGamepadStick">Stick movement</sys:String>
     <sys:String x:Key="Layout_Texture_Select">Choose PNG</sys:String>
-    <sys:String x:Key="Layout_Texture_Restore">Restore</sys:String>
+    <sys:String x:Key="Layout_Texture_Clear">Clear image selection</sys:String>
     <sys:String x:Key="Layout_Texture_ResetColor">Reset color</sys:String>
-    <sys:String x:Key="Layout_Texture_Overwrite" xml:space="preserve">This will overwrite the following image file. Back it up first if needed.
-
-{0}
-
-Overwrite the file?</sys:String>
-    <sys:String x:Key="Layout_Texture_Delete" xml:space="preserve">This will delete the following image file and restore the default image. Back it up first if needed.
-
-{0}
-
-Delete the file?</sys:String>
-    <sys:String x:Key="Layout_Texture_Error" xml:space="preserve">Could not change the image. Check that the PNG is valid and the destination file is writable.
-
-{0}</sys:String>
+    <sys:String x:Key="Layout_Texture_LoadFailed">Unable to load the image. Showing the default image.</sys:String>
     
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">Devices</sys:String>

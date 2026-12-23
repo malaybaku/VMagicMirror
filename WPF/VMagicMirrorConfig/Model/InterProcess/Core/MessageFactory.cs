@@ -244,7 +244,8 @@ namespace Baku.VMagicMirrorConfig
 
         public static Message SetDeviceLayout(string data) => StringContent(VmmCommands.SetDeviceLayout, data);
 
-        public static Message ReloadDeviceTexture(DeviceTexture type) => IntContent(VmmCommands.ReloadDeviceTexture, (int)type);
+        public static Message SetDeviceTexture(DeviceTextureRequest request)
+            => StringContent(VmmCommands.SetDeviceTexture, Newtonsoft.Json.JsonConvert.SerializeObject(request));
 
         public static Message SetDeviceTextureColor(DeviceTexture type, int rgb)
             => IntArrayContent(VmmCommands.SetDeviceTextureColor, [(int)type, rgb]);

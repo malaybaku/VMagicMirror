@@ -180,10 +180,7 @@ namespace Baku.VMagicMirrorConfig
 
         protected override void AfterSave(LayoutSetting entity)
         {
-            entity.DeviceTextures = DeviceTextures
-                .Where(t => t.HasColor && t.Rgb != t.DefaultRgb)
-                .Select(t => new DeviceTextureColor { Type = t.Type, Rgb = t.Rgb })
-                .ToArray();
+            entity.DeviceTextures = DeviceTextures.Select(t => t.Save()).ToArray();
         }
 
         protected override void AfterLoad(LayoutSetting entity)
@@ -192,8 +189,7 @@ namespace Baku.VMagicMirrorConfig
             SendMessage(MessageFactory.SetDeviceLayout(entity.DeviceLayout));
             foreach (var texture in DeviceTextures)
             {
-                var color = entity.DeviceTextures.FirstOrDefault(c => c.Type == texture.Type);
-                texture.SetColor(color?.Rgb ?? texture.DefaultRgb);
+                texture.Load(entity.DeviceTextures.FirstOrDefault(t => t.Type == texture.Type));
             }
         }
 
@@ -243,7 +239,7 @@ namespace Baku.VMagicMirrorConfig
             ResetHidSetting();
             ResetMidiSetting();
             ResetCameraSetting();
-            foreach (var texture in DeviceTextures) texture.SetColor(texture.DefaultRgb);
+            foreach (var texture in DeviceTextures) texture.ClearImage();
         }
 
         #endregion
@@ -254,6 +250,11 @@ namespace Baku.VMagicMirrorConfig
             {
                 //NOTE: Unity側から来た値なため、送り返さないでよいことに注意
                 DeviceLayout.SilentSet(e.GetStringValue());
+            }
+            else if (e.Command is VMagicMirror.VmmServerCommands.DeviceTextureLoadFailed)
+            {
+                var id = e.ToInt();
+                foreach (var texture in DeviceTextures) texture.OnLoadFailed(id);
             }
         }
     }

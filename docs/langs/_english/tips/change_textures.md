@@ -11,20 +11,22 @@ Open the advanced settings window, select **Layout**, and scroll down to **Devic
 ## Change an image or color
 
 1. Expand the device group and click **Choose PNG**.
-2. VMagicMirror copies the selected image to the folder below and applies it immediately. If you edit the original image, select it again to update the copy.
-3. Click **Restore** to return to the default image. This deletes the file shown in the confirmation dialog.
+2. VMagicMirror applies the image immediately. The button shows the file name. Hover over it to see the full path. If you edit the image, select the same file again to reload it.
+3. Click **×** next to the file name to restore the default image. Your image file stays in place.
 
-All save slots share the same images. Files you placed manually can also be overwritten or deleted. Back up any files you want to keep in a separate folder first.
+Each save slot stores its own image paths and colors. Keep your images in their original locations because settings files only contain paths to the images.
+
+If an image is missing or cannot be loaded, a warning icon appears and VMagicMirror temporarily uses the default image and tint. Your saved path and tint are preserved. Restore the file to its original location and reload the settings, or select the image in its new location.
 
 Click the color swatch to choose a tint. VMagicMirror multiplies the image colors by this tint and saves it per slot. Choosing a PNG sets the tint to white. Restoring the default image restores the device's original tint. The color reset button keeps the current image and resets the tint to white for a custom image or the original tint for a default image.
 
-Manga effects only support image changes. To change the steering wheel image, use the manual method below.
+Manga effects only support image changes.
 
-## Place images manually
+## Using settings from older versions
 
-Before starting `VMagicMirror.exe`, open `(My Documents)\VMagicMirror_Files\Textures`. Create the folder if it does not exist.
+When you load settings from a version that did not store image paths, VMagicMirror automatically selects the following files if it finds them in `(My Documents)\VMagicMirror_Files\Textures`. Leave these files in place if you want to keep using them.
 
-Use the following file names for your PNG images.
+Once you save settings in the new format, adding files to this folder will no longer select them automatically. Use **Choose PNG** to select a file with any name.
 
 * Keyboard key image: `key.png`
 * Touch pad: `pad.png`
@@ -34,14 +36,15 @@ Use the following file names for your PNG images.
 * Pen, when pen tablet motion enabled: `pen.png`
 * Pen tablet, when pen tablet motion enabled: `pen_tablet.png`
 * Arcade stick parts: `arcade_stick.png`
-* Car steering: `car_handle.png`
 * Manga effect key down: `manga_keydown.png`
 * Manga effect enter key down: `manga_enter_keydown.png`
 * Manga effect mouse click: `manga_click.png`
 * Manga effect gamepad button: `manga_gamepad_button.png`
 * Manga effect gamepad stick: `manga_gamepad_stick.png`
 
-Only add files for the images you want to change. Remove a file to restore its default image. Restart VMagicMirror to apply manual changes.
+## Steering wheel
+
+The steering wheel still uses one image across all slots. Place `car_handle.png` in the folder above before starting VMagicMirror. To restore the default image, move that file elsewhere and restart VMagicMirror.
 
 ## Prepare your images
 
@@ -49,7 +52,7 @@ Use the UV templates below for the gamepad and pen. We recommend a solid color f
 
 Other devices use the images directly. The first example below shows a custom keyboard and touchpad.
 
-For files starting with `manga_`, use a landscape image with a 4:3 aspect ratio.
+For manga effects, use a landscape image with a 4:3 aspect ratio.
 
 <div class="row">
 

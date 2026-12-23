@@ -560,7 +560,12 @@ png画像やglb/gltfモデルが利用可能です。</sys:String>
 
     <sys:String x:Key="Layout_Texture_Header">デバイスの見た目</sys:String>
     <sys:String x:Key="Layout_Texture_Tips_ButtonText">画像の作り方・UVテンプレートを開く</sys:String>
-    <sys:String x:Key="Layout_Texture_GameControllers">ゲームパッド・アーケードスティック</sys:String>
+    <sys:String x:Key="Layout_Texture_Description">デバイスの色を調整したり、画像を差し替えたりできます。</sys:String>
+    <sys:String x:Key="Layout_Texture_BasicDevices">基本操作デバイス</sys:String>
+    <sys:String x:Key="Layout_Texture_GameControllers">ゲーム用デバイス</sys:String>
+    <sys:String x:Key="Layout_Texture_Image">画像：</sys:String>
+    <sys:String x:Key="Layout_Texture_Color">色：</sys:String>
+    <sys:String x:Key="Layout_Texture_DefaultImage">デフォルト画像を使用中</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">マンガ風エフェクト</sys:String>
     <sys:String x:Key="Layout_Texture_MangaHint">横長の4:3の画像を推奨します。</sys:String>
     <sys:String x:Key="Layout_Texture_Pad">タッチパッド</sys:String>

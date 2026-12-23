@@ -28,9 +28,8 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             DeviceTextureViewModel[] Rows(params DeviceTexture[] types) => types
                 .Select(type => new DeviceTextureViewModel(model.DeviceTextures.Single(t => t.Type == type)))
                 .ToArray();
-            KeyboardTextures = Rows(DeviceTexture.Key, DeviceTexture.Pad);
+            BasicTextures = Rows(DeviceTexture.Key, DeviceTexture.Pad, DeviceTexture.PenTablet, DeviceTexture.Pen);
             GamepadTextures = Rows(DeviceTexture.GamepadBody, DeviceTexture.ArcadeStick);
-            PenTextures = Rows(DeviceTexture.Pen, DeviceTexture.PenTablet);
             MidiTextures = Rows(DeviceTexture.MidiNote, DeviceTexture.MidiKnob);
             MangaTextures = Rows(DeviceTexture.MangaKeyDown, DeviceTexture.MangaEnterKeyDown,
                 DeviceTexture.MangaClick, DeviceTexture.MangaGamepadButton, DeviceTexture.MangaGamepadStick);
@@ -154,9 +153,8 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         #endregion
 
         public ActionCommand OpenTextureReplaceTipsUrlCommand { get; }
-        public DeviceTextureViewModel[] KeyboardTextures { get; }
+        public DeviceTextureViewModel[] BasicTextures { get; }
         public DeviceTextureViewModel[] GamepadTextures { get; }
-        public DeviceTextureViewModel[] PenTextures { get; }
         public DeviceTextureViewModel[] MidiTextures { get; }
         public DeviceTextureViewModel[] MangaTextures { get; }
 

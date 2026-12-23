@@ -557,7 +557,12 @@ Use this when the layout doesn’t match the avatar’s dominant hand.</sys:Stri
     
     <sys:String x:Key="Layout_Texture_Header">Device appearance</sys:String>
     <sys:String x:Key="Layout_Texture_Tips_ButtonText">Image guide and UV templates</sys:String>
-    <sys:String x:Key="Layout_Texture_GameControllers">Gamepad and arcade stick</sys:String>
+    <sys:String x:Key="Layout_Texture_Description">Adjust device colors and replace images.</sys:String>
+    <sys:String x:Key="Layout_Texture_BasicDevices">Basic input devices</sys:String>
+    <sys:String x:Key="Layout_Texture_GameControllers">Gaming devices</sys:String>
+    <sys:String x:Key="Layout_Texture_Image">Image:</sys:String>
+    <sys:String x:Key="Layout_Texture_Color">Color:</sys:String>
+    <sys:String x:Key="Layout_Texture_DefaultImage">Using default image</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">Manga effects</sys:String>
     <sys:String x:Key="Layout_Texture_MangaHint">Use a landscape image with a 4:3 aspect ratio.</sys:String>
     <sys:String x:Key="Layout_Texture_Pad">Touchpad</sys:String>

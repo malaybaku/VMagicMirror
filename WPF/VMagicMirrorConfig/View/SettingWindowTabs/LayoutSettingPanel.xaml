@@ -17,67 +17,81 @@
     <UserControl.Resources>
         <view:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
         <BooleanToVisibilityConverter x:Key="TextureVisibility"/>
-        <Style x:Key="TextureButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+        <Style x:Key="TextureButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
             <Setter Property="Padding" Value="4,0"/>
-            <Setter Property="Margin" Value="2,0"/>
             <Setter Property="MinWidth" Value="0"/>
-            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="Height" Value="Auto"/>
             <Setter Property="FontSize" Value="12"/>
         </Style>
         <DataTemplate DataType="{x:Type vm:DeviceTextureViewModel}">
-            <WrapPanel Margin="6,4">
-                <TextBlock Text="{Binding Name}" Width="138" Margin="2,3,4,3"
-                           VerticalAlignment="Center" TextWrapping="Wrap"/>
-                <StackPanel Orientation="Horizontal">
-                    <Button Style="{StaticResource TextureButton}" Width="116" Command="{Binding SelectCommand}"
-                            ToolTipService.IsEnabled="{Binding FilePath.Value, Converter={StaticResource StringNotEmptyConverter}}">
-                        <Button.ToolTip>
+            <StackPanel Margin="48,6,4,6">
+                <TextBlock Text="{Binding Name}" Margin="0,0,0,2" FontWeight="Bold" TextWrapping="Wrap"/>
+                <DockPanel Margin="4,0,0,0">
+                    <TextBlock Text="{DynamicResource Layout_Texture_Image}" Margin="0,0,4,0"/>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Style="{StaticResource TextureButton}" Command="{Binding SelectCommand}"
+                                Content="{DynamicResource Window_BackgroundImage_Load}"
+                                ToolTip="{DynamicResource Layout_Texture_Select}"/>
+                        <Button Style="{StaticResource TextureButton}" Command="{Binding ClearCommand}"
+                                Content="{DynamicResource Window_BackgroundImage_Clear}"
+                                ToolTip="{DynamicResource Layout_Texture_Clear}"
+                                IsEnabled="{Binding FilePath.Value, Converter={StaticResource StringNotEmptyConverter}}"/>
+                    </StackPanel>
+                    <DockPanel ToolTipService.IsEnabled="{Binding FilePath.Value, Converter={StaticResource StringNotEmptyConverter}}">
+                        <DockPanel.ToolTip>
                             <StackPanel MaxWidth="360">
                                 <TextBlock Text="{DynamicResource Layout_Texture_LoadFailed}" TextWrapping="Wrap"
                                            Visibility="{Binding LoadFailed.Value, Converter={StaticResource TextureVisibility}}"/>
                                 <TextBlock Text="{Binding FilePath.Value}" TextWrapping="Wrap"/>
                             </StackPanel>
-                        </Button.ToolTip>
-                        <DockPanel Width="102">
-                            <md:PackIcon Kind="Alert" Margin="0,0,4,0" VerticalAlignment="Center"
-                                         Foreground="DarkOrange" AutomationProperties.Name="{DynamicResource Layout_Texture_LoadFailed}"
-                                         Visibility="{Binding LoadFailed.Value, Converter={StaticResource TextureVisibility}}"/>
-                            <TextBlock Margin="0" TextTrimming="CharacterEllipsis" TextAlignment="Center">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                        <Setter Property="Text" Value="{Binding FileName}"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding FilePath.Value}" Value="">
-                                                <Setter Property="Text" Value="{DynamicResource Layout_Texture_Select}"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
+                        </DockPanel.ToolTip>
+                        <md:PackIcon Kind="Alert" Margin="0,0,4,0" VerticalAlignment="Center"
+                                     Foreground="DarkOrange" AutomationProperties.Name="{DynamicResource Layout_Texture_LoadFailed}"
+                                     Visibility="{Binding LoadFailed.Value, Converter={StaticResource TextureVisibility}}"/>
+                        <TextBlock Margin="0" TextTrimming="CharacterEllipsis">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                    <Setter Property="Text" Value="{Binding FileName}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding FilePath.Value}" Value="">
+                                            <Setter Property="Text" Value="{DynamicResource Layout_Texture_DefaultImage}"/>
+                                            <Setter Property="ToolTip" Value="{DynamicResource Layout_Texture_DefaultImage}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </DockPanel>
+                </DockPanel>
+                <Grid Margin="4,0,0,0" Visibility="{Binding HasColor, Converter={StaticResource TextureVisibility}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*" MinWidth="24" MaxWidth="96"/>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{DynamicResource Layout_Texture_Color}" Margin="0,0,4,0"/>
+                    <Rectangle Grid.Column="1" Style="{StaticResource ColorSampleRectangle}" Width="Auto"
+                               HorizontalAlignment="Stretch" Margin="0">
+                        <Rectangle.Fill>
+                            <SolidColorBrush Color="{Binding Color.Color}"/>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                    <Button Grid.Column="2" Style="{StaticResource ColorEditButton}" Command="{Binding EditColorCommand}"
+                            HorizontalAlignment="Left" MinWidth="0" Margin="2,0" Height="Auto" MinHeight="24">
+                        <DockPanel>
+                            <md:PackIcon Style="{StaticResource ColorEditButtonIcon}"/>
+                            <TextBlock Text="{DynamicResource Setting_EditColor}" Style="{StaticResource ColorEditButtonText}"
+                                       TextWrapping="Wrap"/>
                         </DockPanel>
                     </Button>
-                    <Button Width="28" Padding="0" Style="{StaticResource TextureButton}"
-                            IsEnabled="{Binding FilePath.Value, Converter={StaticResource StringNotEmptyConverter}}"
-                            ToolTip="{DynamicResource Layout_Texture_Clear}" Command="{Binding ClearCommand}">
-                        <md:PackIcon Kind="Close"/>
+                    <Button Grid.Column="3" Style="{StaticResource TextureButton}" HorizontalAlignment="Right"
+                            Command="{Binding ResetColorCommand}">
+                        <TextBlock Text="{DynamicResource Layout_Texture_ResetColor}" Margin="0" TextWrapping="Wrap"/>
                     </Button>
-                    <StackPanel Orientation="Horizontal" Margin="4,0,0,0"
-                                Visibility="{Binding HasColor, Converter={StaticResource TextureVisibility}}">
-                        <Button Width="32" Style="{StaticResource TextureButton}" Padding="3"
-                                ToolTip="{DynamicResource Setting_EditColor}" Command="{Binding EditColorCommand}">
-                            <Rectangle Width="22" Height="18" RadiusX="2" RadiusY="2">
-                                <Rectangle.Fill>
-                                    <SolidColorBrush Color="{Binding Color.Color}"/>
-                                </Rectangle.Fill>
-                            </Rectangle>
-                        </Button>
-                        <Button Width="28" Style="{StaticResource TextureButton}" Padding="0"
-                                ToolTip="{DynamicResource Layout_Texture_ResetColor}" Command="{Binding ResetColorCommand}">
-                            <md:PackIcon Kind="Refresh"/>
-                        </Button>
-                    </StackPanel>
-                </StackPanel>
-            </WrapPanel>
+                </Grid>
+            </StackPanel>
         </DataTemplate>
         <Style TargetType="md:PackIcon" x:Key="HeaderPackIcon">
             <Setter Property="VerticalAlignment" Value="Center"/>
@@ -358,21 +372,19 @@
                         <TextBlock Text="{DynamicResource Layout_Texture_Header}"
                                    Style="{StaticResource HeaderText}" Margin="5"/>
                     </StackPanel>
-                    <Expander Header="{DynamicResource Layout_HidVisible}" IsExpanded="True">
-                        <ItemsControl ItemsSource="{Binding KeyboardTextures}"/>
+                    <TextBlock Text="{DynamicResource Layout_Texture_Description}" TextWrapping="Wrap" Margin="10,0,10,6"/>
+                    <Expander Header="{DynamicResource Layout_Texture_BasicDevices}" IsExpanded="True">
+                        <ItemsControl ItemsSource="{Binding BasicTextures}"/>
                     </Expander>
                     <Expander Header="{DynamicResource Layout_Texture_GameControllers}">
                         <ItemsControl ItemsSource="{Binding GamepadTextures}"/>
-                    </Expander>
-                    <Expander Header="{DynamicResource Motion_Arm_MouseAndKeyMode_PenTablet}">
-                        <ItemsControl ItemsSource="{Binding PenTextures}"/>
                     </Expander>
                     <Expander Header="{DynamicResource Layout_MidiVisible}">
                         <ItemsControl ItemsSource="{Binding MidiTextures}"/>
                     </Expander>
                     <Expander Header="{DynamicResource Layout_Texture_Manga}">
                         <StackPanel>
-                            <TextBlock Margin="8,2" TextWrapping="Wrap" Text="{DynamicResource Layout_Texture_MangaHint}"/>
+                            <TextBlock Margin="48,2,4,2" TextWrapping="Wrap" Text="{DynamicResource Layout_Texture_MangaHint}"/>
                             <ItemsControl ItemsSource="{Binding MangaTextures}"/>
                         </StackPanel>
                     </Expander>

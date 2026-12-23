@@ -10,15 +10,15 @@ Open the advanced settings window, select **Layout**, and scroll down to **Devic
 
 ## Change an image or color
 
-1. Expand the device group and click **Choose PNG**.
-2. VMagicMirror applies the image immediately. The button shows the file name. Hover over it to see the full path. If you edit the image, select the same file again to reload it.
-3. Click **×** next to the file name to restore the default image. Your image file stays in place.
+1. Expand the device group and click **Load...** to select a PNG file.
+2. VMagicMirror applies the image immediately. Hover over the file name in the **Image** row to see the full path. If you edit the image, select the same file again to reload it.
+3. Click **Clear** to restore the default image. Your image file stays in place.
 
 Each save slot stores its own image paths and colors. Keep your images in their original locations because settings files only contain paths to the images.
 
 If an image is missing or cannot be loaded, a warning icon appears and VMagicMirror temporarily uses the default image and tint. Your saved path and tint are preserved. Restore the file to its original location and reload the settings, or select the image in its new location.
 
-Click the color swatch to choose a tint. VMagicMirror multiplies the image colors by this tint and saves it per slot. Choosing a PNG sets the tint to white. Restoring the default image restores the device's original tint. The color reset button keeps the current image and resets the tint to white for a custom image or the original tint for a default image.
+Click **Edit Color** to choose a tint. VMagicMirror multiplies the image colors by this tint and saves it per slot. Choosing a PNG sets the tint to white. Restoring the default image restores the device's original tint. **Reset color** keeps the current image and resets the tint to white for a custom image or the original tint for a default image.
 
 Manga effects only support image changes.
 
@@ -26,7 +26,7 @@ Manga effects only support image changes.
 
 When you load settings from a version that did not store image paths, VMagicMirror automatically selects the following files if it finds them in `(My Documents)\VMagicMirror_Files\Textures`. Leave these files in place if you want to keep using them.
 
-Once you save settings in the new format, adding files to this folder will no longer select them automatically. Use **Choose PNG** to select a file with any name.
+Once you save settings in the new format, adding files to this folder will no longer select them automatically. Use **Load...** to select a file with any name.
 
 * Keyboard key image: `key.png`
 * Touch pad: `pad.png`

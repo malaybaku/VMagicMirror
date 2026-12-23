@@ -1,6 +1,7 @@
 using Baku.VMagicMirror;
 using System;
 using System.IO;
+using System.Xml;
 
 namespace Baku.VMagicMirrorConfig
 {
@@ -46,9 +47,21 @@ namespace Baku.VMagicMirrorConfig
             Apply(path, setting?.Rgb);
         }
 
-        // 空欄から画像を指定するときだけ白にする。差し替え・再読込・クリアでは編集中の色を保つ。
         public void SelectImage(string path)
-            => Apply(path, FilePath.Value.Length == 0 && path.Length != 0 ? Type.DefaultRgb(true) : Rgb);
+        {
+            // 直接入力した制御文字で設定全体の保存が失敗しないよう、画像や色を変える前に検査する。
+            try
+            {
+                XmlConvert.VerifyXmlChars(path);
+            }
+            catch (XmlException)
+            {
+                return;
+            }
+
+            // 空欄から画像を指定するときだけ白にする。差し替え・再読込・クリアでは編集中の色を保つ。
+            Apply(path, FilePath.Value.Length == 0 && path.Length != 0 ? Type.DefaultRgb(true) : Rgb);
+        }
 
         public void ClearImage() => SelectImage("");
         public void ResetToDefault() => Apply("", null);

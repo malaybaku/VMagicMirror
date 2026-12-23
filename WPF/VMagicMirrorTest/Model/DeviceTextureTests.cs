@@ -6,7 +6,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
+using System.Windows.Controls;
+using System.Windows.Data;
 using System.Xml.Serialization;
 
 namespace Baku.VMagicMirrorConfig.Test
@@ -171,6 +174,34 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(Key.Rgb, Is.EqualTo(0xABCDEF));
             vm.ResetColorCommand.Execute(null);
             Assert.That(Key.Rgb, Is.EqualTo(0x00FFFF));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        [Apartment(ApartmentState.STA)]
+        public void RejectsXmlInvalidPathWithoutChangingImageOrTint(bool hasImage)
+        {
+            var vm = new ViewModel.DeviceTextureViewModel(Key);
+            var original = hasImage ? Source : "";
+            vm.FilePath = original;
+            Key.SetColor(0x123456);
+            _ipc.Messages.Clear();
+
+            var field = new TextBox { DataContext = vm };
+            field.SetBinding(TextBox.TextProperty, new Binding(nameof(vm.FilePath))
+            {
+                Mode = BindingMode.TwoWay,
+                UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
+            });
+            field.SelectAll();
+            field.SelectedText = "C:\\images\\a\u001Bb.png";
+            field.GetBindingExpression(TextBox.TextProperty).UpdateSource();
+
+            var saved = RoundTrip().DeviceTextures.Single(t => t.Type == DeviceTexture.Key);
+            Assert.That(saved.FilePath, Is.EqualTo(original));
+            Assert.That(saved.Rgb, Is.EqualTo(0x123456));
+            Assert.That(field.Text, Is.EqualTo(original));
+            Assert.That(_ipc.Messages, Is.Empty);
         }
 
         [Test]

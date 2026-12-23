@@ -554,7 +554,12 @@ Usa esta opción si la disposición no coincide con la mano dominante del avatar
 
     <sys:String x:Key="Layout_Texture_Header">Aspecto de los dispositivos</sys:String>
     <sys:String x:Key="Layout_Texture_Tips_ButtonText">Guía de imágenes y plantillas UV</sys:String>
-    <sys:String x:Key="Layout_Texture_GameControllers">Mando y palanca arcade</sys:String>
+    <sys:String x:Key="Layout_Texture_Description">Puedes ajustar los colores de los dispositivos y cambiar sus imágenes.</sys:String>
+    <sys:String x:Key="Layout_Texture_BasicDevices">Dispositivos de entrada básicos</sys:String>
+    <sys:String x:Key="Layout_Texture_GameControllers">Dispositivos de juego</sys:String>
+    <sys:String x:Key="Layout_Texture_Image">Imagen:</sys:String>
+    <sys:String x:Key="Layout_Texture_Color">Color:</sys:String>
+    <sys:String x:Key="Layout_Texture_DefaultImage">Usando la imagen predeterminada</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">Efectos de manga</sys:String>
     <sys:String x:Key="Layout_Texture_MangaHint">Se recomienda una imagen horizontal en formato 4:3.</sys:String>
     <sys:String x:Key="Layout_Texture_Pad">Panel táctil</sys:String>

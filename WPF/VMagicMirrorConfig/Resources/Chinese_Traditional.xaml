@@ -551,7 +551,12 @@
 
     <sys:String x:Key="Layout_Texture_Header">裝置外觀</sys:String>
     <sys:String x:Key="Layout_Texture_Tips_ButtonText">查看圖片製作指南和 UV 範本</sys:String>
-    <sys:String x:Key="Layout_Texture_GameControllers">遊戲手把與大型電玩搖桿</sys:String>
+    <sys:String x:Key="Layout_Texture_Description">可以調整裝置的顏色或更換圖片。</sys:String>
+    <sys:String x:Key="Layout_Texture_BasicDevices">基本輸入裝置</sys:String>
+    <sys:String x:Key="Layout_Texture_GameControllers">遊戲裝置</sys:String>
+    <sys:String x:Key="Layout_Texture_Image">圖片：</sys:String>
+    <sys:String x:Key="Layout_Texture_Color">顏色：</sys:String>
+    <sys:String x:Key="Layout_Texture_DefaultImage">正在使用預設圖片</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">漫畫特效</sys:String>
     <sys:String x:Key="Layout_Texture_MangaHint">建議使用長寬比為 4:3 的橫向圖片。</sys:String>
     <sys:String x:Key="Layout_Texture_Pad">觸控板</sys:String>

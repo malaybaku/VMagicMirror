@@ -70,7 +70,7 @@
                                 <SolidColorBrush Color="{Binding Color.Color}"/>
                             </Rectangle.Fill>
                         </Rectangle>
-                        <Button Grid.Column="2" Style="{StaticResource ColorEditButton}" Margin="10,0,0,0"
+                        <Button Grid.Column="2" Style="{StaticResource ColorEditButton}" Margin="8,0,0,0" Padding="1,0"
                                 MinWidth="0" MinHeight="24" Height="Auto" HorizontalAlignment="Left"
                                 Command="{Binding EditColorCommand}">
                             <DockPanel>
@@ -89,13 +89,15 @@
             </StackPanel>
             <DataTemplate.Triggers>
                 <!-- 狭いときはパス欄を確保し、操作ボタンを各入力欄の下に移す。 -->
-                <DataTrigger Binding="{Binding ActualWidth, ElementName=Controls, Converter={StaticResource WidthBelowConverter}, ConverterParameter=280}" Value="True">
+                <DataTrigger Binding="{Binding ActualWidth, ElementName=Controls, Converter={StaticResource WidthBelowConverter}, ConverterParameter=310}" Value="True">
                     <Setter TargetName="ImageField" Property="Grid.ColumnSpan" Value="3"/>
                     <Setter TargetName="Browse" Property="Grid.Row" Value="1"/>
                     <Setter TargetName="Clear" Property="Grid.Row" Value="1"/>
                     <Setter TargetName="ColorField" Property="Grid.ColumnSpan" Value="3"/>
                     <Setter TargetName="ResetColor" Property="Grid.Row" Value="3"/>
-                    <Setter TargetName="BrowseColumn" Property="Width" Value="4*"/>
+                    <Setter TargetName="Browse" Property="Padding" Value="2,0"/>
+                    <Setter TargetName="ResetColor" Property="Padding" Value="0"/>
+                    <Setter TargetName="BrowseColumn" Property="Width" Value="5*"/>
                     <Setter TargetName="ResetColumn" Property="Width" Value="6*"/>
                 </DataTrigger>
             </DataTemplate.Triggers>

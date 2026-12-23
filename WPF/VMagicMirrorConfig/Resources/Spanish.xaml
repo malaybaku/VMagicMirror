@@ -553,28 +553,28 @@ Usa esta opción si la disposición no coincide con la mano dominante del avatar
     <sys:String x:Key="Layout_Gamepad">Mando</sys:String>
 
     <sys:String x:Key="Layout_Texture_Header">Aspecto de los dispositivos</sys:String>
-    <sys:String x:Key="Layout_Texture_Tips_ButtonText">Guía de imágenes y plantillas UV</sys:String>
-    <sys:String x:Key="Layout_Texture_Description">Puedes ajustar los colores de los dispositivos y cambiar sus imágenes.</sys:String>
+    <sys:String x:Key="Layout_Texture_Tips_ButtonText">Detalles (abre una página web)</sys:String>
+    <sys:String x:Key="Layout_Texture_Description" xml:space="preserve">Puedes ajustar los colores de los dispositivos y elegir archivos de imagen para sustituir las imágenes predeterminadas.
+Deja la ruta en blanco para usar la imagen predeterminada.</sys:String>
     <sys:String x:Key="Layout_Texture_BasicDevices">Dispositivos de entrada básicos</sys:String>
     <sys:String x:Key="Layout_Texture_GameControllers">Dispositivos de juego</sys:String>
     <sys:String x:Key="Layout_Texture_Image">Imagen:</sys:String>
     <sys:String x:Key="Layout_Texture_Color">Color:</sys:String>
-    <sys:String x:Key="Layout_Texture_DefaultImage">Usando la imagen predeterminada</sys:String>
+    <sys:String x:Key="Layout_Texture_DefaultImage">(Sin especificar)</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">Efectos de manga</sys:String>
     <sys:String x:Key="Layout_Texture_MangaHint">Se recomienda una imagen horizontal en formato 4:3.</sys:String>
     <sys:String x:Key="Layout_Texture_Pad">Panel táctil</sys:String>
     <sys:String x:Key="Layout_Texture_Pen">Lápiz digital</sys:String>
     <sys:String x:Key="Layout_Texture_MidiNote">Notas</sys:String>
     <sys:String x:Key="Layout_Texture_MidiKnob">Perillas</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaKeyDown">Pulsación de tecla</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaEnterKeyDown">Tecla Intro</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaClick">Clic del ratón</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaGamepadButton">Botón del mando</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaGamepadStick">Movimiento de la palanca</sys:String>
-    <sys:String x:Key="Layout_Texture_Select">Elegir PNG</sys:String>
-    <sys:String x:Key="Layout_Texture_Clear">Quitar la selección de imagen</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaKeyDown">Imagen al pulsar una tecla del teclado</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaEnterKeyDown">Imagen al pulsar Intro</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaClick">Imagen al hacer clic con el ratón</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadButton">Imagen al pulsar un botón del mando</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadStick">Imagen al mover la palanca del mando</sys:String>
+    <sys:String x:Key="Layout_Texture_Select">Examinar</sys:String>
+    <sys:String x:Key="Layout_Texture_Clear">Limpiar</sys:String>
     <sys:String x:Key="Layout_Texture_ResetColor">Restablecer color</sys:String>
-    <sys:String x:Key="Layout_Texture_LoadFailed">No se pudo cargar la imagen. Se muestra la imagen predeterminada.</sys:String>
 
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">Dispositivos</sys:String>

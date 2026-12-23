@@ -550,28 +550,28 @@ PNG 이미지와 GLB/GLTF 3D 모델을 사용할 수 있습니다.</sys:String>
     <sys:String x:Key="Layout_Gamepad">게임패드</sys:String>
 
     <sys:String x:Key="Layout_Texture_Header">기기 외형</sys:String>
-    <sys:String x:Key="Layout_Texture_Tips_ButtonText">이미지 제작 가이드 및 UV 템플릿 열기</sys:String>
-    <sys:String x:Key="Layout_Texture_Description">기기의 색상을 조정하거나 이미지를 변경할 수 있습니다.</sys:String>
+    <sys:String x:Key="Layout_Texture_Tips_ButtonText">자세히 보기(웹페이지 열기)</sys:String>
+    <sys:String x:Key="Layout_Texture_Description" xml:space="preserve">기기의 색상을 조정하거나 이미지 파일을 지정해 기본 이미지를 바꿀 수 있습니다.
+이미지 파일 경로를 비워 두면 기본 이미지가 사용됩니다.</sys:String>
     <sys:String x:Key="Layout_Texture_BasicDevices">기본 입력 기기</sys:String>
     <sys:String x:Key="Layout_Texture_GameControllers">게임용 기기</sys:String>
     <sys:String x:Key="Layout_Texture_Image">이미지:</sys:String>
     <sys:String x:Key="Layout_Texture_Color">색상:</sys:String>
-    <sys:String x:Key="Layout_Texture_DefaultImage">기본 이미지 사용 중</sys:String>
+    <sys:String x:Key="Layout_Texture_DefaultImage">(지정 안 함)</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">만화 효과</sys:String>
     <sys:String x:Key="Layout_Texture_MangaHint">가로세로 비율이 4:3인 가로형 이미지를 권장합니다.</sys:String>
     <sys:String x:Key="Layout_Texture_Pad">터치패드</sys:String>
     <sys:String x:Key="Layout_Texture_Pen">펜</sys:String>
     <sys:String x:Key="Layout_Texture_MidiNote">노트</sys:String>
     <sys:String x:Key="Layout_Texture_MidiKnob">노브</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaKeyDown">키 누르기</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaEnterKeyDown">Enter 키 누르기</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaClick">마우스 클릭</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaGamepadButton">게임패드 버튼</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaGamepadStick">스틱 움직임</sys:String>
-    <sys:String x:Key="Layout_Texture_Select">이미지 선택</sys:String>
-    <sys:String x:Key="Layout_Texture_Clear">이미지 선택 해제</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaKeyDown">키보드 키를 누를 때의 이미지</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaEnterKeyDown">Enter 키를 누를 때의 이미지</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaClick">마우스를 클릭할 때의 이미지</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadButton">게임패드 버튼을 누를 때의 이미지</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadStick">게임패드 스틱을 조작할 때의 이미지</sys:String>
+    <sys:String x:Key="Layout_Texture_Select">찾아보기</sys:String>
+    <sys:String x:Key="Layout_Texture_Clear">지우기</sys:String>
     <sys:String x:Key="Layout_Texture_ResetColor">색상 초기화</sys:String>
-    <sys:String x:Key="Layout_Texture_LoadFailed">이미지를 불러올 수 없어 기본 이미지를 표시합니다.</sys:String>
 
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">장치 연결</sys:String>

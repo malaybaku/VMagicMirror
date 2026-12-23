@@ -550,28 +550,28 @@
     <sys:String x:Key="Layout_Gamepad">遊戲手把</sys:String>
 
     <sys:String x:Key="Layout_Texture_Header">裝置外觀</sys:String>
-    <sys:String x:Key="Layout_Texture_Tips_ButtonText">查看圖片製作指南和 UV 範本</sys:String>
-    <sys:String x:Key="Layout_Texture_Description">可以調整裝置的顏色或更換圖片。</sys:String>
+    <sys:String x:Key="Layout_Texture_Tips_ButtonText">詳細資訊（開啟網頁）</sys:String>
+    <sys:String x:Key="Layout_Texture_Description" xml:space="preserve">可以調整裝置的顏色，也可以指定圖片檔案來更換預設圖片。
+將圖片檔案路徑留空即可使用預設圖片。</sys:String>
     <sys:String x:Key="Layout_Texture_BasicDevices">基本輸入裝置</sys:String>
     <sys:String x:Key="Layout_Texture_GameControllers">遊戲裝置</sys:String>
     <sys:String x:Key="Layout_Texture_Image">圖片：</sys:String>
     <sys:String x:Key="Layout_Texture_Color">顏色：</sys:String>
-    <sys:String x:Key="Layout_Texture_DefaultImage">正在使用預設圖片</sys:String>
+    <sys:String x:Key="Layout_Texture_DefaultImage">（未指定）</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">漫畫特效</sys:String>
     <sys:String x:Key="Layout_Texture_MangaHint">建議使用長寬比為 4:3 的橫向圖片。</sys:String>
     <sys:String x:Key="Layout_Texture_Pad">觸控板</sys:String>
     <sys:String x:Key="Layout_Texture_Pen">筆</sys:String>
     <sys:String x:Key="Layout_Texture_MidiNote">音符</sys:String>
     <sys:String x:Key="Layout_Texture_MidiKnob">旋鈕</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaKeyDown">按下按鍵</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaEnterKeyDown">按下 Enter 鍵</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaClick">點擊滑鼠</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaGamepadButton">遊戲手把按鈕</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaGamepadStick">移動搖桿</sys:String>
-    <sys:String x:Key="Layout_Texture_Select">選擇圖片</sys:String>
-    <sys:String x:Key="Layout_Texture_Clear">取消選取圖片</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaKeyDown">按下鍵盤按鍵時的圖片</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaEnterKeyDown">按下 Enter 鍵時的圖片</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaClick">點擊滑鼠時的圖片</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadButton">按下遊戲手把按鈕時的圖片</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadStick">操作遊戲手把搖桿時的圖片</sys:String>
+    <sys:String x:Key="Layout_Texture_Select">瀏覽</sys:String>
+    <sys:String x:Key="Layout_Texture_Clear">清除</sys:String>
     <sys:String x:Key="Layout_Texture_ResetColor">重設顏色</sys:String>
-    <sys:String x:Key="Layout_Texture_LoadFailed">無法載入圖片，目前顯示預設圖片。</sys:String>
 
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">裝置連接</sys:String>

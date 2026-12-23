@@ -18,9 +18,6 @@ namespace Baku.VMagicMirror
         
         public static Message UpdateDeviceLayout(DeviceLayoutsData data) => Message.String(VmmServerCommands.UpdateDeviceLayout, JsonUtility.ToJson(data));
 
-        public static Message DeviceTextureLoadFailed(int requestId)
-            => Message.Int(VmmServerCommands.DeviceTextureLoadFailed, requestId);
-
         public static Message ExtraBlendShapeClipNames(string names) => Message.String(VmmServerCommands.ExtraBlendShapeClipNames, names);
 
         public static Message MidiNoteOn(int noteNumber) => Message.Int(VmmServerCommands.MidiNoteOn, noteNumber);

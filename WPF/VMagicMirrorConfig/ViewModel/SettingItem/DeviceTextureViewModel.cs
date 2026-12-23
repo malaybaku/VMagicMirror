@@ -2,7 +2,6 @@ using Baku.VMagicMirror;
 using Microsoft.Win32;
 using System;
 using System.ComponentModel;
-using System.IO;
 
 namespace Baku.VMagicMirrorConfig.ViewModel
 {
@@ -25,7 +24,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             PropertyChangedEventManager.AddHandler(LanguageSelector.Instance,
                 (_, _) => RaisePropertyChanged(nameof(Name)), nameof(LanguageSelector.LanguageName));
 
-            model.FilePath.AddWeakEventHandler((_, _) => RaisePropertyChanged(nameof(FileName)));
+            model.FilePath.AddWeakEventHandler((_, _) => RaisePropertyChanged(nameof(FilePath)));
             Color = new RgbColorBinding(model.R, model.G, model.B);
             SelectCommand = new ActionCommand(SelectImage);
             ClearCommand = new ActionCommand(model.ClearImage);
@@ -35,9 +34,11 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         }
 
         public string Name => LocalizedString.GetString(_nameKey);
-        public RProperty<string> FilePath => _model.FilePath;
-        public string FileName => Path.GetFileName(FilePath.Value);
-        public RProperty<bool> LoadFailed => _model.LoadFailed;
+        public string FilePath
+        {
+            get => _model.FilePath.Value;
+            set => _model.SelectImage(value);
+        }
         public bool HasColor => _model.HasColor;
         public RgbColorBinding Color { get; }
         public ActionCommand SelectCommand { get; }

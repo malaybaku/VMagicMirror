@@ -559,28 +559,28 @@ png画像やglb/gltfモデルが利用可能です。</sys:String>
     <sys:String x:Key="Layout_Gamepad">ゲームパッド</sys:String>    
 
     <sys:String x:Key="Layout_Texture_Header">デバイスの見た目</sys:String>
-    <sys:String x:Key="Layout_Texture_Tips_ButtonText">画像の作り方・UVテンプレートを開く</sys:String>
-    <sys:String x:Key="Layout_Texture_Description">デバイスの色を調整したり、画像を差し替えたりできます。</sys:String>
+    <sys:String x:Key="Layout_Texture_Tips_ButtonText">詳細 (webページを開きます)</sys:String>
+    <sys:String x:Key="Layout_Texture_Description" xml:space="preserve">デバイスの色を調整したり、画像をファイル指定で差し替えたりできます。
+画像ファイルの指定を空にすることで、デフォルト画像が使われます。</sys:String>
     <sys:String x:Key="Layout_Texture_BasicDevices">基本操作デバイス</sys:String>
     <sys:String x:Key="Layout_Texture_GameControllers">ゲーム用デバイス</sys:String>
-    <sys:String x:Key="Layout_Texture_Image">画像：</sys:String>
-    <sys:String x:Key="Layout_Texture_Color">色：</sys:String>
-    <sys:String x:Key="Layout_Texture_DefaultImage">デフォルト画像を使用中</sys:String>
+    <sys:String x:Key="Layout_Texture_Image">画像: </sys:String>
+    <sys:String x:Key="Layout_Texture_Color">色: </sys:String>
+    <sys:String x:Key="Layout_Texture_DefaultImage">(指定なし)</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">マンガ風エフェクト</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaHint">横長の4:3の画像を推奨します。</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaHint">※横長の4:3の画像を推奨</sys:String>
     <sys:String x:Key="Layout_Texture_Pad">タッチパッド</sys:String>
     <sys:String x:Key="Layout_Texture_Pen">ペン</sys:String>
     <sys:String x:Key="Layout_Texture_MidiNote">ノート</sys:String>
     <sys:String x:Key="Layout_Texture_MidiKnob">ノブ</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaKeyDown">キー押下</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaEnterKeyDown">Enterキー押下</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaClick">マウスクリック</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaGamepadButton">ゲームパッドのボタン</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaGamepadStick">スティック操作</sys:String>
-    <sys:String x:Key="Layout_Texture_Select">画像を選択</sys:String>
-    <sys:String x:Key="Layout_Texture_Clear">画像の指定を解除</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaKeyDown">キーボード押下時の画像</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaEnterKeyDown">Enterキー押下時の画像</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaClick">マウスクリック時の画像</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadButton">ゲームパッドのボタンを押したときの画像</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadStick">ゲームパッドのスティック操作時の画像</sys:String>
+    <sys:String x:Key="Layout_Texture_Select">参照</sys:String>
+    <sys:String x:Key="Layout_Texture_Clear">クリア</sys:String>
     <sys:String x:Key="Layout_Texture_ResetColor">色をリセット</sys:String>
-    <sys:String x:Key="Layout_Texture_LoadFailed">画像を読み込めないため、標準の画像を表示しています。</sys:String>
     
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">デバイス接続</sys:String>

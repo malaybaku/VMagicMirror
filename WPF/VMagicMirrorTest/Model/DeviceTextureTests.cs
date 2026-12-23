@@ -20,11 +20,8 @@ namespace Baku.VMagicMirrorConfig.Test
             public Task<string> QueryMessageAsync(Message message) => throw new NotSupportedException();
             public void Start() { }
             public void Stop() { }
-            public event Action<CommandReceivedData> ReceivedCommand;
+            public event Action<CommandReceivedData> ReceivedCommand { add { } remove { } }
             public event EventHandler<QueryReceivedEventArgs> ReceivedQuery { add { } remove { } }
-
-            public void Fail(int requestId) => ReceivedCommand?.Invoke(new CommandReceivedData(
-                MessageSerializer.Int((ushort)VmmServerCommands.DeviceTextureLoadFailed, requestId)));
 
             public DeviceTextureRequest LastRequest => JsonConvert.DeserializeObject<DeviceTextureRequest>(
                 MessageDeserializer.ToString(Messages.Last(m => m.Command == VmmCommands.SetDeviceTexture).Data));
@@ -87,7 +84,7 @@ namespace Baku.VMagicMirrorConfig.Test
             _layout = new LayoutSettingModel(_ipc, _ipc, TextureDir);
             _layout.Load(cleared);
             Assert.That(Key.FilePath.Value, Is.Empty);
-            Assert.That(Key.Rgb, Is.EqualTo(0x00FFFF));
+            Assert.That(Key.Rgb, Is.EqualTo(0xFFFFFF));
             Assert.That(File.ReadAllText(LegacyKey), Is.EqualTo("legacy"));
         }
 
@@ -134,9 +131,9 @@ namespace Baku.VMagicMirrorConfig.Test
             Key.SetColor(0xFF0000);
             Key.SelectImage(Source);
             Assert.That(Key.Rgb, Is.EqualTo(0xFFFFFF));
-            var first = _ipc.LastRequest;
+            _ipc.Messages.Clear();
             Key.SelectImage(Source);
-            Assert.That(_ipc.LastRequest.RequestId, Is.Not.EqualTo(first.RequestId));
+            Assert.That(_ipc.Messages.Single().Command, Is.EqualTo(VmmCommands.SetDeviceTexture));
             Key.SetColor(0x112233);
             Key.SetColor(Key.DefaultRgb);
             Assert.That(Key.Rgb, Is.EqualTo(0xFFFFFF));
@@ -149,30 +146,59 @@ namespace Baku.VMagicMirrorConfig.Test
         }
 
         [Test]
-        public void FailedLoadKeepsPathAndTintAndIgnoresLateErrors()
+        public void EditingAndClearingPathsKeepTintUntilTheNextFirstSelection()
         {
-            Key.SelectImage(Source);
+            var vm = new ViewModel.DeviceTextureViewModel(Key);
+            vm.FilePath = Source;
             Key.SetColor(0xABCDEF);
-            var saved = RoundTrip();
-            File.Delete(Source);
-            Directory.CreateDirectory(TextureDir);
-            File.WriteAllText(LegacyKey, "other");
-            _layout.Load(saved);
-            var failed = _ipc.LastRequest;
-            _ipc.Fail(failed.RequestId);
-            Assert.That(Key.LoadFailed.Value, Is.True);
-            Assert.That(_layout.DeviceTextures.Count(t => t.LoadFailed.Value), Is.EqualTo(1));
-            var missing = RoundTrip();
-            File.WriteAllText(Source, "restored");
-            _layout.Load(missing);
-            Assert.That(_ipc.LastRequest.FilePath, Is.EqualTo(Source));
+            vm.FilePath = Path.Combine(_dir.FullName, "missing.png");
             Assert.That(_ipc.LastRequest.Rgb, Is.EqualTo(0xABCDEF));
-            _ipc.Fail(failed.RequestId);
-            Assert.That(Key.LoadFailed.Value, Is.False);
-            _ipc.Fail(_ipc.LastRequest.RequestId);
-            Key.ClearImage();
-            Assert.That(Key.LoadFailed.Value, Is.False);
+            vm.FilePath = "?:invalid";
+            Assert.That(_ipc.LastRequest.FilePath, Is.EqualTo("?:invalid"));
+            var saved = RoundTrip();
+            vm.ClearCommand.Execute(null);
+            Assert.That(vm.FilePath, Is.Empty);
             Assert.That(_ipc.LastRequest.FilePath, Is.Empty);
+            Assert.That(_ipc.LastRequest.Rgb, Is.EqualTo(0xABCDEF));
+            vm.ClearCommand.Execute(null);
+            Assert.That(Key.Rgb, Is.EqualTo(0xABCDEF));
+            vm.FilePath = Source;
+            Assert.That(Key.Rgb, Is.EqualTo(0xFFFFFF));
+            _layout.Load(saved);
+            Assert.That(vm.FilePath, Is.EqualTo("?:invalid"));
+            Assert.That(Key.Rgb, Is.EqualTo(0xABCDEF));
+            vm.FilePath = "";
+            Assert.That(Key.Rgb, Is.EqualTo(0xABCDEF));
+            vm.ResetColorCommand.Execute(null);
+            Assert.That(Key.Rgb, Is.EqualTo(0x00FFFF));
+        }
+
+        [Test]
+        public void ResetDeviceTexturesOnlyRestoresAppearance()
+        {
+            Directory.CreateDirectory(TextureDir);
+            File.WriteAllText(LegacyKey, "legacy");
+            _layout.HidVisibility.Value = false;
+            _layout.CameraFov.Value = 43;
+            _layout.DeviceLayout.Value = "layout";
+            foreach (var texture in _layout.DeviceTextures)
+            {
+                if (texture != Key) texture.SelectImage(Source);
+                texture.SetColor(0x123456);
+            }
+            _ipc.Messages.Clear();
+            _layout.ResetDeviceTextures();
+            Assert.That(_ipc.Messages, Has.Count.EqualTo(13));
+            Assert.That(_ipc.Messages.All(m => m.Command == VmmCommands.SetDeviceTexture), Is.True);
+            Assert.That(_layout.HidVisibility.Value, Is.False);
+            Assert.That(_layout.CameraFov.Value, Is.EqualTo(43));
+            Assert.That(_layout.DeviceLayout.Value, Is.EqualTo("layout"));
+            foreach (var texture in _layout.DeviceTextures)
+            {
+                Assert.That(texture.FilePath.Value, Is.Empty);
+                Assert.That(texture.Rgb, Is.EqualTo(texture.Type.DefaultRgb(false)));
+            }
+            Assert.That(File.ReadAllText(LegacyKey), Is.EqualTo("legacy"));
         }
 
         [Test]

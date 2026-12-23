@@ -1,21 +1,17 @@
 using Baku.VMagicMirror;
 using System;
 using System.IO;
-using System.Threading;
 
 namespace Baku.VMagicMirrorConfig
 {
     internal sealed class DeviceTextureModel
     {
-        private static int _nextRequestId;
-        private int _requestId;
         private readonly IMessageSender _sender;
         private readonly string _legacyPath;
         private bool _settingColor;
 
         public DeviceTexture Type { get; }
         public RProperty<string> FilePath { get; } = new("");
-        public RProperty<bool> LoadFailed { get; } = new(false);
         public bool HasColor => !Type.IsManga();
         public int DefaultRgb => Type.DefaultRgb(FilePath.Value.Length != 0);
         public RProperty<int> R { get; }
@@ -50,33 +46,28 @@ namespace Baku.VMagicMirrorConfig
             Apply(path, setting?.Rgb);
         }
 
-        public void SelectImage(string path) => Apply(Path.GetFullPath(path), null);
-        public void ClearImage() => Apply("", null);
+        // 空欄から画像を指定するときだけ白にする。差し替え・再読込・クリアでは編集中の色を保つ。
+        public void SelectImage(string path)
+            => Apply(path, FilePath.Value.Length == 0 && path.Length != 0 ? Type.DefaultRgb(true) : Rgb);
+
+        public void ClearImage() => SelectImage("");
+        public void ResetToDefault() => Apply("", null);
 
         private void Apply(string path, int? rgb)
         {
             var wasDefault = FilePath.Value.Length == 0;
             var previous = Rgb;
             FilePath.Value = path;
-            LoadFailed.Value = false;
             SetComponents(rgb ?? DefaultRgb);
 
             // カスタム画像は同一パスでも再読込する。標準画像同士で変化がなければ送信不要。
             if (wasDefault && path.Length == 0 && Rgb == previous) return;
-            _requestId = Interlocked.Increment(ref _nextRequestId);
             _sender.SendMessage(MessageFactory.SetDeviceTexture(new DeviceTextureRequest
             {
                 Type = Type,
                 FilePath = path,
                 Rgb = Rgb,
-                RequestId = _requestId,
             }));
-        }
-
-        public void OnLoadFailed(int requestId)
-        {
-            // スロット切り替えや同じファイルの再選択より前の失敗通知は無視する。
-            if (requestId == _requestId && FilePath.Value.Length != 0) LoadFailed.Value = true;
         }
 
         public void SetColor(int rgb)

@@ -52,6 +52,9 @@ namespace Baku.VMagicMirrorConfig.ViewModel
                 () => SettingResetUtils.ResetSingleCategoryAsync(_model.ResetDeviceLayout)
                 );
 
+            ResetDeviceTexturesCommand = new ActionCommand(
+                () => SettingResetUtils.ResetSingleCategoryAsync(_model.ResetDeviceTextures)
+                );
             ResetDeviceVisibilityAndEffectCommand = new ActionCommand(
                 () => SettingResetUtils.ResetSingleCategoryAsync(() => 
                 {
@@ -160,6 +163,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         public ActionCommand MirrorDeviceLayoutCommand { get; }
         public ActionCommand ResetDeviceLayoutCommand { get; }
+        public ActionCommand ResetDeviceTexturesCommand { get; }
         public ActionCommand ResetDeviceVisibilityAndEffectCommand { get; }
         public ActionCommand ResetCameraSettingCommand { get; }
         public ActionCommand ResetMidiSettingCommand { get; }

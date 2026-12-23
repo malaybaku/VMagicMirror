@@ -8,7 +8,6 @@ namespace Baku.VMagicMirror
         public DeviceTexture Type;
         public string FilePath;
         public int Rgb;
-        public int RequestId;
     }
 
     public enum DeviceTexture

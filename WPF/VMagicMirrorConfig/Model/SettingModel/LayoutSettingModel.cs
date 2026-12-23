@@ -234,12 +234,17 @@ namespace Baku.VMagicMirrorConfig
             MidiControllerVisibility.Value = setting.MidiControllerVisibility;
         }
 
+        public void ResetDeviceTextures()
+        {
+            foreach (var texture in DeviceTextures) texture.ResetToDefault();
+        }
+
         public override void ResetToDefault()
         {
             ResetHidSetting();
             ResetMidiSetting();
             ResetCameraSetting();
-            foreach (var texture in DeviceTextures) texture.ClearImage();
+            ResetDeviceTextures();
         }
 
         #endregion
@@ -250,11 +255,6 @@ namespace Baku.VMagicMirrorConfig
             {
                 //NOTE: Unity側から来た値なため、送り返さないでよいことに注意
                 DeviceLayout.SilentSet(e.GetStringValue());
-            }
-            else if (e.Command is VMagicMirror.VmmServerCommands.DeviceTextureLoadFailed)
-            {
-                var id = e.ToInt();
-                foreach (var texture in DeviceTextures) texture.OnLoadFailed(id);
             }
         }
     }

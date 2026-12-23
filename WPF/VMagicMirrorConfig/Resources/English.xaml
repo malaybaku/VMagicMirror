@@ -556,28 +556,28 @@ Use this when the layout doesn’t match the avatar’s dominant hand.</sys:Stri
     <sys:String x:Key="Layout_Gamepad">Gamepad</sys:String>    
     
     <sys:String x:Key="Layout_Texture_Header">Device appearance</sys:String>
-    <sys:String x:Key="Layout_Texture_Tips_ButtonText">Image guide and UV templates</sys:String>
-    <sys:String x:Key="Layout_Texture_Description">Adjust device colors and replace images.</sys:String>
+    <sys:String x:Key="Layout_Texture_Tips_ButtonText">Details (opens a web page)</sys:String>
+    <sys:String x:Key="Layout_Texture_Description" xml:space="preserve">Adjust device colors or choose image files to replace the default images.
+Leave the file path blank to use the default image.</sys:String>
     <sys:String x:Key="Layout_Texture_BasicDevices">Basic input devices</sys:String>
     <sys:String x:Key="Layout_Texture_GameControllers">Gaming devices</sys:String>
     <sys:String x:Key="Layout_Texture_Image">Image:</sys:String>
     <sys:String x:Key="Layout_Texture_Color">Color:</sys:String>
-    <sys:String x:Key="Layout_Texture_DefaultImage">Using default image</sys:String>
+    <sys:String x:Key="Layout_Texture_DefaultImage">(None)</sys:String>
     <sys:String x:Key="Layout_Texture_Manga">Manga effects</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaHint">Use a landscape image with a 4:3 aspect ratio.</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaHint">Recommended: a landscape image with a 4:3 aspect ratio.</sys:String>
     <sys:String x:Key="Layout_Texture_Pad">Touchpad</sys:String>
     <sys:String x:Key="Layout_Texture_Pen">Pen</sys:String>
     <sys:String x:Key="Layout_Texture_MidiNote">Notes</sys:String>
     <sys:String x:Key="Layout_Texture_MidiKnob">Knobs</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaKeyDown">Key press</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaEnterKeyDown">Enter key</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaClick">Mouse click</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaGamepadButton">Gamepad button</sys:String>
-    <sys:String x:Key="Layout_Texture_MangaGamepadStick">Stick movement</sys:String>
-    <sys:String x:Key="Layout_Texture_Select">Choose PNG</sys:String>
-    <sys:String x:Key="Layout_Texture_Clear">Clear image selection</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaKeyDown">Image for keyboard presses</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaEnterKeyDown">Image for Enter key presses</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaClick">Image for mouse clicks</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadButton">Image for gamepad button presses</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadStick">Image for gamepad stick movement</sys:String>
+    <sys:String x:Key="Layout_Texture_Select">Browse</sys:String>
+    <sys:String x:Key="Layout_Texture_Clear">Clear</sys:String>
     <sys:String x:Key="Layout_Texture_ResetColor">Reset color</sys:String>
-    <sys:String x:Key="Layout_Texture_LoadFailed">Unable to load the image. Showing the default image.</sys:String>
     
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">Devices</sys:String>

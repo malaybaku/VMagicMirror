@@ -1,7 +1,9 @@
 ﻿using Newtonsoft.Json;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace Baku.VMagicMirrorConfig
 {
@@ -12,10 +14,13 @@ namespace Baku.VMagicMirrorConfig
         {
         }
 
-        public AccessorySettingModel(IMessageSender sender, IMessageReceiver receiver) : base(sender)
+        private readonly string _accessoryDir;
+
+        public AccessorySettingModel(IMessageSender sender, IMessageReceiver receiver, string? accessoryDir = null) : base(sender)
         {
             receiver.ReceivedCommand += OnReceivedCommand;
-            Files = AccessoryFile.LoadAccessoryFiles(SpecialFilePath.AccessoryFileDir);
+            _accessoryDir = accessoryDir ?? SpecialFilePath.AccessoryFileDir;
+            Files = AccessoryFile.LoadAccessoryFiles(_accessoryDir);
         }
 
         /// <summary>
@@ -59,12 +64,56 @@ namespace Baku.VMagicMirrorConfig
         public void NotifyItemNameMaybeChanged(AccessoryItemSetting item)
             => ItemNameMaybeChanged?.Invoke(item);
 
+        public async Task<(List<string> Duplicates, List<string> Failed)> ImportFilesAsync(string[] paths)
+        {
+            var duplicates = new List<string>();
+            var failed = new List<string>();
+            var copied = false;
+            await Task.Run(() =>
+            {
+                foreach (var path in paths)
+                {
+                    var name = Path.GetFileName(path);
+                    // WPFとUnityの両方が小文字の拡張子だけを読み込む。
+                    var extension = Path.GetExtension(name).ToLowerInvariant();
+                    if (extension is not (".png" or ".glb"))
+                    {
+                        failed.Add(name);
+                        continue;
+                    }
+
+                    var destination = Path.Combine(_accessoryDir, Path.ChangeExtension(name, extension));
+                    try
+                    {
+                        Directory.CreateDirectory(_accessoryDir);
+                        File.Copy(path, destination, overwrite: false);
+                        copied = true;
+                    }
+                    catch (IOException) when (File.Exists(destination))
+                    {
+                        duplicates.Add(name);
+                    }
+                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                    {
+                        failed.Add(name);
+                    }
+                }
+            });
+
+            // 一覧とレイアウトはUIスレッドでまとめて更新する。
+            if (copied)
+            {
+                RefreshFiles();
+            }
+            return (duplicates, failed);
+        }
+
         /// <summary>
         /// アクセサリのフォルダを読み込み直すことで、明示的にアクセサリ一覧を更新します。
         /// </summary>
         public void RefreshFiles()
         {
-            Files = AccessoryFile.LoadAccessoryFiles(SpecialFilePath.AccessoryFileDir);
+            Files = AccessoryFile.LoadAccessoryFiles(_accessoryDir);
             (Items, var missingFileIds) = FilterExistingItems(Items);
             ItemRefreshed?.Invoke();
             

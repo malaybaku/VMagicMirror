@@ -66,6 +66,15 @@ namespace Baku.VMagicMirrorConfig
                 case HotKeyActions.SetCamera:
                     _layoutSetting.QuickLoadViewPoint(content.ArgNumber);
                     break;
+                case HotKeyActions.EnableFreeCameraMode:
+                    _layoutSetting.EnableFreeCameraMode.Value = true;
+                    break;
+                case HotKeyActions.DisableFreeCameraMode:
+                    _layoutSetting.EnableFreeCameraMode.Value = false;
+                    break;
+                case HotKeyActions.ToggleFreeCameraMode:
+                    _layoutSetting.EnableFreeCameraMode.Value = !_layoutSetting.EnableFreeCameraMode.Value;
+                    break;
                 case HotKeyActions.SetBodyMotionStyle:
                     SetMotionStyle(content.ArgNumber);
                     break;

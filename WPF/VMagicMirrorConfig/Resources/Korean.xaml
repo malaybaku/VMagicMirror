@@ -64,6 +64,10 @@
     <sys:String x:Key="Home_LoadPrevSetting">이전 버전 설정 불러오기</sys:String>
 
     <sys:String x:Key="Home_OtherSettings_Header">기타 설정</sys:String>
+    <sys:String x:Key="Home_Appearance">모양</sys:String>
+    <sys:String x:Key="Home_Appearance_System">시스템 설정 따르기</sys:String>
+    <sys:String x:Key="Home_Appearance_Light">라이트</sys:String>
+    <sys:String x:Key="Home_Appearance_Dark">다크</sys:String>
     <sys:String x:Key="Home_TranslationNotice">일부 번역이 부정확할 수 있습니다. 필요하면 영어로 전환해 확인하세요.</sys:String>
     <sys:String x:Key="Home_ActivateOnStartupHeader">Windows 시작 시 실행</sys:String>
     <sys:String x:Key="Home_MinimizeOnLaunch">실행 시 제어판 최소화</sys:String>

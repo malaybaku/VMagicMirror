@@ -64,6 +64,10 @@
     <sys:String x:Key="Home_LoadPrevSetting">載入舊版本設定</sys:String>
 
     <sys:String x:Key="Home_OtherSettings_Header">其他設定</sys:String>
+    <sys:String x:Key="Home_Appearance">外觀</sys:String>
+    <sys:String x:Key="Home_Appearance_System">跟隨系統</sys:String>
+    <sys:String x:Key="Home_Appearance_Light">淺色</sys:String>
+    <sys:String x:Key="Home_Appearance_Dark">深色</sys:String>
     <sys:String x:Key="Home_TranslationNotice">部分翻譯可能不準確。如有需要，請切換至英文確認。</sys:String>
     <sys:String x:Key="Home_ActivateOnStartupHeader">隨 Windows 啟動</sys:String>
     <sys:String x:Key="Home_MinimizeOnLaunch">啟動時最小化控制面板</sys:String>

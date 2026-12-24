@@ -35,6 +35,7 @@ namespace Baku.VMagicMirror.Installer
             
             // NOTE: マンガ風パーティクルは構造上はほかのパーティクルと違ってデバイス類との関連が薄いが、似てはいるのでここで管理してる
             container.BindInstance(mangaParticleView);
+            container.BindInterfacesAndSelfTo<DeviceTextureController>().AsSingle();
             container.BindInterfacesTo<MangaParticleController>().AsSingle();
 
             container.BindInstance(hidTransformController);

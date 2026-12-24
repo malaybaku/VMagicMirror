@@ -37,7 +37,13 @@ namespace Baku.VMagicMirror
         private Mesh _rightMesh;
 
         [Inject]
-        public void Initialize(IDevicesRoot parent) => transform.parent = parent.Transform;
+        public void Initialize(IDevicesRoot parent, DeviceTextureController textures)
+        {
+            transform.parent = parent.Transform;
+            var material = textures.GetMaterial(DeviceTexture.Key);
+            GetComponent<MeshRenderer>().sharedMaterial = material;
+            rightHandMeshFilter.GetComponent<MeshRenderer>().sharedMaterial = material;
+        }
 
         private void Awake()
         {
@@ -84,9 +90,6 @@ namespace Baku.VMagicMirror
             (_leftMesh, _rightMesh) = builder.Build();
             GetComponent<MeshFilter>().sharedMesh = _leftMesh;
             rightHandMeshFilter.sharedMesh = _rightMesh;
-            var material = HIDMaterialUtil.Instance.GetKeyMaterial();
-            GetComponent<MeshRenderer>().sharedMaterial = material;
-            rightHandMeshFilter.GetComponent<MeshRenderer>().sharedMaterial = material;
         }
 
         private void OnDestroy()

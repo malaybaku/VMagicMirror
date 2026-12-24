@@ -63,31 +63,25 @@ namespace Baku.VMagicMirror
             _gamepadStickMoveIndex = (_gamepadStickMoveIndex + 1) % gamepadStickMoves.Length;
         }
 
-        public void SetKeyDownTexture(Texture2D texture)
+        public void SetTexture(DeviceTexture type, Texture2D texture)
         {
-            foreach (var target in normalKeyDowns)
+            switch (type)
             {
-                target.SetTexture(texture);
-            }
-        }
-        public void SetEnterKeyDownTexture(Texture2D texture) => enterKeyDown.SetTexture(texture);
-
-        public void SetMouseClickTexture(Texture2D texture) => mouseButtonDown.SetTexture(texture);
-        public void SetMouseMoveTexture(Texture2D texture) => mouseMove.SetTexture(texture);
-        
-        public void SetGamepadButtonDownTexture(Texture2D texture)
-        {
-            foreach (var target in gamepadButtonDowns)
-            {
-                target.SetTexture(texture);
-            }
-        }
-
-        public void SetGamepadStickTexture(Texture2D texture)
-        {
-            foreach (var target in gamepadStickMoves)
-            {
-                target.SetTexture(texture);
+                case DeviceTexture.MangaKeyDown:
+                    foreach (var target in normalKeyDowns) target.SetTexture(texture);
+                    break;
+                case DeviceTexture.MangaEnterKeyDown:
+                    enterKeyDown.SetTexture(texture);
+                    break;
+                case DeviceTexture.MangaClick:
+                    mouseButtonDown.SetTexture(texture);
+                    break;
+                case DeviceTexture.MangaGamepadButton:
+                    foreach (var target in gamepadButtonDowns) target.SetTexture(texture);
+                    break;
+                case DeviceTexture.MangaGamepadStick:
+                    foreach (var target in gamepadStickMoves) target.SetTexture(texture);
+                    break;
             }
         }
     }

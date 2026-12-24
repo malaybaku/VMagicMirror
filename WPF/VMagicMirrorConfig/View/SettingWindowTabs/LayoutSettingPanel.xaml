@@ -15,8 +15,93 @@
         <vm:LayoutSettingViewModel />
     </UserControl.DataContext>
     <UserControl.Resources>
-        <view:BooleanReverseConverter x:Key="BooleanReverseConverter"/>
         <view:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
+        <view:WidthBelowConverter x:Key="WidthBelowConverter"/>
+        <BooleanToVisibilityConverter x:Key="TextureVisibility"/>
+        <Style x:Key="TextureButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+            <Setter Property="Padding" Value="4,0"/>
+            <Setter Property="Margin" Value="4,3"/>
+            <Setter Property="MinWidth" Value="0"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="Height" Value="Auto"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <DataTemplate DataType="{x:Type vm:DeviceTextureViewModel}">
+            <StackPanel Margin="48,8,28,8">
+                <TextBlock Text="{Binding Name}" Margin="0,0,0,2" FontWeight="Bold" TextWrapping="Wrap"/>
+                <Grid x:Name="Controls" Margin="12,0,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition x:Name="BrowseColumn" Width="Auto"/>
+                        <ColumnDefinition x:Name="ResetColumn" Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel x:Name="ImageField" Margin="0,3,6,3">
+                        <TextBlock Text="{DynamicResource Layout_Texture_Image}" Margin="0,0,6,0"/>
+                        <TextBox Text="{Binding FilePath, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                 KeyDown="TexturePath_KeyDown" Margin="0" FontSize="12"
+                                 md:HintAssist.Hint="{DynamicResource Layout_Texture_FilePathHint}"
+                                 AutomationProperties.Name="{Binding Name}"/>
+                    </DockPanel>
+                    <Button x:Name="Browse" Grid.Column="1" Style="{StaticResource TextureButton}"
+                            Command="{Binding SelectCommand}">
+                        <TextBlock Text="{DynamicResource Layout_Texture_Select}" Margin="0" TextWrapping="Wrap"/>
+                    </Button>
+                    <Button x:Name="Clear" Grid.Column="2" Style="{StaticResource TextureButton}"
+                            Command="{Binding ClearCommand}">
+                        <TextBlock Text="{DynamicResource Layout_Texture_Clear}" Margin="0" TextWrapping="Wrap"/>
+                    </Button>
+                    <Grid x:Name="ColorField" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,3,4,3"
+                          Visibility="{Binding HasColor, Converter={StaticResource TextureVisibility}}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*" MinWidth="24" MaxWidth="64"/>
+                            <ColumnDefinition Width="3*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{DynamicResource Layout_Texture_Color}" Margin="0,0,6,0"/>
+                        <Rectangle Grid.Column="1" Style="{StaticResource ColorSampleRectangle}"
+                                   Width="Auto" HorizontalAlignment="Stretch" Margin="0">
+                            <Rectangle.Fill>
+                                <SolidColorBrush Color="{Binding Color.Color}"/>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                        <Button Grid.Column="2" Style="{StaticResource ColorEditButton}" Margin="8,0,0,0" Padding="1,0"
+                                MinWidth="0" MinHeight="24" Height="Auto" HorizontalAlignment="Left"
+                                Command="{Binding EditColorCommand}">
+                            <DockPanel>
+                                <md:PackIcon Style="{StaticResource ColorEditButtonIcon}"/>
+                                <TextBlock Text="{DynamicResource Setting_EditColor}" Style="{StaticResource ColorEditButtonText}"
+                                           TextWrapping="Wrap"/>
+                            </DockPanel>
+                        </Button>
+                    </Grid>
+                    <Button x:Name="ResetColor" Grid.Row="2" Grid.Column="2" Style="{StaticResource TextureButton}"
+                            Command="{Binding ResetColorCommand}"
+                            Visibility="{Binding HasColor, Converter={StaticResource TextureVisibility}}">
+                        <TextBlock Text="{DynamicResource Layout_Texture_ResetColor}" Margin="0" TextWrapping="Wrap"/>
+                    </Button>
+                </Grid>
+            </StackPanel>
+            <DataTemplate.Triggers>
+                <!-- 狭いときはパス欄を確保し、操作ボタンを各入力欄の下に移す。 -->
+                <DataTrigger Binding="{Binding ActualWidth, ElementName=Controls, Converter={StaticResource WidthBelowConverter}, ConverterParameter=310}" Value="True">
+                    <Setter TargetName="ImageField" Property="Grid.ColumnSpan" Value="3"/>
+                    <Setter TargetName="Browse" Property="Grid.Row" Value="1"/>
+                    <Setter TargetName="Clear" Property="Grid.Row" Value="1"/>
+                    <Setter TargetName="ColorField" Property="Grid.ColumnSpan" Value="3"/>
+                    <Setter TargetName="ResetColor" Property="Grid.Row" Value="3"/>
+                    <Setter TargetName="Browse" Property="Padding" Value="2,0"/>
+                    <Setter TargetName="ResetColor" Property="Padding" Value="0"/>
+                    <Setter TargetName="BrowseColumn" Property="Width" Value="5*"/>
+                    <Setter TargetName="ResetColumn" Property="Width" Value="6*"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
         <Style TargetType="md:PackIcon" x:Key="HeaderPackIcon">
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="Width" Value="20"/>
@@ -286,17 +371,42 @@
                         </ComboBox>
                     </Grid>
 
-                    <TextBlock Margin="10,20,10,5" Text="{DynamicResource Layout_Texture_Tips_Notice}"/>
+                </StackPanel>
+            </Border>
 
-                    <Button Grid.Row="0" Style="{StaticResource MaterialDesignOutlinedButton}"
-                            Padding="0"
-                            Margin="10,0,10,10"
-                            HorizontalAlignment="Left"
-                            Command="{Binding OpenTextureReplaceTipsUrlCommand}"
-                            Content="{DynamicResource Layout_Texture_Tips_ButtonText}"
-                            />
-
-
+            <Border Style="{StaticResource SideMarginSectionBorder}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="5">
+                        <md:PackIcon Kind="Palette" Style="{StaticResource SettingHeaderPackIcon}"/>
+                        <TextBlock Text="{DynamicResource Layout_Texture_Header}"
+                                   Style="{StaticResource HeaderText}" Margin="5"/>
+                        <Button Style="{StaticResource CategorySettingResetButton}"
+                                Command="{Binding ResetDeviceTexturesCommand}"/>
+                    </StackPanel>
+                    <TextBlock Text="{DynamicResource Layout_Texture_Description}" TextWrapping="Wrap" Margin="10,0,10,6"/>
+                    <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                            Padding="8,0" Margin="10,4,10,10" HorizontalAlignment="Right"
+                            Height="Auto" MinHeight="30" Command="{Binding OpenLayoutDocUrlCommand}">
+                        <TextBlock TextWrapping="Wrap" Text="{DynamicResource Layout_Texture_Tips_ButtonText}"/>
+                    </Button>
+                    <Expander IsExpanded="True">
+                        <Expander.Header>
+                            <TextBlock Text="{DynamicResource Layout_Texture_BasicDevices}" TextWrapping="Wrap"/>
+                        </Expander.Header>
+                        <ItemsControl ItemsSource="{Binding BasicTextures}"/>
+                    </Expander>
+                    <Expander Header="{DynamicResource Layout_Texture_GameControllers}">
+                        <ItemsControl ItemsSource="{Binding GamepadTextures}"/>
+                    </Expander>
+                    <Expander Header="{DynamicResource Layout_MidiVisible}">
+                        <ItemsControl ItemsSource="{Binding MidiTextures}"/>
+                    </Expander>
+                    <Expander Header="{DynamicResource Layout_Texture_Manga}">
+                        <StackPanel>
+                            <TextBlock Margin="48,2,4,2" TextWrapping="Wrap" Text="{DynamicResource Layout_Texture_MangaHint}"/>
+                            <ItemsControl ItemsSource="{Binding MangaTextures}"/>
+                        </StackPanel>
+                    </Expander>
                 </StackPanel>
             </Border>
 

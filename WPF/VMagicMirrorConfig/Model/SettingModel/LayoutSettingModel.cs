@@ -1,6 +1,7 @@
 ﻿using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Baku.VMagicMirrorConfig
@@ -14,9 +15,13 @@ namespace Baku.VMagicMirrorConfig
         {
         }
 
-        public LayoutSettingModel(IMessageSender sender, IMessageReceiver receiver) : base(sender)
+        public LayoutSettingModel(IMessageSender sender, IMessageReceiver receiver, string? textureDir = null) : base(sender)
         {
             var s = LayoutSetting.Default;
+            DeviceTextures = Enum.GetValues<VMagicMirror.DeviceTexture>()
+                .Where(type => type != VMagicMirror.DeviceTexture.CarHandle)
+                .Select(type => new DeviceTextureModel(type, textureDir ?? SpecialFilePath.TextureFileDir, sender))
+                .ToArray();
 
             CameraFov = new RProperty<int>(s.CameraFov, i => SendMessage(MessageFactory.CameraFov(i)));
             EnableMidiRead = new RProperty<bool>(
@@ -68,6 +73,7 @@ namespace Baku.VMagicMirrorConfig
         public RProperty<int> SelectedTypingEffectId { get; }
 
         public RProperty<bool> HideUnusedDevices { get; }
+        public DeviceTextureModel[] DeviceTextures { get; }
 
         //NOTE: この2つの値はファイルには保存しない
         public RProperty<bool> EnableFreeCameraMode { get; }
@@ -172,9 +178,20 @@ namespace Baku.VMagicMirrorConfig
             }
         }
 
-        // 空文字同士でも利き手によって初期配置が異なる。MotionSetting のロード後に必ず送る。
+        protected override void AfterSave(LayoutSetting entity)
+        {
+            entity.DeviceTextures = DeviceTextures.Select(t => t.Save()).ToArray();
+        }
+
         protected override void AfterLoad(LayoutSetting entity)
-            => SendMessage(MessageFactory.SetDeviceLayout(entity.DeviceLayout));
+        {
+            // 空文字同士でも利き手によって初期配置が異なる。MotionSetting のロード後に必ず送る。
+            SendMessage(MessageFactory.SetDeviceLayout(entity.DeviceLayout));
+            foreach (var texture in DeviceTextures)
+            {
+                texture.Load(entity.DeviceTextures.FirstOrDefault(t => t.Type == texture.Type));
+            }
+        }
 
         public void MirrorDeviceLayout() => SendMessage(MessageFactory.MirrorDeviceLayout());
 
@@ -217,11 +234,17 @@ namespace Baku.VMagicMirrorConfig
             MidiControllerVisibility.Value = setting.MidiControllerVisibility;
         }
 
+        public void ResetDeviceTextures()
+        {
+            foreach (var texture in DeviceTextures) texture.ResetToDefault();
+        }
+
         public override void ResetToDefault()
         {
             ResetHidSetting();
             ResetMidiSetting();
             ResetCameraSetting();
+            ResetDeviceTextures();
         }
 
         #endregion

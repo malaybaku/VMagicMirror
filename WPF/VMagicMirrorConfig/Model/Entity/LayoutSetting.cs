@@ -47,5 +47,17 @@
         public int SelectedTypingEffectId { get; set; } = TypingEffectIndexNone;
 
         public bool HideUnusedDevices { get; set; } = false;
+
+        // 色だけを保存していたときのXML要素名を維持する。
+        [System.Xml.Serialization.XmlArrayItem("DeviceTextureColor")]
+        public DeviceTextureSetting[] DeviceTextures { get; set; } = [];
+    }
+
+    public class DeviceTextureSetting
+    {
+        public VMagicMirror.DeviceTexture Type { get; set; }
+        // nullは旧データ、空文字列は標準画像の明示指定。
+        public string? FilePath { get; set; }
+        public int? Rgb { get; set; }
     }
 }

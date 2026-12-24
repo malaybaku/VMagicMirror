@@ -6,6 +6,8 @@ namespace Baku.VMagicMirror
 {
     public class MidiControllerProvider : MonoBehaviour
     {
+        [Inject] private DeviceTextureController _textures;
+
         //NOTE: 中指の位置ベースだと隣り合うキーを叩くときに左右の手が重なりすぎるので、それを防ぐやつ
         private const float NoteFingerOffset = 0.03f;
         private const float KnobFingerOffset = 0.015f;
@@ -64,7 +66,6 @@ namespace Baku.VMagicMirror
                         0,
                         i * noteInterval - halfDepth
                     );
-                    note.GetComponentInChildren<MeshRenderer>().material = HIDMaterialUtil.Instance.GetMidiNoteMaterial();
                 }
             }
             
@@ -79,7 +80,7 @@ namespace Baku.VMagicMirror
                     knobOffset +
                     Vector3.right * (i * knobInterval - knobHalfWidth);
                 
-                knob.GetComponentInChildren<MeshRenderer>().material = HIDMaterialUtil.Instance.GetMidiKnobMaterial();
+                knob.GetComponentInChildren<MeshRenderer>().sharedMaterial = _textures.GetMaterial(DeviceTexture.MidiKnob);
             }
         }
 
@@ -155,6 +156,7 @@ namespace Baku.VMagicMirror
             var meshFilter = GetComponent<MeshFilter>();
             meshFilter.mesh = new Mesh();
             meshFilter.mesh.CombineMeshes(combine);
+            GetComponent<MeshRenderer>().sharedMaterial = _textures.GetMaterial(DeviceTexture.MidiNote);
         }
         
     }

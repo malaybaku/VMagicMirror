@@ -54,7 +54,7 @@ namespace Baku.VMagicMirror
         public static string BuddyAdvancedSettingsFilePath
             => Path.Combine(Application.streamingAssetsPath, "buddy_advanced_settings.json");
 
-        //モーションやテクスチャ差し替えは以下の優先度になることに注意
+        //モーションは以下の優先度になることに注意
         //- エディタの場合: StreamingAssets
         //- dev実行: VMM_Dev_Files
         //- prod実行: VMM_Files
@@ -65,11 +65,10 @@ namespace Baku.VMagicMirror
         public static string LoopMotionsDirectory
             => Path.Combine(MotionsDirectory, "Loop");
 
-        public static string GetTextureReplacementPath(string textureFileName) => Application.isEditor
-            ? Path.Combine(Application.streamingAssetsPath, textureFileName)
-            : Path.Combine(RootDirectory, "Textures", textureFileName);
-        
-        //アクセサリはWPF/Unity双方からディレクトリ走査する都合上、エディタ実行であってもstreamingAssetsは使わない
+        public static string GetTextureReplacementPath(string textureFileName)
+            => Path.Combine(RootDirectory, "Textures", textureFileName);
+
+        // アクセサリとテクスチャはWPFと同じ場所を参照するため、EditorでもDevフォルダを使う。
         public static string AccessoryDirectory => Path.Combine(RootDirectory, "Accessory");
 
         // NOTE: 下記の2つはデフォルトサブキャラ用の処理は不要 (単にユーザーがスクリプト補完するためのものなので)

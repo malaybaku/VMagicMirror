@@ -549,8 +549,29 @@
 
     <sys:String x:Key="Layout_Gamepad">游戏手柄</sys:String>
 
-    <sys:String x:Key="Layout_Texture_Tips_Notice">提示：如需更换设备外观，请查看下方说明。</sys:String>
-    <sys:String x:Key="Layout_Texture_Tips_ButtonText">查看详情（打开网页）</sys:String>
+    <sys:String x:Key="Layout_Texture_Header">设备外观</sys:String>
+    <sys:String x:Key="Layout_Texture_Tips_ButtonText">详情（打开网页）</sys:String>
+    <sys:String x:Key="Layout_Texture_Description" xml:space="preserve">可以调整设备的颜色，也可以指定图片文件来替换默认图片。
+将图片文件路径留空即可使用默认图片。</sys:String>
+    <sys:String x:Key="Layout_Texture_BasicDevices">基本输入设备</sys:String>
+    <sys:String x:Key="Layout_Texture_GameControllers">游戏设备</sys:String>
+    <sys:String x:Key="Layout_Texture_Image">图片：</sys:String>
+    <sys:String x:Key="Layout_Texture_Color">颜色：</sys:String>
+    <sys:String x:Key="Layout_Texture_FilePathHint">选择文件</sys:String>
+    <sys:String x:Key="Layout_Texture_Manga">漫画特效</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaHint">建议使用宽高比为 4:3 的横向图片。</sys:String>
+    <sys:String x:Key="Layout_Texture_Pad">触摸板</sys:String>
+    <sys:String x:Key="Layout_Texture_Pen">笔</sys:String>
+    <sys:String x:Key="Layout_Texture_MidiNote">音符</sys:String>
+    <sys:String x:Key="Layout_Texture_MidiKnob">旋钮</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaKeyDown">按下键盘按键时的图片</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaEnterKeyDown">按下 Enter 键时的图片</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaClick">点击鼠标时的图片</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadButton">按下手柄按钮时的图片</sys:String>
+    <sys:String x:Key="Layout_Texture_MangaGamepadStick">操作手柄摇杆时的图片</sys:String>
+    <sys:String x:Key="Layout_Texture_Select">浏览</sys:String>
+    <sys:String x:Key="Layout_Texture_Clear">清空</sys:String>
+    <sys:String x:Key="Layout_Texture_ResetColor">重置颜色</sys:String>
 
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">设备连接</sys:String>
@@ -974,7 +995,7 @@
     <sys:String x:Key="URL_docs_face_tracker_blink_settings">https://malaybaku.github.io/VMagicMirror/en/docs/face_tracker#blink_tracking_settings</sys:String>
 
     <sys:String x:Key="URL_tips_perfect_sync">https://malaybaku.github.io/VMagicMirror/en/tips/perfect_sync</sys:String>
-    <sys:String x:Key="URL_tips_texture_replace">https://malaybaku.github.io/VMagicMirror/en/tips/change_textures</sys:String>
+    <sys:String x:Key="URL_docs_layout">https://malaybaku.github.io/VMagicMirror/en/docs/layout/</sys:String>
     <sys:String x:Key="URL_ifacialmocap_troubleshoot">https://malaybaku.github.io/VMagicMirror/en/docs/external_tracker_ifacialmocap#troubleshoot</sys:String>
 
     <!-- NOTE: メインのdocとレポジトリが違い、かつローカライズしてない(JP only)ことに注意 -->

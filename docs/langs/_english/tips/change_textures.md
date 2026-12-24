@@ -6,36 +6,48 @@ lang: en
 
 # Tips: Change Device Textures
 
-VMagicMirror can load custom texture for the keyboard's key, or touch pad. So far, only `png` image is available.
+<div class="note-area" markdown="1">
 
-Before starting `VMagicMirror.exe`, open `(My Documents)\VMagicMirror_Files\Textures`.
+**NOTE**
 
-Put the images to replace in this folder. Please use specific file name for each purpose. Default appearance is applied when image file does not exist, and it is default behavior.
+This guide applies to VMagicMirror v5.4.0 and earlier.
+
+For v5.5.0 and later, see [Device appearance on the Layout tab](../../docs/layout/#device-appearance).
+
+</div>
+
+## Replace an image
+
+Before starting VMagicMirror, place your PNG files in `(My Documents)\VMagicMirror_Files\Textures`. Use the file names below for the images you want to replace. You can leave out any images you want to keep at their defaults.
+
+<div class="doc-ul" markdown="1">
 
 * Keyboard key image: `key.png`
-* Touch pad: `pad.png`
-* Gamepad body : `gamepad_body.png`
+* Touchpad: `pad.png`
+* Gamepad body: `gamepad_body.png`
 * MIDI controller note area: `midi_note.png`
 * MIDI controller knob area: `midi_knob.png`
-* Pen, when pen tablet motion enabled: `pen.png`
-* Pen tablet, when pen tablet motion enabled: `pen_tablet.png`
+* Pen: `pen.png`
+* Pen tablet: `pen_tablet.png`
 * Arcade stick parts: `arcade_stick.png`
-* Car steering: `car_handle.png`
+* Steering wheel: `car_handle.png`
 * Manga effect key down: `manga_keydown.png`
 * Manga effect enter key down: `manga_enter_keydown.png`
 * Manga effect mouse click: `manga_click.png`
 * Manga effect gamepad button: `manga_gamepad_button.png`
-* Manga effect gamepad stick: `manga_gameoad_stick.png`
+* Manga effect gamepad stick: `manga_gamepad_stick.png`
 
-You do not have to put all of the images. Put files which you want to overwrite.
+</div>
 
-For the gamepad and pen, see following UV template. Car steering model only supports single-colored image based texture replace.
+Start VMagicMirror to apply the images. To restore a default image, move the corresponding file out of the folder and restart VMagicMirror.
 
-Other parts do not have UV template because those images are used as-is. First image in below shows the example to replace key and touch pad.
+## Prepare your images
 
-For the images that file name starts with `manga_`, aspect ratio should be 4:3.
+For the keyboard, prepare an image of a single key. VMagicMirror repeats it on every key. We recommend a solid color for the steering wheel.
 
-After the setup, start `VMagicMirror.exe` to load the specified image.
+For manga effects, use a landscape image with a 4:3 aspect ratio.
+
+The first image below shows a custom keyboard and touchpad. Use the UV templates in the second and third images to prepare your gamepad and pen textures, respectively.
 
 <div class="row">
 
@@ -46,5 +58,3 @@ After the setup, start `VMagicMirror.exe` to load the specified image.
 {% include docimg.html file="/images/tips_model/pen_template.png" customclass="col s4 m4 l4" imgclass="fit-doc-img" %}
 
 </div>
-
-When you want to recover the setting as default, remove image files and restart VMagicMirror.

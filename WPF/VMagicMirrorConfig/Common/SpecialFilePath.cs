@@ -24,6 +24,7 @@ namespace Baku.VMagicMirrorConfig
         public static string LogFileDir { get; }
         public static string LogFilePath { get; }
         public static string AccessoryFileDir { get; }
+        public static string TextureFileDir { get; }
         /// <summary>
         /// BuddyDirはユーザー定義サブキャラのディレクトリ。
         /// デフォルト用の <see cref="DefaultBuddyDir"/> もあることに注意
@@ -72,6 +73,7 @@ namespace Baku.VMagicMirrorConfig
             SaveFileDir = Path.Combine(RootDirectory, "Saves");
             LogFileDir = Path.Combine(RootDirectory, "Logs");
             AccessoryFileDir = Path.Combine(RootDirectory, "Accessory");
+            TextureFileDir = Path.Combine(RootDirectory, "Textures");
             BuddyDir = Path.Combine(RootDirectory, "Buddy");
             AutoSaveSettingFilePath = Path.Combine(SaveFileDir, AutoSaveSettingFileName);
             UpdateCheckFilePath = Path.Combine(SaveFileDir, UpdateCheckFileName);

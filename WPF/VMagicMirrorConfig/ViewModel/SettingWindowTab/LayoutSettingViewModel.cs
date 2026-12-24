@@ -1,6 +1,7 @@
 ﻿using MaterialDesignThemes.Wpf;
 using System.ComponentModel;
 using System.Linq;
+using Baku.VMagicMirror;
 
 namespace Baku.VMagicMirrorConfig.ViewModel
 {
@@ -24,11 +25,20 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             _model = model;
             _gamepadModel = gamepadModel;
 
+            DeviceTextureViewModel[] Rows(params DeviceTexture[] types) => types
+                .Select(type => new DeviceTextureViewModel(model.DeviceTextures.Single(t => t.Type == type)))
+                .ToArray();
+            BasicTextures = Rows(DeviceTexture.Key, DeviceTexture.Pad, DeviceTexture.PenTablet, DeviceTexture.Pen);
+            GamepadTextures = Rows(DeviceTexture.GamepadBody, DeviceTexture.ArcadeStick);
+            MidiTextures = Rows(DeviceTexture.MidiNote, DeviceTexture.MidiKnob);
+            MangaTextures = Rows(DeviceTexture.MangaKeyDown, DeviceTexture.MangaEnterKeyDown,
+                DeviceTexture.MangaClick, DeviceTexture.MangaGamepadButton, DeviceTexture.MangaGamepadStick);
+
             QuickSaveViewPointCommand = new ActionCommand<string>(async s => await _model.QuickSaveViewPoint(s));
             QuickLoadViewPointCommand = new ActionCommand<string>(_model.QuickLoadViewPoint);
 
-            OpenTextureReplaceTipsUrlCommand = new ActionCommand(
-                () => UrlNavigate.Open(LocalizedString.GetString("URL_tips_texture_replace"))
+            OpenLayoutDocUrlCommand = new ActionCommand(
+                () => UrlNavigate.Open(LocalizedString.GetString("URL_docs_layout"))
                 );
 
             ResetCameraPositionCommand = new ActionCommand(() => model.RequestResetCameraPosition());
@@ -42,6 +52,9 @@ namespace Baku.VMagicMirrorConfig.ViewModel
                 () => SettingResetUtils.ResetSingleCategoryAsync(_model.ResetDeviceLayout)
                 );
 
+            ResetDeviceTexturesCommand = new ActionCommand(
+                () => SettingResetUtils.ResetSingleCategoryAsync(_model.ResetDeviceTextures)
+                );
             ResetDeviceVisibilityAndEffectCommand = new ActionCommand(
                 () => SettingResetUtils.ResetSingleCategoryAsync(() => 
                 {
@@ -142,10 +155,15 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         #endregion
 
-        public ActionCommand OpenTextureReplaceTipsUrlCommand { get; }
+        public ActionCommand OpenLayoutDocUrlCommand { get; }
+        public DeviceTextureViewModel[] BasicTextures { get; }
+        public DeviceTextureViewModel[] GamepadTextures { get; }
+        public DeviceTextureViewModel[] MidiTextures { get; }
+        public DeviceTextureViewModel[] MangaTextures { get; }
 
         public ActionCommand MirrorDeviceLayoutCommand { get; }
         public ActionCommand ResetDeviceLayoutCommand { get; }
+        public ActionCommand ResetDeviceTexturesCommand { get; }
         public ActionCommand ResetDeviceVisibilityAndEffectCommand { get; }
         public ActionCommand ResetCameraSettingCommand { get; }
         public ActionCommand ResetMidiSettingCommand { get; }

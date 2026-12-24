@@ -9,6 +9,8 @@ namespace Baku.VMagicMirror
     /// </summary>
     public class GamepadProvider : MonoBehaviour
     {
+        [Inject] private DeviceTextureController _textures;
+
         //このx, zはスケーリングの影響を受けて、スケールが小さいと動きも小さくなる
         [Tooltip("スティックを限界まで倒したときにゲームパッドが並進すべき距離(x, z)。")]
         [SerializeField] private Vector2 moveRange = new Vector2(0.05f, 0.05f);
@@ -85,7 +87,7 @@ namespace Baku.VMagicMirror
         private void Start()
         {
             //NOTE: 現在のゲームパッドモデルはテクスチャをただ一枚だけ持つ
-            bodyRenderer.material = HIDMaterialUtil.Instance.GetGamepadBodyMaterial();
+            bodyRenderer.sharedMaterial = _textures.GetMaterial(DeviceTexture.GamepadBody);
         }
         
         /// <summary>

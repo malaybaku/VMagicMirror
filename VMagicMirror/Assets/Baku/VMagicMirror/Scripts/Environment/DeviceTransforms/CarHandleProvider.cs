@@ -1,3 +1,4 @@
+using Zenject;
 using UnityEngine;
 
 namespace Baku.VMagicMirror
@@ -8,6 +9,8 @@ namespace Baku.VMagicMirror
     /// </summary>
     public class CarHandleProvider : MonoBehaviour
     {
+        [Inject] private DeviceTextureController _textures;
+
         //NOTE: Transformごとの扱い
         // - RootTransform => ユーザーがフリーレイアウトで編集することによって移動し、それ以外では移動しない
         //   - OffsetTransform => 揺れとか前後傾の動きによって多少オフセットすることがある
@@ -25,7 +28,7 @@ namespace Baku.VMagicMirror
         {
             foreach (var r in GetComponentsInChildren<Renderer>())
             {
-                r.material = HIDMaterialUtil.Instance.GetCarHandleMaterial();
+                r.sharedMaterial = _textures.GetMaterial(DeviceTexture.CarHandle);
             }
         }
         

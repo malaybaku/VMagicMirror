@@ -112,7 +112,10 @@ namespace Baku.VMagicMirrorConfig.Test
             var motion = new MotionSettingModel(ipc, ipc);
             var layout = new LayoutSettingModel(ipc, ipc);
             motion.Load(new MotionSetting { IsLeftHanded = true });
-            layout.Load(new LayoutSetting { DeviceLayout = saved });
+            // テクスチャが未定義の旧形式だと、開発環境の固定パスにある画像も移行される。
+            var settings = layout.Save();
+            settings.DeviceLayout = saved;
+            layout.Load(settings);
             Assert.That(ipc.Messages.ConvertAll(m => m.Command),
                 Is.EqualTo(new[] { VmmCommands.SetLeftHanded, VmmCommands.SetDeviceLayout }));
             Assert.That(MessageDeserializer.ToString(ipc.Messages[1].Data), Is.EqualTo(saved));

@@ -11,6 +11,7 @@ namespace Baku.VMagicMirrorConfig
         Imported,
         Canceled,
         InvalidSource,
+        InvalidLocation,
         Conflict,
     }
 
@@ -22,21 +23,29 @@ namespace Baku.VMagicMirrorConfig
 
     internal static class AccessoryFolder
     {
-        public static async Task<FolderImportResult> ImportAsync(string root, string sourcePath,
+        // 連番PNGではフォルダ、glTFでは選択されたモデルファイルを受け取る。
+        public static async Task<FolderImportResult> ImportAsync(string root, string selection,
             AccessoryType type, Func<string, Task<bool>> confirmReplace)
         {
-            var source = new DirectoryInfo(Path.TrimEndingDirectorySeparator(Path.GetFullPath(sourcePath)));
+            selection = Path.GetFullPath(selection);
+            var gltfFileName = type == AccessoryType.Gltf ? Path.GetFileName(selection) : null;
+            var sourcePath = gltfFileName == null ? Path.TrimEndingDirectorySeparator(selection) : Path.GetDirectoryName(selection);
+            if (sourcePath == null)
+            {
+                return FolderImportResult.InvalidSource;
+            }
+            var source = new DirectoryInfo(sourcePath);
             root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(root));
-            if (type is not (AccessoryType.Gltf or AccessoryType.NumberedPng) || source.Parent == null)
+            if (type is not (AccessoryType.Gltf or AccessoryType.NumberedPng))
             {
                 return FolderImportResult.InvalidSource;
             }
 
             var destination = Path.Combine(root, source.Name);
             var sameFolder = SamePath(source.FullName, destination);
-            if (!sameFolder && (IsInside(source.FullName, root) || IsInside(root, source.FullName)))
+            if (source.Parent == null || (!sameFolder && (IsInside(source.FullName, root) || IsInside(root, source.FullName))))
             {
-                return FolderImportResult.InvalidSource;
+                return FolderImportResult.InvalidLocation;
             }
 
             var (valid, existing) = await Task.Run(() =>
@@ -47,7 +56,7 @@ namespace Baku.VMagicMirrorConfig
                 var match = Directory.Exists(root)
                     ? Directory.EnumerateFileSystemEntries(root).FirstOrDefault(path => SamePath(path, destination))
                     : null;
-                return (AccessoryFile.LoadFolder(source.FullName)?.Type == type, match);
+                return (IsValidSource(source.FullName, gltfFileName), match);
             });
             if (!valid)
             {
@@ -71,7 +80,20 @@ namespace Baku.VMagicMirrorConfig
                 }
             }
 
-            return await Task.Run(() => Install(source, root, destination, type, existing != null));
+            return await Task.Run(() => Install(source, root, destination, type, existing != null, gltfFileName));
+        }
+
+        private static bool IsValidSource(string folder, string? gltfFileName)
+        {
+            if (gltfFileName == null)
+            {
+                return AccessoryFile.LoadFolder(folder)?.Type == AccessoryType.NumberedPng;
+            }
+            // 選択後にファイルが差し替わっても別のモデルを取り込まない。
+            var models = Directory.EnumerateFiles(folder)
+                .Where(f => Path.GetExtension(f).Equals(".gltf", StringComparison.OrdinalIgnoreCase))
+                .Take(2).ToArray();
+            return models.Length == 1 && SamePath(Path.GetFileName(models[0]), gltfFileName);
         }
 
         private static bool SamePath(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
@@ -90,7 +112,7 @@ namespace Baku.VMagicMirrorConfig
         }
 
         private static FolderImportResult Install(DirectoryInfo source, string root, string destination,
-            AccessoryType type, bool replace)
+            AccessoryType type, bool replace, string? gltfFileName)
         {
             CheckParents(source);
             CheckParents(new DirectoryInfo(root));
@@ -106,19 +128,25 @@ namespace Baku.VMagicMirrorConfig
             {
                 foreach (var entry in entries)
                 {
-                    var target = Path.Combine(incoming, Path.GetRelativePath(source.FullName, entry.FullName));
+                    var relativePath = Path.GetRelativePath(source.FullName, entry.FullName);
+                    var target = Path.Combine(incoming, relativePath);
                     if (entry is DirectoryInfo)
                     {
                         Directory.CreateDirectory(target);
                     }
                     else
                     {
+                        // Unityが認識する拡張子に揃える。テクスチャなどの参照先は改名しない。
+                        if (gltfFileName != null && SamePath(relativePath, gltfFileName))
+                        {
+                            target = Path.ChangeExtension(target, ".gltf");
+                        }
                         using var input = File.OpenRead(entry.FullName);
                         using var output = new FileStream(target, FileMode.CreateNew, FileAccess.Write);
                         input.CopyTo(output);
                     }
                 }
-                if (AccessoryFile.LoadFolder(incoming)?.Type != type)
+                if (!IsValidSource(incoming, gltfFileName))
                 {
                     return FolderImportResult.InvalidSource;
                 }

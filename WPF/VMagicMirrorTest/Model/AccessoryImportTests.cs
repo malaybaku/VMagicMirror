@@ -66,14 +66,17 @@ namespace Baku.VMagicMirrorConfig.Test
         [Test]
         public async Task ImportsGltfTreeAndReplacesItWithoutMerging()
         {
-            var source = CreateFolder("Hat", "scene.gltf", "scene.bin", "textures/hat.png");
+            var source = CreateFolder("Hat", "scene.GLTF", "scene.bin", "textures/hat.PNG");
             var installed = Path.Combine(Destination, "Hat");
-            Assert.That(await _model.CopyAccessoryFolderAsync(source, AccessoryType.Gltf, UnexpectedConfirmation),
+            var selection = Path.Combine(source, "scene.GLTF");
+            Assert.That(await _model.CopyAccessoryFolderAsync(selection, AccessoryType.Gltf, UnexpectedConfirmation),
                 Is.EqualTo(FolderImportResult.Imported));
-            Assert.That(File.ReadAllText(Path.Combine(installed, "textures/hat.png")), Is.EqualTo("textures/hat.png"));
+            Assert.That(AccessoryFile.LoadFolder(installed).Type, Is.EqualTo(AccessoryType.Gltf));
+            Assert.That(Directory.GetFiles(Path.Combine(installed, "textures")).Single(), Does.EndWith("hat.PNG"));
+            Assert.That(File.ReadAllText(Path.Combine(installed, "textures/hat.PNG")), Is.EqualTo("textures/hat.PNG"));
             Assert.That(File.Exists(Path.Combine(source, "scene.bin")), Is.True);
 
-            var replacement = CreateFolder("edited/hat", "new.gltf", "new.bin");
+            var replacement = Path.Combine(CreateFolder("edited/hat", "new.gltf", "new.bin"), "new.gltf");
             Assert.That(await _model.CopyAccessoryFolderAsync(replacement, AccessoryType.Gltf, path =>
             {
                 Assert.That(path, Is.EqualTo(installed));
@@ -121,6 +124,8 @@ namespace Baku.VMagicMirrorConfig.Test
 
         [TestCase(AccessoryType.Gltf, "")]
         [TestCase(AccessoryType.Gltf, "a.gltf,b.gltf")]
+        [TestCase(AccessoryType.Gltf, "a.gltf,b.GLTF")]
+        [TestCase(AccessoryType.Gltf, "other.gltf")]
         [TestCase(AccessoryType.Gltf, "000.png")]
         [TestCase(AccessoryType.NumberedPng, "")]
         [TestCase(AccessoryType.NumberedPng, "000.png,other.txt")]
@@ -128,7 +133,8 @@ namespace Baku.VMagicMirrorConfig.Test
         public async Task RejectsWrongFormatBeforeCopying(AccessoryType type, string files)
         {
             var source = CreateFolder("source", files.Split(',', StringSplitOptions.RemoveEmptyEntries));
-            Assert.That(await _model.CopyAccessoryFolderAsync(source, type, UnexpectedConfirmation),
+            var selection = type == AccessoryType.Gltf ? Path.Combine(source, "a.gltf") : source;
+            Assert.That(await _model.CopyAccessoryFolderAsync(selection, type, UnexpectedConfirmation),
                 Is.EqualTo(FolderImportResult.InvalidSource));
             Assert.That(Directory.Exists(Destination), Is.False);
         }
@@ -151,7 +157,7 @@ namespace Baku.VMagicMirrorConfig.Test
             foreach (var source in new[] { _dir.FullName, Destination, Path.Combine(installed, "child") })
             {
                 var result = await _model.CopyAccessoryFolderAsync(source, AccessoryType.NumberedPng, UnexpectedConfirmation);
-                Assert.That(result, Is.EqualTo(FolderImportResult.InvalidSource));
+                Assert.That(result, Is.EqualTo(FolderImportResult.InvalidLocation));
             }
             Assert.That(await _model.CopyAccessoryFolderAsync(installed, AccessoryType.NumberedPng, UnexpectedConfirmation),
                 Is.EqualTo(FolderImportResult.Imported));
@@ -261,12 +267,49 @@ namespace Baku.VMagicMirrorConfig.Test
             }));
         }
 
-        [Test]
-        public async Task SelectingTheInstalledFileOnlyReloads()
+        [TestCase("hat.png")]
+        [TestCase("hat.glb")]
+        public async Task SelectingTheInstalledFileOnlyReloads(string fileName)
         {
-            await _panel.ImportFileAsync(Source("hat.png"), UnexpectedConfirmation);
+            await _panel.ImportFileAsync(Source(fileName), UnexpectedConfirmation);
             _ipc.Messages.Clear();
-            await _panel.ImportFileAsync(Path.Combine(Destination, "hat.png"), UnexpectedConfirmation);
+            await _panel.ImportFileAsync(Path.Combine(Destination, fileName), UnexpectedConfirmation);
+            Assert.That(_ipc.Messages.Select(m => m.Command), Is.EqualTo(new[]
+            {
+                VmmCommands.ReloadAccessoryFiles, VmmCommands.SetAccessoryLayout,
+            }));
+        }
+
+        [Test]
+        public async Task SelectingGltfAtAccessoryRootCannotImportTheWholeRoot()
+        {
+            var selection = Path.Combine(CreateFolder("Accessory", "scene.gltf"), "scene.gltf");
+            Assert.That(await _model.CopyAccessoryFolderAsync(selection, AccessoryType.Gltf, UnexpectedConfirmation),
+                Is.EqualTo(FolderImportResult.InvalidLocation));
+            Assert.That(Directory.GetDirectories(Destination), Is.Empty);
+        }
+
+        [Test]
+        public async Task SelectingAnInstalledFrameAsAnImageCopiesItToRoot()
+        {
+            var selection = Path.Combine(CreateFolder("Accessory/blink", "000.png"), "000.png");
+            await _panel.ImportFileAsync(selection, UnexpectedConfirmation);
+            Assert.That(File.Exists(selection), Is.True);
+            Assert.That(File.ReadAllText(Path.Combine(Destination, "000.png")), Is.EqualTo("000.png"));
+        }
+
+        [TestCase(AccessoryType.Gltf, "scene.gltf")]
+        [TestCase(AccessoryType.NumberedPng, "000.png")]
+        public async Task SelectingInstalledFolderAccessoryOnlyReloads(AccessoryType type, string fileName)
+        {
+            var folder = CreateFolder("Accessory/Hat", fileName);
+            var selection = type == AccessoryType.Gltf ? Path.Combine(folder, fileName) : folder;
+            await _panel.ImportFolderAsync(selection, type, UnexpectedConfirmation);
+            _panel.Items.Single().IsExpanded = true;
+            _ipc.Messages.Clear();
+            await _panel.ImportFolderAsync(selection, type, UnexpectedConfirmation);
+            Assert.That(_panel.Items.Single().IsExpanded, Is.True);
+            Assert.That(Directory.GetDirectories(Destination), Is.EqualTo(new[] { folder }));
             Assert.That(_ipc.Messages.Select(m => m.Command), Is.EqualTo(new[]
             {
                 VmmCommands.ReloadAccessoryFiles, VmmCommands.SetAccessoryLayout,

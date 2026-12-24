@@ -274,9 +274,9 @@ Facial expression tracking is temporarily disabled in this mode.</sys:String>
     <sys:String x:Key="Accessory_Header">Accessory</sys:String>
     <sys:String x:Key="Accessory_Instruction" xml:space="preserve">You can attach accessories to your avatar.</sys:String>
     <sys:String x:Key="Accessory_Import">Import</sys:String>
-    <sys:String x:Key="Accessory_ImportFile">PNG image or GLB model</sys:String>
-    <sys:String x:Key="Accessory_ImportGltf">glTF model</sys:String>
+    <sys:String x:Key="Accessory_ImportPng">PNG image</sys:String>
     <sys:String x:Key="Accessory_ImportPngSequence">PNG sequence</sys:String>
+    <sys:String x:Key="Accessory_ImportModel">GLB / glTF</sys:String>
     <sys:String x:Key="Accessory_SelectFile">Select file…</sys:String>
     <sys:String x:Key="Accessory_SelectFolder">Select folder…</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">This will replace the entire folder below.
@@ -284,7 +284,7 @@ Facial expression tracking is temporarily disabled in this mode.</sys:String>
 {0}
 
 All of its current contents will be deleted. Continue?</sys:String>
-    <sys:String x:Key="Accessory_InvalidGltf">Select a folder with exactly one .gltf file at the top level.</sys:String>
+    <sys:String x:Key="Accessory_InvalidGltf">The selected file must be the only .gltf file in its folder.</sys:String>
     <sys:String x:Key="Accessory_InvalidPngSequence">Select a folder with at least one .png file and no other file types at the top level.</sys:String>
     <sys:String x:Key="Accessory_FolderConflict">A file or folder with this name already exists. You can only replace an accessory folder of the same type.</sys:String>
     <sys:String x:Key="Accessory_FolderImportFailed">Could not import the following folder.</sys:String>

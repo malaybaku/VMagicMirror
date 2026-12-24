@@ -25,9 +25,9 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             _layoutModel = layoutModel;
 
             ResetCommand = new ActionCommand(ResetToDefault);
-            ImportFileCommand = new ActionCommand(ImportFile);
-            ImportGltfCommand = new ActionCommand(() => ImportFolder(AccessoryType.Gltf));
-            ImportPngSequenceCommand = new ActionCommand(() => ImportFolder(AccessoryType.NumberedPng));
+            ImportPngCommand = new ActionCommand(() => ImportFile(model: false));
+            ImportPngSequenceCommand = new ActionCommand(ImportPngSequence);
+            ImportModelCommand = new ActionCommand(() => ImportFile(model: true));
             DeleteFileCommand = new ActionCommand<AccessoryFile>(async file =>
             {
                 if (file != null)
@@ -58,9 +58,9 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         public RProperty<bool> EnableDeviceFreeLayout => _layoutModel.EnableDeviceFreeLayout;
 
         public RProperty<bool> CanManageFiles { get; } = new(true);
-        public ActionCommand ImportFileCommand { get; }
-        public ActionCommand ImportGltfCommand { get; }
+        public ActionCommand ImportPngCommand { get; }
         public ActionCommand ImportPngSequenceCommand { get; }
+        public ActionCommand ImportModelCommand { get; }
         public ActionCommand<AccessoryFile> DeleteFileCommand { get; }
         public ActionCommand OpenAccessoryFolderCommand { get; }
         public ActionCommand ReloadFilesCommand { get; }
@@ -84,13 +84,13 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             }
         }
 
-        private async void ImportFile()
+        private async void ImportFile(bool model)
         {
             var dialog = new OpenFileDialog
             {
-                ClientGuid = FileDialogClientGuids.Accessory,
+                ClientGuid = model ? FileDialogClientGuids.AccessoryModel : FileDialogClientGuids.Accessory,
                 DefaultDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
-                Filter = "PNG, GLB (*.png;*.glb)|*.png;*.glb",
+                Filter = model ? "GLB / glTF (*.glb;*.gltf)|*.glb;*.gltf" : "PNG (*.png)|*.png",
                 Multiselect = false,
             };
             if (dialog.ShowDialog(Application.Current.MainWindow) != true)
@@ -98,7 +98,19 @@ namespace Baku.VMagicMirrorConfig.ViewModel
                 return;
             }
 
-            await ImportFileAsync(dialog.FileName, path => ConfirmAsync("Accessory_ConfirmOverwrite", path));
+            var extension = Path.GetExtension(dialog.FileName).ToLowerInvariant();
+            if (model && extension == ".gltf")
+            {
+                await ImportFolderAsync(dialog.FileName, AccessoryType.Gltf, path => ConfirmAsync("Accessory_ConfirmReplaceFolder", path));
+            }
+            else if (extension == (model ? ".glb" : ".png"))
+            {
+                await ImportFileAsync(dialog.FileName, path => ConfirmAsync("Accessory_ConfirmOverwrite", path));
+            }
+            else
+            {
+                await ShowFileMessageAsync(LocalizedString.GetString("Accessory_ImportFailed") + "\n" + dialog.FileName);
+            }
         }
 
         internal async Task ImportFileAsync(string source, Func<string, Task<bool>> confirmOverwrite)
@@ -121,24 +133,24 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             }
         }
 
-        private async void ImportFolder(AccessoryType type)
+        private async void ImportPngSequence()
         {
-            var gltf = type == AccessoryType.Gltf;
             var dialog = new OpenFolderDialog
             {
-                ClientGuid = gltf ? FileDialogClientGuids.AccessoryGltf : FileDialogClientGuids.AccessoryPngSequence,
+                ClientGuid = FileDialogClientGuids.AccessoryPngSequence,
                 DefaultDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
-                Title = LocalizedString.GetString(gltf ? "Accessory_ImportGltf" : "Accessory_ImportPngSequence"),
+                Title = LocalizedString.GetString("Accessory_ImportPngSequence"),
                 Multiselect = false,
             };
             if (dialog.ShowDialog(Application.Current.MainWindow) == true)
             {
-                await ImportFolderAsync(dialog.FolderName, type, path => ConfirmAsync("Accessory_ConfirmReplaceFolder", path));
+                await ImportFolderAsync(dialog.FolderName, AccessoryType.NumberedPng, path => ConfirmAsync("Accessory_ConfirmReplaceFolder", path));
             }
         }
 
         internal async Task ImportFolderAsync(string source, AccessoryType type, Func<string, Task<bool>> confirmReplace)
         {
+            var folder = type == AccessoryType.Gltf ? Path.GetDirectoryName(source) : source;
             CanManageFiles.Value = false;
             try
             {
@@ -152,6 +164,9 @@ namespace Baku.VMagicMirrorConfig.ViewModel
                         var key = type == AccessoryType.Gltf ? "Accessory_InvalidGltf" : "Accessory_InvalidPngSequence";
                         await ShowFileMessageAsync(LocalizedString.GetString(key));
                         break;
+                    case FolderImportResult.InvalidLocation:
+                        await ShowFileMessageAsync(LocalizedString.GetString("Accessory_FolderImportFailed") + "\n" + folder);
+                        break;
                     case FolderImportResult.Conflict:
                         await ShowFileMessageAsync(LocalizedString.GetString("Accessory_FolderConflict"));
                         break;
@@ -164,7 +179,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                await ShowFileMessageAsync(LocalizedString.GetString("Accessory_FolderImportFailed") + "\n" + source);
+                await ShowFileMessageAsync(LocalizedString.GetString("Accessory_FolderImportFailed") + "\n" + folder);
             }
             finally
             {

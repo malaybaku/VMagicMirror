@@ -225,6 +225,47 @@ namespace Baku.VMagicMirror.Tests
         }
 
         [Test]
+        public void TextureProjectionUsesOneAvatarFacingRectangleAndRestoresKeyUvs()
+        {
+            // 2:1の矩形を左右に分ける。キー間の隙間にも画像上の距離がある。
+            var keyUv = new[] { Vector2.zero, Vector2.one };
+            var left = new Mesh { vertices = new[] { new Vector3(-2, 1, 0), new Vector3(-1, 0, 2) }, uv = keyUv };
+            var right = new Mesh { vertices = new[] { new Vector3(1, 0, 0), new Vector3(2, 1, 2) }, uv = keyUv };
+            var material = new Material(Resources.Load<Material>("Materials/Key"));
+            var square = new Texture2D(4, 4);
+            var wide = new Texture2D(8, 2);
+            try
+            {
+                left.RecalculateBounds();
+                right.RecalculateBounds();
+                var projection = new KeyboardTextureProjection(left, right);
+                projection.Apply(material, square);
+                Assert.That(left.uv, Is.EqualTo(new[] { Vector2.zero, new Vector2(0.25f, 1) }));
+                Assert.That(right.uv, Is.EqualTo(new[] { new Vector2(0.75f, 0), Vector2.one }));
+                Assert.That(material.mainTextureScale, Is.EqualTo(new Vector2(1, 0.5f)));
+                Assert.That(material.mainTextureOffset, Is.EqualTo(new Vector2(0, 0.25f)));
+
+                projection.Apply(material, wide);
+                Assert.That(material.mainTextureScale, Is.EqualTo(new Vector2(0.5f, 1)));
+                Assert.That(material.mainTextureOffset, Is.EqualTo(new Vector2(0.25f, 0)));
+
+                projection.Apply(material, null);
+                Assert.That(left.uv, Is.EqualTo(keyUv));
+                Assert.That(right.uv, Is.EqualTo(keyUv));
+                Assert.That(material.mainTextureScale, Is.EqualTo(Vector2.one));
+                Assert.That(material.mainTextureOffset, Is.EqualTo(Vector2.zero));
+            }
+            finally
+            {
+                Object.DestroyImmediate(left);
+                Object.DestroyImmediate(right);
+                Object.DestroyImmediate(material);
+                Object.DestroyImmediate(square);
+                Object.DestroyImmediate(wide);
+            }
+        }
+
+        [Test]
         public void InitialRotationRaisesTheBackAndFacesTheAvatar()
         {
             var rotation = LoadKeyboard().InitialRotation;

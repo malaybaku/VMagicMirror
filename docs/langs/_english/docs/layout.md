@@ -70,7 +70,9 @@ Keep the following in mind when creating custom images.
 
 <div class="doc-ul" markdown="1">
 
-- For the keyboard, prepare an image of a single key. VMagicMirror uses the same image for every key.
+- For the keyboard, use `Apply texture to` to choose how to display a custom image. The default image always appears on each key. Clearing the image keeps your selection.
+  - `Each key` (default) stretches the same image to cover each key. We recommend a square image.
+  - `Entire keyboard` displays one image across the keyboard, upright from the avatar's perspective. VMagicMirror crops the image around its center to fill the keyboard while preserving the aspect ratio. We recommend a wide image (about 21:9). Parts of the image that fall in the gaps between keys are hidden.
 - For `Manga effects`, you can only change the images. We recommend landscape images with a 4:3 aspect ratio.
 - For the gamepad and pen, use the UV maps below to position your artwork.
 

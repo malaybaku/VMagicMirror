@@ -59,5 +59,7 @@
         // nullは旧データ、空文字列は標準画像の明示指定。
         public string? FilePath { get; set; }
         public int? Rgb { get; set; }
+        [System.ComponentModel.DefaultValue(VMagicMirror.KeyboardTextureMapping.PerKey)]
+        public VMagicMirror.KeyboardTextureMapping KeyboardMapping { get; set; }
     }
 }

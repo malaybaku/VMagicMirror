@@ -65,6 +65,60 @@ namespace Baku.VMagicMirrorConfig.Test
         }
 
         [Test]
+        public void KeyboardMappingSurvivesImageChangesAndRestoresWithTheSlot()
+        {
+            var vm = new ViewModel.DeviceTextureViewModel(Key);
+            Assert.That(vm.IsKeyboard, Is.True);
+            Assert.That(vm.KeyboardMapping, Is.EqualTo(KeyboardTextureMapping.PerKey));
+            vm.KeyboardMapping = KeyboardTextureMapping.EntireKeyboard;
+            Assert.That(_ipc.Messages, Is.Empty);
+            var withoutImage = RoundTrip();
+
+            vm.FilePath = Source;
+            Assert.That(_ipc.LastRequest.KeyboardMapping, Is.EqualTo(KeyboardTextureMapping.EntireKeyboard));
+            Key.SetColor(0x123456);
+            vm.FilePath = Path.Combine(_dir.FullName, "missing.png");
+            Assert.That(_ipc.LastRequest.KeyboardMapping, Is.EqualTo(KeyboardTextureMapping.EntireKeyboard));
+            var withImage = RoundTrip();
+            vm.ClearCommand.Execute(null);
+            Assert.That(vm.KeyboardMapping, Is.EqualTo(KeyboardTextureMapping.EntireKeyboard));
+            _layout.ResetDeviceTextures();
+            Assert.That(vm.KeyboardMapping, Is.EqualTo(KeyboardTextureMapping.PerKey));
+
+            _layout.Load(withoutImage);
+            Assert.That(vm.FilePath, Is.Empty);
+            Assert.That(vm.KeyboardMapping, Is.EqualTo(KeyboardTextureMapping.EntireKeyboard));
+            _layout.Load(Deserialize("<SaveData><LayoutSetting /></SaveData>"));
+            Assert.That(vm.KeyboardMapping, Is.EqualTo(KeyboardTextureMapping.PerKey));
+            _ipc.Messages.Clear();
+            _layout.Load(withImage);
+            Assert.That(_ipc.Messages.Select(m => m.Command),
+                Is.EqualTo(new[] { VmmCommands.SetDeviceLayout, VmmCommands.SetDeviceTexture }));
+            Assert.That(_ipc.LastRequest.KeyboardMapping, Is.EqualTo(KeyboardTextureMapping.EntireKeyboard));
+            Assert.That(_ipc.LastRequest.Rgb, Is.EqualTo(0x123456));
+        }
+
+        [Test]
+        public void MappingChangesNeverReloadTheImageAndOnlyAffectTheKeyboard()
+        {
+            Key.SelectImage(Source);
+            _ipc.Messages.Clear();
+            foreach (var texture in _layout.DeviceTextures)
+            {
+                var vm = new ViewModel.DeviceTextureViewModel(texture);
+                Assert.That(vm.IsKeyboard, Is.EqualTo(texture == Key));
+                vm.KeyboardMapping = KeyboardTextureMapping.EntireKeyboard;
+                Assert.That(vm.KeyboardMapping, Is.EqualTo(texture == Key
+                    ? KeyboardTextureMapping.EntireKeyboard : KeyboardTextureMapping.PerKey));
+            }
+            var message = _ipc.Messages.Single();
+            Assert.That(message.Command, Is.EqualTo(VmmCommands.SetKeyboardTextureMapping));
+            Assert.That(MessageDeserializer.ToInt(message.Data), Is.EqualTo((int)KeyboardTextureMapping.EntireKeyboard));
+            Key.SetKeyboardMapping(KeyboardTextureMapping.PerKey);
+            Assert.That(MessageDeserializer.ToInt(_ipc.Messages.Last().Data), Is.Zero);
+        }
+
+        [Test]
         public void OnlyLegacyLoadsImportFixedPathsAndClearSurvivesRestart()
         {
             Directory.CreateDirectory(TextureDir);
@@ -75,6 +129,7 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(Key.FilePath.Value, Is.EqualTo(LegacyKey));
             Assert.That(Key.Rgb, Is.EqualTo(0xFFFFFF));
             Assert.That(_ipc.LastRequest.FilePath, Is.EqualTo(LegacyKey));
+            Assert.That(_ipc.LastRequest.KeyboardMapping, Is.EqualTo(KeyboardTextureMapping.PerKey));
             var migrated = RoundTrip();
             Assert.That(migrated.DeviceTextures, Has.Length.EqualTo(13));
             Assert.That(migrated.DeviceTextures.Count(t => t.Rgb.HasValue), Is.EqualTo(8));

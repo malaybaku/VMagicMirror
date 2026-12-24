@@ -6,6 +6,7 @@
              xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:view="clr-namespace:Baku.VMagicMirrorConfig.View"
              xmlns:vm="clr-namespace:Baku.VMagicMirrorConfig.ViewModel"
+             xmlns:vmm="clr-namespace:Baku.VMagicMirror"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type={x:Type vm:LayoutSettingViewModel}}"
              d:DesignWidth="400"
@@ -86,6 +87,18 @@
                         <TextBlock Text="{DynamicResource Layout_Texture_ResetColor}" Margin="0" TextWrapping="Wrap"/>
                     </Button>
                 </Grid>
+                <StackPanel Margin="12,4,0,0"
+                            Visibility="{Binding IsKeyboard, Converter={StaticResource TextureVisibility}}">
+                    <TextBlock Text="{DynamicResource Layout_Texture_KeyboardMapping}" Margin="0" TextWrapping="Wrap"/>
+                    <ComboBox Margin="0,2,0,0" SelectedValuePath="Tag"
+                              SelectedValue="{Binding KeyboardMapping, Mode=TwoWay}"
+                              AutomationProperties.Name="{DynamicResource Layout_Texture_KeyboardMapping}">
+                        <ComboBoxItem Tag="{x:Static vmm:KeyboardTextureMapping.PerKey}"
+                                      Content="{DynamicResource Layout_Texture_PerKey}"/>
+                        <ComboBoxItem Tag="{x:Static vmm:KeyboardTextureMapping.EntireKeyboard}"
+                                      Content="{DynamicResource Layout_Texture_EntireKeyboard}"/>
+                    </ComboBox>
+                </StackPanel>
             </StackPanel>
             <DataTemplate.Triggers>
                 <!-- 狭いときはパス欄を確保し、操作ボタンを各入力欄の下に移す。 -->

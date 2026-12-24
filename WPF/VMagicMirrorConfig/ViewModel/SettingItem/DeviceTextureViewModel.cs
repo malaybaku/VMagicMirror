@@ -25,6 +25,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
                 (_, _) => RaisePropertyChanged(nameof(Name)), nameof(LanguageSelector.LanguageName));
 
             model.FilePath.AddWeakEventHandler((_, _) => RaisePropertyChanged(nameof(FilePath)));
+            model.KeyboardMapping.AddWeakEventHandler((_, _) => RaisePropertyChanged(nameof(KeyboardMapping)));
             Color = new RgbColorBinding(model.R, model.G, model.B);
             SelectCommand = new ActionCommand(SelectImage);
             ClearCommand = new ActionCommand(model.ClearImage);
@@ -40,6 +41,12 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             set => _model.SelectImage(value);
         }
         public bool HasColor => _model.HasColor;
+        public bool IsKeyboard => _model.Type == DeviceTexture.Key;
+        public KeyboardTextureMapping KeyboardMapping
+        {
+            get => _model.KeyboardMapping.Value;
+            set => _model.SetKeyboardMapping(value);
+        }
         public RgbColorBinding Color { get; }
         public ActionCommand SelectCommand { get; }
         public ActionCommand ClearCommand { get; }

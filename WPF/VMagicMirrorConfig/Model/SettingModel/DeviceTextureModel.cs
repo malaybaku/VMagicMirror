@@ -13,6 +13,7 @@ namespace Baku.VMagicMirrorConfig
 
         public DeviceTexture Type { get; }
         public RProperty<string> FilePath { get; } = new("");
+        public RProperty<KeyboardTextureMapping> KeyboardMapping { get; } = new(KeyboardTextureMapping.PerKey);
         public bool HasColor => !Type.IsManga();
         public int DefaultRgb => Type.DefaultRgb(FilePath.Value.Length != 0);
         public RProperty<int> R { get; }
@@ -38,12 +39,17 @@ namespace Baku.VMagicMirrorConfig
             Type = Type,
             FilePath = FilePath.Value,
             Rgb = HasColor ? Rgb : null,
+            KeyboardMapping = KeyboardMapping.Value,
         };
 
         public void Load(DeviceTextureSetting? setting)
         {
             // 新規起動では旧フォルダを走査しない。旧設定を読み込んだときだけパスを補完する。
             var path = setting?.FilePath ?? (File.Exists(_legacyPath) ? _legacyPath : "");
+            if (Type == DeviceTexture.Key)
+            {
+                KeyboardMapping.Value = setting?.KeyboardMapping ?? KeyboardTextureMapping.PerKey;
+            }
             Apply(path, setting?.Rgb);
         }
 
@@ -64,7 +70,22 @@ namespace Baku.VMagicMirrorConfig
         }
 
         public void ClearImage() => SelectImage("");
-        public void ResetToDefault() => Apply("", null);
+        public void ResetToDefault()
+        {
+            KeyboardMapping.Value = KeyboardTextureMapping.PerKey;
+            Apply("", null);
+        }
+
+        public void SetKeyboardMapping(KeyboardTextureMapping mapping)
+        {
+            if (Type != DeviceTexture.Key || KeyboardMapping.Value == mapping) return;
+            KeyboardMapping.Value = mapping;
+            // 画像未指定時も選択を保持し、次の画像指定と一緒に送る。
+            if (FilePath.Value.Length != 0)
+            {
+                _sender.SendMessage(MessageFactory.SetKeyboardTextureMapping(mapping));
+            }
+        }
 
         private void Apply(string path, int? rgb)
         {
@@ -80,6 +101,7 @@ namespace Baku.VMagicMirrorConfig
                 Type = Type,
                 FilePath = path,
                 Rgb = Rgb,
+                KeyboardMapping = KeyboardMapping.Value,
             }));
         }
 

@@ -8,6 +8,13 @@ namespace Baku.VMagicMirror
         public DeviceTexture Type;
         public string FilePath;
         public int Rgb;
+        public KeyboardTextureMapping KeyboardMapping;
+    }
+
+    public enum KeyboardTextureMapping
+    {
+        PerKey = 0,
+        EntireKeyboard = 1,
     }
 
     public enum DeviceTexture

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using R3;
 using UnityEngine;
 using Zenject;
 using Object = UnityEngine.Object;
@@ -15,6 +16,10 @@ namespace Baku.VMagicMirror
         private readonly Dictionary<DeviceTexture, Material> _materials = new();
         private readonly Dictionary<DeviceTexture, Texture> _defaults = new();
         private readonly Dictionary<DeviceTexture, Texture2D> _custom = new();
+
+        // 標準画像・読み込み失敗・キー単位の場合はすべて null とし、従来のUVを使う。
+        private readonly ReactiveProperty<Texture2D> _entireKeyboardTexture = new(null);
+        public ReadOnlyReactiveProperty<Texture2D> EntireKeyboardTexture => _entireKeyboardTexture;
 
         [Inject]
         public DeviceTextureController(IMessageReceiver receiver, MangaParticleView manga)
@@ -37,7 +42,13 @@ namespace Baku.VMagicMirror
             {
                 var request = JsonUtility.FromJson<DeviceTextureRequest>(command.GetStringValue());
                 Apply(request.Type, request.FilePath, request.Rgb);
+                if (request.Type == DeviceTexture.Key)
+                {
+                    SetKeyboardMapping(request.KeyboardMapping);
+                }
             });
+            _receiver.AssignCommandHandler(VmmCommands.SetKeyboardTextureMapping,
+                command => SetKeyboardMapping((KeyboardTextureMapping)command.ToInt()));
             _receiver.AssignCommandHandler(VmmCommands.SetDeviceTextureColor, command =>
             {
                 var values = command.ToIntArray();
@@ -48,6 +59,16 @@ namespace Baku.VMagicMirror
                     GetMaterial(type).color = ToColor(values[1]);
                 }
             });
+        }
+
+        private void SetKeyboardMapping(KeyboardTextureMapping mapping)
+        {
+            var entire = mapping == KeyboardTextureMapping.EntireKeyboard;
+            if (_custom.TryGetValue(DeviceTexture.Key, out var texture))
+            {
+                texture.wrapMode = entire ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+            }
+            _entireKeyboardTexture.Value = entire ? texture : null;
         }
 
         public Material GetMaterial(DeviceTexture type)
@@ -118,6 +139,7 @@ namespace Baku.VMagicMirror
 
         public override void Dispose()
         {
+            _entireKeyboardTexture.Dispose();
             foreach (var material in _materials.Values) Object.Destroy(material);
             foreach (var texture in _custom.Values) Object.Destroy(texture);
             base.Dispose();

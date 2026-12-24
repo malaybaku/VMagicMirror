@@ -250,6 +250,9 @@ namespace Baku.VMagicMirrorConfig
         public static Message SetDeviceTextureColor(DeviceTexture type, int rgb)
             => IntArrayContent(VmmCommands.SetDeviceTextureColor, [(int)type, rgb]);
 
+        public static Message SetKeyboardTextureMapping(KeyboardTextureMapping mapping)
+            => IntContent(VmmCommands.SetKeyboardTextureMapping, (int)mapping);
+
         public static Message MirrorDeviceLayout() => None(VmmCommands.MirrorDeviceLayout);
         public static Message ResetDeviceLayout() => None(VmmCommands.ResetDeviceLayout);
 

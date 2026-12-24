@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Windows.Forms;
 using Baku.VMagicMirror.Installer;
+using R3;
 using UnityEngine;
 using Zenject;
 
@@ -35,14 +36,26 @@ namespace Baku.VMagicMirror
         private readonly Dictionary<Keys, Pose> _keys = new();
         private Mesh _leftMesh;
         private Mesh _rightMesh;
+        private DeviceTextureController _textures;
 
         [Inject]
         public void Initialize(IDevicesRoot parent, DeviceTextureController textures)
         {
             transform.parent = parent.Transform;
+            _textures = textures;
             var material = textures.GetMaterial(DeviceTexture.Key);
             GetComponent<MeshRenderer>().sharedMaterial = material;
             rightHandMeshFilter.GetComponent<MeshRenderer>().sharedMaterial = material;
+        }
+
+        private void Start()
+        {
+            if (_leftMesh == null) return;
+            var projection = new KeyboardTextureProjection(_leftMesh, _rightMesh);
+            var material = _textures.GetMaterial(DeviceTexture.Key);
+            _textures.EntireKeyboardTexture
+                .Subscribe(texture => projection.Apply(material, texture))
+                .AddTo(this);
         }
 
         private void Awake()

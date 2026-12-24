@@ -813,6 +813,9 @@ Input favorite key combination in text area.
 
     <sys:String x:Key="Hotkey_Action_None">(Do Nothing)</sys:String>
     <sys:String x:Key="Hotkey_Action_SetCamera_Format">Camera Pose: {0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_EnableFreeCameraMode">Enable Free Camera Mode</sys:String>
+    <sys:String x:Key="Hotkey_Action_DisableFreeCameraMode">Disable Free Camera Mode</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleFreeCameraMode">Toggle Free Camera Mode</sys:String>
     <sys:String x:Key="Hotkey_Action_CallWtm_Format">Word To Motion: {0}</sys:String>
     <sys:String x:Key="Hotkey_Action_ToggleAccessory_Format">Accessory switch: {0}</sys:String>
     <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_Default">Motion Style > Default</sys:String>

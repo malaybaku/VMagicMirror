@@ -817,6 +817,9 @@ VMCPを使わない場合、「設定タブをメインウィンドウから非�
     
     <sys:String x:Key="Hotkey_Action_None">(何もしない)</sys:String>
     <sys:String x:Key="Hotkey_Action_SetCamera_Format">カメラワーク適用: {0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_EnableFreeCameraMode">フリーカメラモードon</sys:String>
+    <sys:String x:Key="Hotkey_Action_DisableFreeCameraMode">フリーカメラモードoff</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleFreeCameraMode">フリーカメラモードon/off切り替え</sys:String>
     <sys:String x:Key="Hotkey_Action_CallWtm_Format">Word To Motion: {0}</sys:String>
     <sys:String x:Key="Hotkey_Action_ToggleAccessory_Format">アクセサリon/off: {0}</sys:String>
     <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_Default">モーション方式: デフォルト</sys:String>

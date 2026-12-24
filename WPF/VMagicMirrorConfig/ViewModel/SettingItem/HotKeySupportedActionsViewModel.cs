@@ -20,37 +20,39 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         static HotKeySupportedActionsViewModel()
         {
-            const int WtmActionOffset = 21;
-            ConstAvailableHotKeyActions = new HotKeySupportedActionViewModel[WtmActionOffset + 40];
-            ConstAvailableHotKeyActions[0] = new(new(HotKeyActions.None, 0, ""));
-            ConstAvailableHotKeyActions[1] = new(new(HotKeyActions.SetCamera, 1, ""));
-            ConstAvailableHotKeyActions[2] = new(new(HotKeyActions.SetCamera, 2, ""));
-            ConstAvailableHotKeyActions[3] = new(new(HotKeyActions.SetCamera, 3, ""));
-            ConstAvailableHotKeyActions[4] = new(new(HotKeyActions.SetBodyMotionStyle, (int)HotKeyActionBodyMotionStyle.Default, ""));
-            ConstAvailableHotKeyActions[5] = new(new(HotKeyActions.SetBodyMotionStyle, (int)HotKeyActionBodyMotionStyle.AlwaysHandDown, ""));
-            ConstAvailableHotKeyActions[6] = new(new(HotKeyActions.SetBodyMotionStyle, (int)HotKeyActionBodyMotionStyle.GameInputLocomotion, ""));
+            ConstAvailableHotKeyActions =
+            [
+                new(new(HotKeyActions.None, 0, "")),
+                new(new(HotKeyActions.SetCamera, 1, "")),
+                new(new(HotKeyActions.SetCamera, 2, "")),
+                new(new(HotKeyActions.SetCamera, 3, "")),
+                new(new(HotKeyActions.EnableFreeCameraMode, 0, "")),
+                new(new(HotKeyActions.DisableFreeCameraMode, 0, "")),
+                new(new(HotKeyActions.ToggleFreeCameraMode, 0, "")),
 
-            ConstAvailableHotKeyActions[7] = new(new(HotKeyActions.ToggleVMCPReceiveActive, 0, ""));
-            ConstAvailableHotKeyActions[8] = new(new(HotKeyActions.ToggleKeyboardVisibility, 0, ""));
-            ConstAvailableHotKeyActions[9] = new(new(HotKeyActions.TogglePenVisibility, 0, ""));
-            ConstAvailableHotKeyActions[10] = new(new(HotKeyActions.ToggleGamepadVisibility, 0, ""));
-            ConstAvailableHotKeyActions[11] = new(new(HotKeyActions.ToggleShadowVisibility, 0, ""));
-            ConstAvailableHotKeyActions[12] = new(new(HotKeyActions.ToggleOutlineVisibility, 0, ""));
-            ConstAvailableHotKeyActions[13] = new(new(HotKeyActions.ToggleWindVisibility, 0, ""));
+                new(new(HotKeyActions.SetBodyMotionStyle, (int)HotKeyActionBodyMotionStyle.Default, "")),
+                new(new(HotKeyActions.SetBodyMotionStyle, (int)HotKeyActionBodyMotionStyle.AlwaysHandDown, "")),
+                new(new(HotKeyActions.SetBodyMotionStyle, (int)HotKeyActionBodyMotionStyle.GameInputLocomotion, "")),
 
-            ConstAvailableHotKeyActions[14] = new(new(HotKeyActions.EnableHandTracking, 0, ""));
-            ConstAvailableHotKeyActions[15] = new(new(HotKeyActions.DisableHandTracking, 0, ""));
-            ConstAvailableHotKeyActions[16] = new(new(HotKeyActions.ToggleHandTracking, 0, ""));
+                new(new(HotKeyActions.ToggleVMCPReceiveActive, 0, "")),
+                new(new(HotKeyActions.ToggleKeyboardVisibility, 0, "")),
+                new(new(HotKeyActions.TogglePenVisibility, 0, "")),
+                new(new(HotKeyActions.ToggleGamepadVisibility, 0, "")),
+                new(new(HotKeyActions.ToggleShadowVisibility, 0, "")),
+                new(new(HotKeyActions.ToggleOutlineVisibility, 0, "")),
+                new(new(HotKeyActions.ToggleWindVisibility, 0, "")),
 
-            ConstAvailableHotKeyActions[17] = new(new(HotKeyActions.SetKeyMouseMotion, (int)HotKeyActionKeyMouseMotionStyle.Default, ""));
-            ConstAvailableHotKeyActions[18] = new(new(HotKeyActions.SetKeyMouseMotion, (int)HotKeyActionKeyMouseMotionStyle.PresentationMode, ""));
-            ConstAvailableHotKeyActions[19] = new(new(HotKeyActions.SetKeyMouseMotion, (int)HotKeyActionKeyMouseMotionStyle.PenTablet, ""));
-            ConstAvailableHotKeyActions[20] = new(new(HotKeyActions.SetKeyMouseMotion, (int)HotKeyActionKeyMouseMotionStyle.None, ""));
+                new(new(HotKeyActions.EnableHandTracking, 0, "")),
+                new(new(HotKeyActions.DisableHandTracking, 0, "")),
+                new(new(HotKeyActions.ToggleHandTracking, 0, "")),
 
-            for (var i = 0; i < 40; i++)
-            {
-                ConstAvailableHotKeyActions[WtmActionOffset + i] = new(new(HotKeyActions.CallWtm, i + 1, ""));
-            }
+                new(new(HotKeyActions.SetKeyMouseMotion, (int)HotKeyActionKeyMouseMotionStyle.Default, "")),
+                new(new(HotKeyActions.SetKeyMouseMotion, (int)HotKeyActionKeyMouseMotionStyle.PresentationMode, "")),
+                new(new(HotKeyActions.SetKeyMouseMotion, (int)HotKeyActionKeyMouseMotionStyle.PenTablet, "")),
+                new(new(HotKeyActions.SetKeyMouseMotion, (int)HotKeyActionKeyMouseMotionStyle.None, "")),
+
+                .. Enumerable.Range(1, 40).Select(i => new HotKeySupportedActionViewModel(new(HotKeyActions.CallWtm, i, ""))),
+            ];
         }
 
         private HotKeySupportedActionsViewModel() : this(
@@ -186,6 +188,11 @@ namespace Baku.VMagicMirrorConfig.ViewModel
                         LocalizedString.GetString(SetCameraFormat),
                         Content.ArgNumber
                     );
+                    break;
+                case HotKeyActions.EnableFreeCameraMode:
+                case HotKeyActions.DisableFreeCameraMode:
+                case HotKeyActions.ToggleFreeCameraMode:
+                    DisplayName = LocalizedString.GetString(DisplayNameKeyPrefix + Content.Action);
                     break;
                 case HotKeyActions.SetBodyMotionStyle:
                     var suffix = Content.ArgNumber switch

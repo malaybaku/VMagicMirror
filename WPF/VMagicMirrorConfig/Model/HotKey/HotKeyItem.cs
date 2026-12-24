@@ -20,6 +20,9 @@ namespace Baku.VMagicMirrorConfig
         DisableHandTracking,
         ToggleHandTracking,
         SetKeyMouseMotion,
+        EnableFreeCameraMode,
+        DisableFreeCameraMode,
+        ToggleFreeCameraMode,
     }
 
     public enum HotKeyActionBodyMotionStyle : int

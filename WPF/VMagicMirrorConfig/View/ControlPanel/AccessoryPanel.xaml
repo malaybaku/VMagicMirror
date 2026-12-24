@@ -40,14 +40,83 @@
                                 />
                     </Grid>
                     
-                    <TextBlock Margin="15,5" 
-                                Text="{DynamicResource Accessory_Instruction}"/>
+                    <Grid Margin="10,5,5,5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Margin="0,0,5,0" TextWrapping="Wrap"
+                                   Text="{DynamicResource Accessory_Instruction}"/>
+                        <Button Grid.Column="1" Style="{StaticResource MaterialDesignFlatButton}"
+                                Command="{Binding OpenAccessoryTipsUrlCommand}"
+                                Content="{DynamicResource Accessory_SeeMore}"/>
+                    </Grid>
 
-                    <Grid Margin="5">
-                        <StackPanel Orientation="Horizontal">
+                    <Grid Margin="5" IsEnabled="{Binding CanManageFiles.Value}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Button HorizontalAlignment="Left"
+                                Style="{StaticResource MaterialDesignOutlinedButton}"
+                                Padding="8,0"
+                                Click="OnImportClick">
+                            <Button.ContextMenu>
+                                <ContextMenu Placement="Bottom" VerticalOffset="4"
+                                             Grid.IsSharedSizeScope="True"
+                                             DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                    <ContextMenu.Resources>
+                                        <DataTemplate x:Key="ImportMenuHeader">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Format"/>
+                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Picker"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding}" Margin="0"/>
+                                                <TextBlock Grid.Column="1" Margin="24,0,0,0" Opacity="0.7"
+                                                           HorizontalAlignment="Right" FontSize="11"
+                                                           Text="{Binding Tag, RelativeSource={RelativeSource AncestorType=MenuItem}}"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ContextMenu.Resources>
+                                    <MenuItem Header="{DynamicResource Accessory_ImportPng}"
+                                              HeaderTemplate="{StaticResource ImportMenuHeader}"
+                                              Tag="{DynamicResource Accessory_SelectFile}"
+                                              Command="{Binding ImportPngCommand}">
+                                        <MenuItem.Icon>
+                                            <md:PackIcon Kind="FileOutline"/>
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                    <MenuItem Header="{DynamicResource Accessory_ImportPngSequence}"
+                                              HeaderTemplate="{StaticResource ImportMenuHeader}"
+                                              Tag="{DynamicResource Accessory_SelectFolder}"
+                                              Command="{Binding ImportPngSequenceCommand}">
+                                        <MenuItem.Icon>
+                                            <md:PackIcon Kind="FolderOutline"/>
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                    <MenuItem Header="{DynamicResource Accessory_ImportModel}"
+                                              HeaderTemplate="{StaticResource ImportMenuHeader}"
+                                              Tag="{DynamicResource Accessory_SelectFile}"
+                                              Command="{Binding ImportModelCommand}">
+                                        <MenuItem.Icon>
+                                            <md:PackIcon Kind="FileOutline"/>
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                </ContextMenu>
+                            </Button.ContextMenu>
+                            <StackPanel Style="{StaticResource IconTextSetStackPanel}">
+                                <md:PackIcon Kind="Plus" Margin="0,0,5,0"/>
+                                <TextBlock Style="{StaticResource IconSetSetText}"
+                                           Text="{DynamicResource Accessory_Import}"/>
+                                <md:PackIcon Kind="ChevronDown" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
                             <Button Style="{StaticResource MaterialDesignOutlinedButton}"
                                     Command="{Binding OpenAccessoryFolderCommand}"
-                                    Padding="8"
+                                    Padding="8,0"
                                     >
                                 <StackPanel Style="{StaticResource IconTextSetStackPanel}">
                                     <md:PackIcon Kind="FolderOutline"
@@ -60,8 +129,8 @@
                             </Button>
 
                             <Button Style="{StaticResource MaterialDesignOutlinedButton}"
-                                    Margin="15,0"
-                                    Padding="8"
+                                    Margin="10,0,0,0"
+                                    Padding="8,0"
                                     Command="{Binding ReloadFilesCommand}"
                                     >
                                 <StackPanel Style="{StaticResource IconTextSetStackPanel}">
@@ -74,13 +143,6 @@
                                 </StackPanel>
                             </Button>
                         </StackPanel>
-
-                        <Button Style="{StaticResource MaterialDesignFlatButton}"
-                                HorizontalAlignment="Right"
-                                Margin="0,0,10,0"
-                                Command="{Binding OpenAccessoryTipsUrlCommand}"
-                                Content="{DynamicResource Accessory_SeeMore}"
-                                />
                     </Grid>
 
                     <Grid>

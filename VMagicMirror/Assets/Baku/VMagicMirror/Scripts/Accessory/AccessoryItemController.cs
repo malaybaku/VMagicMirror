@@ -116,7 +116,7 @@ namespace Baku.VMagicMirror
         {
             foreach (var item in _items)
             {
-                item.VisibleByFaceSwitch = item.FileId == fileId;
+                item.VisibleByFaceSwitch = string.Equals(item.FileId, fileId, StringComparison.OrdinalIgnoreCase);
             }
         }
 
@@ -124,7 +124,7 @@ namespace Baku.VMagicMirror
         {
             foreach (var item in _items)
             {
-                item.VisibleByTrackingLost = item.FileId == fileId;
+                item.VisibleByTrackingLost = string.Equals(item.FileId, fileId, StringComparison.OrdinalIgnoreCase);
             }
         }
         
@@ -133,7 +133,7 @@ namespace Baku.VMagicMirror
         {
             foreach (var item in _items)
             {
-                item.VisibleByWordToMotion = item.FileId == fileId;
+                item.VisibleByWordToMotion = string.Equals(item.FileId, fileId, StringComparison.OrdinalIgnoreCase);
             }
         }
 
@@ -212,7 +212,7 @@ namespace Baku.VMagicMirror
                     return;
                 }
                 
-                if (_items.FirstOrDefault(i => i.FileId == decoded.FileId) is { } item)
+                if (_items.FirstOrDefault(i => string.Equals(i.FileId, decoded.FileId, StringComparison.OrdinalIgnoreCase)) is { } item)
                 {
                     item.SetLayout(decoded);
                 }
@@ -230,7 +230,7 @@ namespace Baku.VMagicMirror
                 var layouts = JsonUtility.FromJson<AccessoryLayouts>(json);
                 foreach (var layout in layouts.Items.Where(l => !string.IsNullOrEmpty(l.FileId)))
                 {
-                    if (_items.FirstOrDefault(i => i.FileId == layout.FileId) is { } item)
+                    if (_items.FirstOrDefault(i => string.Equals(i.FileId, layout.FileId, StringComparison.OrdinalIgnoreCase)) is { } item)
                     {
                         item.SetLayout(layout);
                     }
@@ -249,7 +249,7 @@ namespace Baku.VMagicMirror
                 var files = JsonUtility.FromJson<AccessoryResetTargetItems>(fileNamesJson);
                 foreach (var file in files.FileIds)
                 {
-                    if (_items.FirstOrDefault(i => i.FileId == file) is { } item)
+                    if (_items.FirstOrDefault(i => string.Equals(i.FileId, file, StringComparison.OrdinalIgnoreCase)) is { } item)
                     {
                         item.ResetLayout();
                     }

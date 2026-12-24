@@ -1,7 +1,9 @@
 ﻿using Newtonsoft.Json;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace Baku.VMagicMirrorConfig
 {
@@ -12,10 +14,13 @@ namespace Baku.VMagicMirrorConfig
         {
         }
 
-        public AccessorySettingModel(IMessageSender sender, IMessageReceiver receiver) : base(sender)
+        private readonly string _accessoryDir;
+
+        public AccessorySettingModel(IMessageSender sender, IMessageReceiver receiver, string? accessoryDir = null) : base(sender)
         {
             receiver.ReceivedCommand += OnReceivedCommand;
-            Files = AccessoryFile.LoadAccessoryFiles(SpecialFilePath.AccessoryFileDir);
+            _accessoryDir = accessoryDir ?? SpecialFilePath.AccessoryFileDir;
+            Files = AccessoryFile.LoadAccessoryFiles(_accessoryDir);
         }
 
         /// <summary>
@@ -35,6 +40,9 @@ namespace Baku.VMagicMirrorConfig
         /// <see cref="RefreshFiles"/>が呼び出されてアイテムがリロードされると発火します。
         /// </summary>
         public event Action? ItemRefreshed;
+
+        // 設定切り替えではなく、再列挙で実体がなくなった場合だけ通知する。
+        public event Action<IReadOnlySet<string>>? FilesRemoved;
 
         /// <summary>
         /// <see cref="ItemRefreshed"/>以外でアイテムがリロードされた可能性がある場合に発火します。
@@ -59,13 +67,100 @@ namespace Baku.VMagicMirrorConfig
         public void NotifyItemNameMaybeChanged(AccessoryItemSetting item)
             => ItemNameMaybeChanged?.Invoke(item);
 
+        // false は上書きのキャンセル。同じファイルを選び直した場合も再読み込みする。
+        public async Task<bool> CopyAccessoryAsync(string source, Func<string, Task<bool>> confirmOverwrite)
+        {
+            var name = Path.GetFileName(source);
+            var extension = Path.GetExtension(name).ToLowerInvariant();
+            if (extension is not (".png" or ".glb"))
+            {
+                throw new InvalidDataException();
+            }
+
+            await Task.Run(() => AccessoryImportWork.Cleanup(_accessoryDir, source));
+            // 上書き時は既存ファイル名の表記を維持する。
+            var existing = Files.FirstOrDefault(f => !f.IsFolder &&
+                AccessoryFile.FileIdComparer.Equals(f.FileId, name));
+            var destination = existing?.FilePath ?? Path.Combine(_accessoryDir, name);
+            if (string.Equals(Path.GetFullPath(source), Path.GetFullPath(destination), StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            var overwrite = File.Exists(destination);
+            if (overwrite && !await confirmOverwrite(destination))
+            {
+                return false;
+            }
+
+            await Task.Run(() =>
+            {
+                using var work = new AccessoryImportWork(_accessoryDir);
+                Directory.CreateDirectory(work.Incoming);
+                var temp = Path.Combine(work.Incoming, "file.tmp");
+                using var input = File.OpenRead(source);
+                using (var output = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    input.CopyTo(output);
+                }
+                File.Move(temp, destination, overwrite);
+            });
+            return true;
+        }
+
+        public Task<FolderImportResult> CopyAccessoryFolderAsync(string source, AccessoryType type,
+            ConfirmFolderImport confirmImport)
+            => AccessoryFolder.ImportAsync(_accessoryDir, source, type, confirmImport);
+
+        public Task DeleteAccessoryAsync(AccessoryFile file)
+        {
+            // 表示名や設定ファイルのFileIdから削除先を組み立てず、直近の列挙結果だけを使う。
+            var path = Path.GetFullPath(file.ItemPath);
+            var root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(_accessoryDir));
+            if (!Files.Contains(file) ||
+                !string.Equals(Path.GetDirectoryName(path), root, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new IOException("Invalid accessory target.");
+            }
+
+            return Task.Run(() =>
+            {
+                AccessoryFolder.RejectLink(new DirectoryInfo(root));
+                if (!file.IsFolder)
+                {
+                    AccessoryFolder.RejectLink(new FileInfo(path));
+                    File.Delete(path);
+                    return;
+                }
+
+                var directory = new DirectoryInfo(path);
+                AccessoryFolder.RejectLink(directory);
+                // 確認中に別の用途のフォルダになった場合は削除しない。
+                var current = AccessoryFile.LoadFolder(path);
+                if (current == null || current.Type != file.Type || !string.Equals(current.FilePath, file.FilePath, StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new IOException("Accessory folder changed.");
+                }
+
+                // 一部を削除してからリンクに気づくことがないよう、先に全体を確認する。
+                AccessoryFolder.CheckTree(directory);
+                directory.Delete(recursive: true);
+            });
+        }
+
         /// <summary>
         /// アクセサリのフォルダを読み込み直すことで、明示的にアクセサリ一覧を更新します。
         /// </summary>
         public void RefreshFiles()
         {
-            Files = AccessoryFile.LoadAccessoryFiles(SpecialFilePath.AccessoryFileDir);
+            var removed = Files.Select(f => f.FileId).ToHashSet(AccessoryFile.FileIdComparer);
+            Files = AccessoryFile.LoadAccessoryFiles(_accessoryDir);
+            removed.ExceptWith(Files.Select(f => f.FileId));
             (Items, var missingFileIds) = FilterExistingItems(Items);
+            if (removed.Count > 0)
+            {
+                FilesRemoved?.Invoke(removed);
+            }
             ItemRefreshed?.Invoke();
             
             //「ファイルからの再読み込み」「レイアウト適用」「初読み込みアイテムのリセット」という
@@ -148,7 +243,7 @@ namespace Baku.VMagicMirrorConfig
 
         private void UpdateExistingLayout(AccessoryItemSetting item)
         {
-            if (Items.Items.FirstOrDefault(i => i.FileId == item.FileId) is not AccessoryItemSetting target)
+            if (Items.Items.FirstOrDefault(i => AccessoryFile.FileIdComparer.Equals(i.FileId, item.FileId)) is not AccessoryItemSetting target)
             {
                 return;
             }
@@ -174,11 +269,11 @@ namespace Baku.VMagicMirrorConfig
         {
             var missingFileIds = Files
                .Select(f => f.FileId)
-               .Where(id => !rawItems.Items.Any(i => string.Compare(i.FileId, id, true) == 0))
+               .Where(id => !rawItems.Items.Any(i => AccessoryFile.FileIdComparer.Equals(i.FileId, id)))
                .ToArray();
 
             var items = rawItems.Items
-                .Where(i => Files.Any(f => string.Compare(i.FileId, f.FileId, true) == 0))
+                .Where(i => Files.Any(f => AccessoryFile.FileIdComparer.Equals(i.FileId, f.FileId)))
                 .ToList();
 
             foreach (var fileId in missingFileIds)

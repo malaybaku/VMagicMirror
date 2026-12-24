@@ -100,8 +100,14 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             UpdateItemRequested?.Invoke((this, _item));
         }
 
-        private void OnActionContentChanged(HotKeyActionContent actionContent)
+        private void OnActionContentChanged(HotKeyActionContent? actionContent)
         {
+            // 候補の削除に伴うComboBoxの選択解除でnullを設定データに書き込まない。
+            if (actionContent == null)
+            {
+                ActionContent.Value = HotKeyActionContent.Empty();
+                return;
+            }
             if (_item.ActionContent == actionContent)
             {
                 return;

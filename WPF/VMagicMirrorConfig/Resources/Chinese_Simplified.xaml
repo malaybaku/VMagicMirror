@@ -268,8 +268,57 @@
 
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">饰品</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">加载「Accessory」文件夹中的饰品文件。
-支持 PNG 图片以及 GLB 或 GLTF 模型。</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">可以为虚拟形象佩戴饰品。</sys:String>
+    <sys:String x:Key="Accessory_Import">导入</sys:String>
+    <sys:String x:Key="Accessory_ImportPng">PNG 图片</sys:String>
+    <sys:String x:Key="Accessory_ImportPngSequence">PNG 序列</sys:String>
+    <sys:String x:Key="Accessory_ImportModel">GLB / glTF</sys:String>
+    <sys:String x:Key="Accessory_SelectFile">选择文件…</sys:String>
+    <sys:String x:Key="Accessory_SelectFolder">选择文件夹…</sys:String>
+    <sys:String x:Key="Accessory_ConfirmImportGltf" xml:space="preserve">将复制所选 .gltf 文件所在的整个文件夹。
+
+{0}
+
+如果文件夹中有与模型无关的文件或子文件夹，它们也会被复制。是否继续？</sys:String>
+    <sys:String x:Key="Accessory_ConfirmReplaceGltf" xml:space="preserve">将复制以下整个文件夹。
+
+{0}
+
+以下文件夹中的现有内容将全部删除。
+
+{1}
+
+是否继续？</sys:String>
+    <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">将整体替换以下文件夹。
+
+{0}
+
+该文件夹的现有内容将全部删除。要继续吗？</sys:String>
+    <sys:String x:Key="Accessory_InvalidGltf" xml:space="preserve">文件夹中有多个 .gltf 文件，导入失败。
+请确保文件夹中没有其他 .gltf 文件，然后重新导入。</sys:String>
+    <sys:String x:Key="Accessory_InvalidPngSequence" xml:space="preserve">所选文件夹无效，导入失败。
+请确保文件夹中只有 .png 格式的文件。</sys:String>
+    <sys:String x:Key="Accessory_FolderConflict" xml:space="preserve">已导入同名但格式不同的饰品。
+请先删除已导入的饰品，然后重新导入。</sys:String>
+    <sys:String x:Key="Accessory_FolderImportFailed">无法导入以下文件夹。</sys:String>
+    <sys:String x:Key="Accessory_ImportRetry">导入失败。请重新导入。</sys:String>
+    <sys:String x:Key="Accessory_ConfirmOverwrite" xml:space="preserve">已存在同名文件。要覆盖以下文件吗？
+
+{0}</sys:String>
+    <sys:String x:Key="Accessory_ImportFailed">无法导入以下文件。</sys:String>
+    <sys:String x:Key="Accessory_ReloadFailed">无法重新加载饰品。</sys:String>
+    <sys:String x:Key="Accessory_Delete">删除</sys:String>
+    <sys:String x:Key="Accessory_ConfirmDeleteFile" xml:space="preserve">将删除以下文件。
+
+{0}
+
+此操作无法撤销。要继续吗？</sys:String>
+    <sys:String x:Key="Accessory_ConfirmDeleteFolder" xml:space="preserve">将删除以下文件夹及其全部内容。
+
+{0}
+
+此操作无法撤销。要继续吗？</sys:String>
+    <sys:String x:Key="Accessory_DeleteFailed">无法删除以下饰品。</sys:String>
     <sys:String x:Key="Accessory_OpenFolder">打开文件夹</sys:String>
     <sys:String x:Key="Accessory_ReloadFiles">重新加载</sys:String>
     <sys:String x:Key="Accessory_SeeMore">查看详情…</sys:String>

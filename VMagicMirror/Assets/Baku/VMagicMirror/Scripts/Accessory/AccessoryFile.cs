@@ -118,7 +118,7 @@ namespace Baku.VMagicMirror
                     if (Directory.Exists(_folderPath))
                     {
                         var files = Directory.GetFiles(_folderPath);
-                        if (files.All(f => Path.GetExtension(f) == ".png"))
+                        if (files.All(f => Path.GetExtension(f).Equals(".png", StringComparison.OrdinalIgnoreCase)))
                         {
                             Binaries = files.OrderBy(f => f).Select(File.ReadAllBytes).ToArray();
                         }
@@ -157,7 +157,7 @@ namespace Baku.VMagicMirror
             foreach (var file in Directory.GetFiles(dir))
             {
                 //素朴に拡張子を信じる
-                var fileType = Path.GetExtension(file) switch
+                var fileType = Path.GetExtension(file).ToLowerInvariant() switch
                 {
                     ".png" => AccessoryType.Png,
                     ".glb" => AccessoryType.Glb,
@@ -177,13 +177,13 @@ namespace Baku.VMagicMirror
             {
                 var files = Directory.GetFiles(childDir);
 
-                var gltfFiles = files.Where(f => Path.GetExtension(f) == ".gltf").ToArray();
+                var gltfFiles = files.Where(f => Path.GetExtension(f).Equals(".gltf", StringComparison.OrdinalIgnoreCase)).ToArray();
                 if (gltfFiles.Length == 1)
                 {
                     var path = gltfFiles[0];
                     result.Add(new AccessoryFile(AccessoryType.Gltf, path, childDir));
                 }
-                else if (files.Length > 0 && files.All(f => Path.GetExtension(f) == ".png"))
+                else if (files.Length > 0 && files.All(f => Path.GetExtension(f).Equals(".png", StringComparison.OrdinalIgnoreCase)))
                 {
                     result.Add(new AccessoryFile(AccessoryType.NumberedPng, childDir, childDir));
                 }

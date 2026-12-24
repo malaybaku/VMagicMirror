@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text.Json;
@@ -8,18 +9,41 @@ namespace Baku.VMagicMirrorConfig
 {
     class HotKeySettingModel : SettingModelBase<HotKeySetting>
     {
-        public HotKeySettingModel() : this(ModelResolver.Instance.Resolve<IMessageSender>())
+        public HotKeySettingModel() : this(
+            ModelResolver.Instance.Resolve<IMessageSender>(),
+            ModelResolver.Instance.Resolve<AccessorySettingModel>())
         {
         }
 
-        public HotKeySettingModel(IMessageSender sender) : base(sender)
+        internal HotKeySettingModel(IMessageSender sender, AccessorySettingModel accessories) : base(sender)
         {
+            accessories.FilesRemoved += OnAccessoryFilesRemoved;
             Items = new ReadOnlyObservableCollection<HotKeyRegisterItem>(_items);
             InvalidItems = new ReadOnlyObservableCollection<HotKeyRegisterItem>(_invalidItems);
 
             var setting = HotKeySetting.Default;
             EnableHotKey = new RProperty<bool>(setting.EnableHotKey);
             LoadSerializedItems(setting);            
+        }
+
+        private void OnAccessoryFilesRemoved(IReadOnlySet<string> removed)
+        {
+            // 設定画面が閉じていても、削除したアクセサリの割り当てだけを「なし」に戻す。
+            var changed = false;
+            for (var i = 0; i < _items.Count; i++)
+            {
+                var item = _items[i];
+                if (item.ActionContent.Action == HotKeyActions.ToggleAccessory &&
+                    removed.Contains(item.ActionContent.ArgString))
+                {
+                    _items[i] = item with { ActionContent = HotKeyActionContent.Empty() };
+                    changed = true;
+                }
+            }
+            if (changed)
+            {
+                RaiseUpdated();
+            }
         }
 
         protected override void AfterSave(HotKeySetting entity)

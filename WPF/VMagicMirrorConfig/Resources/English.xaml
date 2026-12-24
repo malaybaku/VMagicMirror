@@ -272,8 +272,57 @@ Facial expression tracking is temporarily disabled in this mode.</sys:String>
       
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">Accessory</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">This feature loads accessory data from "Accessory" folder.
-png image and 3D model by glb or gltf is available.</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">You can attach accessories to your avatar.</sys:String>
+    <sys:String x:Key="Accessory_Import">Import</sys:String>
+    <sys:String x:Key="Accessory_ImportPng">PNG image</sys:String>
+    <sys:String x:Key="Accessory_ImportPngSequence">PNG sequence</sys:String>
+    <sys:String x:Key="Accessory_ImportModel">GLB / glTF</sys:String>
+    <sys:String x:Key="Accessory_SelectFile">Select file…</sys:String>
+    <sys:String x:Key="Accessory_SelectFolder">Select folder…</sys:String>
+    <sys:String x:Key="Accessory_ConfirmImportGltf" xml:space="preserve">This will copy the entire folder containing the selected .gltf file.
+
+{0}
+
+If the folder contains files or subfolders unrelated to the model, they will also be copied. Continue?</sys:String>
+    <sys:String x:Key="Accessory_ConfirmReplaceGltf" xml:space="preserve">This will copy the entire folder below.
+
+{0}
+
+All current contents of the following folder will be deleted.
+
+{1}
+
+Continue?</sys:String>
+    <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">This will replace the entire folder below.
+
+{0}
+
+All of its current contents will be deleted. Continue?</sys:String>
+    <sys:String x:Key="Accessory_InvalidGltf" xml:space="preserve">The import failed because the folder contains multiple .gltf files.
+Make sure there are no other .gltf files in the folder, then try importing again.</sys:String>
+    <sys:String x:Key="Accessory_InvalidPngSequence" xml:space="preserve">The import failed because the selected folder is invalid.
+Make sure the folder contains only .png files.</sys:String>
+    <sys:String x:Key="Accessory_FolderConflict" xml:space="preserve">An accessory with the same name but a different format has already been imported.
+Delete the existing accessory, then try importing again.</sys:String>
+    <sys:String x:Key="Accessory_FolderImportFailed">Could not import the following folder.</sys:String>
+    <sys:String x:Key="Accessory_ImportRetry">Import failed. Please try importing again.</sys:String>
+    <sys:String x:Key="Accessory_ConfirmOverwrite" xml:space="preserve">A file with the same name already exists. Overwrite this file?
+
+{0}</sys:String>
+    <sys:String x:Key="Accessory_ImportFailed">Could not import the following file.</sys:String>
+    <sys:String x:Key="Accessory_ReloadFailed">Could not reload accessories.</sys:String>
+    <sys:String x:Key="Accessory_Delete">Delete</sys:String>
+    <sys:String x:Key="Accessory_ConfirmDeleteFile" xml:space="preserve">This will delete the following file.
+
+{0}
+
+This action cannot be undone. Continue?</sys:String>
+    <sys:String x:Key="Accessory_ConfirmDeleteFolder" xml:space="preserve">This will delete the following folder and all its contents.
+
+{0}
+
+This action cannot be undone. Continue?</sys:String>
+    <sys:String x:Key="Accessory_DeleteFailed">Could not delete the following accessory.</sys:String>
     <sys:String x:Key="Accessory_OpenFolder">Open Folder</sys:String>
     <sys:String x:Key="Accessory_ReloadFiles">Reload</sys:String>
     <sys:String x:Key="Accessory_SeeMore">See More...</sys:String>

@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Linq;
+using System.Windows.Data;
 
 namespace Baku.VMagicMirrorConfig.ViewModel
 {
@@ -43,7 +45,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             //既存要素の更新+足りないものチェック
             foreach (var item in _model.Items.Items)
             {
-                if (_items.FirstOrDefault(i => i.FileId == item.FileId) is { } target)
+                if (_items.FirstOrDefault(i => AccessoryFile.FileIdComparer.Equals(i.FileId, item.FileId)) is { } target)
                 {
                     target.DisplayName.Value = item.Name;
                 }
@@ -56,7 +58,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             //余計なもの削除 + 足りないもの追加: 冒頭の空要素は削除しないことに注意
             foreach (var item in _items.Skip(1))
             {
-                if (!_model.Items.Items.Any(i => i.FileId == item.FileId))
+                if (!_model.Items.Items.Any(i => AccessoryFile.FileIdComparer.Equals(i.FileId, item.FileId)))
                 {
                     itemToRemove.Add(item);
                 }
@@ -76,7 +78,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             for(int i = 0; i < _model.Items.Items.Length; i++)
             {
                 var fileId = _model.Items.Items[i].FileId;
-                var item = _items.First(i => i.FileId == fileId);
+                var item = _items.First(i => AccessoryFile.FileIdComparer.Equals(i.FileId, fileId));
                 var currentIndex = _items.IndexOf(item);
                 if (currentIndex != i + 1)
                 {
@@ -87,7 +89,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         private void OnItemUpdated(AccessoryItemSetting item)
         {
-            if (_items.FirstOrDefault(i => i.FileId == item.FileId) is { } target)
+            if (_items.FirstOrDefault(i => AccessoryFile.FileIdComparer.Equals(i.FileId, item.FileId)) is { } target)
             {
                 target.DisplayName.Value = item.Name;
             }
@@ -103,10 +105,29 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         }
 
         public string FileId { get; }
+        public AccessorySelectionKey SelectionKey => new(FileId);
 
         public RProperty<string> DisplayName { get; } = new RProperty<string>("");
 
         public static AccessoryItemNameViewModel None { get; }
             = new AccessoryItemNameViewModel("", "(None)");
+    }
+
+    // ComboBoxはSelectedValueをEqualsで比較するため、照合用の値を介して元の表記を保持する。
+    public readonly record struct AccessorySelectionKey(string FileId)
+    {
+        public bool Equals(AccessorySelectionKey other) => AccessoryFile.FileIdComparer.Equals(FileId, other.FileId);
+        public override int GetHashCode() => AccessoryFile.FileIdComparer.GetHashCode(FileId ?? "");
+    }
+
+    public sealed class AccessorySelectionConverter : IValueConverter
+    {
+        public static AccessorySelectionConverter Instance { get; } = new();
+
+        public object Convert(object value, System.Type targetType, object parameter, CultureInfo culture)
+            => new AccessorySelectionKey(value as string ?? "");
+
+        public object ConvertBack(object value, System.Type targetType, object parameter, CultureInfo culture)
+            => value is AccessorySelectionKey key ? key.FileId : "";
     }
 }

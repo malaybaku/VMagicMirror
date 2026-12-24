@@ -42,6 +42,9 @@ namespace Baku.VMagicMirrorConfig
     /// </summary>
     public class AccessoryFile
     {
+        // 保存やIPCでは元の表記を維持し、照合時だけ大文字小文字を区別しない。
+        internal static StringComparer FileIdComparer => StringComparer.OrdinalIgnoreCase;
+
         public const string FolderIdSuffix = ">";
         public const char FolderIdSuffixChar = '>';
 
@@ -49,22 +52,16 @@ namespace Baku.VMagicMirrorConfig
         public AccessoryFile(string filePath, AccessoryType type, string folderPath = "")
         {
             FilePath = filePath;
-            if (string.IsNullOrEmpty(folderPath))
-            {
-                IsFolder = false;
-                FileId = Path.GetFileName(FilePath);
-            }
-            else
-            {
-                IsFolder = true;
-                FileId = Path.GetFileName(folderPath) + FolderIdSuffix;
-            }
+            IsFolder = !string.IsNullOrEmpty(folderPath);
+            ItemPath = IsFolder ? folderPath : filePath;
+            FileId = Path.GetFileName(ItemPath) + (IsFolder ? FolderIdSuffix : "");
             Type = type;
         }
 
         public string FilePath { get; }
 
-        //NOTE: いまはフォルダパスが不要だから省いているが、プロパティとして保持してもよい
+        // 一覧の1項目に対応する実体。glTFも連番PNGもフォルダ単位で扱う。
+        public string ItemPath { get; }
 
         /// <summary>
         /// Accessoryフォルダ以下のファイル名またはフォルダ名によって指す識別子で、
@@ -94,7 +91,7 @@ namespace Baku.VMagicMirrorConfig
             foreach (var file in Directory.GetFiles(dir))
             {
                 //素朴に拡張子を信じる
-                var fileType = Path.GetExtension(file) switch
+                var fileType = Path.GetExtension(file).ToLowerInvariant() switch
                 {
                     ".png" => AccessoryType.Png,
                     ".glb" => AccessoryType.Glb,
@@ -113,26 +110,31 @@ namespace Baku.VMagicMirrorConfig
             //TODO: ここ、gltfや連番pngの並び順が必ず後ろになるのが直感に反する。クリティカルではないが。
             foreach (var childDir in Directory.GetDirectories(dir))
             {
-                if (!Directory.Exists(childDir))
+                if (LoadFolder(childDir) is { } item)
                 {
-                    continue;
-                }
-
-                var files = Directory.GetFiles(childDir);
-                var gltfFiles = files.Where(f => Path.GetExtension(f) == ".gltf").ToArray();
-                if (gltfFiles.Length == 1)
-                {
-                    var path = gltfFiles[0];
-                    result.Add(new AccessoryFile(path, AccessoryType.Gltf, childDir));
-                }
-                else if (files.Length > 0 && files.All(f => Path.GetExtension(f) == ".png"))
-                {
-                    result.Add(new AccessoryFile("", AccessoryType.NumberedPng, childDir));
+                    result.Add(item);
                 }
             }
 
             return result.ToArray();
         }
 
+        internal static AccessoryFile? LoadFolder(string dir)
+        {
+            if (!Directory.Exists(dir))
+            {
+                return null;
+            }
+
+            var files = Directory.GetFiles(dir);
+            var gltfFiles = files.Where(f => Path.GetExtension(f).Equals(".gltf", StringComparison.OrdinalIgnoreCase)).ToArray();
+            if (gltfFiles.Length == 1)
+            {
+                return new AccessoryFile(gltfFiles[0], AccessoryType.Gltf, dir);
+            }
+            return files.Length > 0 && files.All(f => Path.GetExtension(f).Equals(".png", StringComparison.OrdinalIgnoreCase))
+                ? new AccessoryFile("", AccessoryType.NumberedPng, dir)
+                : null;
+        }
     }
 }

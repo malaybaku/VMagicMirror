@@ -274,8 +274,57 @@
     
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">アクセサリ</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">"Accessory"フォルダ内のファイルをアクセサリとしてロードします。
-png画像やglb/gltfモデルが利用可能です。</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">アバターにアクセサリーを装着できます。</sys:String>
+    <sys:String x:Key="Accessory_Import">インポート</sys:String>
+    <sys:String x:Key="Accessory_ImportPng">PNG画像</sys:String>
+    <sys:String x:Key="Accessory_ImportPngSequence">連番PNG</sys:String>
+    <sys:String x:Key="Accessory_ImportModel">GLB / glTF</sys:String>
+    <sys:String x:Key="Accessory_SelectFile">ファイルを選択…</sys:String>
+    <sys:String x:Key="Accessory_SelectFolder">フォルダを選択…</sys:String>
+    <sys:String x:Key="Accessory_ConfirmImportGltf" xml:space="preserve">選択した .gltf ファイルがあるフォルダを丸ごとコピーします。
+
+{0}
+
+フォルダにモデルと無関係なファイルやサブフォルダを含む場合はそれらもコピーされます。続行しますか？</sys:String>
+    <sys:String x:Key="Accessory_ConfirmReplaceGltf" xml:space="preserve">以下のフォルダを丸ごとコピーします。
+
+{0}
+
+以下のフォルダの現在の中身はすべて削除されます。
+
+{1}
+
+続行しますか？</sys:String>
+    <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">以下のフォルダを丸ごと置き換えます。
+
+{0}
+
+現在の中身はすべて削除されます。続行しますか？</sys:String>
+    <sys:String x:Key="Accessory_InvalidGltf" xml:space="preserve">フォルダに複数の .gltf ファイルがあるためインポートできませんでした。
+フォルダに他の .gltf ファイルがない状態にして再度インポートしてください。</sys:String>
+    <sys:String x:Key="Accessory_InvalidPngSequence" xml:space="preserve">無効なフォルダを指定したためインポートできませんでした。
+フォルダ内には .png 形式のファイルのみを配置してください。</sys:String>
+    <sys:String x:Key="Accessory_FolderConflict" xml:space="preserve">同名で異なるデータ形式のアクセサリーがインポート済みです。
+インポート済みのアクセサリを削除してから再インポートしてください。</sys:String>
+    <sys:String x:Key="Accessory_FolderImportFailed">以下のフォルダをインポートできませんでした。</sys:String>
+    <sys:String x:Key="Accessory_ImportRetry">インポートに失敗しました。再度インポートしてください。</sys:String>
+    <sys:String x:Key="Accessory_ConfirmOverwrite" xml:space="preserve">同名のファイルがあります。以下のファイルを上書きしますか？
+
+{0}</sys:String>
+    <sys:String x:Key="Accessory_ImportFailed">以下のファイルをインポートできませんでした。</sys:String>
+    <sys:String x:Key="Accessory_ReloadFailed">アクセサリを再読み込みできませんでした。</sys:String>
+    <sys:String x:Key="Accessory_Delete">削除</sys:String>
+    <sys:String x:Key="Accessory_ConfirmDeleteFile" xml:space="preserve">以下のファイルを削除します。
+
+{0}
+
+この操作は取り消せません。続行しますか？</sys:String>
+    <sys:String x:Key="Accessory_ConfirmDeleteFolder" xml:space="preserve">以下のフォルダとその中身をすべて削除します。
+
+{0}
+
+この操作は取り消せません。続行しますか？</sys:String>
+    <sys:String x:Key="Accessory_DeleteFailed">以下のアクセサリを削除できませんでした。</sys:String>
     <sys:String x:Key="Accessory_OpenFolder">フォルダを開く</sys:String>
     <sys:String x:Key="Accessory_ReloadFiles">再読み込み</sys:String>
     <sys:String x:Key="Accessory_SeeMore">さらに詳しく...</sys:String>

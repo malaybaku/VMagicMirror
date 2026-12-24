@@ -281,6 +281,11 @@
     <sys:String x:Key="Accessory_ImportModel">GLB / glTF</sys:String>
     <sys:String x:Key="Accessory_SelectFile">ファイルを選択…</sys:String>
     <sys:String x:Key="Accessory_SelectFolder">フォルダを選択…</sys:String>
+    <sys:String x:Key="Accessory_ConfirmImportGltf" xml:space="preserve">選択した .gltf ファイルがあるフォルダを丸ごとコピーします。
+
+{0}
+
+モデルに関係のないファイルやサブフォルダもすべてコピーされます。続行しますか？</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">以下のフォルダを丸ごと置き換えます。
 
 {0}

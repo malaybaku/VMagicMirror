@@ -47,6 +47,7 @@ On the `Accessory` tab of the control panel, click `Import` and choose the acces
 
 Use a dedicated folder for each PNG sequence or glTF model. VMagicMirror copies all subfolders and files, including unrelated files.
 For glTF, put exactly one `.gltf` file at the top level and keep textures and `.bin` files in their original locations within the folder.
+When importing a new glTF model, check that the source folder shown in the confirmation dialog contains only files for that model before clicking `OK`.
 
 VMagicMirror imports accessories into `Documents\VMagicMirror_Files\Accessory` and refreshes the list automatically. If the accessory is already at its destination, VMagicMirror simply reloads the list without copying anything or asking for confirmation.
 

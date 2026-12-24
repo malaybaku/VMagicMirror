@@ -101,7 +101,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             var extension = Path.GetExtension(dialog.FileName).ToLowerInvariant();
             if (model && extension == ".gltf")
             {
-                await ImportFolderAsync(dialog.FileName, AccessoryType.Gltf, path => ConfirmAsync("Accessory_ConfirmReplaceFolder", path));
+                await ImportFolderAsync(dialog.FileName, AccessoryType.Gltf, ConfirmFolderImportAsync);
             }
             else if (extension == (model ? ".glb" : ".png"))
             {
@@ -144,17 +144,22 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             };
             if (dialog.ShowDialog(Application.Current.MainWindow) == true)
             {
-                await ImportFolderAsync(dialog.FolderName, AccessoryType.NumberedPng, path => ConfirmAsync("Accessory_ConfirmReplaceFolder", path));
+                await ImportFolderAsync(dialog.FolderName, AccessoryType.NumberedPng, ConfirmFolderImportAsync);
             }
         }
 
-        internal async Task ImportFolderAsync(string source, AccessoryType type, Func<string, Task<bool>> confirmReplace)
+        private static Task<bool> ConfirmFolderImportAsync(string source, string? destinationToReplace)
+            => destinationToReplace == null
+                ? ConfirmAsync("Accessory_ConfirmImportGltf", source)
+                : ConfirmAsync("Accessory_ConfirmReplaceFolder", destinationToReplace);
+
+        internal async Task ImportFolderAsync(string source, AccessoryType type, ConfirmFolderImport confirmImport)
         {
             var folder = type == AccessoryType.Gltf ? Path.GetDirectoryName(source) : source;
             CanManageFiles.Value = false;
             try
             {
-                var result = await _model.CopyAccessoryFolderAsync(source, type, confirmReplace);
+                var result = await _model.CopyAccessoryFolderAsync(source, type, confirmImport);
                 switch (result)
                 {
                     case FolderImportResult.Imported:

@@ -279,6 +279,11 @@ Facial expression tracking is temporarily disabled in this mode.</sys:String>
     <sys:String x:Key="Accessory_ImportModel">GLB / glTF</sys:String>
     <sys:String x:Key="Accessory_SelectFile">Select file…</sys:String>
     <sys:String x:Key="Accessory_SelectFolder">Select folder…</sys:String>
+    <sys:String x:Key="Accessory_ConfirmImportGltf" xml:space="preserve">This will copy the entire folder containing the selected .gltf file.
+
+{0}
+
+All files and subfolders will be copied, including those unrelated to the model. Continue?</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">This will replace the entire folder below.
 
 {0}

@@ -51,6 +51,9 @@ namespace Baku.VMagicMirrorConfig.Test
         private static Task<bool> UnexpectedConfirmation(string path) =>
             throw new AssertionException("Unexpected confirmation for " + path);
 
+        private static Task<bool> UnexpectedConfirmation(string source, string destinationToReplace) =>
+            throw new AssertionException($"Unexpected confirmation for {source} -> {destinationToReplace}");
+
         private string CreateFolder(string name, params string[] files)
         {
             var folder = Directory.CreateDirectory(Path.Combine(_dir.FullName, name)).FullName;
@@ -64,27 +67,61 @@ namespace Baku.VMagicMirrorConfig.Test
         }
 
         [Test]
+        public async Task CancelingNewGltfImportLeavesSourceAndDestinationUntouched()
+        {
+            var folder = CreateFolder("Downloads", "scene.gltf", "unrelated/private.txt");
+            var confirmations = 0;
+            await _panel.ImportFolderAsync(Path.Combine(folder, "scene.gltf"), AccessoryType.Gltf, (source, existing) =>
+            {
+                confirmations++;
+                Assert.That(source, Is.EqualTo(folder));
+                Assert.That(existing, Is.Null);
+                Assert.That(Directory.Exists(Destination), Is.False);
+                return Task.FromResult(false);
+            });
+            Assert.That(confirmations, Is.EqualTo(1));
+            Assert.That(Directory.Exists(Destination), Is.False);
+            Assert.That(File.ReadAllText(Path.Combine(folder, "unrelated/private.txt")), Is.EqualTo("unrelated/private.txt"));
+            Assert.That(_ipc.Messages, Is.Empty);
+            Assert.That(_panel.CanManageFiles.Value, Is.True);
+        }
+
+        [Test]
         public async Task ImportsGltfTreeAndReplacesItWithoutMerging()
         {
             var source = CreateFolder("Hat", "scene.GLTF", "scene.bin", "textures/hat.PNG");
             var installed = Path.Combine(Destination, "Hat");
             var selection = Path.Combine(source, "scene.GLTF");
-            Assert.That(await _model.CopyAccessoryFolderAsync(selection, AccessoryType.Gltf, UnexpectedConfirmation),
-                Is.EqualTo(FolderImportResult.Imported));
+            var confirmations = 0;
+            Assert.That(await _model.CopyAccessoryFolderAsync(selection, AccessoryType.Gltf, (folder, existing) =>
+            {
+                confirmations++;
+                Assert.That(folder, Is.EqualTo(source));
+                Assert.That(existing, Is.Null);
+                return Task.FromResult(true);
+            }), Is.EqualTo(FolderImportResult.Imported));
+            Assert.That(confirmations, Is.EqualTo(1));
             Assert.That(AccessoryFile.LoadFolder(installed).Type, Is.EqualTo(AccessoryType.Gltf));
             Assert.That(Directory.GetFiles(Path.Combine(installed, "textures")).Single(), Does.EndWith("hat.PNG"));
             Assert.That(File.ReadAllText(Path.Combine(installed, "textures/hat.PNG")), Is.EqualTo("textures/hat.PNG"));
             Assert.That(File.Exists(Path.Combine(source, "scene.bin")), Is.True);
 
             var replacement = Path.Combine(CreateFolder("edited/hat", "new.gltf", "new.bin"), "new.gltf");
-            Assert.That(await _model.CopyAccessoryFolderAsync(replacement, AccessoryType.Gltf, path =>
+            Assert.That(await _model.CopyAccessoryFolderAsync(replacement, AccessoryType.Gltf, (folder, path) =>
             {
+                Assert.That(folder, Is.EqualTo(Path.GetDirectoryName(replacement)));
                 Assert.That(path, Is.EqualTo(installed));
                 return Task.FromResult(false);
             }), Is.EqualTo(FolderImportResult.Canceled));
             Assert.That(File.Exists(Path.Combine(installed, "scene.bin")), Is.True);
-            Assert.That(await _model.CopyAccessoryFolderAsync(replacement, AccessoryType.Gltf, _ => Task.FromResult(true)),
-                Is.EqualTo(FolderImportResult.Imported));
+            confirmations = 0;
+            Assert.That(await _model.CopyAccessoryFolderAsync(replacement, AccessoryType.Gltf, (_, existing) =>
+            {
+                confirmations++;
+                Assert.That(existing, Is.EqualTo(installed));
+                return Task.FromResult(true);
+            }), Is.EqualTo(FolderImportResult.Imported));
+            Assert.That(confirmations, Is.EqualTo(1));
             Assert.That(Directory.GetFileSystemEntries(installed).Select(Path.GetFileName),
                 Is.EquivalentTo(new[] { "new.gltf", "new.bin" }));
             Assert.That(Directory.GetDirectories(Destination), Is.EqualTo(new[] { installed }));
@@ -104,10 +141,10 @@ namespace Baku.VMagicMirrorConfig.Test
             item.Name.Value = "Blink";
             _ipc.Messages.Clear();
 
-            await _panel.ImportFolderAsync(replacement, AccessoryType.NumberedPng, _ => Task.FromResult(false));
+            await _panel.ImportFolderAsync(replacement, AccessoryType.NumberedPng, (_, _) => Task.FromResult(false));
             Assert.That(_ipc.Messages, Is.Empty);
             Assert.That(_panel.CanManageFiles.Value, Is.True);
-            await _panel.ImportFolderAsync(replacement, AccessoryType.NumberedPng, _ => Task.FromResult(true));
+            await _panel.ImportFolderAsync(replacement, AccessoryType.NumberedPng, (_, _) => Task.FromResult(true));
 
             Assert.That(File.Exists(Path.Combine(Destination, "瞬き", "002.png")), Is.False);
             var updated = _panel.Items.Single();
@@ -169,7 +206,7 @@ namespace Baku.VMagicMirrorConfig.Test
         {
             var source = CreateFolder("blink", "000.png");
             var installed = CreateFolder("Accessory/blink", "001.png");
-            var result = await _model.CopyAccessoryFolderAsync(source, AccessoryType.NumberedPng, path =>
+            var result = await _model.CopyAccessoryFolderAsync(source, AccessoryType.NumberedPng, (_, path) =>
             {
                 File.WriteAllText(Path.Combine(path, "unrelated.txt"), "keep");
                 return Task.FromResult(true);
@@ -208,7 +245,7 @@ namespace Baku.VMagicMirrorConfig.Test
             var installed = CreateFolder("Accessory/blink", "100.png");
             using var locked = File.Open(Path.Combine(source, "001.png"), FileMode.Open, FileAccess.Read, FileShare.None);
             Assert.That(async () => await _model.CopyAccessoryFolderAsync(source,
-                AccessoryType.NumberedPng, _ => Task.FromResult(true)), Throws.InstanceOf<IOException>());
+                AccessoryType.NumberedPng, (_, _) => Task.FromResult(true)), Throws.InstanceOf<IOException>());
             Assert.That(Directory.GetFiles(installed), Is.EqualTo(new[] { Path.Combine(installed, "100.png") }));
             Assert.That(Directory.GetDirectories(Destination), Is.EqualTo(new[] { installed }));
         }

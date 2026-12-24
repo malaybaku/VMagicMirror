@@ -21,11 +21,13 @@ namespace Baku.VMagicMirrorConfig
         public string BackupPath { get; } = path;
     }
 
+    internal delegate Task<bool> ConfirmFolderImport(string source, string? destinationToReplace);
+
     internal static class AccessoryFolder
     {
         // 連番PNGではフォルダ、glTFでは選択されたモデルファイルを受け取る。
         public static async Task<FolderImportResult> ImportAsync(string root, string selection,
-            AccessoryType type, Func<string, Task<bool>> confirmReplace)
+            AccessoryType type, ConfirmFolderImport confirmImport)
         {
             selection = Path.GetFullPath(selection);
             var gltfFileName = type == AccessoryType.Gltf ? Path.GetFileName(selection) : null;
@@ -74,10 +76,12 @@ namespace Baku.VMagicMirrorConfig
                 {
                     return FolderImportResult.Conflict;
                 }
-                if (!await confirmReplace(destination))
-                {
-                    return FolderImportResult.Canceled;
-                }
+            }
+
+            // glTFはファイル選択からフォルダ全体をコピーするため、新規でも確認する。
+            if ((existing != null || type == AccessoryType.Gltf) && !await confirmImport(source.FullName, existing))
+            {
+                return FolderImportResult.Canceled;
             }
 
             return await Task.Run(() => Install(source, root, destination, type, existing != null, gltfFileName));

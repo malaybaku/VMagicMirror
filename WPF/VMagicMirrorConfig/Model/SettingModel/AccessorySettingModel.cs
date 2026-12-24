@@ -113,8 +113,8 @@ namespace Baku.VMagicMirrorConfig
         }
 
         public Task<FolderImportResult> CopyAccessoryFolderAsync(string source, AccessoryType type,
-            Func<string, Task<bool>> confirmReplace)
-            => AccessoryFolder.ImportAsync(_accessoryDir, source, type, confirmReplace);
+            ConfirmFolderImport confirmImport)
+            => AccessoryFolder.ImportAsync(_accessoryDir, source, type, confirmImport);
 
         public Task DeleteAccessoryAsync(AccessoryFile file)
         {

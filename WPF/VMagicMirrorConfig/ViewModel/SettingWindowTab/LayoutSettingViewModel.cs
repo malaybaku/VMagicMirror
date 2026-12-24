@@ -37,8 +37,8 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             QuickSaveViewPointCommand = new ActionCommand<string>(async s => await _model.QuickSaveViewPoint(s));
             QuickLoadViewPointCommand = new ActionCommand<string>(_model.QuickLoadViewPoint);
 
-            OpenTextureReplaceTipsUrlCommand = new ActionCommand(
-                () => UrlNavigate.Open(LocalizedString.GetString("URL_tips_texture_replace"))
+            OpenLayoutDocUrlCommand = new ActionCommand(
+                () => UrlNavigate.Open(LocalizedString.GetString("URL_docs_layout"))
                 );
 
             ResetCameraPositionCommand = new ActionCommand(() => model.RequestResetCameraPosition());
@@ -155,7 +155,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         #endregion
 
-        public ActionCommand OpenTextureReplaceTipsUrlCommand { get; }
+        public ActionCommand OpenLayoutDocUrlCommand { get; }
         public DeviceTextureViewModel[] BasicTextures { get; }
         public DeviceTextureViewModel[] GamepadTextures { get; }
         public DeviceTextureViewModel[] MidiTextures { get; }

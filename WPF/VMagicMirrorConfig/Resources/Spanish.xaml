@@ -1003,7 +1003,7 @@ Los ajustes de envío y recepción se conservarán.</sys:String>
     <sys:String x:Key="URL_docs_face_tracker_blink_settings">https://malaybaku.github.io/VMagicMirror/en/docs/face_tracker#blink_tracking_settings</sys:String>
 
     <sys:String x:Key="URL_tips_perfect_sync">https://malaybaku.github.io/VMagicMirror/en/tips/perfect_sync</sys:String>
-    <sys:String x:Key="URL_tips_texture_replace">https://malaybaku.github.io/VMagicMirror/en/tips/change_textures</sys:String>
+    <sys:String x:Key="URL_docs_layout">https://malaybaku.github.io/VMagicMirror/en/docs/layout/</sys:String>
     <sys:String x:Key="URL_ifacialmocap_troubleshoot">https://malaybaku.github.io/VMagicMirror/en/docs/external_tracker_ifacialmocap#troubleshoot</sys:String>
 
     <!-- NOTE: メインのdocとレポジトリが違い、かつローカライズしてない(JP only)ことに注意 -->

@@ -16,10 +16,11 @@
     TitleCharacterCasing="Normal"
     ShowDialogsOverTitleBar="False"
     OverlayFadeIn="{StaticResource InstantDialogOverlay}"
+    OverlayBrush="{StaticResource DialogOverlayBrush}"
     WindowTransitionsEnabled="False"
     WindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
     NonActiveWindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
-    Background="{StaticResource DefaultBackground}"
+    Background="{DynamicResource DefaultBackground}"
     >
     <Window.Resources>
         <view:Vrm0ToVrm1ClipNameConverter x:Key="Vrm0ToVrm1ClipNameConverter" />
@@ -123,7 +124,7 @@
                                  VerticalContentAlignment="Center"
                                  IsChecked="{Binding IsMotionTypeCustom}"
                                  />
-                    <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                    <Button Style="{StaticResource VmmOutlinedButton}"
                         Content="{DynamicResource WordToMotion_Motion_Custom_HowTo}"
                         Command="{Binding OpenWordToMotionCustomHowToCommand}"
                         Margin="0"
@@ -330,7 +331,7 @@
                                                  Margin="0"
                                                  />
                                         <Button Grid.Column="3"
-                                                Style="{StaticResource MaterialDesignFlatButton}"
+                                                Style="{StaticResource VmmFlatButton}"
                                                 IsEnabled="{Binding IsUsedWithThisAvatar,
                                                                     Converter={StaticResource BooleanReverseConverter}}"
                                                 Command="{Binding ForgetThisClipCommand}"

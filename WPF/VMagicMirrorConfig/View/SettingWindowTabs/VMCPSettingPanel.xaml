@@ -14,7 +14,6 @@
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
         <view:BooleanReverseToVisibilityConverter x:Key="BooleanReverseToVisibilityConverter"/>
-        <view:BooleanToForegroundConverter x:Key="BooleanToForegroundConverter"/>
     </UserControl.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto"
                   HorizontalScrollBarVisibility="Disabled">
@@ -32,7 +31,7 @@
                                Margin="0"
                                />
 
-                        <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                        <Button Style="{StaticResource VmmOutlinedButton}"
                                 Padding="0"
                                 MinWidth="130"
                                 Margin="10,0"
@@ -69,7 +68,7 @@
                                                  Converter={StaticResource BooleanToVisibilityConverter}}"
                                />
 
-                    <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                    <Button Style="{StaticResource VmmOutlinedButton}"
                             Content="{DynamicResource VMCP_Setting_DisableVMCPTab}"
                             HorizontalAlignment="Left"
                             Width="NaN"

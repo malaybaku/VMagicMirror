@@ -8,6 +8,8 @@
         xmlns:vm="clr-namespace:Baku.VMagicMirrorConfig.ViewModel"
         Title="VMagicMirror - MIDI Note Assign" 
         Height="560" Width="300"
+        Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+        Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
         MinHeight="400" MinWidth="300"
         WindowStartupLocation="CenterOwner"
         mc:Ignorable="d"
@@ -55,7 +57,7 @@
                     HorizontalAlignment="Center"
                     >
             <TextBlock Text="{DynamicResource WordToMotion_MidiAssign_After}" />
-            <Button Style="{StaticResource MaterialDesignFlatButton}"
+            <Button Style="{StaticResource VmmFlatButton}"
                     Width="20"
                     Height="20" 
                     Padding="0"

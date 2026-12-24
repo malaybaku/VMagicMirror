@@ -16,7 +16,6 @@
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
         <view:BooleanReverseConverter x:Key="BooleanReverseConverter"/>
         <view:BooleanReverseToVisibilityConverter x:Key="BooleanReverseToVisibilityConverter"/>
-        <view:BooleanToForegroundConverter x:Key="BooleanToForegroundConverter"/>
     </UserControl.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto"
                   HorizontalScrollBarVisibility="Disabled">
@@ -31,7 +30,7 @@
                        Margin="0"
                        />
 
-                <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                <Button Style="{StaticResource VmmOutlinedButton}"
                         Padding="0"
                         MinWidth="130"
                         Margin="10,0"
@@ -107,7 +106,7 @@
                         <Rectangle Grid.Row="1"
                                    Grid.ColumnSpan="6"
                                    Height="1"
-                                   Fill="{StaticResource MahApps.Brushes.Gray2}"
+                                   Fill="{DynamicResource MahApps.Brushes.Gray2}"
                                    />
 
                         <view:VMCPSourceItem Grid.Row="2" Grid.ColumnSpan="8"
@@ -153,7 +152,7 @@
                                 Content="{DynamicResource VMCP_Apply}"
                                 />
 
-                        <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                        <Button Style="{StaticResource VmmOutlinedButton}"
                                 Padding="0"
                                 MinWidth="130"
                                 Margin="10,0"
@@ -278,7 +277,7 @@
                                 Content="{DynamicResource VMCP_Apply}"
                                 />
 
-                        <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                        <Button Style="{StaticResource VmmOutlinedButton}"
                                 Padding="0"
                                 MinWidth="130"
                                 Margin="10,0"

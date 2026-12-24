@@ -55,11 +55,11 @@
                     <StackPanel Orientation="Horizontal"
                                 Margin="15,0,5,5">
                         <TextBlock Text="{DynamicResource Window_BackgroundImage}"/>
-                        <Button Style="{StaticResource MaterialDesignFlatButton}"
+                        <Button Style="{StaticResource VmmFlatButton}"
                                     Content="{DynamicResource Window_BackgroundImage_Load}"
                                     Command="{Binding BackgroundImageSetCommand}"
                                     />
-                        <Button Style="{StaticResource MaterialDesignFlatButton}"
+                        <Button Style="{StaticResource VmmFlatButton}"
                                     Content="{DynamicResource Window_BackgroundImage_Clear}"
                                     Command="{Binding BackgroundImageClearCommand}"
                                     />

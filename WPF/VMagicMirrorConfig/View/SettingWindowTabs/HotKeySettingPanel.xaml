@@ -18,7 +18,6 @@
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
         <view:BooleanReverseToVisibilityConverter x:Key="BooleanReverseToVisibilityConverter"/>
-        <view:BooleanToForegroundConverter x:Key="BooleanToForegroundConverter"/>
         <view:IntEqualityToVisibilityConverter x:Key="IntEqualityToVisibilityConverter"/>
         <view:NoteNumberToTextConverter x:Key="NoteNumberToTextConverter"/>
         <sys:Int32 x:Key="DeviceTypeNone">-1</sys:Int32>
@@ -42,7 +41,7 @@
                                 TextWrapping="Wrap"
                                 Margin="20,10"
                                 />
-                    <Button Style="{StaticResource MaterialDesignFlatButton}"
+                    <Button Style="{StaticResource VmmFlatButton}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Bottom"
                             Margin="15,5"

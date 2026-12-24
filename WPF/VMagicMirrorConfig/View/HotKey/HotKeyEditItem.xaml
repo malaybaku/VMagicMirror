@@ -23,12 +23,12 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="0,0,5,0">
-            <Button Style="{StaticResource MaterialDesignFlatButton}"
+            <Button Style="{StaticResource VmmFlatButton}"
                     Width="30" Height="30" Padding="0"
                     Command="{Binding MoveUpCommand}">
                 <md:PackIcon Kind="ArrowUp" />
             </Button>
-            <Button Style="{StaticResource MaterialDesignFlatButton}"
+            <Button Style="{StaticResource VmmFlatButton}"
                     Width="30" Height="30" Padding="0"
                     Command="{Binding MoveDownCommand}">
                 <md:PackIcon Kind="ArrowDown"/>
@@ -52,7 +52,7 @@
                   SelectedValuePath="Content"
                   DisplayMemberPath="DisplayName"
                   />
-        <Button Grid.Column="3" Style="{StaticResource MaterialDesignFlatButton}" 
+        <Button Grid.Column="3" Style="{StaticResource VmmFlatButton}"
                 Width="35" Height="30"  Margin="5,0" Padding="0"
                 Command="{Binding DeleteCommand}">
             <md:PackIcon Kind="Close"/>

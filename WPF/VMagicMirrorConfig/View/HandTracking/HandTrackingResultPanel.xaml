@@ -9,7 +9,7 @@
              d:DesignWidth="320"
              d:DesignHeight="180"
              d:DataContext="{d:DesignInstance Type=vm:HandTrackingResultViewModel}"
-             Background="LightGray">
+             Background="{DynamicResource PreviewBackground}">
     <UserControl.Resources>
         <view:BooleanReverseToVisibilityConverter x:Key="BooleanReverseToVisibilityConverter"/>
         <Style TargetType="Ellipse">

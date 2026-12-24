@@ -13,8 +13,8 @@
     ResizeMode="CanResize"
     TitleCharacterCasing="Normal"
     WindowTransitionsEnabled="False"
-    WindowTitleBrush="{StaticResource MahApps.Brushes.Gray1}"
-    NonActiveWindowTitleBrush="{StaticResource MahApps.Brushes.Gray1}"
+    WindowTitleBrush="{DynamicResource UpdateWindowTitleBackground}"
+    NonActiveWindowTitleBrush="{DynamicResource UpdateWindowTitleBackground}"
     ShowDialogsOverTitleBar="False"
     WindowStartupLocation="CenterOwner"
     GlowBrush="{DynamicResource MahApps.Brushes.Gray2}"
@@ -60,7 +60,7 @@
                 <TextBlock Margin="5,0">
                     <Hyperlink Command="{Binding OpenChangeLogPageCommand}"
                                ToolTip="{DynamicResource URL_changelog}"
-                               Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
+                               Foreground="{DynamicResource AccentForeground}"
                                >
                         <Run Text="changelog" />
                     </Hyperlink>
@@ -104,7 +104,7 @@
                     />
 
             <Button Grid.Column="1"
-                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                    Style="{StaticResource VmmOutlinedButton}"
                     Width="NaN"
                     Height="30"
                     Margin="5,5"
@@ -114,7 +114,7 @@
                     />
 
             <Button Grid.Column="2"
-                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                    Style="{StaticResource VmmOutlinedButton}"
                     Width="NaN"
                     Height="30"
                     Margin="5,5"

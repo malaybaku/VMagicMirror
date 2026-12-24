@@ -8,6 +8,8 @@
         mc:Ignorable="d"        
         Title="About VMagicMirror" 
         Height="450" Width="600"
+        Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+        Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
         MinHeight="450" MinWidth="500">
     <Window.Resources>
         <ResourceDictionary>

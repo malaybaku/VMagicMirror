@@ -104,7 +104,7 @@
                     </StackPanel>
                 </Button>
 
-                <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                <Button Style="{StaticResource VmmOutlinedButton}"
                     Padding="0"
                     MinWidth="130"
                     Command="{Binding OpenDocUrlCommand}"

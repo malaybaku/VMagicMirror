@@ -6,6 +6,7 @@
              xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:view="clr-namespace:Baku.VMagicMirrorConfig.View"
+             xmlns:vmm="clr-namespace:Baku.VMagicMirrorConfig"
              xmlns:vm="clr-namespace:Baku.VMagicMirrorConfig.ViewModel"
              mc:Ignorable="d"
              d:DesignWidth="550"
@@ -153,35 +154,49 @@
                                         Margin="5"
                                         Text="{DynamicResource Home_OtherSettings_Header}"/>
 
-
-                            <DockPanel Margin="10,0" LastChildFill="True">
+                            <Grid Margin="10,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
 
                                 <TextBlock Text="Language"/>
-
-                                <ComboBox x:Name="GuideLanguage"
+                                <ComboBox x:Name="GuideLanguage" Grid.Column="1"
                                           ItemsSource="{Binding AvailableLanguages}"
                                           DisplayMemberPath="DisplayName"
                                           SelectedValuePath="Name"
                                           SelectedValue="{Binding LanguageName.Value, Mode=TwoWay}"
-                                          Margin="10,0"
-                                          HorizontalAlignment="Stretch"
-                                          MinWidth="100"
-                                          />
-                            </DockPanel>
+                                          Margin="10,0"/>
 
-                            <TextBlock Margin="25,10,10,15"
-                                       Text="{DynamicResource Home_TranslationNotice}"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <Trigger Property="Text" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                            </Trigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
+                                <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Margin="15,10,0,10"
+                                           Text="{DynamicResource Home_TranslationNotice}"
+                                           TextWrapping="Wrap">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <Trigger Property="Text" Value="">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+
+                                <TextBlock Grid.Row="2" Text="{DynamicResource Home_Appearance}"/>
+                                <ComboBox Grid.Row="2" Grid.Column="1" Margin="10,0"
+                                          AutomationProperties.Name="{DynamicResource Home_Appearance}"
+                                          SelectedValuePath="Tag"
+                                          SelectedValue="{Binding Appearance.Value, Mode=TwoWay}">
+                                    <ComboBoxItem Tag="{x:Static vmm:AppAppearance.System}" Content="{DynamicResource Home_Appearance_System}"/>
+                                    <ComboBoxItem Tag="{x:Static vmm:AppAppearance.Light}" Content="{DynamicResource Home_Appearance_Light}"/>
+                                    <ComboBoxItem Tag="{x:Static vmm:AppAppearance.Dark}" Content="{DynamicResource Home_Appearance_Dark}"/>
+                                </ComboBox>
+                            </Grid>
 
                             <CheckBox Margin="10,10,10,5"
                                       Content="{DynamicResource Home_ActivateOnStartupHeader}"
@@ -269,7 +284,7 @@
                                                 />
                                 </Button>
 
-                                <Button Style="{StaticResource MaterialDesignFlatButton}"
+                                <Button Style="{StaticResource VmmFlatButton}"
                                         Command="{Binding OpenScreenshotFolderCommand}"
                                         Padding="0"
                                         HorizontalAlignment="Left"

@@ -21,36 +21,24 @@
                 <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Secondary/MaterialDesignColor.Yellow.xaml" />
 
                 <ResourceDictionary Source="pack://application:,,,/Dragablz;component/Themes/materialdesign.xaml"/>
+                <ResourceDictionary Source="Resources/Themes/Light.xaml"/>
             </ResourceDictionary.MergedDictionaries>
            
             <!-- MahApps は背景の表示完了後にダイアログを開くため、本体のフェードイン（約200ms）だけ残す。 -->
             <Storyboard x:Key="InstantDialogOverlay" Duration="0:0:0"/>
+            <!-- MahApps の既定のマスクはダーク時に白くなるため、どちらでも背面を暗くする。 -->
+            <SolidColorBrush x:Key="DialogOverlayBrush" Color="Black"/>
 
-            <!-- Dragablz の Alternate スタイルが参照する旧キー。選択線、通常時とホバー時の文字色、枠に使用。 -->
-            <SolidColorBrush x:Key="PrimaryHueMidBrush" Color="{StaticResource Primary500}"/>
-            <SolidColorBrush x:Key="MaterialDesignColumnHeader"
-                             Color="{Binding Color, Source={StaticResource MaterialDesign.Brush.Header.Foreground}}"/>
-            <SolidColorBrush x:Key="MaterialDesignBody"
-                             Color="{Binding Color, Source={StaticResource MaterialDesign.Brush.Foreground}}"/>
-            <SolidColorBrush x:Key="MaterialDesignPaper"
-                             Color="{Binding Color, Source={StaticResource MaterialDesign.Brush.Background}}"/>
-
-            <!-- 旧テーマで使い分けていた黄を維持する。 -->
+            <!-- Dragablz の旧キー。他の互換ブラシは AppThemeManager がテーマ変更時に設定する。 -->
             <SolidColorBrush x:Key="SecondaryAccentBrush" Color="{StaticResource Secondary400}"/>
-            <SolidColorBrush x:Key="InstallPathWarningBackground" Color="{StaticResource Secondary700}"/>
 
-            <Color x:Key="BorderDarkColor">#5B5B5B</Color>
-                           
-            <SolidColorBrush x:Key="SelectedTabItemForeground" Color="{StaticResource Primary500}"/>
-            <SolidColorBrush x:Key="UnselectedTabItemForeground" Color="{StaticResource MahApps.Colors.Gray2}"/>
-
-            <SolidColorBrush x:Key="SelectedTabItemBackground" Color="{StaticResource MahApps.Colors.Gray9}"/>
-            <SolidColorBrush x:Key="UnselectedTabItemBackground" Color="Transparent"/>
-
-            <!-- VSCode のVS Light Themeでファイル一覧とかのエリアがこのくらいの色にしてるのをリスペクトしてます -->
-            <SolidColorBrush x:Key="TabAreaBackground" Color="#F3F3F3"/>
-            <SolidColorBrush x:Key="SectionAreaBackground" Color="#F3F3F3"/>
-            <SolidColorBrush x:Key="DefaultBackground" Color="#E3E3E3"/>
+            <!-- 青い背景のボタンは従来色を保ち、背景が透けるボタンの文字はダーク時に明るくする。 -->
+            <Style x:Key="VmmFlatButton" TargetType="ButtonBase" BasedOn="{StaticResource MaterialDesignFlatButton}">
+                <Setter Property="Foreground" Value="{DynamicResource AccentForeground}"/>
+            </Style>
+            <Style x:Key="VmmOutlinedButton" TargetType="ButtonBase" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+                <Setter Property="Foreground" Value="{DynamicResource AccentForeground}"/>
+            </Style>
 
             <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatMidBgButton}">
                 <Setter Property="Width" Value="80"/>
@@ -102,7 +90,7 @@
             </Style>
 
             <Style x:Key="SectionBorder" TargetType="Border">
-                <Setter Property="Background" Value="{StaticResource SectionAreaBackground}" />
+                <Setter Property="Background" Value="{DynamicResource SectionAreaBackground}" />
                 <Setter Property="CornerRadius" Value="5"/>
                 <Setter Property="Margin" Value="10,5"/>
                 <Setter Property="Padding" Value="5"/>
@@ -119,7 +107,6 @@
             </Style>
 
             <Style x:Key="ColorIndicatorCard" TargetType="{x:Type md:Card}" BasedOn="{StaticResource {x:Type md:Card}}">
-                <!--<Setter Property="Background" Value="White"/>-->
                 <Setter Property="Width" Value="25"/>
                 <Setter Property="Height" Value="25"/>
                 <Setter Property="Margin" Value="20,0,5,0"/>
@@ -139,7 +126,7 @@
             <Style x:Key="CategorySettingResetButton"
                    x:Shared="False"
                    TargetType="Button" 
-                   BasedOn="{StaticResource MaterialDesignFlatButton}">
+                   BasedOn="{StaticResource VmmFlatButton}">
                 <Setter Property="Width" Value="25"/>
                 <Setter Property="Height" Value="25"/>
                 <Setter Property="Margin" Value="5,0"/>
@@ -148,7 +135,7 @@
                 <Setter Property="Content">
                     <Setter.Value>
                         <md:PackIcon Kind="Refresh" 
-                                     Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
+                                     Foreground="{DynamicResource AccentForeground}"
                                      />
                     </Setter.Value>
                 </Setter>
@@ -216,7 +203,7 @@
                 <Setter Property="HorizontalAlignment" Value="Stretch"/>
                 <Setter Property="Margin" Value="0"/>
                 <Setter Property="Height" Value="2"/>
-                <Setter Property="Fill" Value="{StaticResource TabAreaBackground}"/>
+                <Setter Property="Fill" Value="{DynamicResource TabAreaBackground}"/>
                 <Setter Property="RenderTransform">
                     <Setter.Value>
                         <TranslateTransform Y="-2"/>
@@ -229,7 +216,7 @@
                 <Setter Property="Height" Value="16"/>
                 <Setter Property="Margin" Value="5"/>
                 <Setter Property="HorizontalAlignment" Value="Left"/>
-                <Setter Property="Stroke" Value="Black"/>
+                <Setter Property="Stroke" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
                 <Setter Property="StrokeThickness" Value="1"/>
             </Style>
 
@@ -238,7 +225,7 @@
                 <Setter Property="Height" Value="16"/>
                 <Setter Property="Margin" Value="0,0,4,0"/>
                 <Setter Property="VerticalAlignment" Value="Center"/>
-                <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary}"/>
+                <Setter Property="Foreground" Value="{DynamicResource AccentForeground}"/>
                 <Setter Property="Kind" Value="Pencil" />
             </Style>
 
@@ -249,7 +236,7 @@
 
             <Style x:Key="ColorEditButton"
                    TargetType="Button"
-                   BasedOn="{StaticResource MaterialDesignFlatButton}">
+                   BasedOn="{StaticResource VmmFlatButton}">
                 <Setter Property="Width" Value="Auto"/>
                 <Setter Property="MinWidth" Value="80"/>
                 <Setter Property="Height" Value="24"/>

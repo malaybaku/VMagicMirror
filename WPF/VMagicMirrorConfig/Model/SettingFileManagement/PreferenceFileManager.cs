@@ -28,6 +28,7 @@ namespace Baku.VMagicMirrorConfig
             var data = new PreferenceData()
             {
                 HotKeySetting = _hotKeySetting.Save(),
+                Appearance = _preferenceSetting.Appearance.Value,
                 MinimizeOnLaunch = _preferenceSetting.MinimizeOnLaunch.Value,
                 ShowVMCPTabOnControlPanel = _preferenceSetting.ShowVMCPTabOnControlPanel.Value,
                 SkipLocalVrmLicenseCheck = _preferenceSetting.SkipLocalVrmLicenseCheck.Value,
@@ -39,6 +40,7 @@ namespace Baku.VMagicMirrorConfig
         {
             var data = LoadInternal();
             _hotKeySetting.Load(data.HotKeySetting);
+            _preferenceSetting.Appearance.Value = data.Appearance;
             _preferenceSetting.MinimizeOnLaunch.Value = data.MinimizeOnLaunch;
             _preferenceSetting.ShowVMCPTabOnControlPanel.Value = data.ShowVMCPTabOnControlPanel;
             _preferenceSetting.SkipLocalVrmLicenseCheck.Value = data.SkipLocalVrmLicenseCheck;

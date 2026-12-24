@@ -82,7 +82,7 @@
                                Margin="15"
                                />
 
-                    <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                    <Button Style="{StaticResource VmmOutlinedButton}"
                             HorizontalAlignment="Left"
                             Margin="10,5"
                             Command="{Binding OpenInstructionUrlCommand}"

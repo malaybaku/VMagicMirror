@@ -166,7 +166,7 @@
                                 <md:PackIcon Kind="InformationOutline"
                                              Margin="0"
                                              VerticalAlignment="Center"
-                                             Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
+                                             Foreground="{DynamicResource AccentForeground}"
                                              />
                                 <TextBlock Text="{DynamicResource Motion_FullBody_EnableCustomHandDownPose_AlwaysDownWarning}" 
                                            Margin="10,0"

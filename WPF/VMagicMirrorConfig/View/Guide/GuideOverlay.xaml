@@ -7,11 +7,11 @@
     <!-- The hole in the mask passes input to the original control. -->
     <Path x:Name="Mask" Fill="#AD101725"/>
     <Path x:Name="Ring" Stroke="#FF82E9FF" StrokeThickness="2" IsHitTestVisible="False"/>
-    <Path x:Name="Pointer" Fill="White" IsHitTestVisible="False"/>
-    <Border x:Name="Card" Width="438" Padding="20,14,20,16" Background="White" CornerRadius="10">
+    <Path x:Name="Pointer" Fill="{DynamicResource MaterialDesign.Brush.Card.Background}" IsHitTestVisible="False"/>
+    <Border x:Name="Card" Width="438" Padding="20,14,20,16" Background="{DynamicResource MaterialDesign.Brush.Card.Background}" CornerRadius="10">
         <StackPanel>
             <StackPanel.Resources>
-                <Style x:Key="ChoiceButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+                <Style x:Key="ChoiceButton" TargetType="Button" BasedOn="{StaticResource VmmOutlinedButton}">
                     <Setter Property="Margin" Value="0,3"/>
                     <Setter Property="Height" Value="40"/>
                     <Setter Property="HorizontalContentAlignment" Value="Left"/>
@@ -19,15 +19,15 @@
             </StackPanel.Resources>
             <DockPanel LastChildFill="True">
                 <Button x:Name="Exit" DockPanel.Dock="Right" Click="OnExit"
-                        Style="{StaticResource MaterialDesignFlatButton}" Padding="8,0"
+                        Style="{StaticResource VmmFlatButton}" Padding="8,0"
                         Content="{DynamicResource Guide_Exit}"/>
                 <md:PackIcon Kind="CompassOutline" VerticalAlignment="Center" Width="21" Height="21"
-                             Foreground="{DynamicResource MaterialDesign.Brush.Primary}" Margin="0,0,8,0"/>
+                             Foreground="{DynamicResource AccentForeground}" Margin="0,0,8,0"/>
                 <TextBlock x:Name="Heading" Margin="0" FontSize="16" FontWeight="SemiBold"
-                           Foreground="#1C273A" TextWrapping="Wrap"/>
+                           Foreground="{DynamicResource GuideHeading}" TextWrapping="Wrap"/>
             </DockPanel>
             <TextBlock x:Name="Message" Margin="0,10,0,16" FontSize="14" LineHeight="22"
-                       TextWrapping="Wrap" Foreground="#303B4A"/>
+                       TextWrapping="Wrap" Foreground="{DynamicResource GuideBody}"/>
             <StackPanel x:Name="Choices" Margin="0,0,0,12">
                 <StackPanel.Resources>
                     <Style TargetType="Button" BasedOn="{StaticResource ChoiceButton}"/>
@@ -44,7 +44,7 @@
                         Content="{DynamicResource Guide_KeepMotion}" Click="OnForward"/>
             </StackPanel>
             <TextBlock x:Name="StandingHint" Margin="0,0,0,16" FontSize="14" TextWrapping="Wrap">
-                <Hyperlink Click="OnTryStanding" Foreground="{DynamicResource MaterialDesign.Brush.Primary}">
+                <Hyperlink Click="OnTryStanding" Foreground="{DynamicResource AccentForeground}">
                     <Run Text="{DynamicResource Guide_TryStanding}"/>
                 </Hyperlink>
             </TextBlock>
@@ -54,17 +54,17 @@
                         Content="{DynamicResource Guide_UseCamera}" Click="OnChooseTracker"/>
             </StackPanel>
             <TextBlock x:Name="TrackerHelp" Margin="0,0,0,16" FontSize="14" TextWrapping="Wrap">
-                <Hyperlink x:Name="TrackerLink" Foreground="{DynamicResource MaterialDesign.Brush.Primary}">
+                <Hyperlink x:Name="TrackerLink" Foreground="{DynamicResource AccentForeground}">
                     <Run Text="{DynamicResource Guide_TrackerHelp}"/>
                 </Hyperlink>
             </TextBlock>
             <TextBlock x:Name="GuideHelp" Margin="0,0,0,16" FontSize="14" TextWrapping="Wrap">
-                <Hyperlink x:Name="GuideHelpLink" Foreground="{DynamicResource MaterialDesign.Brush.Primary}">
+                <Hyperlink x:Name="GuideHelpLink" Foreground="{DynamicResource AccentForeground}">
                     <Run Text="{DynamicResource Guide_OpenHelp}"/>
                 </Hyperlink>
             </TextBlock>
             <DockPanel>
-                <Button x:Name="Back" Style="{StaticResource MaterialDesignFlatButton}"
+                <Button x:Name="Back" Style="{StaticResource VmmFlatButton}"
                         Content="{DynamicResource Guide_Back}" Click="OnBack"/>
                 <Button x:Name="Forward" DockPanel.Dock="Right" Width="Auto" MinWidth="94"
                         Height="34" Margin="0" Padding="16,0" Click="OnForward"/>
@@ -73,14 +73,14 @@
                         <ProgressBar.Template>
                             <ControlTemplate TargetType="ProgressBar">
                                 <Grid x:Name="PART_Track">
-                                    <Border Background="#DCE6F0" CornerRadius="2.5"/>
+                                    <Border Background="{DynamicResource GuideProgressTrack}" CornerRadius="2.5"/>
                                     <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="2.5"
                                             Background="{DynamicResource MaterialDesign.Brush.Primary}"/>
                                 </Grid>
                             </ControlTemplate>
                         </ProgressBar.Template>
                     </ProgressBar>
-                    <TextBlock x:Name="Counter" Margin="10,0" Foreground="#303B4A"/>
+                    <TextBlock x:Name="Counter" Margin="10,0" Foreground="{DynamicResource GuideBody}"/>
                 </StackPanel>
             </DockPanel>
         </StackPanel>

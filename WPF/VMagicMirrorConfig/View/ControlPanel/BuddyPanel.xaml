@@ -82,7 +82,7 @@
 
                     <Grid Margin="5">
                         <StackPanel Orientation="Horizontal">
-                            <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                            <Button Style="{StaticResource VmmOutlinedButton}"
                                     Command="{Binding OpenBuddyFolderCommand}"
                                     Padding="8"
                                     >
@@ -96,7 +96,7 @@
                                 </StackPanel>
                             </Button>
 
-                            <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                            <Button Style="{StaticResource VmmOutlinedButton}"
                                     Margin="15,0"
                                     Padding="8"
                                     Command="{Binding ReloadAllCommand}"
@@ -112,7 +112,7 @@
                             </Button>
                         </StackPanel>
 
-                        <Button Style="{StaticResource MaterialDesignFlatButton}"
+                        <Button Style="{StaticResource VmmFlatButton}"
                                 HorizontalAlignment="Right"
                                 Margin="0,0,10,0"
                                 Command="{Binding OpenDocUrlCommand}"
@@ -134,7 +134,7 @@
                                   />
                     </Grid>
 
-                    <Border Margin="0,8" Background="#F3F4F6"                    
+                    <Border Margin="0,8" Background="{DynamicResource BuddyLogBackground}"
                             Padding="4"
 
                             Visibility="{Binding DeveloperModeActive.Value, Converter={StaticResource BooleanToVisibilityConverter}}">
@@ -150,7 +150,7 @@
                             </Grid.RowDefinitions>
 
                             <Button Grid.Row="0" Grid.Column="1"
-                                    Style="{StaticResource MaterialDesignFlatButton}"
+                                    Style="{StaticResource VmmFlatButton}"
                                     Margin="4,0"
                                     HorizontalAlignment="Right"
                                     VerticalAlignment="Center"

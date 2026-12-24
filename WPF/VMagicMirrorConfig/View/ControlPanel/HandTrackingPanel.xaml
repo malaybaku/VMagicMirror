@@ -201,7 +201,7 @@
                                TextWrapping="Wrap"
                                />
                         <Button Grid.Column="1" 
-                                Style="{StaticResource MaterialDesignOutlinedButton}"
+                                Style="{StaticResource VmmOutlinedButton}"
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Bottom"
                                 Content="{DynamicResource Common_SeeMore}"

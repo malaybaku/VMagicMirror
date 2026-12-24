@@ -47,7 +47,7 @@
                         </Grid.ColumnDefinitions>
                         <TextBlock Margin="0,0,5,0" TextWrapping="Wrap"
                                    Text="{DynamicResource Accessory_Instruction}"/>
-                        <Button Grid.Column="1" Style="{StaticResource MaterialDesignFlatButton}"
+                        <Button Grid.Column="1" Style="{StaticResource VmmFlatButton}"
                                 Command="{Binding OpenAccessoryTipsUrlCommand}"
                                 Content="{DynamicResource Accessory_SeeMore}"/>
                     </Grid>
@@ -58,7 +58,7 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <Button HorizontalAlignment="Left"
-                                Style="{StaticResource MaterialDesignOutlinedButton}"
+                                Style="{StaticResource VmmOutlinedButton}"
                                 Padding="8,0"
                                 Click="OnImportClick">
                             <Button.ContextMenu>
@@ -114,7 +114,7 @@
                         </Button>
 
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                            <Button Style="{StaticResource VmmOutlinedButton}"
                                     Command="{Binding OpenAccessoryFolderCommand}"
                                     Padding="8,0"
                                     >
@@ -128,7 +128,7 @@
                                 </StackPanel>
                             </Button>
 
-                            <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                            <Button Style="{StaticResource VmmOutlinedButton}"
                                     Margin="10,0,0,0"
                                     Padding="8,0"
                                     Command="{Binding ReloadFilesCommand}"

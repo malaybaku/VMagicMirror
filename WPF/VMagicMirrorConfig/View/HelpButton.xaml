@@ -6,7 +6,7 @@
         Width="NaN"
         Padding="2"
         VerticalAlignment="Center"
-        Style="{StaticResource MaterialDesignFlatButton}"
+        Style="{StaticResource VmmFlatButton}"
         ToolTipService.InitialShowDelay="0"
         Click="OnHelpButtonClicked"
         MouseLeave="OnHelpButtonMouseLeave">

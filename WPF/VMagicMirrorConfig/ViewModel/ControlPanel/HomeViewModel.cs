@@ -88,6 +88,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         public ReadOnlyObservableCollection<LanguageOption> AvailableLanguages => LanguageSelector.Instance.AvailableLanguages;
         public RProperty<string> LanguageName => _setting.LanguageName;
+        public RProperty<AppAppearance> Appearance => _preferenceSetting.Appearance;
         public RProperty<bool> MinimizeOnLaunch => _preferenceSetting.MinimizeOnLaunch;
 
         //NOTE: ここは若干横着だが、モデル側に寄せるほどでも無い気がするのでコレで。

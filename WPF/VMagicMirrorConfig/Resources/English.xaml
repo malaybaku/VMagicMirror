@@ -64,6 +64,10 @@ You can also use these avatars offline.</sys:String>
     <sys:String x:Key="Home_LoadPrevSetting">Load from Prev ver.</sys:String>
     
     <sys:String x:Key="Home_OtherSettings_Header">Other Preferences</sys:String>
+    <sys:String x:Key="Home_Appearance">Appearance</sys:String>
+    <sys:String x:Key="Home_Appearance_System">Use system setting</sys:String>
+    <sys:String x:Key="Home_Appearance_Light">Light</sys:String>
+    <sys:String x:Key="Home_Appearance_Dark">Dark</sys:String>
     <!-- English is reviewed by a person, so the notice is left empty.
     <sys:String x:Key="Home_TranslationNotice">Some translations may be inaccurate. Switch to English to check the wording if needed.</sys:String>
     -->

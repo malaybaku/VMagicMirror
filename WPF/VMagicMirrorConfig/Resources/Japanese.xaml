@@ -630,6 +630,9 @@
     <sys:String x:Key="Layout_Texture_Select">参照</sys:String>
     <sys:String x:Key="Layout_Texture_Clear">クリア</sys:String>
     <sys:String x:Key="Layout_Texture_ResetColor">色をリセット</sys:String>
+    <sys:String x:Key="Layout_Texture_KeyboardMapping">テクスチャの割り当て先</sys:String>
+    <sys:String x:Key="Layout_Texture_PerKey">それぞれのキー</sys:String>
+    <sys:String x:Key="Layout_Texture_EntireKeyboard">キーボード全体</sys:String>
     
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">デバイス接続</sys:String>

@@ -627,6 +627,9 @@ Leave the file path blank to use the default image.</sys:String>
     <sys:String x:Key="Layout_Texture_Select">Browse</sys:String>
     <sys:String x:Key="Layout_Texture_Clear">Clear</sys:String>
     <sys:String x:Key="Layout_Texture_ResetColor">Reset color</sys:String>
+    <sys:String x:Key="Layout_Texture_KeyboardMapping">Apply texture to</sys:String>
+    <sys:String x:Key="Layout_Texture_PerKey">Each key</sys:String>
+    <sys:String x:Key="Layout_Texture_EntireKeyboard">Entire keyboard</sys:String>
     
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">Devices</sys:String>

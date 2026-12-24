@@ -624,6 +624,9 @@ Deja la ruta en blanco para usar la imagen predeterminada.</sys:String>
     <sys:String x:Key="Layout_Texture_Select">Examinar</sys:String>
     <sys:String x:Key="Layout_Texture_Clear">Limpiar</sys:String>
     <sys:String x:Key="Layout_Texture_ResetColor">Restablecer color</sys:String>
+    <sys:String x:Key="Layout_Texture_KeyboardMapping">Aplicar textura a</sys:String>
+    <sys:String x:Key="Layout_Texture_PerKey">Cada tecla</sys:String>
+    <sys:String x:Key="Layout_Texture_EntireKeyboard">Todo el teclado</sys:String>
 
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">Dispositivos</sys:String>

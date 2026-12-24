@@ -621,6 +621,9 @@
     <sys:String x:Key="Layout_Texture_Select">찾아보기</sys:String>
     <sys:String x:Key="Layout_Texture_Clear">지우기</sys:String>
     <sys:String x:Key="Layout_Texture_ResetColor">색상 초기화</sys:String>
+    <sys:String x:Key="Layout_Texture_KeyboardMapping">텍스처 적용 대상</sys:String>
+    <sys:String x:Key="Layout_Texture_PerKey">각 키</sys:String>
+    <sys:String x:Key="Layout_Texture_EntireKeyboard">키보드 전체</sys:String>
 
     <!-- Devices -->
     <sys:String x:Key="Devices_Header">장치 연결</sys:String>

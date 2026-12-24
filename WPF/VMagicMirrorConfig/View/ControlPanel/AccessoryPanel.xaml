@@ -40,14 +40,38 @@
                                 />
                     </Grid>
                     
-                    <TextBlock Margin="15,5" 
-                                Text="{DynamicResource Accessory_Instruction}"/>
+                    <Grid Margin="10,5,5,5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Margin="0,0,5,0" TextWrapping="Wrap"
+                                   Text="{DynamicResource Accessory_Instruction}"/>
+                        <Button Grid.Column="1" Style="{StaticResource MaterialDesignFlatButton}"
+                                Command="{Binding OpenAccessoryTipsUrlCommand}"
+                                Content="{DynamicResource Accessory_SeeMore}"/>
+                    </Grid>
 
-                    <Grid Margin="5">
-                        <StackPanel Orientation="Horizontal">
+                    <Grid Margin="5" IsEnabled="{Binding CanManageFiles.Value}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Button HorizontalAlignment="Left"
+                                Style="{StaticResource MaterialDesignRaisedButton}"
+                                Padding="8,0"
+                                Command="{Binding ImportFilesCommand}">
+                            <StackPanel Style="{StaticResource IconTextSetStackPanel}">
+                                <md:PackIcon Kind="Plus" Margin="0,0,5,0"/>
+                                <TextBlock Style="{StaticResource IconSetSetText}"
+                                           Text="{DynamicResource Accessory_Import}"/>
+                            </StackPanel>
+                        </Button>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
                             <Button Style="{StaticResource MaterialDesignOutlinedButton}"
                                     Command="{Binding OpenAccessoryFolderCommand}"
-                                    Padding="8"
+                                    Padding="8,0"
                                     >
                                 <StackPanel Style="{StaticResource IconTextSetStackPanel}">
                                     <md:PackIcon Kind="FolderOutline"
@@ -60,8 +84,8 @@
                             </Button>
 
                             <Button Style="{StaticResource MaterialDesignOutlinedButton}"
-                                    Margin="15,0"
-                                    Padding="8"
+                                    Margin="10,0,0,0"
+                                    Padding="8,0"
                                     Command="{Binding ReloadFilesCommand}"
                                     >
                                 <StackPanel Style="{StaticResource IconTextSetStackPanel}">
@@ -74,13 +98,6 @@
                                 </StackPanel>
                             </Button>
                         </StackPanel>
-
-                        <Button Style="{StaticResource MaterialDesignFlatButton}"
-                                HorizontalAlignment="Right"
-                                Margin="0,0,10,0"
-                                Command="{Binding OpenAccessoryTipsUrlCommand}"
-                                Content="{DynamicResource Accessory_SeeMore}"
-                                />
                     </Grid>
 
                     <Grid>

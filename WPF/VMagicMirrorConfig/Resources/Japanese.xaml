@@ -274,8 +274,12 @@
     
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">アクセサリ</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">"Accessory"フォルダ内のファイルをアクセサリとしてロードします。
-png画像やglb/gltfモデルが利用可能です。</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">PNG画像とGLBモデルをインポートできます。
+連番PNGとglTFはフォルダごと配置してください。</sys:String>
+    <sys:String x:Key="Accessory_Import">インポート</sys:String>
+    <sys:String x:Key="Accessory_ImportDuplicates">同名のファイルがあるためスキップしました。</sys:String>
+    <sys:String x:Key="Accessory_ImportFailed">次のファイルをインポートできませんでした。</sys:String>
+    <sys:String x:Key="Accessory_ReloadFailed">アクセサリを再読み込みできませんでした。</sys:String>
     <sys:String x:Key="Accessory_OpenFolder">フォルダを開く</sys:String>
     <sys:String x:Key="Accessory_ReloadFiles">再読み込み</sys:String>
     <sys:String x:Key="Accessory_SeeMore">さらに詳しく...</sys:String>

@@ -1,8 +1,12 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using Microsoft.Win32;
 
 namespace Baku.VMagicMirrorConfig.ViewModel
 {
@@ -22,6 +26,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             _layoutModel = layoutModel;
 
             ResetCommand = new ActionCommand(ResetToDefault);
+            ImportFilesCommand = new ActionCommand(ImportFiles);
             OpenAccessoryFolderCommand = new ActionCommand(OpenAccessoryFolder);
             ReloadFilesCommand = new ActionCommand(ReloadFiles);
             OpenAccessoryTipsUrlCommand = new ActionCommand(OpenAccessoryTipsUrl);
@@ -43,6 +48,8 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         public RProperty<bool> EnableDeviceFreeLayout => _layoutModel.EnableDeviceFreeLayout;
 
+        public RProperty<bool> CanManageFiles { get; } = new(true);
+        public ActionCommand ImportFilesCommand { get; }
         public ActionCommand OpenAccessoryFolderCommand { get; }
         public ActionCommand ReloadFilesCommand { get; }
         public ActionCommand OpenAccessoryTipsUrlCommand { get; }
@@ -62,6 +69,50 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             }
         }
 
+        private async void ImportFiles()
+        {
+            var dialog = new OpenFileDialog
+            {
+                ClientGuid = FileDialogClientGuids.Accessory,
+                Filter = "PNG, GLB (*.png;*.glb)|*.png;*.glb",
+                Multiselect = true,
+            };
+            if (dialog.ShowDialog(Application.Current.MainWindow) != true)
+            {
+                return;
+            }
+
+            CanManageFiles.Value = false;
+            try
+            {
+                var (duplicates, failed) = await _model.ImportFilesAsync(dialog.FileNames);
+                var messages = new List<string>();
+                if (duplicates.Count > 0)
+                {
+                    messages.Add(LocalizedString.GetString("Accessory_ImportDuplicates") + "\n" + string.Join("\n", duplicates));
+                }
+                if (failed.Count > 0)
+                {
+                    messages.Add(LocalizedString.GetString("Accessory_ImportFailed") + "\n" + string.Join("\n", failed));
+                }
+                if (messages.Count > 0)
+                {
+                    await ShowFileMessageAsync(string.Join("\n\n", messages));
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                await ShowFileMessageAsync(LocalizedString.GetString("Accessory_ReloadFailed"));
+            }
+            finally
+            {
+                CanManageFiles.Value = true;
+            }
+        }
+
+        private static Task ShowFileMessageAsync(string message) => MessageBoxWrapper.Instance.ShowAsync(
+            LocalizedString.GetString("Accessory_Header"), message, MessageBoxWrapper.MessageBoxStyle.OK);
+
         private void OpenAccessoryFolder()
         {
             if (Directory.Exists(SpecialFilePath.AccessoryFileDir))
@@ -73,7 +124,18 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             }
         }
 
-        private void ReloadFiles() => _model.RefreshFiles();
+        private async void ReloadFiles()
+        {
+            try
+            {
+                _model.RefreshFiles();
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                await ShowFileMessageAsync(LocalizedString.GetString("Accessory_ReloadFailed"));
+            }
+        }
+
         private void OpenAccessoryTipsUrl() => UrlNavigate.Open(LocalizedString.GetString("URL_docs_accessory"));
         private void ResetToDefault() => SettingResetUtils.ResetSingleCategoryAsync(_model.ResetToDefault);
     }

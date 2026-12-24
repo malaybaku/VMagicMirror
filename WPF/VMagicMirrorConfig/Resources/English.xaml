@@ -272,8 +272,12 @@ Facial expression tracking is temporarily disabled in this mode.</sys:String>
       
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">Accessory</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">This feature loads accessory data from "Accessory" folder.
-png image and 3D model by glb or gltf is available.</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">Import PNG images and GLB models.
+Copy entire folders for PNG sequences and glTF.</sys:String>
+    <sys:String x:Key="Accessory_Import">Import</sys:String>
+    <sys:String x:Key="Accessory_ImportDuplicates">Skipped because a file with the same name already exists.</sys:String>
+    <sys:String x:Key="Accessory_ImportFailed">Could not import the following files.</sys:String>
+    <sys:String x:Key="Accessory_ReloadFailed">Could not reload accessories.</sys:String>
     <sys:String x:Key="Accessory_OpenFolder">Open Folder</sys:String>
     <sys:String x:Key="Accessory_ReloadFiles">Reload</sys:String>
     <sys:String x:Key="Accessory_SeeMore">See More...</sys:String>

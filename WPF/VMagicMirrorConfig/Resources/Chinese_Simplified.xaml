@@ -279,17 +279,20 @@
 
 {0}
 
-所有文件和子文件夹都会被复制，包括与模型无关的内容。是否继续？</sys:String>
+如果文件夹中有与模型无关的文件或子文件夹，它们也会被复制。是否继续？</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">将整体替换以下文件夹。
 
 {0}
 
 该文件夹的现有内容将全部删除。要继续吗？</sys:String>
-    <sys:String x:Key="Accessory_InvalidGltf">同一文件夹中只能有一个 .gltf 文件，即所选文件。</sys:String>
-    <sys:String x:Key="Accessory_InvalidPngSequence">请选择顶层至少有一个 .png 文件且没有其他类型文件的文件夹。</sys:String>
-    <sys:String x:Key="Accessory_FolderConflict">已存在同名文件或文件夹。只能替换相同格式的饰品文件夹。</sys:String>
+    <sys:String x:Key="Accessory_InvalidGltf" xml:space="preserve">文件夹中有多个 .gltf 文件，导入失败。
+请确保文件夹中没有其他 .gltf 文件，然后重新导入。</sys:String>
+    <sys:String x:Key="Accessory_InvalidPngSequence" xml:space="preserve">所选文件夹无效，导入失败。
+请确保文件夹中只有 .png 格式的文件。</sys:String>
+    <sys:String x:Key="Accessory_FolderConflict" xml:space="preserve">已导入同名但格式不同的饰品。
+请先删除已导入的饰品，然后重新导入。</sys:String>
     <sys:String x:Key="Accessory_FolderImportFailed">无法导入以下文件夹。</sys:String>
-    <sys:String x:Key="Accessory_BackupRemaining">以下位置仍有原来的数据。请检查文件夹内容。</sys:String>
+    <sys:String x:Key="Accessory_ImportRetry">导入失败。请重新导入。</sys:String>
     <sys:String x:Key="Accessory_ConfirmOverwrite" xml:space="preserve">已存在同名文件。要覆盖以下文件吗？
 
 {0}</sys:String>

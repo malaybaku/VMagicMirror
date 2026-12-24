@@ -280,17 +280,20 @@ En este modo se desactiva temporalmente el seguimiento de expresiones.</sys:Stri
 
 {0}
 
-Se copiarán todos los archivos y subcarpetas, incluso los que no estén relacionados con el modelo. ¿Quieres continuar?</sys:String>
+Si la carpeta contiene archivos o subcarpetas ajenos al modelo, también se copiarán. ¿Quieres continuar?</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">Se reemplazará por completo la siguiente carpeta.
 
 {0}
 
 Se eliminará todo su contenido actual. ¿Quieres continuar?</sys:String>
-    <sys:String x:Key="Accessory_InvalidGltf">El archivo seleccionado debe ser el único archivo .gltf de su carpeta.</sys:String>
-    <sys:String x:Key="Accessory_InvalidPngSequence">Elige una carpeta con al menos un archivo .png y ningún otro tipo de archivo en el nivel superior.</sys:String>
-    <sys:String x:Key="Accessory_FolderConflict">Ya existe un archivo o una carpeta con ese nombre. Solo puedes reemplazar una carpeta de accesorios del mismo tipo.</sys:String>
+    <sys:String x:Key="Accessory_InvalidGltf" xml:space="preserve">No se pudo importar el modelo porque la carpeta contiene varios archivos .gltf.
+Comprueba que no haya otros archivos .gltf en la carpeta y vuelve a importar el modelo.</sys:String>
+    <sys:String x:Key="Accessory_InvalidPngSequence" xml:space="preserve">No se pudo importar la secuencia porque la carpeta seleccionada no es válida.
+Asegúrate de que la carpeta solo contenga archivos .png.</sys:String>
+    <sys:String x:Key="Accessory_FolderConflict" xml:space="preserve">Ya se ha importado un accesorio con el mismo nombre y otro formato.
+Elimina el accesorio existente y vuelve a intentar la importación.</sys:String>
     <sys:String x:Key="Accessory_FolderImportFailed">No se pudo importar la siguiente carpeta.</sys:String>
-    <sys:String x:Key="Accessory_BackupRemaining">Quedan datos anteriores en la siguiente ubicación. Revisa el contenido de la carpeta.</sys:String>
+    <sys:String x:Key="Accessory_ImportRetry">La importación ha fallado. Vuelve a intentarlo.</sys:String>
     <sys:String x:Key="Accessory_ConfirmOverwrite" xml:space="preserve">Ya existe un archivo con el mismo nombre. ¿Quieres sobrescribir el siguiente archivo?
 
 {0}</sys:String>

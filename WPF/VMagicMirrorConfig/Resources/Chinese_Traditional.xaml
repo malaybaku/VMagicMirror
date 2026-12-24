@@ -279,17 +279,20 @@
 
 {0}
 
-所有檔案和子資料夾都會被複製，包括與模型無關的內容。是否繼續？</sys:String>
+如果資料夾中有與模型無關的檔案或子資料夾，也會一併複製。是否繼續？</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">將替換以下整個資料夾。
 
 {0}
 
 資料夾中現有的內容將全部刪除。要繼續嗎？</sys:String>
-    <sys:String x:Key="Accessory_InvalidGltf">同一資料夾中只能有一個 .gltf 檔案，即所選的檔案。</sys:String>
-    <sys:String x:Key="Accessory_InvalidPngSequence">請選取最上層至少有一個 .png 檔案且沒有其他類型檔案的資料夾。</sys:String>
-    <sys:String x:Key="Accessory_FolderConflict">已有同名檔案或資料夾。只能替換相同格式的配件資料夾。</sys:String>
+    <sys:String x:Key="Accessory_InvalidGltf" xml:space="preserve">資料夾中有多個 .gltf 檔案，無法匯入。
+請確認資料夾中沒有其他 .gltf 檔案後，再重新匯入。</sys:String>
+    <sys:String x:Key="Accessory_InvalidPngSequence" xml:space="preserve">選取的資料夾無效，無法匯入。
+請確保資料夾中只有 .png 格式的檔案。</sys:String>
+    <sys:String x:Key="Accessory_FolderConflict" xml:space="preserve">已匯入同名但格式不同的配件。
+請先刪除已匯入的配件，再重新匯入。</sys:String>
     <sys:String x:Key="Accessory_FolderImportFailed">無法匯入以下資料夾。</sys:String>
-    <sys:String x:Key="Accessory_BackupRemaining">以下位置仍有原本的資料。請檢查資料夾內容。</sys:String>
+    <sys:String x:Key="Accessory_ImportRetry">匯入失敗。請重新匯入。</sys:String>
     <sys:String x:Key="Accessory_ConfirmOverwrite" xml:space="preserve">已有同名檔案。要覆寫以下檔案嗎？
 
 {0}</sys:String>

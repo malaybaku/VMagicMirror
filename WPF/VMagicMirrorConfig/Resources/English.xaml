@@ -283,6 +283,18 @@ Facial expression tracking is temporarily disabled in this mode.</sys:String>
 {0}</sys:String>
     <sys:String x:Key="Accessory_ImportFailed">Could not import the following file.</sys:String>
     <sys:String x:Key="Accessory_ReloadFailed">Could not reload accessories.</sys:String>
+    <sys:String x:Key="Accessory_Delete">Delete</sys:String>
+    <sys:String x:Key="Accessory_ConfirmDeleteFile" xml:space="preserve">This will delete the following file.
+
+{0}
+
+This action cannot be undone. Continue?</sys:String>
+    <sys:String x:Key="Accessory_ConfirmDeleteFolder" xml:space="preserve">This will delete the following folder and all its contents.
+
+{0}
+
+This action cannot be undone. Continue?</sys:String>
+    <sys:String x:Key="Accessory_DeleteFailed">Could not delete the following accessory.</sys:String>
     <sys:String x:Key="Accessory_OpenFolder">Open Folder</sys:String>
     <sys:String x:Key="Accessory_ReloadFiles">Reload</sys:String>
     <sys:String x:Key="Accessory_SeeMore">See More...</sys:String>

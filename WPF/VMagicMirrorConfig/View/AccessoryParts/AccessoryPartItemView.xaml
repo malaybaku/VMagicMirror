@@ -19,43 +19,61 @@
     </UserControl.Resources>
     <StackPanel>
 
-        <ToggleButton 
-            Style="{StaticResource MahApps.Styles.Button}"
-            d:IsChecked="True"
-            x:Name="ExpanderToggle"
-            IsChecked="{Binding IsExpanded, Mode=TwoWay}"
-            ma:ControlsHelper.CornerRadius="0"
-            ma:ControlsHelper.FocusBorderBrush="Transparent"
-            ma:ControlsHelper.FocusBorderThickness="0"
-            HorizontalAlignment="Stretch" Width="NaN" 
-            Margin="0"
-            BorderBrush="Transparent" 
-            BorderThickness="0"
-            Height="25"
-            HorizontalContentAlignment="Left"
-            Padding="0"                       
-            md:ButtonAssist.CornerRadius="0"
-            >
-            <StackPanel Orientation="Horizontal">
-                <Grid Width="15" Margin="3,0">
-                    <md:PackIcon Kind="ChevronRight"
-                                    HorizontalAlignment="Left" VerticalAlignment="Center"
-                                    Visibility="{Binding IsChecked, ElementName=ExpanderToggle, Converter={StaticResource BooleanReverseToVisibilityConverter}}"
-                                    />
-                    <md:PackIcon Kind="ChevronDown"
-                                    HorizontalAlignment="Left" VerticalAlignment="Center"
-                                    Visibility="{Binding IsChecked, ElementName=ExpanderToggle, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                    />
-                </Grid>
-                <CheckBox Style="{StaticResource MahApps.Styles.CheckBox}"
-                            Width="20" Margin="5,0"
-                            IsChecked="{Binding IsVisible.Value}"
-                            />
-                <TextBlock Foreground="{StaticResource MaterialDesignBody}" 
-                        Style="{StaticResource {x:Type TextBlock}}"
-                        Text="{Binding Name.Value, FallbackValue=AccessoryName}"/>
-            </StackPanel>
-        </ToggleButton>
+        <Grid Height="25">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ToggleButton x:Name="ExpanderToggle"
+                          Style="{StaticResource MahApps.Styles.Button}"
+                          IsChecked="{Binding IsExpanded, Mode=TwoWay}"
+                          d:IsChecked="True"
+                          ma:ControlsHelper.CornerRadius="0"
+                          ma:ControlsHelper.FocusBorderBrush="Transparent"
+                          ma:ControlsHelper.FocusBorderThickness="0"
+                          HorizontalAlignment="Stretch" Width="NaN"
+                          Margin="0" Padding="0"
+                          BorderBrush="Transparent" BorderThickness="0"
+                          HorizontalContentAlignment="Stretch"
+                          md:ButtonAssist.CornerRadius="0">
+                <DockPanel>
+                    <Grid Width="15" Margin="3,0">
+                        <md:PackIcon Kind="ChevronRight" VerticalAlignment="Center"
+                                     Visibility="{Binding IsChecked, ElementName=ExpanderToggle, Converter={StaticResource BooleanReverseToVisibilityConverter}}"/>
+                        <md:PackIcon Kind="ChevronDown" VerticalAlignment="Center"
+                                     Visibility="{Binding IsChecked, ElementName=ExpanderToggle, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                    </Grid>
+                    <CheckBox Style="{StaticResource MahApps.Styles.CheckBox}"
+                              Width="20" Margin="5,0"
+                              IsChecked="{Binding IsVisible.Value}"/>
+                    <TextBlock Foreground="{StaticResource MaterialDesignBody}"
+                               TextTrimming="CharacterEllipsis"
+                               Text="{Binding Name.Value, FallbackValue=AccessoryName}"/>
+                </DockPanel>
+            </ToggleButton>
+            <Button Grid.Column="1" Width="25" Height="25" Padding="0" Margin="0"
+                    ToolTip="{DynamicResource Accessory_Delete}"
+                    AutomationProperties.Name="{DynamicResource Accessory_Delete}"
+                    IsEnabled="{Binding DataContext.CanManageFiles.Value, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                    Command="{Binding DataContext.DeleteFileCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                    CommandParameter="{Binding File}">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+                        <Setter Property="Foreground" Value="{StaticResource MaterialDesignBody}"/>
+                        <Setter Property="Opacity" Value="0.5"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="1"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter Property="Opacity" Value="1"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <md:PackIcon Kind="DeleteOutline"/>
+            </Button>
+        </Grid>
         <StackPanel Margin="15,5"
                 Visibility="{Binding IsChecked, ElementName=ExpanderToggle, Converter={StaticResource BooleanToVisibilityConverter}}"
                 >

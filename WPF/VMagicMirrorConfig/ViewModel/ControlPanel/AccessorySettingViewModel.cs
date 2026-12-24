@@ -26,6 +26,14 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
             ResetCommand = new ActionCommand(ResetToDefault);
             ImportFileCommand = new ActionCommand(ImportFile);
+            DeleteFileCommand = new ActionCommand<AccessoryFile>(async file =>
+            {
+                if (file != null)
+                {
+                    var key = file.IsFolder ? "Accessory_ConfirmDeleteFolder" : "Accessory_ConfirmDeleteFile";
+                    await DeleteFileAsync(file, path => ConfirmAsync(key, path));
+                }
+            });
             OpenAccessoryFolderCommand = new ActionCommand(OpenAccessoryFolder);
             ReloadFilesCommand = new ActionCommand(async () => await ReloadFilesAsync());
             OpenAccessoryTipsUrlCommand = new ActionCommand(OpenAccessoryTipsUrl);
@@ -49,6 +57,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         public RProperty<bool> CanManageFiles { get; } = new(true);
         public ActionCommand ImportFileCommand { get; }
+        public ActionCommand<AccessoryFile> DeleteFileCommand { get; }
         public ActionCommand OpenAccessoryFolderCommand { get; }
         public ActionCommand ReloadFilesCommand { get; }
         public ActionCommand OpenAccessoryTipsUrlCommand { get; }
@@ -101,6 +110,39 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
             {
                 await ShowFileMessageAsync(LocalizedString.GetString("Accessory_ImportFailed") + "\n" + source);
+            }
+            finally
+            {
+                CanManageFiles.Value = true;
+            }
+        }
+
+        internal async Task DeleteFileAsync(AccessoryFile file, Func<string, Task<bool>> confirmDelete)
+        {
+            if (!CanManageFiles.Value)
+            {
+                return;
+            }
+
+            CanManageFiles.Value = false;
+            try
+            {
+                if (!await confirmDelete(file.ItemPath))
+                {
+                    return;
+                }
+
+                try
+                {
+                    await _model.DeleteAccessoryAsync(file);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    await ShowFileMessageAsync(LocalizedString.GetString("Accessory_DeleteFailed") + "\n" + file.ItemPath);
+                }
+
+                // フォルダ削除に失敗した場合も一部のファイルは削除されている可能性がある。
+                await ReloadFilesAsync();
             }
             finally
             {
@@ -176,7 +218,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         {
             _model = model;
             _item = model.Items.Items[index];
-            _file = model.Files.FirstOrDefault(f => f.FileId == _item.FileId);
+            File = model.Files.FirstOrDefault(f => string.Equals(f.FileId, _item.FileId, StringComparison.OrdinalIgnoreCase));
             _model.ItemUpdated += OnItemUpdated;
             ResetCommand = new ActionCommand(Reset);
 
@@ -266,17 +308,17 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         private readonly AccessorySettingModel _model;
         private readonly AccessoryItemSetting _item;
-        private readonly AccessoryFile? _file;
 
         private bool _isUpdatingByReceivedData;
 
         public string FileName { get; }
+        public AccessoryFile? File { get; }
         public bool IsExpanded { get; set; }
         //3Dモデルはビルボードモード使う必要ない(万が一フラグが立っててもUnity側で無視させる)
         public bool CanSelectBillboardMode =>
-            _file?.Type == AccessoryType.Png || _file?.Type == AccessoryType.NumberedPng;
+            File?.Type == AccessoryType.Png || File?.Type == AccessoryType.NumberedPng;
 
-        public bool CanEditFramePerSecond => _file?.Type == AccessoryType.NumberedPng;
+        public bool CanEditFramePerSecond => File?.Type == AccessoryType.NumberedPng;
 
         public RProperty<string> Name { get; }
         public RProperty<bool> IsVisible { get; }

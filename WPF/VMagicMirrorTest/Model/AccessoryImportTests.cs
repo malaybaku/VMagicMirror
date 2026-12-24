@@ -140,5 +140,88 @@ namespace Baku.VMagicMirrorConfig.Test
                 Throws.TypeOf<InvalidDataException>());
             Assert.That(Directory.Exists(Destination), Is.False);
         }
+
+        [TestCase("hat.glb")]
+        [TestCase("星.png")]
+        public async Task DeleteConfirmsInstalledPathAndKeepsOtherItemsExpanded(string name)
+        {
+            var source = Source(name);
+            await _panel.ImportFileAsync(source, UnexpectedConfirmation);
+            await _panel.ImportFileAsync(Source("other.png"), UnexpectedConfirmation);
+            var target = _panel.Items.Single(i => i.FileName == name);
+            target.Name.Value = "other.png";
+            _panel.Items.Single(i => i != target).IsExpanded = true;
+            _ipc.Messages.Clear();
+            var path = Path.Combine(Destination, name);
+            await _panel.DeleteFileAsync(target.File, p =>
+            {
+                Assert.That(p, Is.EqualTo(path));
+                return Task.FromResult(false);
+            });
+            Assert.That(File.Exists(path), Is.True);
+            Assert.That(_ipc.Messages, Is.Empty);
+            Assert.That(_panel.CanManageFiles.Value, Is.True);
+
+            await _panel.DeleteFileAsync(target.File, _ => Task.FromResult(true));
+            Assert.That(File.Exists(path), Is.False);
+            Assert.That(File.Exists(source), Is.True);
+            Assert.That(_panel.Items.Single().FileName, Is.EqualTo("other.png"));
+            Assert.That(_panel.Items.Single().IsExpanded, Is.True);
+            Assert.That(_ipc.Messages.Select(m => m.Command), Is.EqualTo(new[]
+            {
+                VmmCommands.ReloadAccessoryFiles, VmmCommands.SetAccessoryLayout,
+            }));
+        }
+
+        [TestCase(AccessoryType.Gltf)]
+        [TestCase(AccessoryType.NumberedPng)]
+        public async Task DeleteFolderRemovesEntireAccessoryOnlyAfterConfirmation(AccessoryType type)
+        {
+            var folder = Directory.CreateDirectory(Path.Combine(Destination, "set")).FullName;
+            if (type == AccessoryType.Gltf)
+            {
+                File.WriteAllText(Path.Combine(folder, "scene.gltf"), "{}");
+                File.WriteAllText(Path.Combine(folder, "scene.bin"), "data");
+                var textures = Directory.CreateDirectory(Path.Combine(folder, "textures"));
+                File.WriteAllText(Path.Combine(textures.FullName, "hat.png"), "texture");
+            }
+            else
+            {
+                File.WriteAllText(Path.Combine(folder, "000.png"), "first");
+                File.WriteAllText(Path.Combine(folder, "001.png"), "second");
+            }
+            _model.RefreshFiles();
+            var file = _panel.Items.Single().File;
+            Assert.That(file.Type, Is.EqualTo(type));
+            Assert.That(file.IsFolder, Is.True);
+            await _panel.DeleteFileAsync(file, _ => Task.FromResult(false));
+            Assert.That(Directory.Exists(folder), Is.True);
+            await _panel.DeleteFileAsync(file, path =>
+            {
+                Assert.That(path, Is.EqualTo(folder));
+                return Task.FromResult(true);
+            });
+            Assert.That(Directory.GetFileSystemEntries(Destination), Is.Empty);
+            Assert.That(_model.Items.Items, Is.Empty);
+            Assert.That(_panel.Items, Is.Empty);
+        }
+
+        [Test]
+        public void RejectsStaleOrUnlistedTargets()
+        {
+            var outside = Source("outside.png");
+            var folder = Directory.CreateDirectory(Path.Combine(Destination, "set")).FullName;
+            File.WriteAllText(Path.Combine(folder, "000.png"), "frame");
+            _model.RefreshFiles();
+            var stale = _model.Files.Single();
+            _model.RefreshFiles();
+            Assert.That(async () => await _model.DeleteAccessoryAsync(stale), Throws.TypeOf<IOException>());
+            Assert.That(async () => await _model.DeleteAccessoryAsync(new AccessoryFile(outside, AccessoryType.Png)),
+                Throws.TypeOf<IOException>());
+            File.WriteAllText(Path.Combine(folder, "other.txt"), "unrelated");
+            Assert.That(async () => await _model.DeleteAccessoryAsync(_model.Files.Single()), Throws.TypeOf<IOException>());
+            Assert.That(Directory.GetFiles(folder), Has.Length.EqualTo(2));
+            Assert.That(File.Exists(outside), Is.True);
+        }
     }
 }

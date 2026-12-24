@@ -285,6 +285,18 @@
 {0}</sys:String>
     <sys:String x:Key="Accessory_ImportFailed">以下のファイルをインポートできませんでした。</sys:String>
     <sys:String x:Key="Accessory_ReloadFailed">アクセサリを再読み込みできませんでした。</sys:String>
+    <sys:String x:Key="Accessory_Delete">削除</sys:String>
+    <sys:String x:Key="Accessory_ConfirmDeleteFile" xml:space="preserve">以下のファイルを削除します。
+
+{0}
+
+この操作は取り消せません。続行しますか？</sys:String>
+    <sys:String x:Key="Accessory_ConfirmDeleteFolder" xml:space="preserve">以下のフォルダとその中身をすべて削除します。
+
+{0}
+
+この操作は取り消せません。続行しますか？</sys:String>
+    <sys:String x:Key="Accessory_DeleteFailed">以下のアクセサリを削除できませんでした。</sys:String>
     <sys:String x:Key="Accessory_OpenFolder">フォルダを開く</sys:String>
     <sys:String x:Key="Accessory_ReloadFiles">再読み込み</sys:String>
     <sys:String x:Key="Accessory_SeeMore">さらに詳しく...</sys:String>

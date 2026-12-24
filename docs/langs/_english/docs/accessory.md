@@ -12,84 +12,67 @@ lang: en
 
 *See bottom section about license of the 3D model used in this page's screenshots.
 
-#### What is Accessory Feature?
+#### What are accessories?
 {: .doc-sec2 }
 
-Accessory feature supports loading images and 3D models to attach to avatar's body.
+On the `Accessory` tab, you can load images and 3D models and attach them to your avatar.
 
 <div class="doc-ul" markdown="1">
 
-- Supported image format is png.
-- Supported 3D model format is glb and glTF.
+- PNG is the only supported image format.
+- For 3D models, you can use GLB or glTF files.
 - You can use a numbered sequence of PNG images for an animated accessory.
 
 </div>
 
-Glb and glTF are the file format which is the base of avatar's format (VRM).
+VRM, the file format used for avatars, is based on glTF. GLB is the binary form of glTF.
 
-Please see [Get GLB Data](../../tips/get_glb_data) tips about how to get those 3D model files.
-
-
-#### Usage
-{: .doc-sec2 }
-
-**Add an accessory**
-
-On the `Accessory` tab of the control panel, click `Import` and choose the accessory type.
-
-<div class="doc-ul" markdown="1">
-
-- `PNG image` — Select one `.png` file.
-- `PNG sequence` — Select a folder with images named in playback order, such as `000.png` and `001.png`. The top level must contain at least one `.png` file and no other file types.
-- `GLB / glTF` — Select one `.glb` or `.gltf` file. VMagicMirror imports a `.glb` file on its own. For a `.gltf` file, it imports **the entire folder containing the file**.
-
-</div>
-
-Use a dedicated folder for each PNG sequence or glTF model. VMagicMirror copies all subfolders and files, including unrelated files.
-For glTF, put exactly one `.gltf` file at the top level and keep textures and `.bin` files in their original locations within the folder.
-When importing a new glTF model, check that the source folder shown in the confirmation dialog contains only files for that model before clicking `OK`.
-
-VMagicMirror imports accessories into `Documents\VMagicMirror_Files\Accessory` and refreshes the list automatically. If the accessory is already at its destination, VMagicMirror simply reloads the list without copying anything or asking for confirmation.
-
-**Replace an accessory**
-
-Import the edited accessory again. Keep the same file name for a PNG image or GLB model, or the same folder name for a PNG sequence or glTF model. Check the destination path and click `OK` to keep the accessory's display name, placement, and visibility.
-For glTF models, the confirmation dialog shows the source folder first and the destination folder second. Check both paths before continuing.
-
-**Replacing a folder removes all of its previous contents.** Any old frames or other files missing from the new folder will be removed.
-You can only replace a folder that VMagicMirror recognizes as an accessory of the same type.
-
-If you use `Open Folder` to add or edit files directly in the `Accessory` folder, click `Reload` afterward.
-
-**Delete an accessory**
-
-Click the trash icon at the right end of the accessory row, check the path, and click `OK`.
-For PNG images and GLB models, this deletes the file in the `Accessory` folder.
-For PNG sequences and glTF models, it deletes the entire accessory folder, including all subfolders and other files.
-
-**Deletion cannot be undone.** All saves share the same accessory files, so replacing or deleting a file affects other saves too.
-If a hotkey toggled the deleted accessory, its action changes to `(Do Nothing)`. Importing an accessory with the same name again does not restore the assignment.
-To hide an accessory temporarily, clear the checkbox next to its name.
-
-**Rename an accessory**
-
-Click `Open Folder`, rename the file or folder, then click `Reload`.
+For tips on finding 3D models in these formats, see [Get GLB Data](../../tips/get_glb_data).
 
 <div class="note-area" markdown="1">
 
 **NOTE**
 
-Renaming a file or folder resets the accessory's placement unless you only change the capitalization.
-To change only the name shown in the list, edit `Display Name` instead.
+The `Import` and `Delete` buttons described in the Usage section below are available in VMagicMirror v5.5.0 and later.
+
+In v5.4.0 and earlier, add your accessory files (such as `.png` and `.glb` files) directly to `Documents\VMagicMirror_Files\Accessory`. Follow the folder structure described below, then click `Reload` or restart VMagicMirror to load the accessories.
 
 </div>
+
+
+#### Usage
+{: .doc-sec2 }
+
+To add an accessory, click `Import` on the `Accessory` tab and choose a format.
+
+<div class="doc-ul" markdown="1">
+
+- `PNG image` — Select one `.png` file.
+- `PNG sequence` — Select a folder with images named in playback order, such as `000.png` and `001.png`. The top level must contain at least one `.png` file and no other file types.
+- `GLB / glTF` — Select one `.glb` or `.gltf` file. VMagicMirror imports a `.glb` file on its own. For a `.gltf` file, it imports the entire folder containing the file.
+
+</div>
+
+Keep the following in mind when importing accessories.
+
+<div class="doc-ul" markdown="1">
+
+- Use a dedicated folder for each PNG sequence or glTF model. VMagicMirror copies all files and subfolders, including any unrelated files.
+- For glTF, put exactly one `.gltf` file at the top level of the folder. Keep textures and `.bin` files in their original locations within that folder.
+- When importing a new glTF model, check that the source folder shown in the confirmation dialog contains only files for that model before clicking `OK`.
+
+</div>
+
+VMagicMirror copies imported accessories to `Documents\VMagicMirror_Files\Accessory`.
+
+To replace an accessory, click `Import` again and select the updated file or folder with the same name.
 
 <div class="row">
 {% include docimg.html file="./images/docs/accessory_folder_structure.png" customclass="col s6 m4 l4" imgclass="fit-doc-img" %}
 {% include docimg.html file="./images/docs/accessory_item_edit.png" customclass="col s6 m4 l4" imgclass="fit-doc-img" %}
 </div>
 
-Use the checkbox next to each accessory to show or hide it.
+Use the checkbox next to each accessory to show or hide it. To delete an accessory, click the trash icon to the right of its name.
 
 Expand an accessory to edit its properties.
 
@@ -97,7 +80,7 @@ Expand an accessory to edit its properties.
 
 - `Display Name`: The name, which is displayed when the UI is folded.
 - `Attach to `: Select where to attach the accessory.
-- `2D Foreground Mode`: Show the accessory always foreground. (Detail is in later)
+- `2D Foreground Mode`: Keep the accessory in the foreground. See below for details.
 - `Position`: Specify the local position. Also editable by `Free Layout`.
 - `Rotation`: Specify the local rotation. Also editable by `Free Layout`.
 - `Scale`: Specify the scale. Also editable by `Free Layout`.
@@ -105,9 +88,9 @@ Expand an accessory to edit its properties.
 
 </div>
 
-`2D Foreground Mode` is available for image file based accessory.
+`2D Foreground Mode` is available only for image accessories. Turn it on to keep the image in the foreground at all times.
 
-During this mode is enabled, the position of the accessory is calculated by the position if the mode is disabled.
+VMagicMirror positions the image based on where it would appear with this mode turned off.
 
 <div class="note-area" markdown="1">
 

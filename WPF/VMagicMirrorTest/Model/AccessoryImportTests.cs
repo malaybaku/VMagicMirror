@@ -51,6 +51,109 @@ namespace Baku.VMagicMirrorConfig.Test
         private static Task<bool> UnexpectedConfirmation(string path) =>
             throw new AssertionException("Unexpected confirmation for " + path);
 
+        private string CreateFolder(string name, params string[] files)
+        {
+            var folder = Directory.CreateDirectory(Path.Combine(_dir.FullName, name)).FullName;
+            foreach (var file in files)
+            {
+                var path = Path.Combine(folder, file);
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                File.WriteAllText(path, file);
+            }
+            return folder;
+        }
+
+        [Test]
+        public async Task ImportsGltfTreeAndReplacesItWithoutMerging()
+        {
+            var source = CreateFolder("Hat", "scene.gltf", "scene.bin", "textures/hat.png");
+            var installed = Path.Combine(Destination, "Hat");
+            Assert.That(await _model.CopyAccessoryFolderAsync(source, AccessoryType.Gltf, UnexpectedConfirmation),
+                Is.EqualTo(FolderImportResult.Imported));
+            Assert.That(File.ReadAllText(Path.Combine(installed, "textures/hat.png")), Is.EqualTo("textures/hat.png"));
+            Assert.That(File.Exists(Path.Combine(source, "scene.bin")), Is.True);
+
+            var replacement = CreateFolder("edited/hat", "new.gltf", "new.bin");
+            Assert.That(await _model.CopyAccessoryFolderAsync(replacement, AccessoryType.Gltf, path =>
+            {
+                Assert.That(path, Is.EqualTo(installed));
+                return Task.FromResult(false);
+            }), Is.EqualTo(FolderImportResult.Canceled));
+            Assert.That(File.Exists(Path.Combine(installed, "scene.bin")), Is.True);
+            Assert.That(await _model.CopyAccessoryFolderAsync(replacement, AccessoryType.Gltf, _ => Task.FromResult(true)),
+                Is.EqualTo(FolderImportResult.Imported));
+            Assert.That(Directory.GetFileSystemEntries(installed).Select(Path.GetFileName),
+                Is.EquivalentTo(new[] { "new.gltf", "new.bin" }));
+            Assert.That(Directory.GetDirectories(Destination), Is.EqualTo(new[] { installed }));
+            Assert.That(AccessoryFile.LoadFolder(installed).Type, Is.EqualTo(AccessoryType.Gltf));
+        }
+
+        [TestCase(AccessoryType.Gltf, "")]
+        [TestCase(AccessoryType.Gltf, "a.gltf,b.gltf")]
+        [TestCase(AccessoryType.Gltf, "000.png")]
+        [TestCase(AccessoryType.NumberedPng, "")]
+        [TestCase(AccessoryType.NumberedPng, "000.png,other.txt")]
+        [TestCase(AccessoryType.NumberedPng, "a.gltf,000.png")]
+        public async Task RejectsWrongFormatBeforeCopying(AccessoryType type, string files)
+        {
+            var source = CreateFolder("source", files.Split(',', StringSplitOptions.RemoveEmptyEntries));
+            Assert.That(await _model.CopyAccessoryFolderAsync(source, type, UnexpectedConfirmation),
+                Is.EqualTo(FolderImportResult.InvalidSource));
+            Assert.That(Directory.Exists(Destination), Is.False);
+        }
+
+        [TestCase("other.gltf")]
+        [TestCase("private.txt")]
+        public async Task DoesNotOfferToReplaceAnotherKindOfFolder(string original)
+        {
+            var source = CreateFolder("blink", "000.png");
+            var installed = CreateFolder("Accessory/blink", original);
+            var result = await _model.CopyAccessoryFolderAsync(source, AccessoryType.NumberedPng, UnexpectedConfirmation);
+            Assert.That(result, Is.EqualTo(FolderImportResult.Conflict));
+            Assert.That(File.ReadAllText(Path.Combine(installed, original)), Is.EqualTo(original));
+        }
+
+        [Test]
+        public async Task RejectsOverlappingTreesAndAcceptsInstalledFolderWithoutCopying()
+        {
+            var installed = CreateFolder("Accessory/blink", "000.png", "child/001.png");
+            foreach (var source in new[] { _dir.FullName, Destination, Path.Combine(installed, "child") })
+            {
+                var result = await _model.CopyAccessoryFolderAsync(source, AccessoryType.NumberedPng, UnexpectedConfirmation);
+                Assert.That(result, Is.EqualTo(FolderImportResult.InvalidSource));
+            }
+            Assert.That(await _model.CopyAccessoryFolderAsync(installed, AccessoryType.NumberedPng, UnexpectedConfirmation),
+                Is.EqualTo(FolderImportResult.Imported));
+            Assert.That(Directory.GetDirectories(Destination), Is.EqualTo(new[] { installed }));
+        }
+
+        [Test]
+        public async Task RechecksDestinationAfterConfirmation()
+        {
+            var source = CreateFolder("blink", "000.png");
+            var installed = CreateFolder("Accessory/blink", "001.png");
+            var result = await _model.CopyAccessoryFolderAsync(source, AccessoryType.NumberedPng, path =>
+            {
+                File.WriteAllText(Path.Combine(path, "unrelated.txt"), "keep");
+                return Task.FromResult(true);
+            });
+            Assert.That(result, Is.EqualTo(FolderImportResult.Conflict));
+            Assert.That(File.Exists(Path.Combine(installed, "unrelated.txt")), Is.True);
+            Assert.That(Directory.GetDirectories(Destination), Is.EqualTo(new[] { installed }));
+        }
+
+        [Test]
+        public void FailedFolderCopyLeavesOldFilesIntact()
+        {
+            var source = CreateFolder("blink", "000.png", "001.png");
+            var installed = CreateFolder("Accessory/blink", "100.png");
+            using var locked = File.Open(Path.Combine(source, "001.png"), FileMode.Open, FileAccess.Read, FileShare.None);
+            Assert.That(async () => await _model.CopyAccessoryFolderAsync(source,
+                AccessoryType.NumberedPng, _ => Task.FromResult(true)), Throws.InstanceOf<IOException>());
+            Assert.That(Directory.GetFiles(installed), Is.EqualTo(new[] { Path.Combine(installed, "100.png") }));
+            Assert.That(Directory.GetDirectories(Destination), Is.EqualTo(new[] { installed }));
+        }
+
         [TestCase("星 01.PNG", "星 01.png")]
         [TestCase("Model.GlB", "Model.glb")]
         public async Task ImportsOneFileAndResetsOnlyTheNewItem(string name, string id)

@@ -1,6 +1,5 @@
 ﻿using Newtonsoft.Json;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -113,6 +112,10 @@ namespace Baku.VMagicMirrorConfig
             return true;
         }
 
+        public Task<FolderImportResult> CopyAccessoryFolderAsync(string source, AccessoryType type,
+            Func<string, Task<bool>> confirmReplace)
+            => AccessoryFolder.ImportAsync(_accessoryDir, source, type, confirmReplace);
+
         public Task DeleteAccessoryAsync(AccessoryFile file)
         {
             // 表示名や設定ファイルのFileIdから削除先を組み立てず、直近の列挙結果だけを使う。
@@ -126,16 +129,16 @@ namespace Baku.VMagicMirrorConfig
 
             return Task.Run(() =>
             {
-                RejectLink(new DirectoryInfo(root));
+                AccessoryFolder.RejectLink(new DirectoryInfo(root));
                 if (!file.IsFolder)
                 {
-                    RejectLink(new FileInfo(path));
+                    AccessoryFolder.RejectLink(new FileInfo(path));
                     File.Delete(path);
                     return;
                 }
 
                 var directory = new DirectoryInfo(path);
-                RejectLink(directory);
+                AccessoryFolder.RejectLink(directory);
                 // 確認中に別の用途のフォルダになった場合は削除しない。
                 var current = AccessoryFile.LoadFolder(path);
                 if (current == null || current.Type != file.Type || current.FilePath != file.FilePath)
@@ -144,29 +147,9 @@ namespace Baku.VMagicMirrorConfig
                 }
 
                 // 一部を削除してからリンクに気づくことがないよう、先に全体を確認する。
-                var pending = new Stack<DirectoryInfo>();
-                pending.Push(directory);
-                while (pending.TryPop(out var folder))
-                {
-                    foreach (var entry in folder.EnumerateFileSystemInfos())
-                    {
-                        RejectLink(entry);
-                        if (entry is DirectoryInfo child)
-                        {
-                            pending.Push(child);
-                        }
-                    }
-                }
+                AccessoryFolder.CheckTree(directory);
                 directory.Delete(recursive: true);
             });
-        }
-
-        private static void RejectLink(FileSystemInfo entry)
-        {
-            if ((entry.Attributes & FileAttributes.ReparsePoint) != 0 && entry.LinkTarget != null)
-            {
-                throw new IOException("Cannot delete linked accessories.");
-            }
         }
 
         /// <summary>

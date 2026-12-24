@@ -33,28 +33,46 @@ Please see [Get GLB Data](../../tips/get_glb_data) tips about how to get those 3
 #### Usage
 {: .doc-sec2 }
 
-First, put supported format files or folder into `(My Document)\VMagicMirror_Files\Accessory` folder.
+**Add PNG images and GLB models**
 
-In the case of glTF, you need to put by folder, and need to edit folder name to be meaningful.
+On the `Accessory` tab of the control panel, click `Import` and select one or more files.
+VMagicMirror copies them to `Documents\VMagicMirror_Files\Accessory` and refreshes the list automatically.
+It skips files whose names already exist in the folder.
+
+Each file becomes a separate accessory, even if you select a sequence of numbered PNG images.
+
+**Add a PNG sequence or glTF model**
+
+Click `Open Folder` to open the `Accessory` folder. Copy one entire folder per accessory into it, then click `Reload`.
+
+<div class="doc-ul" markdown="1">
+
+- For a PNG sequence, include only PNG images named in playback order, such as `000.png` and `001.png`.
+- For a glTF model, include one `.gltf` file and all the files it references, such as textures and `.bin` files. Keep the folder structure intact.
+
+</div>
+
+**Delete or rename an accessory**
+
+Click `Open Folder`, delete or rename the file or folder, then click `Reload`.
 
 <div class="note-area" markdown="1">
 
 **NOTE**
 
-If you edit the file/folder name after the accessory was loaded by VMagicMirror, then the item placement will be reset.
+Renaming a file or folder resets the accessory's placement.
+To change only the name shown in the list, edit `Display Name` instead.
 
 </div>
-
-Use `Reload` button to reload files, if you have placed them after VMagicMirror started.
 
 <div class="row">
 {% include docimg.html file="./images/docs/accessory_folder_structure.png" customclass="col s6 m4 l4" imgclass="fit-doc-img" %}
 {% include docimg.html file="./images/docs/accessory_item_edit.png" customclass="col s6 m4 l4" imgclass="fit-doc-img" %}
 </div>
 
-After the accessory loading process, you can see the list of accessories, and checkbox at the top of them can swtich the visibility.
+Use the checkbox next to each accessory to show or hide it.
 
-You can expand and edit each accessories' properties.
+Expand an accessory to edit its properties.
 
 <div class="doc-ul" markdown="1">
 

@@ -35,11 +35,12 @@ Please see [Get GLB Data](../../tips/get_glb_data) tips about how to get those 3
 
 **Add PNG images and GLB models**
 
-On the `Accessory` tab of the control panel, click `Import` and select one or more files.
-VMagicMirror copies them to `Documents\VMagicMirror_Files\Accessory` and refreshes the list automatically.
-It skips files whose names already exist in the folder.
+On the `Accessory` tab of the control panel, click `Import` and select one file.
+VMagicMirror copies it to `Documents\VMagicMirror_Files\Accessory` and refreshes the list automatically.
 
-Each file becomes a separate accessory, even if you select a sequence of numbered PNG images.
+To update an image or model, import the edited file with the same name.
+Check the destination path and click `OK` to replace the file while keeping its display name, placement, and visibility.
+If you edited the file directly in the `Accessory` folder, click `Reload`.
 
 **Add a PNG sequence or glTF model**
 
@@ -52,9 +53,18 @@ Click `Open Folder` to open the `Accessory` folder. Copy one entire folder per a
 
 </div>
 
-**Delete or rename an accessory**
+**Delete an accessory**
 
-Click `Open Folder`, delete or rename the file or folder, then click `Reload`.
+Click the trash icon at the right end of the accessory row, check the path, and click `OK`.
+For PNG images and GLB models, this deletes the file in the `Accessory` folder.
+For PNG sequences and glTF models, it deletes the entire accessory folder, including all subfolders and other files.
+
+**Deletion cannot be undone.** All saves share the same accessory files, so replacing or deleting a file affects other saves too.
+To hide an accessory temporarily, clear the checkbox next to its name.
+
+**Rename an accessory**
+
+Click `Open Folder`, rename the file or folder, then click `Reload`.
 
 <div class="note-area" markdown="1">
 

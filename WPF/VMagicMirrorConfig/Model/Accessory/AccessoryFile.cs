@@ -42,6 +42,9 @@ namespace Baku.VMagicMirrorConfig
     /// </summary>
     public class AccessoryFile
     {
+        // 保存やIPCでは元の表記を維持し、照合時だけ大文字小文字を区別しない。
+        internal static StringComparer FileIdComparer => StringComparer.OrdinalIgnoreCase;
+
         public const string FolderIdSuffix = ">";
         public const char FolderIdSuffixChar = '>';
 
@@ -88,7 +91,7 @@ namespace Baku.VMagicMirrorConfig
             foreach (var file in Directory.GetFiles(dir))
             {
                 //素朴に拡張子を信じる
-                var fileType = Path.GetExtension(file) switch
+                var fileType = Path.GetExtension(file).ToLowerInvariant() switch
                 {
                     ".png" => AccessoryType.Png,
                     ".glb" => AccessoryType.Glb,
@@ -124,12 +127,12 @@ namespace Baku.VMagicMirrorConfig
             }
 
             var files = Directory.GetFiles(dir);
-            var gltfFiles = files.Where(f => Path.GetExtension(f) == ".gltf").ToArray();
+            var gltfFiles = files.Where(f => Path.GetExtension(f).Equals(".gltf", StringComparison.OrdinalIgnoreCase)).ToArray();
             if (gltfFiles.Length == 1)
             {
                 return new AccessoryFile(gltfFiles[0], AccessoryType.Gltf, dir);
             }
-            return files.Length > 0 && files.All(f => Path.GetExtension(f) == ".png")
+            return files.Length > 0 && files.All(f => Path.GetExtension(f).Equals(".png", StringComparison.OrdinalIgnoreCase))
                 ? new AccessoryFile("", AccessoryType.NumberedPng, dir)
                 : null;
         }

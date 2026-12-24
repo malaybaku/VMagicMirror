@@ -74,10 +74,10 @@ namespace Baku.VMagicMirrorConfig
             }
 
             await Task.Run(() => AccessoryImportWork.Cleanup(_accessoryDir, source));
-            // UnityはFileIdの大文字小文字も比較するため、既存のファイル名を優先する。
+            // 上書き時は既存ファイル名の表記を維持する。
             var existing = Files.FirstOrDefault(f => !f.IsFolder &&
-                string.Equals(f.FileId, name, StringComparison.OrdinalIgnoreCase));
-            var destination = existing?.FilePath ?? Path.Combine(_accessoryDir, Path.ChangeExtension(name, extension));
+                AccessoryFile.FileIdComparer.Equals(f.FileId, name));
+            var destination = existing?.FilePath ?? Path.Combine(_accessoryDir, name);
             if (string.Equals(Path.GetFullPath(source), Path.GetFullPath(destination), StringComparison.OrdinalIgnoreCase))
             {
                 return true;
@@ -133,7 +133,7 @@ namespace Baku.VMagicMirrorConfig
                 AccessoryFolder.RejectLink(directory);
                 // 確認中に別の用途のフォルダになった場合は削除しない。
                 var current = AccessoryFile.LoadFolder(path);
-                if (current == null || current.Type != file.Type || current.FilePath != file.FilePath)
+                if (current == null || current.Type != file.Type || !string.Equals(current.FilePath, file.FilePath, StringComparison.OrdinalIgnoreCase))
                 {
                     throw new IOException("Accessory folder changed.");
                 }
@@ -233,7 +233,7 @@ namespace Baku.VMagicMirrorConfig
 
         private void UpdateExistingLayout(AccessoryItemSetting item)
         {
-            if (Items.Items.FirstOrDefault(i => i.FileId == item.FileId) is not AccessoryItemSetting target)
+            if (Items.Items.FirstOrDefault(i => AccessoryFile.FileIdComparer.Equals(i.FileId, item.FileId)) is not AccessoryItemSetting target)
             {
                 return;
             }
@@ -259,11 +259,11 @@ namespace Baku.VMagicMirrorConfig
         {
             var missingFileIds = Files
                .Select(f => f.FileId)
-               .Where(id => !rawItems.Items.Any(i => string.Compare(i.FileId, id, true) == 0))
+               .Where(id => !rawItems.Items.Any(i => AccessoryFile.FileIdComparer.Equals(i.FileId, id)))
                .ToArray();
 
             var items = rawItems.Items
-                .Where(i => Files.Any(f => string.Compare(i.FileId, f.FileId, true) == 0))
+                .Where(i => Files.Any(f => AccessoryFile.FileIdComparer.Equals(i.FileId, f.FileId)))
                 .ToList();
 
             foreach (var fileId in missingFileIds)

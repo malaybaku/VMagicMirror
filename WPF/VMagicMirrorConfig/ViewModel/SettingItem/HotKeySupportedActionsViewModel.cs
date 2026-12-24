@@ -101,7 +101,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
                 var vm = _items
                     .Skip(ConstAvailableHotKeyActions.Length)
-                    .FirstOrDefault(item => item.Content.ArgString == accessory.FileId);
+                    .FirstOrDefault(item => AccessoryFile.FileIdComparer.Equals(item.Content.ArgString, accessory.FileId));
 
                 if (vm == null)
                 {
@@ -160,7 +160,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         public void UpdateAccessoryDisplayName(AccessoryItemSetting item)
         {
             if (Content.Action == HotKeyActions.ToggleAccessory && 
-                Content.ArgString == item.FileId)
+                AccessoryFile.FileIdComparer.Equals(Content.ArgString, item.FileId))
             {
                 UpdateDisplayContent();
             }
@@ -201,7 +201,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
                     }
                     else
                     {
-                        var accessoryItem = _accessorySetting.Items.Items.FirstOrDefault(i => i.FileId == Content.ArgString);
+                        var accessoryItem = _accessorySetting.Items.Items.FirstOrDefault(i => AccessoryFile.FileIdComparer.Equals(i.FileId, Content.ArgString));
                         if (accessoryItem != null)
                         {
                             accessoryDisplayName = accessoryItem.Name;

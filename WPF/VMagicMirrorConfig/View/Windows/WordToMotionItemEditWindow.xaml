@@ -171,8 +171,8 @@
                           md:HintAssist.Hint="{DynamicResource WordToMotion_Accessory_Placeholder}"
                           ItemsSource="{Binding AvailableAccessoryNames}"
                           DisplayMemberPath="DisplayName.Value"
-                          SelectedValuePath="FileId"
-                          SelectedValue="{Binding AccessoryName}"
+                          SelectedValuePath="SelectionKey"
+                          SelectedValue="{Binding AccessoryName, Converter={x:Static vm:AccessorySelectionConverter.Instance}}"
                           />
 
                 <TextBlock Text="{DynamicResource WordToMotion_Accessory_Notice}"

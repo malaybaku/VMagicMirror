@@ -124,7 +124,7 @@ namespace Baku.VMagicMirrorConfig
 
         private void ToggleAccessoryVisibility(string fileId)
         {
-            var item = _accessorySetting.Items.Items.FirstOrDefault(i => i.FileId == fileId);
+            var item = _accessorySetting.Items.Items.FirstOrDefault(i => AccessoryFile.FileIdComparer.Equals(i.FileId, fileId));
             if (item == null)
             {
                 return;

@@ -102,6 +102,7 @@ namespace Baku.VMagicMirrorConfig.Test
             }), Is.EqualTo(FolderImportResult.Imported));
             Assert.That(confirmations, Is.EqualTo(1));
             Assert.That(AccessoryFile.LoadFolder(installed).Type, Is.EqualTo(AccessoryType.Gltf));
+            Assert.That(AccessoryFile.LoadFolder(installed).FilePath, Does.EndWith("scene.GLTF"));
             Assert.That(Directory.GetFiles(Path.Combine(installed, "textures")).Single(), Does.EndWith("hat.PNG"));
             Assert.That(File.ReadAllText(Path.Combine(installed, "textures/hat.PNG")), Is.EqualTo("textures/hat.PNG"));
             Assert.That(File.Exists(Path.Combine(source, "scene.bin")), Is.True);
@@ -336,22 +337,53 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(Directory.GetDirectories(Destination), Is.EqualTo(new[] { installed }));
         }
 
-        [TestCase("星 01.PNG", "星 01.png")]
-        [TestCase("Model.GlB", "Model.glb")]
-        public async Task ImportsOneFileAndResetsOnlyTheNewItem(string name, string id)
+        [TestCase("星 01.PNG")]
+        [TestCase("Model.GlB")]
+        public async Task ImportsOneFileAndResetsOnlyTheNewItem(string name)
         {
             var source = Source(name);
             await _panel.ImportFileAsync(source, UnexpectedConfirmation);
 
-            Assert.That(File.ReadAllText(Path.Combine(Destination, id)), Is.EqualTo(File.ReadAllText(source)));
-            Assert.That(_panel.Items.Single().FileName, Is.EqualTo(id));
+            Assert.That(File.ReadAllText(Path.Combine(Destination, name)), Is.EqualTo(File.ReadAllText(source)));
+            Assert.That(_panel.Items.Single().FileName, Is.EqualTo(name));
             Assert.That(_ipc.Messages.Select(m => m.Command), Is.EqualTo(new[]
             {
                 VmmCommands.ReloadAccessoryFiles, VmmCommands.SetAccessoryLayout, VmmCommands.RequestResetAccessoryLayout,
             }));
             var reset = JsonConvert.DeserializeObject<AccessoryResetTargetItems>(
                 MessageDeserializer.ToString(_ipc.Messages.Last().Data));
-            Assert.That(reset.FileIds, Is.EqualTo(new[] { id }));
+            Assert.That(reset.FileIds, Is.EqualTo(new[] { name }));
+        }
+
+        [Test]
+        public async Task OldLayoutMatchesReimportedAccessoryRegardlessOfCase()
+        {
+            await _panel.ImportFileAsync(Source("Hat.glb"), UnexpectedConfirmation);
+            _panel.Items.Single().Name.Value = "帽子";
+            _panel.Items.Single().IsVisible.Value = false;
+            var save = _model.Save();
+            await _panel.DeleteFileAsync(_panel.Items.Single().File, _ => Task.FromResult(true));
+            await _panel.ImportFileAsync(Source("hat.GLB"), UnexpectedConfirmation);
+            _ipc.Messages.Clear();
+            _model.Load(save);
+
+            var item = _panel.Items.Single();
+            Assert.That(item.File.FileId, Is.EqualTo("hat.GLB"));
+            Assert.That(item.FileName, Is.EqualTo("Hat.glb"));
+            Assert.That(item.Name.Value, Is.EqualTo("帽子"));
+            Assert.That(item.IsVisible.Value, Is.False);
+            Assert.That(_ipc.Messages.Select(m => m.Command), Is.EqualTo(new[] { VmmCommands.SetAccessoryLayout }));
+        }
+
+        [Test]
+        public async Task ImportsMixedCaseFramesWithoutRenaming()
+        {
+            var source = CreateFolder("Blink", "000.PNG", "001.pNg");
+            await _panel.ImportFolderAsync(source, AccessoryType.NumberedPng, UnexpectedConfirmation);
+            var item = _panel.Items.Single();
+            Assert.That(item.File.Type, Is.EqualTo(AccessoryType.NumberedPng));
+            Assert.That(Directory.GetFiles(item.File.ItemPath).Select(Path.GetFileName),
+                Is.EquivalentTo(new[] { "000.PNG", "001.pNg" }));
         }
 
         [Test]
@@ -390,8 +422,8 @@ namespace Baku.VMagicMirrorConfig.Test
             }));
         }
 
-        [TestCase("hat.png")]
-        [TestCase("hat.glb")]
+        [TestCase("hat.PNG")]
+        [TestCase("hat.GLB")]
         public async Task SelectingTheInstalledFileOnlyReloads(string fileName)
         {
             await _panel.ImportFileAsync(Source(fileName), UnexpectedConfirmation);
@@ -421,8 +453,8 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(File.ReadAllText(Path.Combine(Destination, "000.png")), Is.EqualTo("000.png"));
         }
 
-        [TestCase(AccessoryType.Gltf, "scene.gltf")]
-        [TestCase(AccessoryType.NumberedPng, "000.png")]
+        [TestCase(AccessoryType.Gltf, "scene.GLTF")]
+        [TestCase(AccessoryType.NumberedPng, "000.PNG")]
         public async Task SelectingInstalledFolderAccessoryOnlyReloads(AccessoryType type, string fileName)
         {
             var folder = CreateFolder("Accessory/Hat", fileName);

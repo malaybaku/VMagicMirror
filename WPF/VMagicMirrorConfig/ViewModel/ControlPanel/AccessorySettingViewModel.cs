@@ -69,7 +69,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         private void OnLoaded(bool keepExpanded = false)
         {
-            var expanded = _items.Where(i => keepExpanded && i.IsExpanded).Select(i => i.FileName).ToHashSet();
+            var expanded = _items.Where(i => keepExpanded && i.IsExpanded).Select(i => i.FileName).ToHashSet(AccessoryFile.FileIdComparer);
             foreach(var item in _items)
             {
                 item.Dispose();
@@ -293,7 +293,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         {
             _model = model;
             _item = model.Items.Items[index];
-            File = model.Files.FirstOrDefault(f => string.Equals(f.FileId, _item.FileId, StringComparison.OrdinalIgnoreCase));
+            File = model.Files.FirstOrDefault(f => AccessoryFile.FileIdComparer.Equals(f.FileId, _item.FileId));
             _model.ItemUpdated += OnItemUpdated;
             ResetCommand = new ActionCommand(Reset);
 

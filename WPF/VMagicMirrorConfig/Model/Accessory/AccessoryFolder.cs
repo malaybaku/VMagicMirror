@@ -117,7 +117,7 @@ namespace Baku.VMagicMirrorConfig
                     return existing.Type == type ? null : FolderImportResult.Conflict;
                 }
             }
-            else if (File.Exists(destination) && Path.GetExtension(destination) is ".png" or ".glb")
+            else if (File.Exists(destination) && Path.GetExtension(destination).ToLowerInvariant() is ".png" or ".glb")
             {
                 RejectLink(new FileInfo(destination));
                 return FolderImportResult.Conflict;
@@ -150,11 +150,6 @@ namespace Baku.VMagicMirrorConfig
                     }
                     else
                     {
-                        // Unityが認識する拡張子に揃える。テクスチャなどの参照先は改名しない。
-                        if (gltfFileName != null && SamePath(relativePath, gltfFileName))
-                        {
-                            target = Path.ChangeExtension(target, ".gltf");
-                        }
                         using var input = File.OpenRead(entry.FullName);
                         using var output = new FileStream(target, FileMode.CreateNew, FileAccess.Write);
                         input.CopyTo(output);

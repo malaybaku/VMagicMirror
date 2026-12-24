@@ -76,8 +76,8 @@
                   Margin="5,0"
                   ItemsSource="{Binding AvailableAccessoryNames}"
                   DisplayMemberPath="DisplayName.Value"
-                  SelectedValuePath="FileId"
-                  SelectedValue="{Binding AccessoryName}"
+                  SelectedValuePath="SelectionKey"
+                  SelectedValue="{Binding AccessoryName, Converter={x:Static vm:AccessorySelectionConverter.Instance}}"
                   Visibility="{Binding ShowAccessoryOption.Value, 
                                        Converter={StaticResource BooleanToVisibilityConverter}}"
                   >

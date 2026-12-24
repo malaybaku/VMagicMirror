@@ -45,6 +45,17 @@ namespace Baku.VMagicMirrorConfig
     /// <param name="ArgString"></param>
     public record HotKeyActionContent(HotKeyActions Action, int ArgNumber, string ArgString)
     {
+        // ComboBoxのSelectedValueと登録済みアクションの照合でもFileIdの表記差を許容する。
+        private System.StringComparer ArgumentComparer => Action == HotKeyActions.ToggleAccessory
+            ? AccessoryFile.FileIdComparer : System.StringComparer.Ordinal;
+
+        public virtual bool Equals(HotKeyActionContent? other) =>
+            other != null && EqualityContract == other.EqualityContract && Action == other.Action &&
+            ArgNumber == other.ArgNumber && ArgumentComparer.Equals(ArgString, other.ArgString);
+
+        public override int GetHashCode() => System.HashCode.Combine(Action, ArgNumber,
+            ArgString == null ? 0 : ArgumentComparer.GetHashCode(ArgString));
+
         public static HotKeyActionContent Empty() => new(HotKeyActions.None, 0, "");
     }
 

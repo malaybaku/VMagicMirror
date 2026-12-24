@@ -8,5 +8,12 @@ namespace Baku.VMagicMirrorConfig.View
         {
             InitializeComponent();
         }
+
+        private void OnImportClick(object sender, System.Windows.RoutedEventArgs e)
+        {
+            var button = (Button)sender;
+            button.ContextMenu.PlacementTarget = button;
+            button.ContextMenu.IsOpen = true;
+        }
     }
 }

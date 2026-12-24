@@ -26,6 +26,8 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
             ResetCommand = new ActionCommand(ResetToDefault);
             ImportFileCommand = new ActionCommand(ImportFile);
+            ImportGltfCommand = new ActionCommand(() => ImportFolder(AccessoryType.Gltf));
+            ImportPngSequenceCommand = new ActionCommand(() => ImportFolder(AccessoryType.NumberedPng));
             DeleteFileCommand = new ActionCommand<AccessoryFile>(async file =>
             {
                 if (file != null)
@@ -57,6 +59,8 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         public RProperty<bool> CanManageFiles { get; } = new(true);
         public ActionCommand ImportFileCommand { get; }
+        public ActionCommand ImportGltfCommand { get; }
+        public ActionCommand ImportPngSequenceCommand { get; }
         public ActionCommand<AccessoryFile> DeleteFileCommand { get; }
         public ActionCommand OpenAccessoryFolderCommand { get; }
         public ActionCommand ReloadFilesCommand { get; }
@@ -110,6 +114,57 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
             {
                 await ShowFileMessageAsync(LocalizedString.GetString("Accessory_ImportFailed") + "\n" + source);
+            }
+            finally
+            {
+                CanManageFiles.Value = true;
+            }
+        }
+
+        private async void ImportFolder(AccessoryType type)
+        {
+            var gltf = type == AccessoryType.Gltf;
+            var dialog = new OpenFolderDialog
+            {
+                ClientGuid = gltf ? FileDialogClientGuids.AccessoryGltf : FileDialogClientGuids.AccessoryPngSequence,
+                DefaultDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
+                Title = LocalizedString.GetString(gltf ? "Accessory_ImportGltf" : "Accessory_ImportPngSequence"),
+                Multiselect = false,
+            };
+            if (dialog.ShowDialog(Application.Current.MainWindow) == true)
+            {
+                await ImportFolderAsync(dialog.FolderName, type, path => ConfirmAsync("Accessory_ConfirmReplaceFolder", path));
+            }
+        }
+
+        internal async Task ImportFolderAsync(string source, AccessoryType type, Func<string, Task<bool>> confirmReplace)
+        {
+            CanManageFiles.Value = false;
+            try
+            {
+                var result = await _model.CopyAccessoryFolderAsync(source, type, confirmReplace);
+                switch (result)
+                {
+                    case FolderImportResult.Imported:
+                        await ReloadFilesAsync();
+                        break;
+                    case FolderImportResult.InvalidSource:
+                        var key = type == AccessoryType.Gltf ? "Accessory_InvalidGltf" : "Accessory_InvalidPngSequence";
+                        await ShowFileMessageAsync(LocalizedString.GetString(key));
+                        break;
+                    case FolderImportResult.Conflict:
+                        await ShowFileMessageAsync(LocalizedString.GetString("Accessory_FolderConflict"));
+                        break;
+                }
+            }
+            catch (AccessoryBackupException ex)
+            {
+                await ReloadFilesAsync();
+                await ShowFileMessageAsync(LocalizedString.GetString("Accessory_BackupRemaining") + "\n" + ex.BackupPath);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                await ShowFileMessageAsync(LocalizedString.GetString("Accessory_FolderImportFailed") + "\n" + source);
             }
             finally
             {

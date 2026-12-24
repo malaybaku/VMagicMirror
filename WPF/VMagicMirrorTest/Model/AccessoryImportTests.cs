@@ -88,6 +88,37 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(AccessoryFile.LoadFolder(installed).Type, Is.EqualTo(AccessoryType.Gltf));
         }
 
+        [Test]
+        public async Task ReplacingSequenceRemovesOldFramesAndKeepsLayoutAndExpansion()
+        {
+            var source = CreateFolder("瞬き", "000.png", "001.png", "002.png");
+            var replacement = CreateFolder("edited/瞬き", "000.png", "001.png");
+            await _panel.ImportFolderAsync(source, AccessoryType.NumberedPng, UnexpectedConfirmation);
+            var item = _panel.Items.Single();
+            item.IsExpanded = true;
+            item.IsVisible.Value = false;
+            item.FramePerSecond.Value = 24;
+            item.Name.Value = "Blink";
+            _ipc.Messages.Clear();
+
+            await _panel.ImportFolderAsync(replacement, AccessoryType.NumberedPng, _ => Task.FromResult(false));
+            Assert.That(_ipc.Messages, Is.Empty);
+            Assert.That(_panel.CanManageFiles.Value, Is.True);
+            await _panel.ImportFolderAsync(replacement, AccessoryType.NumberedPng, _ => Task.FromResult(true));
+
+            Assert.That(File.Exists(Path.Combine(Destination, "瞬き", "002.png")), Is.False);
+            var updated = _panel.Items.Single();
+            Assert.That(updated.FileName, Is.EqualTo("瞬き>"));
+            Assert.That(updated.Name.Value, Is.EqualTo("Blink"));
+            Assert.That(updated.IsExpanded, Is.True);
+            Assert.That(updated.IsVisible.Value, Is.False);
+            Assert.That(updated.FramePerSecond.Value, Is.EqualTo(24));
+            Assert.That(_ipc.Messages.Select(m => m.Command), Is.EqualTo(new[]
+            {
+                VmmCommands.ReloadAccessoryFiles, VmmCommands.SetAccessoryLayout,
+            }));
+        }
+
         [TestCase(AccessoryType.Gltf, "")]
         [TestCase(AccessoryType.Gltf, "a.gltf,b.gltf")]
         [TestCase(AccessoryType.Gltf, "000.png")]

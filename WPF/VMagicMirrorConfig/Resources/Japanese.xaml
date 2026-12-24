@@ -274,12 +274,23 @@
     
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">アクセサリ</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">アバターにアクセサリーを装着できます。
-
-- .png や .glb のファイルを「インポート」で追加できます。
-- 手作業でファイルを配置すると連番pngなども利用できます。
-  詳細は「さらに詳しく…」を参照してください。</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">アバターにアクセサリーを装着できます。</sys:String>
     <sys:String x:Key="Accessory_Import">インポート</sys:String>
+    <sys:String x:Key="Accessory_ImportFile">PNG画像・GLBモデル</sys:String>
+    <sys:String x:Key="Accessory_ImportGltf">glTFモデル</sys:String>
+    <sys:String x:Key="Accessory_ImportPngSequence">連番PNG</sys:String>
+    <sys:String x:Key="Accessory_SelectFile">ファイルを選択…</sys:String>
+    <sys:String x:Key="Accessory_SelectFolder">フォルダを選択…</sys:String>
+    <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">以下のフォルダを丸ごと置き換えます。
+
+{0}
+
+現在の中身はすべて削除されます。続行しますか？</sys:String>
+    <sys:String x:Key="Accessory_InvalidGltf">直下に .gltf ファイルが1つだけあるフォルダを選んでください。</sys:String>
+    <sys:String x:Key="Accessory_InvalidPngSequence">直下のファイルがすべて .png のフォルダを選んでください。画像が1枚以上必要です。</sys:String>
+    <sys:String x:Key="Accessory_FolderConflict">同名のファイルまたはフォルダがあります。同じ形式のアクセサリフォルダだけを置き換えられます。</sys:String>
+    <sys:String x:Key="Accessory_FolderImportFailed">以下のフォルダをインポートできませんでした。</sys:String>
+    <sys:String x:Key="Accessory_BackupRemaining">以前のデータが以下の場所に残っています。フォルダの中身を確認してください。</sys:String>
     <sys:String x:Key="Accessory_ConfirmOverwrite" xml:space="preserve">同名のファイルがあります。以下のファイルを上書きしますか？
 
 {0}</sys:String>

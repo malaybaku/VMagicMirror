@@ -280,8 +280,10 @@
 - 手作業でファイルを配置すると連番pngなども利用できます。
   詳細は「さらに詳しく…」を参照してください。</sys:String>
     <sys:String x:Key="Accessory_Import">インポート</sys:String>
-    <sys:String x:Key="Accessory_ImportDuplicates">同名のファイルがあるためスキップしました。</sys:String>
-    <sys:String x:Key="Accessory_ImportFailed">次のファイルをインポートできませんでした。</sys:String>
+    <sys:String x:Key="Accessory_ConfirmOverwrite" xml:space="preserve">同名のファイルがあります。以下のファイルを上書きしますか？
+
+{0}</sys:String>
+    <sys:String x:Key="Accessory_ImportFailed">以下のファイルをインポートできませんでした。</sys:String>
     <sys:String x:Key="Accessory_ReloadFailed">アクセサリを再読み込みできませんでした。</sys:String>
     <sys:String x:Key="Accessory_OpenFolder">フォルダを開く</sys:String>
     <sys:String x:Key="Accessory_ReloadFiles">再読み込み</sys:String>

@@ -26,6 +26,7 @@ namespace Baku.VMagicMirrorConfig.Test
         private DirectoryInfo _dir;
         private TestIpc _ipc;
         private AccessorySettingModel _model;
+        private ViewModel.AccessorySettingViewModel _panel;
         private string Destination => Path.Combine(_dir.FullName, "Accessory");
 
         [SetUp]
@@ -34,6 +35,7 @@ namespace Baku.VMagicMirrorConfig.Test
             _dir = Directory.CreateTempSubdirectory();
             _ipc = new TestIpc();
             _model = new AccessorySettingModel(_ipc, _ipc, Destination);
+            _panel = new ViewModel.AccessorySettingViewModel(_model, new LayoutSettingModel(_ipc, _ipc, _dir.FullName));
         }
 
         [TearDown]
@@ -46,54 +48,97 @@ namespace Baku.VMagicMirrorConfig.Test
             return path;
         }
 
-        [Test]
-        public async Task CopiesEachFileAndReloadsOnceWithoutResettingExistingItems()
+        private static Task<bool> UnexpectedConfirmation(string path) =>
+            throw new AssertionException("Unexpected confirmation for " + path);
+
+        [TestCase("星 01.PNG", "星 01.png")]
+        [TestCase("Model.GlB", "Model.glb")]
+        public async Task ImportsOneFileAndResetsOnlyTheNewItem(string name, string id)
         {
-            Directory.CreateDirectory(Destination);
-            File.WriteAllText(Path.Combine(Destination, "hat.glb"), "original");
-            _model.RefreshFiles();
-            var hat = _model.Items.Items.Single();
-            hat.IsVisible = false;
-            hat.Name = "帽子";
-            _ipc.Messages.Clear();
-            var refreshed = 0;
-            _model.ItemRefreshed += () => refreshed++;
+            var source = Source(name);
+            await _panel.ImportFileAsync(source, UnexpectedConfirmation);
 
-            var png = Source("星 01.PNG");
-            var (duplicates, failed) = await _model.ImportFilesAsync(
-                [Source("hat.glb"), png, Source("星 02.png"), Source("Model.GlB"),
-                 Source("scene.gltf"), Path.Combine(_dir.FullName, "missing.png")]);
-
-            Assert.That(duplicates, Is.EqualTo(new[] { "hat.glb" }));
-            Assert.That(failed, Is.EquivalentTo(new[] { "scene.gltf", "missing.png" }));
-            Assert.That(File.ReadAllText(Path.Combine(Destination, "hat.glb")), Is.EqualTo("original"));
-            Assert.That(File.ReadAllText(Path.Combine(Destination, "星 01.png")), Is.EqualTo(File.ReadAllText(png)));
-            Assert.That(File.Exists(Path.Combine(Destination, "scene.gltf")), Is.False);
-            Assert.That(_model.Files.Select(f => f.FileId),
-                Is.EquivalentTo(new[] { "hat.glb", "星 01.png", "星 02.png", "Model.glb" }));
-            Assert.That(_model.Items.Items.Single(i => i.FileId == "hat.glb").Name, Is.EqualTo("帽子"));
-            Assert.That(_model.Items.Items.Single(i => i.FileId == "hat.glb").IsVisible, Is.False);
-            Assert.That(refreshed, Is.EqualTo(1));
+            Assert.That(File.ReadAllText(Path.Combine(Destination, id)), Is.EqualTo(File.ReadAllText(source)));
+            Assert.That(_panel.Items.Single().FileName, Is.EqualTo(id));
             Assert.That(_ipc.Messages.Select(m => m.Command), Is.EqualTo(new[]
             {
                 VmmCommands.ReloadAccessoryFiles, VmmCommands.SetAccessoryLayout, VmmCommands.RequestResetAccessoryLayout,
             }));
             var reset = JsonConvert.DeserializeObject<AccessoryResetTargetItems>(
                 MessageDeserializer.ToString(_ipc.Messages.Last().Data));
-            Assert.That(reset.FileIds, Is.EquivalentTo(new[] { "星 01.png", "星 02.png", "Model.glb" }));
+            Assert.That(reset.FileIds, Is.EqualTo(new[] { id }));
         }
 
         [Test]
-        public async Task OnlyDuplicatesAndFailuresLeaveTheListAlone()
+        public async Task OverwriteRequiresConfirmationAndPreservesLayoutAndExpansion()
         {
-            await _model.ImportFilesAsync([Source("hat.glb")]);
+            await _panel.ImportFileAsync(Source("Hat.glb"), UnexpectedConfirmation);
+            var destination = Path.Combine(Destination, "Hat.glb");
+            var item = _panel.Items.Single();
+            item.IsExpanded = true;
+            item.Name.Value = "帽子";
+            item.IsVisible.Value = false;
+            item.PosX.Value = 0.25f;
             _ipc.Messages.Clear();
-            var (duplicates, failed) = await _model.ImportFilesAsync(
-                [Path.Combine(Destination, "hat.glb"), Source("hat.GLB"), Source("invalid.txt")]);
 
-            Assert.That(duplicates, Is.EqualTo(new[] { "hat.glb", "hat.GLB" }));
-            Assert.That(failed, Is.EqualTo(new[] { "invalid.txt" }));
+            var source = Source("hat.GLB");
+            File.WriteAllText(source, "updated");
+            await _panel.ImportFileAsync(source, path =>
+            {
+                Assert.That(path, Is.EqualTo(destination));
+                return Task.FromResult(false);
+            });
+            Assert.That(File.ReadAllText(destination), Is.EqualTo("Hat.glb"));
             Assert.That(_ipc.Messages, Is.Empty);
+
+            await _panel.ImportFileAsync(source, _ => Task.FromResult(true));
+            Assert.That(File.ReadAllText(destination), Is.EqualTo("updated"));
+            Assert.That(Directory.GetFiles(Destination), Is.EqualTo(new[] { destination }));
+            var updated = _panel.Items.Single();
+            Assert.That(updated.Name.Value, Is.EqualTo("帽子"));
+            Assert.That(updated.IsVisible.Value, Is.False);
+            Assert.That(updated.PosX.Value, Is.EqualTo(0.25f));
+            Assert.That(updated.IsExpanded, Is.True);
+            Assert.That(_ipc.Messages.Select(m => m.Command), Is.EqualTo(new[]
+            {
+                VmmCommands.ReloadAccessoryFiles, VmmCommands.SetAccessoryLayout,
+            }));
+        }
+
+        [Test]
+        public async Task SelectingTheInstalledFileOnlyReloads()
+        {
+            await _panel.ImportFileAsync(Source("hat.png"), UnexpectedConfirmation);
+            _ipc.Messages.Clear();
+            await _panel.ImportFileAsync(Path.Combine(Destination, "hat.png"), UnexpectedConfirmation);
+            Assert.That(_ipc.Messages.Select(m => m.Command), Is.EqualTo(new[]
+            {
+                VmmCommands.ReloadAccessoryFiles, VmmCommands.SetAccessoryLayout,
+            }));
+        }
+
+        [Test]
+        public async Task FailedReplacementKeepsOriginalAndRemovesTemporaryFile()
+        {
+            var source = Source("hat.png");
+            await _model.CopyAccessoryAsync(source, UnexpectedConfirmation);
+            File.WriteAllText(source, "edited");
+            var path = Path.Combine(Destination, "hat.png");
+            using (File.OpenRead(path))
+            {
+                Assert.That(async () => await _model.CopyAccessoryAsync(source, _ => Task.FromResult(true)),
+                    Throws.InstanceOf<IOException>().Or.InstanceOf<UnauthorizedAccessException>());
+            }
+            Assert.That(File.ReadAllText(path), Is.EqualTo("hat.png"));
+            Assert.That(Directory.GetFiles(Destination), Is.EqualTo(new[] { path }));
+        }
+
+        [Test]
+        public void RejectsUnsupportedExtension()
+        {
+            Assert.That(async () => await _model.CopyAccessoryAsync(Source("model.gltf"), UnexpectedConfirmation),
+                Throws.TypeOf<InvalidDataException>());
+            Assert.That(Directory.Exists(Destination), Is.False);
         }
     }
 }

@@ -23,6 +23,7 @@
             Style="{StaticResource MahApps.Styles.Button}"
             d:IsChecked="True"
             x:Name="ExpanderToggle"
+            IsChecked="{Binding IsExpanded, Mode=TwoWay}"
             ma:ControlsHelper.CornerRadius="0"
             ma:ControlsHelper.FocusBorderBrush="Transparent"
             ma:ControlsHelper.FocusBorderThickness="0"

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
@@ -26,16 +25,16 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             _layoutModel = layoutModel;
 
             ResetCommand = new ActionCommand(ResetToDefault);
-            ImportFilesCommand = new ActionCommand(ImportFiles);
+            ImportFileCommand = new ActionCommand(ImportFile);
             OpenAccessoryFolderCommand = new ActionCommand(OpenAccessoryFolder);
-            ReloadFilesCommand = new ActionCommand(ReloadFiles);
+            ReloadFilesCommand = new ActionCommand(async () => await ReloadFilesAsync());
             OpenAccessoryTipsUrlCommand = new ActionCommand(OpenAccessoryTipsUrl);
 
             if (!IsInDesignMode)
             {
                 //NOTE: ここはアプリとViewModelの生存期間が同じ前提で書いてる(あまり良くはない)
                 _model.Loaded += (_, __) => OnLoaded();
-                _model.ItemRefreshed += () => OnLoaded();
+                _model.ItemRefreshed += () => OnLoaded(keepExpanded: true);
             }
         }
 
@@ -49,14 +48,15 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         public RProperty<bool> EnableDeviceFreeLayout => _layoutModel.EnableDeviceFreeLayout;
 
         public RProperty<bool> CanManageFiles { get; } = new(true);
-        public ActionCommand ImportFilesCommand { get; }
+        public ActionCommand ImportFileCommand { get; }
         public ActionCommand OpenAccessoryFolderCommand { get; }
         public ActionCommand ReloadFilesCommand { get; }
         public ActionCommand OpenAccessoryTipsUrlCommand { get; }
         public ActionCommand ResetCommand { get; }
 
-        private void OnLoaded()
+        private void OnLoaded(bool keepExpanded = false)
         {
+            var expanded = _items.Where(i => keepExpanded && i.IsExpanded).Select(i => i.FileName).ToHashSet();
             foreach(var item in _items)
             {
                 item.Dispose();
@@ -65,50 +65,61 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
             for(int i = 0; i < _model.Items.Items.Length; i++)
             {
-                _items.Add(new AccessoryItemViewModel(_model, i));
+                var item = new AccessoryItemViewModel(_model, i);
+                item.IsExpanded = expanded.Contains(item.FileName);
+                _items.Add(item);
             }
         }
 
-        private async void ImportFiles()
+        private async void ImportFile()
         {
             var dialog = new OpenFileDialog
             {
                 ClientGuid = FileDialogClientGuids.Accessory,
                 DefaultDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
                 Filter = "PNG, GLB (*.png;*.glb)|*.png;*.glb",
-                Multiselect = true,
+                Multiselect = false,
             };
             if (dialog.ShowDialog(Application.Current.MainWindow) != true)
             {
                 return;
             }
 
+            await ImportFileAsync(dialog.FileName, path => ConfirmAsync("Accessory_ConfirmOverwrite", path));
+        }
+
+        internal async Task ImportFileAsync(string source, Func<string, Task<bool>> confirmOverwrite)
+        {
             CanManageFiles.Value = false;
             try
             {
-                var (duplicates, failed) = await _model.ImportFilesAsync(dialog.FileNames);
-                var messages = new List<string>();
-                if (duplicates.Count > 0)
+                if (await _model.CopyAccessoryAsync(source, confirmOverwrite))
                 {
-                    messages.Add(LocalizedString.GetString("Accessory_ImportDuplicates") + "\n" + string.Join("\n", duplicates));
-                }
-                if (failed.Count > 0)
-                {
-                    messages.Add(LocalizedString.GetString("Accessory_ImportFailed") + "\n" + string.Join("\n", failed));
-                }
-                if (messages.Count > 0)
-                {
-                    await ShowFileMessageAsync(string.Join("\n\n", messages));
+                    await ReloadFilesAsync();
                 }
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
             {
-                await ShowFileMessageAsync(LocalizedString.GetString("Accessory_ReloadFailed"));
+                await ShowFileMessageAsync(LocalizedString.GetString("Accessory_ImportFailed") + "\n" + source);
             }
             finally
             {
                 CanManageFiles.Value = true;
             }
+        }
+
+        private static Task<bool> ConfirmAsync(string key, string path)
+        {
+            // MessageBoxWrapperはウィンドウがない場合もtrueを返すため、確認できないときは中止する。
+            if (Application.Current?.MainWindow is not MahApps.Metro.Controls.MetroWindow)
+            {
+                return Task.FromResult(false);
+            }
+
+            return MessageBoxWrapper.Instance.ShowAsync(
+                LocalizedString.GetString("Accessory_Header"),
+                string.Format(LocalizedString.GetString(key), path),
+                MessageBoxWrapper.MessageBoxStyle.OKCancel);
         }
 
         private static Task ShowFileMessageAsync(string message) => MessageBoxWrapper.Instance.ShowAsync(
@@ -125,7 +136,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             }
         }
 
-        private async void ReloadFiles()
+        private async Task ReloadFilesAsync()
         {
             try
             {
@@ -260,6 +271,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         private bool _isUpdatingByReceivedData;
 
         public string FileName { get; }
+        public bool IsExpanded { get; set; }
         //3Dモデルはビルボードモード使う必要ない(万が一フラグが立っててもUnity側で無視させる)
         public bool CanSelectBillboardMode =>
             _file?.Type == AccessoryType.Png || _file?.Type == AccessoryType.NumberedPng;

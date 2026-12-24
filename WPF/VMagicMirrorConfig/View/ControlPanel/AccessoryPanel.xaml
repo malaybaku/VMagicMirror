@@ -60,7 +60,7 @@
                         <Button HorizontalAlignment="Left"
                                 Style="{StaticResource MaterialDesignOutlinedButton}"
                                 Padding="8,0"
-                                Command="{Binding ImportFilesCommand}">
+                                Command="{Binding ImportFileCommand}">
                             <StackPanel Style="{StaticResource IconTextSetStackPanel}">
                                 <md:PackIcon Kind="Plus" Margin="0,0,5,0"/>
                                 <TextBlock Style="{StaticResource IconSetSetText}"

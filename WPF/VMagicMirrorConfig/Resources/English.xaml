@@ -278,8 +278,10 @@ Facial expression tracking is temporarily disabled in this mode.</sys:String>
 - For PNG sequences and more, copy the files manually.
   Click “See More...” for details.</sys:String>
     <sys:String x:Key="Accessory_Import">Import</sys:String>
-    <sys:String x:Key="Accessory_ImportDuplicates">Skipped because a file with the same name already exists.</sys:String>
-    <sys:String x:Key="Accessory_ImportFailed">Could not import the following files.</sys:String>
+    <sys:String x:Key="Accessory_ConfirmOverwrite" xml:space="preserve">A file with the same name already exists. Overwrite this file?
+
+{0}</sys:String>
+    <sys:String x:Key="Accessory_ImportFailed">Could not import the following file.</sys:String>
     <sys:String x:Key="Accessory_ReloadFailed">Could not reload accessories.</sys:String>
     <sys:String x:Key="Accessory_OpenFolder">Open Folder</sys:String>
     <sys:String x:Key="Accessory_ReloadFiles">Reload</sys:String>

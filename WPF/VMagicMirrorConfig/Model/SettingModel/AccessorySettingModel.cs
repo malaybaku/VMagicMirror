@@ -1,6 +1,5 @@
 ﻿using Newtonsoft.Json;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -64,48 +63,53 @@ namespace Baku.VMagicMirrorConfig
         public void NotifyItemNameMaybeChanged(AccessoryItemSetting item)
             => ItemNameMaybeChanged?.Invoke(item);
 
-        public async Task<(List<string> Duplicates, List<string> Failed)> ImportFilesAsync(string[] paths)
+        // false は上書きのキャンセル。同じファイルを選び直した場合も再読み込みする。
+        public async Task<bool> CopyAccessoryAsync(string source, Func<string, Task<bool>> confirmOverwrite)
         {
-            var duplicates = new List<string>();
-            var failed = new List<string>();
-            var copied = false;
+            var name = Path.GetFileName(source);
+            var extension = Path.GetExtension(name).ToLowerInvariant();
+            if (extension is not (".png" or ".glb"))
+            {
+                throw new InvalidDataException();
+            }
+
+            // UnityはFileIdの大文字小文字も比較するため、既存のファイル名を優先する。
+            var existing = Files.FirstOrDefault(f => !f.IsFolder &&
+                string.Equals(f.FileId, name, StringComparison.OrdinalIgnoreCase));
+            var destination = existing?.FilePath ?? Path.Combine(_accessoryDir, Path.ChangeExtension(name, extension));
+            if (string.Equals(Path.GetFullPath(source), Path.GetFullPath(destination), StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            var overwrite = File.Exists(destination);
+            if (overwrite && !await confirmOverwrite(destination))
+            {
+                return false;
+            }
+
             await Task.Run(() =>
             {
-                foreach (var path in paths)
+                Directory.CreateDirectory(_accessoryDir);
+                // コピー中のファイルをアクセサリとして読み込ませず、失敗時も元のファイルを残す。
+                var temp = Path.Combine(_accessoryDir, Path.GetRandomFileName() + ".tmp");
+                using var input = File.OpenRead(source);
+                var output = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+                try
                 {
-                    var name = Path.GetFileName(path);
-                    // WPFとUnityの両方が小文字の拡張子だけを読み込む。
-                    var extension = Path.GetExtension(name).ToLowerInvariant();
-                    if (extension is not (".png" or ".glb"))
+                    using (output)
                     {
-                        failed.Add(name);
-                        continue;
+                        input.CopyTo(output);
                     }
-
-                    var destination = Path.Combine(_accessoryDir, Path.ChangeExtension(name, extension));
-                    try
-                    {
-                        Directory.CreateDirectory(_accessoryDir);
-                        File.Copy(path, destination, overwrite: false);
-                        copied = true;
-                    }
-                    catch (IOException) when (File.Exists(destination))
-                    {
-                        duplicates.Add(name);
-                    }
-                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-                    {
-                        failed.Add(name);
-                    }
+                    File.Move(temp, destination, overwrite);
+                }
+                catch
+                {
+                    File.Delete(temp);
+                    throw;
                 }
             });
-
-            // 一覧とレイアウトはUIスレッドでまとめて更新する。
-            if (copied)
-            {
-                RefreshFiles();
-            }
-            return (duplicates, failed);
+            return true;
         }
 
         /// <summary>

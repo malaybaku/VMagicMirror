@@ -54,6 +54,7 @@ VMagicMirror imports accessories into `Documents\VMagicMirror_Files\Accessory` a
 **Replace an accessory**
 
 Import the edited accessory again. Keep the same file name for a PNG image or GLB model, or the same folder name for a PNG sequence or glTF model. Check the destination path and click `OK` to keep the accessory's display name, placement, and visibility.
+For glTF models, the confirmation dialog shows the source folder first and the destination folder second. Check both paths before continuing.
 
 **Replacing a folder removes all of its previous contents.** Any old frames or other files missing from the new folder will be removed.
 You can only replace a folder that VMagicMirror recognizes as an accessory of the same type.
@@ -67,6 +68,7 @@ For PNG images and GLB models, this deletes the file in the `Accessory` folder.
 For PNG sequences and glTF models, it deletes the entire accessory folder, including all subfolders and other files.
 
 **Deletion cannot be undone.** All saves share the same accessory files, so replacing or deleting a file affects other saves too.
+If a hotkey toggled the deleted accessory, its action changes to `(Do Nothing)`. Importing an accessory with the same name again does not restore the assignment.
 To hide an accessory temporarily, clear the checkbox next to its name.
 
 **Rename an accessory**
@@ -77,7 +79,7 @@ Click `Open Folder`, rename the file or folder, then click `Reload`.
 
 **NOTE**
 
-Renaming a file or folder resets the accessory's placement.
+Renaming a file or folder resets the accessory's placement unless you only change the capitalization.
 To change only the name shown in the list, edit `Display Name` instead.
 
 </div>

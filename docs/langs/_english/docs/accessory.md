@@ -39,18 +39,20 @@ On the `Accessory` tab of the control panel, click `Import` and choose the acces
 
 <div class="doc-ul" markdown="1">
 
-- `PNG image or GLB model` — Select one `.png` or `.glb` file.
-- `glTF model` — Select a folder with exactly one `.gltf` file at the top level. Include all files the model references, such as textures and `.bin` files, and keep the folder structure intact.
+- `PNG image` — Select one `.png` file.
 - `PNG sequence` — Select a folder with images named in playback order, such as `000.png` and `001.png`. The top level must contain at least one `.png` file and no other file types.
+- `GLB / glTF` — Select one `.glb` or `.gltf` file. VMagicMirror imports a `.glb` file on its own. For a `.gltf` file, it imports **the entire folder containing the file**.
 
 </div>
 
-VMagicMirror copies the selected file or folder to `Documents\VMagicMirror_Files\Accessory` and refreshes the list automatically.
-Use a separate folder for each accessory because the import includes everything in the selected folder.
+Use a dedicated folder for each PNG sequence or glTF model. VMagicMirror copies all subfolders and files, including unrelated files.
+For glTF, put exactly one `.gltf` file at the top level and keep textures and `.bin` files in their original locations within the folder.
+
+VMagicMirror imports accessories into `Documents\VMagicMirror_Files\Accessory` and refreshes the list automatically. If the accessory is already at its destination, VMagicMirror simply reloads the list without copying anything or asking for confirmation.
 
 **Replace an accessory**
 
-Import the edited file or folder with the same name. Check the destination path and click `OK` to keep the accessory's display name, placement, and visibility.
+Import the edited accessory again. Keep the same file name for a PNG image or GLB model, or the same folder name for a PNG sequence or glTF model. Check the destination path and click `OK` to keep the accessory's display name, placement, and visibility.
 
 **Replacing a folder removes all of its previous contents.** Any old frames or other files missing from the new folder will be removed.
 You can only replace a folder that VMagicMirror recognizes as an accessory of the same type.

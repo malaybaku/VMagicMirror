@@ -807,6 +807,9 @@ VMCP를 사용하지 않으면 「메인 창에서 VMCP 탭 숨기기」를 선�
 
     <sys:String x:Key="Hotkey_Action_None">(동작 없음)</sys:String>
     <sys:String x:Key="Hotkey_Action_SetCamera_Format">카메라 자세: {0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_EnableFreeCameraMode">자유 카메라 모드 켜기</sys:String>
+    <sys:String x:Key="Hotkey_Action_DisableFreeCameraMode">자유 카메라 모드 끄기</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleFreeCameraMode">자유 카메라 모드 켜기/끄기</sys:String>
     <sys:String x:Key="Hotkey_Action_CallWtm_Format">Word to Motion: {0}</sys:String>
     <sys:String x:Key="Hotkey_Action_ToggleAccessory_Format">액세서리 표시 전환: {0}</sys:String>
     <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_Default">몸동작 모드: 기본</sys:String>

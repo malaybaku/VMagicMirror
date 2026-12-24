@@ -810,6 +810,9 @@ Pulsa la combinación de teclas en el campo de edición.
 
     <sys:String x:Key="Hotkey_Action_None">(No hacer nada)</sys:String>
     <sys:String x:Key="Hotkey_Action_SetCamera_Format">Posición de cámara: {0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_EnableFreeCameraMode">Activar cámara libre</sys:String>
+    <sys:String x:Key="Hotkey_Action_DisableFreeCameraMode">Desactivar cámara libre</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleFreeCameraMode">Alternar cámara libre</sys:String>
     <sys:String x:Key="Hotkey_Action_CallWtm_Format">Word to Motion: {0}</sys:String>
     <sys:String x:Key="Hotkey_Action_ToggleAccessory_Format">Mostrar u ocultar accesorio: {0}</sys:String>
     <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_Default">Modo de movimiento &gt; Por defecto</sys:String>

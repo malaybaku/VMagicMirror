@@ -807,6 +807,9 @@
 
     <sys:String x:Key="Hotkey_Action_None">（無操作）</sys:String>
     <sys:String x:Key="Hotkey_Action_SetCamera_Format">相機姿勢：{0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_EnableFreeCameraMode">啟用自由相機模式</sys:String>
+    <sys:String x:Key="Hotkey_Action_DisableFreeCameraMode">停用自由相機模式</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleFreeCameraMode">切換自由相機模式狀態</sys:String>
     <sys:String x:Key="Hotkey_Action_CallWtm_Format">Word to Motion：{0}</sys:String>
     <sys:String x:Key="Hotkey_Action_ToggleAccessory_Format">顯示或隱藏配件：{0}</sys:String>
     <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_Default">全身動作模式 &gt; 預設</sys:String>

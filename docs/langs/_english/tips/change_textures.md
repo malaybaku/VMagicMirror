@@ -6,55 +6,44 @@ lang: en
 
 # Tips: Change Device Textures
 
-Open the advanced settings window, select **Layout**, and scroll down to **Device appearance** to change device images and colors.
+<div class="note-area" markdown="1">
 
-## Change an image or color
+**NOTE**
 
-1. Expand the device group and click **Browse** to select a PNG file. You can also type the full path in the image field and press Enter or move to another field.
-2. If you edit the image, select the same file again with **Browse** to reload it.
-3. Click **Clear** or empty the image field to restore the default image. Your image file stays in place.
+This guide applies to VMagicMirror v5.4.0 and earlier.
 
-Each save slot stores its own image paths and colors. Keep your images in their original locations because settings files only contain paths to the images.
+For v5.5.0 and later, see [Device appearance on the Layout tab](../../docs/layout/#device-appearance).
 
-If an image cannot be loaded, VMagicMirror uses the default image and keeps your path and tint. Restore the file to its original location and reload the settings, or select the image in its new location.
+</div>
 
-Click **Edit Color** to choose a tint. VMagicMirror multiplies the image colors by this tint. Setting a path in an empty field changes the tint to white. Replacing or clearing a path keeps the current tint.
+## Replace an image
 
-**Reset color** keeps the path and resets the tint to white if a path is set or to the device's original tint if the field is empty. The reset button next to **Device appearance** restores all images and colors in this section to their defaults.
-
-Manga effects only support image changes.
-
-## Using settings from older versions
-
-When you load settings from a version that did not store image paths, VMagicMirror automatically selects the following files if it finds them in `(My Documents)\VMagicMirror_Files\Textures`. Leave these files in place if you want to keep using them.
-
-Once you save settings in the new format, adding files to this folder will no longer select them automatically. Use **Browse** to select a file with any name.
+Before starting VMagicMirror, place your PNG files in `(My Documents)\VMagicMirror_Files\Textures`. Use the file names below for the images you want to replace. You can leave out any images you want to keep at their defaults.
 
 * Keyboard key image: `key.png`
-* Touch pad: `pad.png`
+* Touchpad: `pad.png`
 * Gamepad body: `gamepad_body.png`
 * MIDI controller note area: `midi_note.png`
 * MIDI controller knob area: `midi_knob.png`
-* Pen, when pen tablet motion enabled: `pen.png`
-* Pen tablet, when pen tablet motion enabled: `pen_tablet.png`
+* Pen: `pen.png`
+* Pen tablet: `pen_tablet.png`
 * Arcade stick parts: `arcade_stick.png`
+* Steering wheel: `car_handle.png`
 * Manga effect key down: `manga_keydown.png`
 * Manga effect enter key down: `manga_enter_keydown.png`
 * Manga effect mouse click: `manga_click.png`
 * Manga effect gamepad button: `manga_gamepad_button.png`
 * Manga effect gamepad stick: `manga_gamepad_stick.png`
 
-## Steering wheel
-
-The steering wheel still uses one image across all slots. Place `car_handle.png` in the folder above before starting VMagicMirror. To restore the default image, move that file elsewhere and restart VMagicMirror.
+Start VMagicMirror to apply the images. To restore a default image, move the corresponding file out of the folder and restart VMagicMirror.
 
 ## Prepare your images
 
-Use the UV templates below for the gamepad and pen. We recommend a solid color for the steering wheel.
-
-Other devices use the images directly. The first example below shows a custom keyboard and touchpad.
+For the keyboard, prepare an image of a single key. VMagicMirror repeats it on every key. We recommend a solid color for the steering wheel.
 
 For manga effects, use a landscape image with a 4:3 aspect ratio.
+
+The first image below shows a custom keyboard and touchpad. Use the UV templates in the second and third images to prepare your gamepad and pen textures, respectively.
 
 <div class="row">
 

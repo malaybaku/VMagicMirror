@@ -268,12 +268,23 @@
 
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">액세서리</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">아바타에 액세서리를 착용할 수 있습니다.
-
-- ‘가져오기’로 .png 또는 .glb 파일을 추가할 수 있습니다.
-- 파일을 수동으로 배치하면 PNG 시퀀스 등도 쓸 수 있습니다.
-  자세한 내용은 ‘자세히…’를 클릭하세요.</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">아바타에 액세서리를 착용할 수 있습니다.</sys:String>
     <sys:String x:Key="Accessory_Import">가져오기</sys:String>
+    <sys:String x:Key="Accessory_ImportFile">PNG 이미지 또는 GLB 모델</sys:String>
+    <sys:String x:Key="Accessory_ImportGltf">glTF 모델</sys:String>
+    <sys:String x:Key="Accessory_ImportPngSequence">PNG 시퀀스</sys:String>
+    <sys:String x:Key="Accessory_SelectFile">파일 선택…</sys:String>
+    <sys:String x:Key="Accessory_SelectFolder">폴더 선택…</sys:String>
+    <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">다음 폴더 전체를 교체합니다.
+
+{0}
+
+폴더의 기존 내용이 모두 삭제됩니다. 계속하시겠습니까?</sys:String>
+    <sys:String x:Key="Accessory_InvalidGltf">최상위에 .gltf 파일이 정확히 하나 있는 폴더를 선택하세요.</sys:String>
+    <sys:String x:Key="Accessory_InvalidPngSequence">최상위에 .png 파일이 하나 이상 있고 다른 형식의 파일은 없는 폴더를 선택하세요.</sys:String>
+    <sys:String x:Key="Accessory_FolderConflict">같은 이름의 파일이나 폴더가 있습니다. 형식이 같은 액세서리 폴더만 교체할 수 있습니다.</sys:String>
+    <sys:String x:Key="Accessory_FolderImportFailed">다음 폴더를 가져올 수 없습니다.</sys:String>
+    <sys:String x:Key="Accessory_BackupRemaining">다음 위치에 이전 데이터가 남아 있습니다. 폴더 내용을 확인하세요.</sys:String>
     <sys:String x:Key="Accessory_ConfirmOverwrite" xml:space="preserve">같은 이름의 파일이 있습니다. 다음 파일을 덮어쓰시겠습니까?
 
 {0}</sys:String>

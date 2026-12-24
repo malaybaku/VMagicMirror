@@ -268,12 +268,23 @@
 
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">配件</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">可以為虛擬角色裝上配件。
-
-- 按一下「匯入」即可新增 .png 或 .glb 檔案。
-- 手動複製檔案後，還可使用 PNG 序列等素材。
-  詳情請參閱「查看詳細資訊…」。</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">可以為虛擬角色裝上配件。</sys:String>
     <sys:String x:Key="Accessory_Import">匯入</sys:String>
+    <sys:String x:Key="Accessory_ImportFile">PNG 圖片或 GLB 模型</sys:String>
+    <sys:String x:Key="Accessory_ImportGltf">glTF 模型</sys:String>
+    <sys:String x:Key="Accessory_ImportPngSequence">PNG 序列</sys:String>
+    <sys:String x:Key="Accessory_SelectFile">選取檔案…</sys:String>
+    <sys:String x:Key="Accessory_SelectFolder">選取資料夾…</sys:String>
+    <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">將替換以下整個資料夾。
+
+{0}
+
+資料夾中現有的內容將全部刪除。要繼續嗎？</sys:String>
+    <sys:String x:Key="Accessory_InvalidGltf">請選取最上層剛好有一個 .gltf 檔案的資料夾。</sys:String>
+    <sys:String x:Key="Accessory_InvalidPngSequence">請選取最上層至少有一個 .png 檔案且沒有其他類型檔案的資料夾。</sys:String>
+    <sys:String x:Key="Accessory_FolderConflict">已有同名檔案或資料夾。只能替換相同格式的配件資料夾。</sys:String>
+    <sys:String x:Key="Accessory_FolderImportFailed">無法匯入以下資料夾。</sys:String>
+    <sys:String x:Key="Accessory_BackupRemaining">以下位置仍有原本的資料。請檢查資料夾內容。</sys:String>
     <sys:String x:Key="Accessory_ConfirmOverwrite" xml:space="preserve">已有同名檔案。要覆寫以下檔案嗎？
 
 {0}</sys:String>

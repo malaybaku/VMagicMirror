@@ -268,12 +268,23 @@
 
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">饰品</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">可以为虚拟形象佩戴饰品。
-
-- 点击「导入」可添加 .png 或 .glb 文件。
-- 手动复制文件后，还可使用 PNG 序列等素材。
-  详情请点击「查看详情…」。</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">可以为虚拟形象佩戴饰品。</sys:String>
     <sys:String x:Key="Accessory_Import">导入</sys:String>
+    <sys:String x:Key="Accessory_ImportFile">PNG 图片或 GLB 模型</sys:String>
+    <sys:String x:Key="Accessory_ImportGltf">glTF 模型</sys:String>
+    <sys:String x:Key="Accessory_ImportPngSequence">PNG 序列</sys:String>
+    <sys:String x:Key="Accessory_SelectFile">选择文件…</sys:String>
+    <sys:String x:Key="Accessory_SelectFolder">选择文件夹…</sys:String>
+    <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">将整体替换以下文件夹。
+
+{0}
+
+该文件夹的现有内容将全部删除。要继续吗？</sys:String>
+    <sys:String x:Key="Accessory_InvalidGltf">请选择顶层恰好有一个 .gltf 文件的文件夹。</sys:String>
+    <sys:String x:Key="Accessory_InvalidPngSequence">请选择顶层至少有一个 .png 文件且没有其他类型文件的文件夹。</sys:String>
+    <sys:String x:Key="Accessory_FolderConflict">已存在同名文件或文件夹。只能替换相同格式的饰品文件夹。</sys:String>
+    <sys:String x:Key="Accessory_FolderImportFailed">无法导入以下文件夹。</sys:String>
+    <sys:String x:Key="Accessory_BackupRemaining">以下位置仍有原来的数据。请检查文件夹内容。</sys:String>
     <sys:String x:Key="Accessory_ConfirmOverwrite" xml:space="preserve">已存在同名文件。要覆盖以下文件吗？
 
 {0}</sys:String>

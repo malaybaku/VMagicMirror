@@ -275,9 +275,23 @@ En este modo se desactiva temporalmente el seguimiento de expresiones.</sys:Stri
 - Para secuencias PNG y similares, copia los archivos a mano.
   Haz clic en «Ver más…» para consultar los detalles.</sys:String>
     <sys:String x:Key="Accessory_Import">Importar</sys:String>
-    <sys:String x:Key="Accessory_ImportDuplicates">Se omitieron estos archivos porque ya existen otros con el mismo nombre.</sys:String>
-    <sys:String x:Key="Accessory_ImportFailed">No se pudieron importar los siguientes archivos.</sys:String>
+    <sys:String x:Key="Accessory_ConfirmOverwrite" xml:space="preserve">Ya existe un archivo con el mismo nombre. ¿Quieres sobrescribir el siguiente archivo?
+
+{0}</sys:String>
+    <sys:String x:Key="Accessory_ImportFailed">No se pudo importar el siguiente archivo.</sys:String>
     <sys:String x:Key="Accessory_ReloadFailed">No se pudieron volver a cargar los accesorios.</sys:String>
+    <sys:String x:Key="Accessory_Delete">Eliminar</sys:String>
+    <sys:String x:Key="Accessory_ConfirmDeleteFile" xml:space="preserve">Se eliminará el siguiente archivo.
+
+{0}
+
+Esta acción no se puede deshacer. ¿Quieres continuar?</sys:String>
+    <sys:String x:Key="Accessory_ConfirmDeleteFolder" xml:space="preserve">Se eliminará la siguiente carpeta y todo su contenido.
+
+{0}
+
+Esta acción no se puede deshacer. ¿Quieres continuar?</sys:String>
+    <sys:String x:Key="Accessory_DeleteFailed">No se pudo eliminar el siguiente accesorio.</sys:String>
     <sys:String x:Key="Accessory_OpenFolder">Abrir carpeta</sys:String>
     <sys:String x:Key="Accessory_ReloadFiles">Recargar</sys:String>
     <sys:String x:Key="Accessory_SeeMore">Ver más…</sys:String>

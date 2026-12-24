@@ -274,9 +274,23 @@
 - 手动复制文件后，还可使用 PNG 序列等素材。
   详情请点击「查看详情…」。</sys:String>
     <sys:String x:Key="Accessory_Import">导入</sys:String>
-    <sys:String x:Key="Accessory_ImportDuplicates">已跳过以下文件，因为已存在同名文件。</sys:String>
+    <sys:String x:Key="Accessory_ConfirmOverwrite" xml:space="preserve">已存在同名文件。要覆盖以下文件吗？
+
+{0}</sys:String>
     <sys:String x:Key="Accessory_ImportFailed">无法导入以下文件。</sys:String>
     <sys:String x:Key="Accessory_ReloadFailed">无法重新加载饰品。</sys:String>
+    <sys:String x:Key="Accessory_Delete">删除</sys:String>
+    <sys:String x:Key="Accessory_ConfirmDeleteFile" xml:space="preserve">将删除以下文件。
+
+{0}
+
+此操作无法撤销。要继续吗？</sys:String>
+    <sys:String x:Key="Accessory_ConfirmDeleteFolder" xml:space="preserve">将删除以下文件夹及其全部内容。
+
+{0}
+
+此操作无法撤销。要继续吗？</sys:String>
+    <sys:String x:Key="Accessory_DeleteFailed">无法删除以下饰品。</sys:String>
     <sys:String x:Key="Accessory_OpenFolder">打开文件夹</sys:String>
     <sys:String x:Key="Accessory_ReloadFiles">重新加载</sys:String>
     <sys:String x:Key="Accessory_SeeMore">查看详情…</sys:String>

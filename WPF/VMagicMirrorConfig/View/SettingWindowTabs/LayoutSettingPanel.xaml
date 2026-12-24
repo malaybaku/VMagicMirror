@@ -389,8 +389,7 @@
                             Height="Auto" MinHeight="30" Command="{Binding OpenLayoutDocUrlCommand}">
                         <TextBlock TextWrapping="Wrap" Text="{DynamicResource Layout_Texture_Tips_ButtonText}"/>
                     </Button>
-                    <!-- 隣り合う境界は次の項目の上線だけで描画する。 -->
-                    <Expander IsExpanded="True" BorderThickness="0,1,0,0">
+                    <Expander IsExpanded="True">
                         <Expander.Header>
                             <TextBlock Text="{DynamicResource Layout_Texture_BasicDevices}" TextWrapping="Wrap"/>
                         </Expander.Header>
@@ -402,7 +401,7 @@
                     <Expander Header="{DynamicResource Layout_MidiVisible}" BorderThickness="0,1,0,0">
                         <ItemsControl ItemsSource="{Binding MidiTextures}"/>
                     </Expander>
-                    <Expander Header="{DynamicResource Layout_Texture_Manga}">
+                    <Expander Header="{DynamicResource Layout_Texture_Manga}" BorderThickness="0,1,0,0">
                         <StackPanel>
                             <TextBlock Margin="48,2,4,2" TextWrapping="Wrap" Text="{DynamicResource Layout_Texture_MangaHint}"/>
                             <ItemsControl ItemsSource="{Binding MangaTextures}"/>

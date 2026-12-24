@@ -268,8 +268,12 @@
 
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">配件</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">載入「Accessory」資料夾中的配件檔案。
-支援 PNG 圖片和 GLB 或 GLTF 模型。</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">可匯入 PNG 圖片和 GLB 模型。
+若為 PNG 序列或 glTF，請複製整個資料夾。</sys:String>
+    <sys:String x:Key="Accessory_Import">匯入</sys:String>
+    <sys:String x:Key="Accessory_ImportDuplicates">已略過下列檔案，因為已有同名檔案。</sys:String>
+    <sys:String x:Key="Accessory_ImportFailed">無法匯入下列檔案。</sys:String>
+    <sys:String x:Key="Accessory_ReloadFailed">無法重新載入配件。</sys:String>
     <sys:String x:Key="Accessory_OpenFolder">開啟資料夾</sys:String>
     <sys:String x:Key="Accessory_ReloadFiles">重新載入</sys:String>
     <sys:String x:Key="Accessory_SeeMore">查看詳細資訊…</sys:String>

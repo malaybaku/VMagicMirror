@@ -269,8 +269,12 @@ En este modo se desactiva temporalmente el seguimiento de expresiones.</sys:Stri
 
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">Accesorios</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">Carga accesorios desde la carpeta «Accessory».
-Se admiten imágenes PNG y modelos 3D en GLB o glTF.</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">Importa imágenes PNG y modelos GLB.
+Para secuencias PNG o modelos glTF, copia la carpeta entera.</sys:String>
+    <sys:String x:Key="Accessory_Import">Importar</sys:String>
+    <sys:String x:Key="Accessory_ImportDuplicates">Se omitieron estos archivos porque ya existen otros con el mismo nombre.</sys:String>
+    <sys:String x:Key="Accessory_ImportFailed">No se pudieron importar los siguientes archivos.</sys:String>
+    <sys:String x:Key="Accessory_ReloadFailed">No se pudieron volver a cargar los accesorios.</sys:String>
     <sys:String x:Key="Accessory_OpenFolder">Abrir carpeta</sys:String>
     <sys:String x:Key="Accessory_ReloadFiles">Recargar</sys:String>
     <sys:String x:Key="Accessory_SeeMore">Ver más…</sys:String>

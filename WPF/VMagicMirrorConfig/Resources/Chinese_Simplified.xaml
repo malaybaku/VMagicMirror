@@ -268,8 +268,12 @@
 
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">饰品</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">加载「Accessory」文件夹中的饰品文件。
-支持 PNG 图片以及 GLB 或 GLTF 模型。</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">可导入 PNG 图片和 GLB 模型。
+对于 PNG 序列和 glTF，请复制整个文件夹。</sys:String>
+    <sys:String x:Key="Accessory_Import">导入</sys:String>
+    <sys:String x:Key="Accessory_ImportDuplicates">已跳过以下文件，因为已存在同名文件。</sys:String>
+    <sys:String x:Key="Accessory_ImportFailed">无法导入以下文件。</sys:String>
+    <sys:String x:Key="Accessory_ReloadFailed">无法重新加载饰品。</sys:String>
     <sys:String x:Key="Accessory_OpenFolder">打开文件夹</sys:String>
     <sys:String x:Key="Accessory_ReloadFiles">重新加载</sys:String>
     <sys:String x:Key="Accessory_SeeMore">查看详情…</sys:String>

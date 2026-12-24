@@ -73,6 +73,7 @@ namespace Baku.VMagicMirrorConfig
                 throw new InvalidDataException();
             }
 
+            await Task.Run(() => AccessoryImportWork.Cleanup(_accessoryDir, source));
             // UnityはFileIdの大文字小文字も比較するため、既存のファイル名を優先する。
             var existing = Files.FirstOrDefault(f => !f.IsFolder &&
                 string.Equals(f.FileId, name, StringComparison.OrdinalIgnoreCase));
@@ -90,24 +91,15 @@ namespace Baku.VMagicMirrorConfig
 
             await Task.Run(() =>
             {
-                Directory.CreateDirectory(_accessoryDir);
-                // コピー中のファイルをアクセサリとして読み込ませず、失敗時も元のファイルを残す。
-                var temp = Path.Combine(_accessoryDir, Path.GetRandomFileName() + ".tmp");
+                using var work = new AccessoryImportWork(_accessoryDir);
+                Directory.CreateDirectory(work.Incoming);
+                var temp = Path.Combine(work.Incoming, "file.tmp");
                 using var input = File.OpenRead(source);
-                var output = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None);
-                try
+                using (var output = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                 {
-                    using (output)
-                    {
-                        input.CopyTo(output);
-                    }
-                    File.Move(temp, destination, overwrite);
+                    input.CopyTo(output);
                 }
-                catch
-                {
-                    File.Delete(temp);
-                    throw;
-                }
+                File.Move(temp, destination, overwrite);
             });
             return true;
         }

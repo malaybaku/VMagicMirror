@@ -283,17 +283,20 @@ Facial expression tracking is temporarily disabled in this mode.</sys:String>
 
 {0}
 
-All files and subfolders will be copied, including those unrelated to the model. Continue?</sys:String>
+If the folder contains files or subfolders unrelated to the model, they will also be copied. Continue?</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">This will replace the entire folder below.
 
 {0}
 
 All of its current contents will be deleted. Continue?</sys:String>
-    <sys:String x:Key="Accessory_InvalidGltf">The selected file must be the only .gltf file in its folder.</sys:String>
-    <sys:String x:Key="Accessory_InvalidPngSequence">Select a folder with at least one .png file and no other file types at the top level.</sys:String>
-    <sys:String x:Key="Accessory_FolderConflict">A file or folder with this name already exists. You can only replace an accessory folder of the same type.</sys:String>
+    <sys:String x:Key="Accessory_InvalidGltf" xml:space="preserve">The import failed because the folder contains multiple .gltf files.
+Make sure there are no other .gltf files in the folder, then try importing again.</sys:String>
+    <sys:String x:Key="Accessory_InvalidPngSequence" xml:space="preserve">The import failed because the selected folder is invalid.
+Make sure the folder contains only .png files.</sys:String>
+    <sys:String x:Key="Accessory_FolderConflict" xml:space="preserve">An accessory with the same name but a different format has already been imported.
+Delete the existing accessory, then try importing again.</sys:String>
     <sys:String x:Key="Accessory_FolderImportFailed">Could not import the following folder.</sys:String>
-    <sys:String x:Key="Accessory_BackupRemaining">Some previous data remains at the following location. Check the folder contents.</sys:String>
+    <sys:String x:Key="Accessory_ImportRetry">Import failed. Please try importing again.</sys:String>
     <sys:String x:Key="Accessory_ConfirmOverwrite" xml:space="preserve">A file with the same name already exists. Overwrite this file?
 
 {0}</sys:String>

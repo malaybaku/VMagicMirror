@@ -13,12 +13,7 @@ namespace Baku.VMagicMirrorConfig
         InvalidSource,
         InvalidLocation,
         Conflict,
-    }
-
-    internal sealed class AccessoryBackupException(string path, Exception cause)
-        : IOException("Could not restore or remove the previous accessory folder.", cause)
-    {
-        public string BackupPath { get; } = path;
+        Failed,
     }
 
     internal delegate Task<bool> ConfirmFolderImport(string source, string? destinationToReplace);
@@ -50,19 +45,20 @@ namespace Baku.VMagicMirrorConfig
                 return FolderImportResult.InvalidLocation;
             }
 
-            var (valid, existing) = await Task.Run(() =>
+            var (sourceError, existing) = await Task.Run(() =>
             {
                 CheckParents(source);
                 CheckParents(new DirectoryInfo(root));
+                AccessoryImportWork.Cleanup(root, selection);
                 // 大文字小文字の違いで既存のFileIdが変わらないようにする。
                 var match = Directory.Exists(root)
                     ? Directory.EnumerateFileSystemEntries(root).FirstOrDefault(path => SamePath(path, destination))
                     : null;
-                return (IsValidSource(source.FullName, gltfFileName), match);
+                return (ValidateSource(source.FullName, gltfFileName), match);
             });
-            if (!valid)
+            if (sourceError.HasValue)
             {
-                return FolderImportResult.InvalidSource;
+                return sourceError.Value;
             }
             if (sameFolder)
             {
@@ -72,9 +68,9 @@ namespace Baku.VMagicMirrorConfig
             if (existing != null)
             {
                 destination = existing;
-                if (!await Task.Run(() => CanReplace(destination, type)))
+                if (await Task.Run(() => ValidateReplacement(destination, type)) is { } error)
                 {
-                    return FolderImportResult.Conflict;
+                    return error;
                 }
             }
 
@@ -87,32 +83,47 @@ namespace Baku.VMagicMirrorConfig
             return await Task.Run(() => Install(source, root, destination, type, existing != null, gltfFileName));
         }
 
-        private static bool IsValidSource(string folder, string? gltfFileName)
+        private static FolderImportResult? ValidateSource(string folder, string? gltfFileName)
         {
             if (gltfFileName == null)
             {
-                return AccessoryFile.LoadFolder(folder)?.Type == AccessoryType.NumberedPng;
+                return AccessoryFile.LoadFolder(folder)?.Type == AccessoryType.NumberedPng
+                    ? null : FolderImportResult.InvalidSource;
             }
             // 選択後にファイルが差し替わっても別のモデルを取り込まない。
             var models = Directory.EnumerateFiles(folder)
                 .Where(f => Path.GetExtension(f).Equals(".gltf", StringComparison.OrdinalIgnoreCase))
                 .Take(2).ToArray();
-            return models.Length == 1 && SamePath(Path.GetFileName(models[0]), gltfFileName);
+            if (models.Length > 1)
+            {
+                return FolderImportResult.InvalidSource;
+            }
+            return models.Length == 1 && SamePath(Path.GetFileName(models[0]), gltfFileName)
+                ? null : FolderImportResult.Failed;
         }
 
         private static bool SamePath(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 
-        private static bool IsInside(string path, string parent) => SamePath(path, parent) ||
+        internal static bool IsInside(string path, string parent) => SamePath(path, parent) ||
             path.StartsWith(parent + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 
-        private static bool CanReplace(string destination, AccessoryType type)
+        private static FolderImportResult? ValidateReplacement(string destination, AccessoryType type)
         {
-            if (!Directory.Exists(destination))
+            if (Directory.Exists(destination))
             {
-                return false;
+                RejectLink(new DirectoryInfo(destination));
+                if (AccessoryFile.LoadFolder(destination) is { } existing)
+                {
+                    return existing.Type == type ? null : FolderImportResult.Conflict;
+                }
             }
-            RejectLink(new DirectoryInfo(destination));
-            return AccessoryFile.LoadFolder(destination)?.Type == type;
+            else if (File.Exists(destination) && Path.GetExtension(destination) is ".png" or ".glb")
+            {
+                RejectLink(new FileInfo(destination));
+                return FolderImportResult.Conflict;
+            }
+            // アクセサリと判別できないデータの削除を促さない。
+            return FolderImportResult.InvalidLocation;
         }
 
         private static FolderImportResult Install(DirectoryInfo source, string root, string destination,
@@ -123,10 +134,9 @@ namespace Baku.VMagicMirrorConfig
             // 作業用フォルダの作成前に列挙を完了し、コピー対象に含めない。
             var entries = new List<FileSystemInfo>();
             CheckTree(source, entries);
-            // 作業用フォルダの直下にはファイルを置かず、WPF・Unityの列挙対象から外す。
-            var work = Path.Combine(root, ".import-" + Guid.NewGuid().ToString("N"));
-            var incoming = Path.Combine(work, "incoming");
-            var previous = Path.Combine(work, "previous");
+            using var work = new AccessoryImportWork(root);
+            var incoming = work.Incoming;
+            var previous = work.Previous;
             Directory.CreateDirectory(incoming);
             try
             {
@@ -150,17 +160,17 @@ namespace Baku.VMagicMirrorConfig
                         input.CopyTo(output);
                     }
                 }
-                if (!IsValidSource(incoming, gltfFileName))
+                if (ValidateSource(incoming, gltfFileName) is { } sourceError)
                 {
-                    return FolderImportResult.InvalidSource;
+                    return sourceError;
                 }
 
                 if (replace)
                 {
                     // 確認中やコピー中に対象が変わっていないか再確認する。
-                    if (!CanReplace(destination, type))
+                    if (ValidateReplacement(destination, type) is { } error)
                     {
-                        return FolderImportResult.Conflict;
+                        return error;
                     }
                     CheckTree(new DirectoryInfo(destination));
                     SwapFolders(incoming, destination, previous);
@@ -174,19 +184,7 @@ namespace Baku.VMagicMirrorConfig
             }
             catch (Exception ex) when ((ex is IOException or UnauthorizedAccessException) && Directory.Exists(previous))
             {
-                throw new AccessoryBackupException(previous, ex);
-            }
-            finally
-            {
-                // 復元に失敗した場合はpreviousを消さない。
-                if (Directory.Exists(incoming))
-                {
-                    Directory.Delete(incoming, recursive: true);
-                }
-                if (!Directory.Exists(previous))
-                {
-                    Directory.Delete(work);
-                }
+                return FolderImportResult.Failed;
             }
         }
 
@@ -205,7 +203,7 @@ namespace Baku.VMagicMirrorConfig
             }
         }
 
-        private static void CheckParents(DirectoryInfo directory)
+        internal static void CheckParents(DirectoryInfo directory)
         {
             for (var dir = directory; dir != null; dir = dir.Parent)
             {

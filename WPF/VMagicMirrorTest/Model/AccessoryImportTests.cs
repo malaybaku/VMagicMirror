@@ -159,11 +159,8 @@ namespace Baku.VMagicMirrorConfig.Test
             }));
         }
 
-        [TestCase(AccessoryType.Gltf, "")]
         [TestCase(AccessoryType.Gltf, "a.gltf,b.gltf")]
         [TestCase(AccessoryType.Gltf, "a.gltf,b.GLTF")]
-        [TestCase(AccessoryType.Gltf, "other.gltf")]
-        [TestCase(AccessoryType.Gltf, "000.png")]
         [TestCase(AccessoryType.NumberedPng, "")]
         [TestCase(AccessoryType.NumberedPng, "000.png,other.txt")]
         [TestCase(AccessoryType.NumberedPng, "a.gltf,000.png")]
@@ -176,14 +173,26 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(Directory.Exists(Destination), Is.False);
         }
 
+        [TestCase("")]
         [TestCase("other.gltf")]
-        [TestCase("private.txt")]
-        public async Task DoesNotOfferToReplaceAnotherKindOfFolder(string original)
+        [TestCase("000.png")]
+        public async Task MissingGltfPromptsRetryInsteadOfReportingMultipleModels(string files)
+        {
+            var source = CreateFolder("source", files.Split(',', StringSplitOptions.RemoveEmptyEntries));
+            var result = await _model.CopyAccessoryFolderAsync(Path.Combine(source, "a.gltf"),
+                AccessoryType.Gltf, UnexpectedConfirmation);
+            Assert.That(result, Is.EqualTo(FolderImportResult.Failed));
+            Assert.That(Directory.Exists(Destination), Is.False);
+        }
+
+        [TestCase("other.gltf", true)]
+        [TestCase("private.txt", false)]
+        public async Task DoesNotOfferToReplaceAnotherKindOfFolder(string original, bool isAccessory)
         {
             var source = CreateFolder("blink", "000.png");
             var installed = CreateFolder("Accessory/blink", original);
             var result = await _model.CopyAccessoryFolderAsync(source, AccessoryType.NumberedPng, UnexpectedConfirmation);
-            Assert.That(result, Is.EqualTo(FolderImportResult.Conflict));
+            Assert.That(result, Is.EqualTo(isAccessory ? FolderImportResult.Conflict : FolderImportResult.InvalidLocation));
             Assert.That(File.ReadAllText(Path.Combine(installed, original)), Is.EqualTo(original));
         }
 
@@ -211,9 +220,86 @@ namespace Baku.VMagicMirrorConfig.Test
                 File.WriteAllText(Path.Combine(path, "unrelated.txt"), "keep");
                 return Task.FromResult(true);
             });
-            Assert.That(result, Is.EqualTo(FolderImportResult.Conflict));
+            Assert.That(result, Is.EqualTo(FolderImportResult.InvalidLocation));
             Assert.That(File.Exists(Path.Combine(installed, "unrelated.txt")), Is.True);
             Assert.That(Directory.GetDirectories(Destination), Is.EqualTo(new[] { installed }));
+        }
+
+        [Test]
+        public async Task FileImportCleansAbandonedWorkButKeepsUnrelatedAndActiveData()
+        {
+            var stale = CreateFolder("Accessory/.import-" + Guid.NewGuid().ToString("N"),
+                "incoming/textures/hat.png", "previous/old.gltf");
+            var unknown = CreateFolder("Accessory/.import-" + Guid.NewGuid().ToString("N"),
+                "previous/old.gltf", "note.txt");
+            var unrelated = CreateFolder("Accessory/.import-mine", "incoming/keep.txt");
+            var otherTemp = Path.Combine(CreateFolder("Accessory", "my.tmp"), "my.tmp");
+            using var active = new AccessoryImportWork(Destination);
+            Directory.CreateDirectory(active.Incoming);
+            var inProgress = Path.Combine(active.Incoming, "frame.png");
+            File.WriteAllText(inProgress, "active");
+
+            Assert.That(await _model.CopyAccessoryAsync(Source("item.glb"), UnexpectedConfirmation), Is.True);
+            Assert.That(Directory.Exists(stale), Is.False);
+            Assert.That(File.Exists(Path.Combine(unknown, "previous/old.gltf")), Is.True);
+            Assert.That(File.Exists(Path.Combine(unrelated, "incoming/keep.txt")), Is.True);
+            Assert.That(File.Exists(otherTemp), Is.True);
+            Assert.That(File.ReadAllText(inProgress), Is.EqualTo("active"));
+        }
+
+        [Test]
+        public async Task FolderImportRetriesLockedCleanupOnNextImport()
+        {
+            var stale = CreateFolder("Accessory/.import-" + Guid.NewGuid().ToString("N"), "previous/old.png");
+            var source = CreateFolder("blink", "000.png");
+            using (File.OpenRead(Path.Combine(stale, "previous/old.png")))
+            {
+                Assert.That(await _model.CopyAccessoryFolderAsync(source, AccessoryType.NumberedPng, UnexpectedConfirmation),
+                    Is.EqualTo(FolderImportResult.Imported));
+                Assert.That(Directory.Exists(stale), Is.True);
+            }
+            var installed = Path.Combine(Destination, "blink");
+            Assert.That(await _model.CopyAccessoryFolderAsync(installed, AccessoryType.NumberedPng, UnexpectedConfirmation),
+                Is.EqualTo(FolderImportResult.Imported));
+            Assert.That(Directory.GetDirectories(Destination), Is.EqualTo(new[] { installed }));
+        }
+
+        [Test]
+        public async Task FailureToRemovePreviousFolderReportsFailureAndCanBeRetried()
+        {
+            var source = CreateFolder("blink", "new.png");
+            var installed = CreateFolder("Accessory/blink", "old.png");
+            var old = Path.Combine(installed, "old.png");
+            File.SetAttributes(old, FileAttributes.ReadOnly);
+            try
+            {
+                var result = await _model.CopyAccessoryFolderAsync(source, AccessoryType.NumberedPng,
+                    (_, _) => Task.FromResult(true));
+                Assert.That(result, Is.EqualTo(FolderImportResult.Failed));
+                Assert.That(File.Exists(Path.Combine(installed, "new.png")), Is.True);
+                Assert.That(Directory.GetDirectories(Destination, ".import-*"), Has.Length.EqualTo(1));
+            }
+            finally
+            {
+                foreach (var file in Directory.GetFiles(Destination, "old.png", SearchOption.AllDirectories))
+                {
+                    File.SetAttributes(file, FileAttributes.Normal);
+                }
+            }
+            var retry = await _model.CopyAccessoryFolderAsync(source, AccessoryType.NumberedPng,
+                (_, _) => Task.FromResult(true));
+            Assert.That(retry, Is.EqualTo(FolderImportResult.Imported));
+            Assert.That(Directory.GetDirectories(Destination), Is.EqualTo(new[] { installed }));
+        }
+
+        [Test]
+        public async Task CleanupDoesNotRemoveSelectedFileInsideOldWork()
+        {
+            var stale = CreateFolder("Accessory/.import-" + Guid.NewGuid().ToString("N"), "previous/old.png");
+            var source = Path.Combine(stale, "previous/old.png");
+            Assert.That(await _model.CopyAccessoryAsync(source, UnexpectedConfirmation), Is.True);
+            Assert.That(File.Exists(source), Is.True);
+            Assert.That(File.Exists(Path.Combine(Destination, "old.png")), Is.True);
         }
 
         [Test]

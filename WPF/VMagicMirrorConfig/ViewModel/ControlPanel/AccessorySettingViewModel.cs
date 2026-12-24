@@ -175,16 +175,16 @@ namespace Baku.VMagicMirrorConfig.ViewModel
                     case FolderImportResult.Conflict:
                         await ShowFileMessageAsync(LocalizedString.GetString("Accessory_FolderConflict"));
                         break;
+                    case FolderImportResult.Failed:
+                        // 置き換え後に旧データの削除で失敗した場合も一覧を更新する。
+                        await ReloadFilesAsync();
+                        await ShowFileMessageAsync(LocalizedString.GetString("Accessory_ImportRetry"));
+                        break;
                 }
-            }
-            catch (AccessoryBackupException ex)
-            {
-                await ReloadFilesAsync();
-                await ShowFileMessageAsync(LocalizedString.GetString("Accessory_BackupRemaining") + "\n" + ex.BackupPath);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                await ShowFileMessageAsync(LocalizedString.GetString("Accessory_FolderImportFailed") + "\n" + folder);
+                await ShowFileMessageAsync(LocalizedString.GetString("Accessory_ImportRetry"));
             }
             finally
             {

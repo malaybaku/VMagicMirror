@@ -286,6 +286,15 @@
 {0}
 
 フォルダにモデルと無関係なファイルやサブフォルダを含む場合はそれらもコピーされます。続行しますか？</sys:String>
+    <sys:String x:Key="Accessory_ConfirmReplaceGltf" xml:space="preserve">以下のフォルダを丸ごとコピーします。
+
+{0}
+
+以下のフォルダの現在の中身はすべて削除されます。
+
+{1}
+
+続行しますか？</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">以下のフォルダを丸ごと置き換えます。
 
 {0}

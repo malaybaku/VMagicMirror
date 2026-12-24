@@ -284,6 +284,15 @@ Facial expression tracking is temporarily disabled in this mode.</sys:String>
 {0}
 
 If the folder contains files or subfolders unrelated to the model, they will also be copied. Continue?</sys:String>
+    <sys:String x:Key="Accessory_ConfirmReplaceGltf" xml:space="preserve">This will copy the entire folder below.
+
+{0}
+
+All current contents of the following folder will be deleted.
+
+{1}
+
+Continue?</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">This will replace the entire folder below.
 
 {0}

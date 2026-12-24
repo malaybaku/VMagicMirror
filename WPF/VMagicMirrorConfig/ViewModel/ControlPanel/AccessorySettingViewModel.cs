@@ -101,7 +101,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             var extension = Path.GetExtension(dialog.FileName).ToLowerInvariant();
             if (model && extension == ".gltf")
             {
-                await ImportFolderAsync(dialog.FileName, AccessoryType.Gltf, ConfirmFolderImportAsync);
+                await ImportFolderAsync(dialog.FileName, AccessoryType.Gltf, ConfirmGltfImportAsync);
             }
             else if (extension == (model ? ".glb" : ".png"))
             {
@@ -144,14 +144,16 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             };
             if (dialog.ShowDialog(Application.Current.MainWindow) == true)
             {
-                await ImportFolderAsync(dialog.FolderName, AccessoryType.NumberedPng, ConfirmFolderImportAsync);
+                // 連番PNGで確認が必要なのは既存フォルダを置き換える場合のみ。
+                await ImportFolderAsync(dialog.FolderName, AccessoryType.NumberedPng,
+                    (_, destination) => ConfirmAsync("Accessory_ConfirmReplaceFolder", destination!));
             }
         }
 
-        private static Task<bool> ConfirmFolderImportAsync(string source, string? destinationToReplace)
+        private static Task<bool> ConfirmGltfImportAsync(string source, string? destinationToReplace)
             => destinationToReplace == null
                 ? ConfirmAsync("Accessory_ConfirmImportGltf", source)
-                : ConfirmAsync("Accessory_ConfirmReplaceFolder", destinationToReplace);
+                : ConfirmAsync("Accessory_ConfirmReplaceGltf", source, destinationToReplace);
 
         internal async Task ImportFolderAsync(string source, AccessoryType type, ConfirmFolderImport confirmImport)
         {
@@ -225,7 +227,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             }
         }
 
-        private static Task<bool> ConfirmAsync(string key, string path)
+        private static Task<bool> ConfirmAsync(string key, params string[] paths)
         {
             // MessageBoxWrapperはウィンドウがない場合もtrueを返すため、確認できないときは中止する。
             if (Application.Current?.MainWindow is not MahApps.Metro.Controls.MetroWindow)
@@ -235,7 +237,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
             return MessageBoxWrapper.Instance.ShowAsync(
                 LocalizedString.GetString("Accessory_Header"),
-                string.Format(LocalizedString.GetString(key), path),
+                string.Format(LocalizedString.GetString(key), paths),
                 MessageBoxWrapper.MessageBoxStyle.OKCancel);
         }
 

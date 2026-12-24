@@ -174,6 +174,28 @@ namespace Baku.VMagicMirrorConfig.Test
         }
 
         [Test]
+        public void FailedSwapRestoresOriginalFolder()
+        {
+            var installed = CreateFolder("Accessory/blink", "000.png", "001.png");
+            var previous = Path.Combine(_dir.FullName, "previous");
+            var missing = Path.Combine(_dir.FullName, "missing");
+            Assert.That(() => AccessoryFolder.SwapFolders(missing, installed, previous),
+                Throws.InstanceOf<IOException>());
+            Assert.That(File.ReadAllText(Path.Combine(installed, "001.png")), Is.EqualTo("001.png"));
+            Assert.That(Directory.Exists(previous), Is.False);
+        }
+
+        [Test]
+        public async Task FolderCannotReplaceAnExistingFile()
+        {
+            var source = CreateFolder("blink.png", "000.png");
+            var installed = CreateFolder("Accessory", "blink.png");
+            var result = await _model.CopyAccessoryFolderAsync(source, AccessoryType.NumberedPng, UnexpectedConfirmation);
+            Assert.That(result, Is.EqualTo(FolderImportResult.Conflict));
+            Assert.That(File.ReadAllText(Path.Combine(installed, "blink.png")), Is.EqualTo("blink.png"));
+        }
+
+        [Test]
         public void FailedFolderCopyLeavesOldFilesIntact()
         {
             var source = CreateFolder("blink", "000.png", "001.png");

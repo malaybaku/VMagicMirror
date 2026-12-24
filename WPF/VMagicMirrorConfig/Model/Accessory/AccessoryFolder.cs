@@ -95,7 +95,8 @@ namespace Baku.VMagicMirrorConfig
             CheckParents(source);
             CheckParents(new DirectoryInfo(root));
             // 作業用フォルダの作成前に列挙を完了し、コピー対象に含めない。
-            var entries = EnumerateTree(source).ToArray();
+            var entries = new List<FileSystemInfo>();
+            CheckTree(source, entries);
             // 作業用フォルダの直下にはファイルを置かず、WPF・Unityの列挙対象から外す。
             var work = Path.Combine(root, ".import-" + Guid.NewGuid().ToString("N"));
             var incoming = Path.Combine(work, "incoming");
@@ -130,23 +131,12 @@ namespace Baku.VMagicMirrorConfig
                         return FolderImportResult.Conflict;
                     }
                     CheckTree(new DirectoryInfo(destination));
-                    Directory.Move(destination, previous);
+                    SwapFolders(incoming, destination, previous);
+                    Directory.Delete(previous, recursive: true);
                 }
-                try
+                else
                 {
                     Directory.Move(incoming, destination);
-                }
-                catch
-                {
-                    if (replace)
-                    {
-                        Directory.Move(previous, destination);
-                    }
-                    throw;
-                }
-                if (replace)
-                {
-                    Directory.Delete(previous, recursive: true);
                 }
                 return FolderImportResult.Imported;
             }
@@ -165,6 +155,21 @@ namespace Baku.VMagicMirrorConfig
                 {
                     Directory.Delete(work);
                 }
+            }
+        }
+
+        // 旧フォルダは入れ替えが完了してから呼び出し側で削除する。
+        internal static void SwapFolders(string incoming, string destination, string previous)
+        {
+            Directory.Move(destination, previous);
+            try
+            {
+                Directory.Move(incoming, destination);
+            }
+            catch
+            {
+                Directory.Move(previous, destination);
+                throw;
             }
         }
 
@@ -187,13 +192,7 @@ namespace Baku.VMagicMirrorConfig
             }
         }
 
-        internal static void CheckTree(DirectoryInfo directory)
-        {
-            // 列挙だけ行い、リンクを検出した場合は削除前に中止する。
-            foreach (var _ in EnumerateTree(directory)) { }
-        }
-
-        private static IEnumerable<FileSystemInfo> EnumerateTree(DirectoryInfo directory)
+        internal static void CheckTree(DirectoryInfo directory, List<FileSystemInfo>? entries = null)
         {
             var pending = new Stack<DirectoryInfo>();
             pending.Push(directory);
@@ -202,7 +201,7 @@ namespace Baku.VMagicMirrorConfig
                 foreach (var entry in folder.EnumerateFileSystemInfos())
                 {
                     RejectLink(entry);
-                    yield return entry;
+                    entries?.Add(entry);
                     if (entry is DirectoryInfo child)
                     {
                         pending.Push(child);

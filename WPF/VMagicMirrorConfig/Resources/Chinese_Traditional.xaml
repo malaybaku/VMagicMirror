@@ -268,8 +268,10 @@
 
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">配件</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">可匯入 PNG 圖片和 GLB 模型。
-若為 PNG 序列或 glTF，請複製整個資料夾。</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">可以為虛擬角色裝上配件。
+- 按一下「匯入」即可新增 PNG 圖片或 GLB 格式的 3D 模型。
+- 也可以使用 PNG 序列等，但需要手動將檔案放入指定的資料夾。
+  詳情請參閱「查看詳細資訊…」。</sys:String>
     <sys:String x:Key="Accessory_Import">匯入</sys:String>
     <sys:String x:Key="Accessory_ImportDuplicates">已略過下列檔案，因為已有同名檔案。</sys:String>
     <sys:String x:Key="Accessory_ImportFailed">無法匯入下列檔案。</sys:String>

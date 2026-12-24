@@ -268,8 +268,10 @@
 
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">饰品</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">可导入 PNG 图片和 GLB 模型。
-对于 PNG 序列和 glTF，请复制整个文件夹。</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">可以为虚拟形象佩戴饰品。
+- 点击「导入」可添加 PNG 图片或 GLB 格式的 3D 模型。
+- 也可以使用 PNG 序列等，但需要手动将文件放入指定文件夹。
+  详情请点击「查看详情…」。</sys:String>
     <sys:String x:Key="Accessory_Import">导入</sys:String>
     <sys:String x:Key="Accessory_ImportDuplicates">已跳过以下文件，因为已存在同名文件。</sys:String>
     <sys:String x:Key="Accessory_ImportFailed">无法导入以下文件。</sys:String>

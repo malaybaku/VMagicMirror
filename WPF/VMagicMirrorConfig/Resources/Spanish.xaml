@@ -269,8 +269,10 @@ En este modo se desactiva temporalmente el seguimiento de expresiones.</sys:Stri
 
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">Accesorios</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">Importa imágenes PNG y modelos GLB.
-Para secuencias PNG o modelos glTF, copia la carpeta entera.</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">Puedes ponerle accesorios a tu avatar.
+- Usa «Importar» para añadir imágenes PNG o modelos 3D en GLB.
+- Para usar secuencias PNG y otros accesorios similares, debes colocar los archivos manualmente en la carpeta indicada.
+  Haz clic en «Ver más…» para consultar los detalles.</sys:String>
     <sys:String x:Key="Accessory_Import">Importar</sys:String>
     <sys:String x:Key="Accessory_ImportDuplicates">Se omitieron estos archivos porque ya existen otros con el mismo nombre.</sys:String>
     <sys:String x:Key="Accessory_ImportFailed">No se pudieron importar los siguientes archivos.</sys:String>

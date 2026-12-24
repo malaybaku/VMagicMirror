@@ -19,6 +19,8 @@ v5.5.0以降をお使いの場合は、[レイアウトの「デバイスの見�
 
 VMagicMirrorを起動する前に、`(マイドキュメント)\VMagicMirror_Files\Textures` フォルダにPNG画像を置きます。差し替えたい画像だけを、次のファイル名で用意してください。
 
+<div class="doc-ul" markdown="1">
+
 * キーボードのキー画像: `key.png`
 * タッチパッド: `pad.png`
 * ゲームパッド: `gamepad_body.png`
@@ -33,6 +35,8 @@ VMagicMirrorを起動する前に、`(マイドキュメント)\VMagicMirror_Fil
 * マンガ風エフェクトのマウスクリック: `manga_click.png`
 * マンガ風エフェクトのゲームパッドボタン押下: `manga_gamepad_button.png`
 * マンガ風エフェクトのスティック操作: `manga_gamepad_stick.png`
+
+</div>
 
 VMagicMirrorを起動すると画像が反映されます。標準の画像に戻すには、該当するファイルを別の場所に移してからVMagicMirrorを再起動します。
 

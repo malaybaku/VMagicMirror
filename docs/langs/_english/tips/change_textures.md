@@ -20,6 +20,8 @@ For v5.5.0 and later, see [Device appearance on the Layout tab](../../docs/layou
 
 Before starting VMagicMirror, place your PNG files in `(My Documents)\VMagicMirror_Files\Textures`. Use the file names below for the images you want to replace. You can leave out any images you want to keep at their defaults.
 
+<div class="doc-ul" markdown="1">
+
 * Keyboard key image: `key.png`
 * Touchpad: `pad.png`
 * Gamepad body: `gamepad_body.png`
@@ -34,6 +36,8 @@ Before starting VMagicMirror, place your PNG files in `(My Documents)\VMagicMirr
 * Manga effect mouse click: `manga_click.png`
 * Manga effect gamepad button: `manga_gamepad_button.png`
 * Manga effect gamepad stick: `manga_gamepad_stick.png`
+
+</div>
 
 Start VMagicMirror to apply the images. To restore a default image, move the corresponding file out of the folder and restart VMagicMirror.
 

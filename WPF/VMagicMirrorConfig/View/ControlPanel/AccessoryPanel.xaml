@@ -58,7 +58,7 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <Button HorizontalAlignment="Left"
-                                Style="{StaticResource MaterialDesignRaisedButton}"
+                                Style="{StaticResource MaterialDesignOutlinedButton}"
                                 Padding="8,0"
                                 Command="{Binding ImportFilesCommand}">
                             <StackPanel Style="{StaticResource IconTextSetStackPanel}">

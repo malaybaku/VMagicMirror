@@ -51,14 +51,6 @@
             <Setter Property="Width" Value="20"/>
             <Setter Property="Height" Value="20"/>
         </Style>
-        <Style TargetType="ToggleButton" x:Key="ViewOnOffToggleButton"
-               BasedOn="{StaticResource MaterialDesignFlatPrimaryToggleButton}"
-               >
-            <Setter Property="Width" Value="20"/>
-            <Setter Property="Height" Value="20"/>
-            <Setter Property="Margin" Value="2"/>
-            <Setter Property="md:ShadowAssist.ShadowDepth" Value="Depth1"/>
-        </Style>
         <Style TargetType="TextBlock" x:Key="BulletItemText">
             <Setter Property="Margin" Value="10,0"/>
             <Setter Property="FontSize" Value="12"/>

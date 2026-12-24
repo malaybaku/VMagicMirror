@@ -14,6 +14,7 @@
         <vm:EffectSettingViewModel />
     </UserControl.DataContext>
     <UserControl.Resources>
+        <view:BooleanReverseConverter x:Key="BooleanReverseConverter"/>
         <view:WhiteSpaceStringToNullConverter x:Key="WhiteSpaceStringToNullConverter"/>
         <view:AntiAliasStyleToTextConverter x:Key="AntiAliasStyleToTextConverter"/>
         <view:AvailableFramerateToTextConverter x:Key="AvailableFramerateToTextConverter"/>
@@ -352,8 +353,7 @@
 
                     </Grid>
 
-                    <md:Card md:ShadowAssist.ShadowDepth="Depth1" 
-                             Margin="5,10" 
+                    <md:Card Margin="5,10"
                              Padding="0">
                         <Expander Header="{DynamicResource Shadow_FixedShadow_Header}"
                                   IsExpanded="False"
@@ -365,7 +365,7 @@
                                           IsChecked="{Binding EnableFixedShadowAlways.Value}"
                                           />
                                 <CheckBox Margin="20,5,10,5"
-                                          IsEnabled="{Binding EnableFixedShadowAlways.Value, Converter={StaticResource InvertBooleanConverter}}"
+                                          IsEnabled="{Binding EnableFixedShadowAlways.Value, Converter={StaticResource BooleanReverseConverter}}"
                                           Content="{DynamicResource Shadow_FixedShadow_UseOnLocomotion}"
                                           IsChecked="{Binding EnableFixedShadowWhenLocomotionActive.Value}"
                                           />

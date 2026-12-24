@@ -275,6 +275,11 @@
     <sys:String x:Key="Accessory_ImportModel">GLB / glTF</sys:String>
     <sys:String x:Key="Accessory_SelectFile">選取檔案…</sys:String>
     <sys:String x:Key="Accessory_SelectFolder">選取資料夾…</sys:String>
+    <sys:String x:Key="Accessory_ConfirmImportGltf" xml:space="preserve">將複製所選 .gltf 檔案所在的整個資料夾。
+
+{0}
+
+所有檔案和子資料夾都會被複製，包括與模型無關的內容。是否繼續？</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">將替換以下整個資料夾。
 
 {0}

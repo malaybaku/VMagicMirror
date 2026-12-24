@@ -275,6 +275,11 @@
     <sys:String x:Key="Accessory_ImportModel">GLB / glTF</sys:String>
     <sys:String x:Key="Accessory_SelectFile">파일 선택…</sys:String>
     <sys:String x:Key="Accessory_SelectFolder">폴더 선택…</sys:String>
+    <sys:String x:Key="Accessory_ConfirmImportGltf" xml:space="preserve">선택한 .gltf 파일이 있는 폴더 전체를 복사합니다.
+
+{0}
+
+모델과 관련 없는 파일과 하위 폴더까지 모두 복사됩니다. 계속하시겠습니까?</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">다음 폴더 전체를 교체합니다.
 
 {0}

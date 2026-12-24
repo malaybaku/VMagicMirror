@@ -276,6 +276,11 @@ En este modo se desactiva temporalmente el seguimiento de expresiones.</sys:Stri
     <sys:String x:Key="Accessory_ImportModel">GLB / glTF</sys:String>
     <sys:String x:Key="Accessory_SelectFile">Elegir archivo…</sys:String>
     <sys:String x:Key="Accessory_SelectFolder">Elegir carpeta…</sys:String>
+    <sys:String x:Key="Accessory_ConfirmImportGltf" xml:space="preserve">Se copiará toda la carpeta que contiene el archivo .gltf seleccionado.
+
+{0}
+
+Se copiarán todos los archivos y subcarpetas, incluso los que no estén relacionados con el modelo. ¿Quieres continuar?</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">Se reemplazará por completo la siguiente carpeta.
 
 {0}

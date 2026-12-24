@@ -33,25 +33,29 @@ Please see [Get GLB Data](../../tips/get_glb_data) tips about how to get those 3
 #### Usage
 {: .doc-sec2 }
 
-**Add PNG images and GLB models**
+**Add an accessory**
 
-On the `Accessory` tab of the control panel, click `Import` and select one file.
-VMagicMirror copies it to `Documents\VMagicMirror_Files\Accessory` and refreshes the list automatically.
-
-To update an image or model, import the edited file with the same name.
-Check the destination path and click `OK` to replace the file while keeping its display name, placement, and visibility.
-If you edited the file directly in the `Accessory` folder, click `Reload`.
-
-**Add a PNG sequence or glTF model**
-
-Click `Open Folder` to open the `Accessory` folder. Copy one entire folder per accessory into it, then click `Reload`.
+On the `Accessory` tab of the control panel, click `Import` and choose the accessory type.
 
 <div class="doc-ul" markdown="1">
 
-- For a PNG sequence, include only PNG images named in playback order, such as `000.png` and `001.png`.
-- For a glTF model, include one `.gltf` file and all the files it references, such as textures and `.bin` files. Keep the folder structure intact.
+- `PNG image or GLB model` — Select one `.png` or `.glb` file.
+- `glTF model` — Select a folder with exactly one `.gltf` file at the top level. Include all files the model references, such as textures and `.bin` files, and keep the folder structure intact.
+- `PNG sequence` — Select a folder with images named in playback order, such as `000.png` and `001.png`. The top level must contain at least one `.png` file and no other file types.
 
 </div>
+
+VMagicMirror copies the selected file or folder to `Documents\VMagicMirror_Files\Accessory` and refreshes the list automatically.
+Use a separate folder for each accessory because the import includes everything in the selected folder.
+
+**Replace an accessory**
+
+Import the edited file or folder with the same name. Check the destination path and click `OK` to keep the accessory's display name, placement, and visibility.
+
+**Replacing a folder removes all of its previous contents.** Any old frames or other files missing from the new folder will be removed.
+You can only replace a folder that VMagicMirror recognizes as an accessory of the same type.
+
+If you use `Open Folder` to add or edit files directly in the `Accessory` folder, click `Reload` afterward.
 
 **Delete an accessory**
 

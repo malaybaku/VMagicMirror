@@ -19,9 +19,9 @@
     TitleCharacterCasing="Normal"
     ShowDialogsOverTitleBar="False"
     WindowTransitionsEnabled="False"
-    WindowTitleBrush="{StaticResource PrimaryHueMidBrush}"
-    NonActiveWindowTitleBrush="{StaticResource PrimaryHueMidBrush}"
-    Background="{StaticResource MaterialDesignBackground}"
+    WindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+    NonActiveWindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+    Background="{DynamicResource MaterialDesign.Brush.Card.Background}"
     d:DataContext="{d:DesignInstance vm:ColorEditViewModel}">
 
     <Grid Margin="14">
@@ -55,7 +55,7 @@
 
         <Border Grid.Row="0"
                 Height="24"
-                BorderBrush="{StaticResource MaterialDesignToolForeground}"
+                BorderBrush="{DynamicResource MaterialDesign.Brush.ToolBar.Item.Foreground}"
                 BorderThickness="1"
                 CornerRadius="0"
                 Margin="0,0,0,10">

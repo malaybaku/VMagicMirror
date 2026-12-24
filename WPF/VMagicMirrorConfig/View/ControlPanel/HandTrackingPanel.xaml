@@ -195,7 +195,7 @@
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" 
                                Text="{DynamicResource HandTracking_DetectionResult_Notice}"
-                               Foreground="{StaticResource MaterialDesignBodyLight}"
+                               Foreground="{DynamicResource MaterialDesign.Brush.ForegroundLight}"
                                Opacity="{Binding EnableSendHandTrackingResult.Value,
                                                  Converter={StaticResource BooleanToOpacityConverter}}"
                                TextWrapping="Wrap"

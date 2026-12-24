@@ -338,7 +338,7 @@
                               Width="20" Margin="5,0"
                               IsChecked="{Binding IsActive.Value}"
                               />
-                    <TextBlock Foreground="{StaticResource MaterialDesignBody}" 
+                    <TextBlock Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
                                Style="{StaticResource {x:Type TextBlock}}"
                                Text="{Binding DisplayName.Value, FallbackValue=BuddyName}"/>
 

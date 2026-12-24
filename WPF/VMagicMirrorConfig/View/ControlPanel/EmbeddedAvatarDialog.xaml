@@ -4,7 +4,7 @@
     xmlns:metro="http://metro.mahapps.com/winfx/xaml/controls"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
     HorizontalContentAlignment="Stretch" DialogContentMargin="0" Padding="0" Margin="0">
-    <Grid Background="{StaticResource MaterialDesignBackground}" MaxHeight="510">
+    <Grid Background="{DynamicResource MaterialDesign.Brush.Card.Background}" MaxHeight="510">
         <Grid.Resources>
             <BooleanToVisibilityConverter x:Key="HasSourceVisibility"/>
         </Grid.Resources>

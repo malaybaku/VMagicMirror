@@ -60,7 +60,7 @@
                 <TextBlock Margin="5,0">
                     <Hyperlink Command="{Binding OpenChangeLogPageCommand}"
                                ToolTip="{DynamicResource URL_changelog}"
-                               Foreground="{StaticResource PrimaryHueMidBrush}"
+                               Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
                                >
                         <Run Text="changelog" />
                     </Hyperlink>

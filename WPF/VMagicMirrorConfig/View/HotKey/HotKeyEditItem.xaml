@@ -63,7 +63,7 @@
                    Margin="10,5,0,5"
                    Visibility="{Binding HasInvalidValue.Value, 
                                         Converter={StaticResource BooleanToVisibilityConverter}}"
-                   Foreground="{StaticResource MaterialDesignValidationErrorBrush}"
+                   Foreground="{DynamicResource MaterialDesign.Brush.ValidationError}"
                    Text="{DynamicResource Hotkey_Invalid_Key_Notice}"/>
     </Grid>
 </UserControl>

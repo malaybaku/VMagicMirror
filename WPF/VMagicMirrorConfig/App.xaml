@@ -16,9 +16,9 @@
                 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Light.Blue.xaml" />
 
                 <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Light.xaml" />
-                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Defaults.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign2.Defaults.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Primary/MaterialDesignColor.Blue.xaml" />
-                <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Accent/MaterialDesignColor.Yellow.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Secondary/MaterialDesignColor.Yellow.xaml" />
 
                 <ResourceDictionary Source="pack://application:,,,/Dragablz;component/Themes/materialdesign.xaml"/>
             </ResourceDictionary.MergedDictionaries>
@@ -26,8 +26,18 @@
             <!-- MahApps は背景の表示完了後にダイアログを開くため、本体のフェードイン（約200ms）だけ残す。 -->
             <Storyboard x:Key="InstantDialogOverlay" Duration="0:0:0"/>
 
-            <SolidColorBrush x:Key="SecondaryAccentBrush" Color="{StaticResource Accent400}"/>
-            <SolidColorBrush x:Key="SecondaryAccentForegroundBrush" Color="{StaticResource Accent400Foreground}"/>
+            <!-- Dragablz の Alternate スタイルが参照する旧キー。選択線、通常時とホバー時の文字色、枠に使用。 -->
+            <SolidColorBrush x:Key="PrimaryHueMidBrush" Color="{StaticResource Primary500}"/>
+            <SolidColorBrush x:Key="MaterialDesignColumnHeader"
+                             Color="{Binding Color, Source={StaticResource MaterialDesign.Brush.Header.Foreground}}"/>
+            <SolidColorBrush x:Key="MaterialDesignBody"
+                             Color="{Binding Color, Source={StaticResource MaterialDesign.Brush.Foreground}}"/>
+            <SolidColorBrush x:Key="MaterialDesignPaper"
+                             Color="{Binding Color, Source={StaticResource MaterialDesign.Brush.Background}}"/>
+
+            <!-- 旧テーマで使い分けていた黄を維持する。 -->
+            <SolidColorBrush x:Key="SecondaryAccentBrush" Color="{StaticResource Secondary400}"/>
+            <SolidColorBrush x:Key="InstallPathWarningBackground" Color="{StaticResource Secondary700}"/>
 
             <Color x:Key="BorderDarkColor">#5B5B5B</Color>
                            
@@ -103,7 +113,7 @@
             </Style>
             
             <Style TargetType="{x:Type md:Card}" BasedOn="{StaticResource {x:Type md:Card}}">
-                <Setter Property="md:ShadowAssist.ShadowDepth" Value="Depth1"/>
+                <Setter Property="md:ElevationAssist.Elevation" Value="Dp2"/>
                 <Setter Property="Margin" Value="10,5"/>
                 <Setter Property="Padding" Value="10"/>
             </Style>
@@ -138,7 +148,7 @@
                 <Setter Property="Content">
                     <Setter.Value>
                         <md:PackIcon Kind="Refresh" 
-                                     Foreground="{StaticResource PrimaryHueMidBrush}"
+                                     Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
                                      />
                     </Setter.Value>
                 </Setter>
@@ -225,7 +235,7 @@
                 <Setter Property="Height" Value="16"/>
                 <Setter Property="Margin" Value="0,0,4,0"/>
                 <Setter Property="VerticalAlignment" Value="Center"/>
-                <Setter Property="Foreground" Value="{StaticResource PrimaryHueMidBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary}"/>
                 <Setter Property="Kind" Value="Pencil" />
             </Style>
 

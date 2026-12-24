@@ -138,7 +138,7 @@
                                                     Converter={StaticResource BooleanToVisibilityConverter}}"
                                Margin="20,5,20,10"
                                TextWrapping="Wrap"
-                               Foreground="{StaticResource MaterialDesignValidationErrorBrush}"
+                               Foreground="{DynamicResource MaterialDesign.Brush.ValidationError}"
                                />
                 </StackPanel>
             </Border>

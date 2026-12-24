@@ -277,7 +277,7 @@
                                                       FallbackValue=Collapsed}"
                                  ToolTip="{DynamicResource Motion_Face_FolderMaybeIncorrect_Tooltip}"
                                  HorizontalAlignment="Center"
-                                 Background="{StaticResource SecondaryHueMidBrush}" Padding="3">
+                                 Background="{DynamicResource InstallPathWarningBackground}" Padding="3">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
                                 <TextBlock Text="{DynamicResource Motion_Face_FolderMaybeIncorrect_Header}" 
                                            FontWeight="Bold"
@@ -286,7 +286,7 @@
                                              Margin="0,0,5,0"
                                              VerticalAlignment="Center"
                                              Kind="HelpCircleOutline"
-                                             Foreground="{StaticResource PrimaryHueMidBrush}"
+                                             Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
                                              />
                             </StackPanel>
                         </md:Card>

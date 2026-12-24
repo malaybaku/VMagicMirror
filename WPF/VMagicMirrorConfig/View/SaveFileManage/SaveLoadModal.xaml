@@ -13,7 +13,7 @@
     <UserControl.Resources>
         <view:BooleanReverseToVisibilityConverter x:Key="BooleanReverseToVisibilityConverter"/>
     </UserControl.Resources>
-    <Grid Background="{StaticResource MaterialDesignBackground}"
+    <Grid Background="{DynamicResource MaterialDesign.Brush.Card.Background}"
           HorizontalAlignment="Stretch">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -84,7 +84,7 @@
                                            Visibility="Collapsed"
                                            />
                                 <Rectangle Width="5" HorizontalAlignment="Left"
-                                   Fill="{DynamicResource PrimaryHueLightBrush}"
+                                   Fill="{DynamicResource MaterialDesign.Brush.Primary.Light}"
                                    Visibility="{Binding IsCurrent, Converter={StaticResource BooleanToVisibilityConverter}}"
                                    />
 
@@ -103,20 +103,20 @@
                                             Grid.Row="0" Grid.Column="0"
                                             FontSize="11"
                                             FontWeight="Normal"
-                                            Foreground="{StaticResource MaterialDesignBody}"
+                                            Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
                                             Text="{Binding IndexString}"
                                             />
                                     <TextBlock
                                             Grid.Row="0" Grid.Column="1"
                                             FontSize="11"
                                             FontWeight="Normal"
-                                            Foreground="{StaticResource MaterialDesignBody}"
+                                            Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
                                             Text="{Binding LastUpdatedDateOrDash}"
                                             />
                                     <TextBlock 
                                             Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
                                             Margin="10,0"
-                                            Foreground="{StaticResource MaterialDesignBody}"
+                                            Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
                                             Text="{Binding ModelNameWithPrefix}"
                                             />
                                     <TextBlock 
@@ -124,7 +124,7 @@
                                             Margin="80,0,10,0"
                                             FontSize="11"
                                             FontWeight="Normal"
-                                            Foreground="{StaticResource MaterialDesignBodyLight}"
+                                            Foreground="{DynamicResource MaterialDesign.Brush.ForegroundLight}"
                                             Text="{Binding ModelNameSubTitle}"
                                             />
                                 </Grid>

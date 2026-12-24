@@ -46,7 +46,7 @@
                     <CheckBox Style="{StaticResource MahApps.Styles.CheckBox}"
                               Width="20" Margin="5,0"
                               IsChecked="{Binding IsVisible.Value}"/>
-                    <TextBlock Foreground="{StaticResource MaterialDesignBody}"
+                    <TextBlock Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
                                TextTrimming="CharacterEllipsis"
                                Text="{Binding Name.Value, FallbackValue=AccessoryName}"/>
                 </DockPanel>
@@ -59,7 +59,7 @@
                     CommandParameter="{Binding File}">
                 <Button.Style>
                     <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
-                        <Setter Property="Foreground" Value="{StaticResource MaterialDesignBody}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Foreground}"/>
                         <Setter Property="Opacity" Value="0.5"/>
                         <Style.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">

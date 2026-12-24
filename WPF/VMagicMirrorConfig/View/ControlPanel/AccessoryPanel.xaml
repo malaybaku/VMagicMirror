@@ -154,7 +154,7 @@
                     </Grid>
 
                     <Border Margin="5"
-                            BorderBrush="{StaticResource MaterialDesignToolForeground}"
+                            BorderBrush="{DynamicResource MaterialDesign.Brush.ToolBar.Item.Foreground}"
                             BorderThickness="1">
                         <ItemsControl ItemsSource="{Binding Items}"
                                       Margin="1,0">

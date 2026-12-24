@@ -210,7 +210,7 @@
                                                   Converter={StaticResource BooleanToVisibilityConverter}}"
                              ToolTip="{DynamicResource Motion_Face_FolderMaybeIncorrect_Tooltip}"
                              HorizontalAlignment="Center"
-                             Background="{StaticResource SecondaryHueMidBrush}" Padding="5">
+                             Background="{DynamicResource InstallPathWarningBackground}" Padding="5">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
                             <TextBlock Text="{DynamicResource Motion_Face_FolderMaybeIncorrect_Header}" 
                                        FontWeight="Bold"
@@ -218,7 +218,7 @@
                             <md:PackIcon Width="20" Height="20" Margin="0,0,5,0"
                                          VerticalAlignment="Center"
                                          Kind="HelpCircleOutline"
-                                         Foreground="{StaticResource PrimaryHueMidBrush}"
+                                         Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
                                          />
                         </StackPanel>
                     </md:Card>

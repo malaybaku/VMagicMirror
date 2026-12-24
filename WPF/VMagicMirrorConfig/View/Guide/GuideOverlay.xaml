@@ -22,7 +22,7 @@
                         Style="{StaticResource MaterialDesignFlatButton}" Padding="8,0"
                         Content="{DynamicResource Guide_Exit}"/>
                 <md:PackIcon Kind="CompassOutline" VerticalAlignment="Center" Width="21" Height="21"
-                             Foreground="{StaticResource PrimaryHueMidBrush}" Margin="0,0,8,0"/>
+                             Foreground="{DynamicResource MaterialDesign.Brush.Primary}" Margin="0,0,8,0"/>
                 <TextBlock x:Name="Heading" Margin="0" FontSize="16" FontWeight="SemiBold"
                            Foreground="#1C273A" TextWrapping="Wrap"/>
             </DockPanel>
@@ -44,7 +44,7 @@
                         Content="{DynamicResource Guide_KeepMotion}" Click="OnForward"/>
             </StackPanel>
             <TextBlock x:Name="StandingHint" Margin="0,0,0,16" FontSize="14" TextWrapping="Wrap">
-                <Hyperlink Click="OnTryStanding" Foreground="{StaticResource PrimaryHueMidBrush}">
+                <Hyperlink Click="OnTryStanding" Foreground="{DynamicResource MaterialDesign.Brush.Primary}">
                     <Run Text="{DynamicResource Guide_TryStanding}"/>
                 </Hyperlink>
             </TextBlock>
@@ -54,12 +54,12 @@
                         Content="{DynamicResource Guide_UseCamera}" Click="OnChooseTracker"/>
             </StackPanel>
             <TextBlock x:Name="TrackerHelp" Margin="0,0,0,16" FontSize="14" TextWrapping="Wrap">
-                <Hyperlink x:Name="TrackerLink" Foreground="{StaticResource PrimaryHueMidBrush}">
+                <Hyperlink x:Name="TrackerLink" Foreground="{DynamicResource MaterialDesign.Brush.Primary}">
                     <Run Text="{DynamicResource Guide_TrackerHelp}"/>
                 </Hyperlink>
             </TextBlock>
             <TextBlock x:Name="GuideHelp" Margin="0,0,0,16" FontSize="14" TextWrapping="Wrap">
-                <Hyperlink x:Name="GuideHelpLink" Foreground="{StaticResource PrimaryHueMidBrush}">
+                <Hyperlink x:Name="GuideHelpLink" Foreground="{DynamicResource MaterialDesign.Brush.Primary}">
                     <Run Text="{DynamicResource Guide_OpenHelp}"/>
                 </Hyperlink>
             </TextBlock>
@@ -75,7 +75,7 @@
                                 <Grid x:Name="PART_Track">
                                     <Border Background="#DCE6F0" CornerRadius="2.5"/>
                                     <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="2.5"
-                                            Background="{StaticResource PrimaryHueMidBrush}"/>
+                                            Background="{DynamicResource MaterialDesign.Brush.Primary}"/>
                                 </Grid>
                             </ControlTemplate>
                         </ProgressBar.Template>

@@ -269,8 +269,9 @@
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">액세서리</sys:String>
     <sys:String x:Key="Accessory_Instruction" xml:space="preserve">아바타에 액세서리를 착용할 수 있습니다.
-- ‘가져오기’로 PNG 이미지나 GLB 형식의 3D 모델을 추가하세요.
-- PNG 시퀀스 등을 사용하려면 지정된 폴더에 파일을 수동으로 넣어야 합니다.
+
+- ‘가져오기’로 .png 또는 .glb 파일을 추가할 수 있습니다.
+- 파일을 수동으로 배치하면 PNG 시퀀스 등도 쓸 수 있습니다.
   자세한 내용은 ‘자세히…’를 클릭하세요.</sys:String>
     <sys:String x:Key="Accessory_Import">가져오기</sys:String>
     <sys:String x:Key="Accessory_ImportDuplicates">같은 이름의 파일이 있어 다음 파일을 건너뛰었습니다.</sys:String>

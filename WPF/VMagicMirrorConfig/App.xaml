@@ -154,7 +154,10 @@
                 </Setter>
             </Style>
                        
-            <Style TargetType="{x:Type Expander}" BasedOn="{StaticResource MaterialDesignExpander}"/>
+            <Style TargetType="{x:Type Expander}" BasedOn="{StaticResource MaterialDesignExpander}">
+                <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Card.Background}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign.Brush.Separator.Background}"/>
+            </Style>
 
             <Style x:Key="VmmComboBoxItemStyle" TargetType="ComboBoxItem" BasedOn="{StaticResource MaterialDesignComboBoxItemStyle}">
                 <Setter Property="Padding" Value="3"/>

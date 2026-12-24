@@ -353,27 +353,21 @@
 
                     </Grid>
 
-                    <md:Card Margin="5,10"
-                             Padding="0">
-                        <Expander Header="{DynamicResource Shadow_FixedShadow_Header}"
-                                  IsExpanded="False"
-                                  >
-                            <StackPanel IsEnabled="{Binding EnableShadow.Value}">
-
-                                <CheckBox Margin="10,5"
-                                          Content="{DynamicResource Shadow_FixedShadow_UseAlways}"
-                                          IsChecked="{Binding EnableFixedShadowAlways.Value}"
-                                          />
-                                <CheckBox Margin="20,5,10,5"
-                                          IsEnabled="{Binding EnableFixedShadowAlways.Value, Converter={StaticResource BooleanReverseConverter}}"
-                                          Content="{DynamicResource Shadow_FixedShadow_UseOnLocomotion}"
-                                          IsChecked="{Binding EnableFixedShadowWhenLocomotionActive.Value}"
-                                          />
-                            </StackPanel>
-                        </Expander>
-
-
-                    </md:Card>
+                    <Expander Header="{DynamicResource Shadow_FixedShadow_Header}"
+                              Margin="5,10"
+                              IsExpanded="False">
+                        <StackPanel IsEnabled="{Binding EnableShadow.Value}">
+                            <CheckBox Margin="10,5"
+                                      Content="{DynamicResource Shadow_FixedShadow_UseAlways}"
+                                      IsChecked="{Binding EnableFixedShadowAlways.Value}"
+                                      />
+                            <CheckBox Margin="20,5,10,5"
+                                      IsEnabled="{Binding EnableFixedShadowAlways.Value, Converter={StaticResource BooleanReverseConverter}}"
+                                      Content="{DynamicResource Shadow_FixedShadow_UseOnLocomotion}"
+                                      IsChecked="{Binding EnableFixedShadowWhenLocomotionActive.Value}"
+                                      />
+                        </StackPanel>
+                    </Expander>
                 </StackPanel>
             </Border>
 

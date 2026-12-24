@@ -51,7 +51,8 @@ namespace Baku.VMagicMirror
         private void Start()
         {
             if (_leftMesh == null) return;
-            var projection = new KeyboardTextureProjection(_leftMesh, _rightMesh);
+            var projection = new KeyboardTextureProjection(
+                _leftMesh, GetComponent<MeshFilter>(), _rightMesh, rightHandMeshFilter);
             var material = _textures.GetMaterial(DeviceTexture.Key);
             _textures.EntireKeyboardTexture
                 .Subscribe(texture => projection.Apply(material, texture))

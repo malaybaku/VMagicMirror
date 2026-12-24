@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Windows.Forms;
 using Baku.VMagicMirror.IK;
+using Deform;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -224,13 +225,16 @@ namespace Baku.VMagicMirror.Tests
             }
         }
 
-        [Test]
-        public void TextureProjectionUsesOneAvatarFacingRectangleAndRestoresKeyUvs()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void TextureProjectionUsesOneAvatarFacingRectangleAndRestoresKeyUvs(bool deform)
         {
             // 2:1の矩形を左右に分ける。キー間の隙間にも画像上の距離がある。
             var keyUv = new[] { Vector2.zero, Vector2.one };
             var left = new Mesh { vertices = new[] { new Vector3(-2, 1, 0), new Vector3(-1, 0, 2) }, uv = keyUv };
             var right = new Mesh { vertices = new[] { new Vector3(1, 0, 0), new Vector3(2, 1, 2) }, uv = keyUv };
+            var leftFilter = new GameObject("Left").AddComponent<MeshFilter>();
+            var rightFilter = new GameObject("Right").AddComponent<MeshFilter>();
             var material = new Material(Resources.Load<Material>("Materials/Key"));
             var square = new Texture2D(4, 4);
             var wide = new Texture2D(8, 2);
@@ -238,10 +242,24 @@ namespace Baku.VMagicMirror.Tests
             {
                 left.RecalculateBounds();
                 right.RecalculateBounds();
-                var projection = new KeyboardTextureProjection(left, right);
+                leftFilter.sharedMesh = left;
+                rightFilter.sharedMesh = right;
+                if (deform)
+                {
+                    foreach (var filter in new[] { leftFilter, rightFilter })
+                    {
+                        var magnet = filter.gameObject.AddComponent<MagnetDeformer>();
+                        var deformable = filter.gameObject.AddComponent<Deformable>();
+                        deformable.AddDeformer(magnet);
+                        Assert.That(filter.sharedMesh, Is.Not.SameAs(deformable.GetOriginalMesh()));
+                    }
+                }
+                var projection = new KeyboardTextureProjection(left, leftFilter, right, rightFilter);
                 projection.Apply(material, square);
                 Assert.That(left.uv, Is.EqualTo(new[] { Vector2.zero, new Vector2(0.25f, 1) }));
                 Assert.That(right.uv, Is.EqualTo(new[] { new Vector2(0.75f, 0), Vector2.one }));
+                Assert.That(leftFilter.sharedMesh.uv, Is.EqualTo(left.uv));
+                Assert.That(rightFilter.sharedMesh.uv, Is.EqualTo(right.uv));
                 Assert.That(material.mainTextureScale, Is.EqualTo(new Vector2(1, 0.5f)));
                 Assert.That(material.mainTextureOffset, Is.EqualTo(new Vector2(0, 0.25f)));
 
@@ -249,14 +267,31 @@ namespace Baku.VMagicMirror.Tests
                 Assert.That(material.mainTextureScale, Is.EqualTo(new Vector2(0.5f, 1)));
                 Assert.That(material.mainTextureOffset, Is.EqualTo(new Vector2(0.25f, 0)));
 
+                if (deform)
+                {
+                    var deformable = leftFilter.GetComponent<Deformable>();
+                    leftFilter.GetComponent<MagnetDeformer>().Factor = 1f;
+                    deformable.ForceImmediateUpdate();
+                    Assert.That(leftFilter.sharedMesh.vertices, Is.Not.EqualTo(left.vertices));
+                    Assert.That(leftFilter.sharedMesh.uv, Is.EqualTo(left.uv));
+                    // 再有効化で描画用メッシュが作り直されても、次の切り替えが反映される。
+                    deformable.enabled = false;
+                    deformable.enabled = true;
+                    Assert.That(leftFilter.sharedMesh.uv, Is.EqualTo(left.uv));
+                }
+
                 projection.Apply(material, null);
                 Assert.That(left.uv, Is.EqualTo(keyUv));
                 Assert.That(right.uv, Is.EqualTo(keyUv));
+                Assert.That(leftFilter.sharedMesh.uv, Is.EqualTo(keyUv));
+                Assert.That(rightFilter.sharedMesh.uv, Is.EqualTo(keyUv));
                 Assert.That(material.mainTextureScale, Is.EqualTo(Vector2.one));
                 Assert.That(material.mainTextureOffset, Is.EqualTo(Vector2.zero));
             }
             finally
             {
+                Object.DestroyImmediate(leftFilter.gameObject);
+                Object.DestroyImmediate(rightFilter.gameObject);
                 Object.DestroyImmediate(left);
                 Object.DestroyImmediate(right);
                 Object.DestroyImmediate(material);

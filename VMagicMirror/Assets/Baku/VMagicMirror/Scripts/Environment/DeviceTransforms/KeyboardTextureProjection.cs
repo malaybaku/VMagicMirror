@@ -10,13 +10,13 @@ namespace Baku.VMagicMirror
         private readonly float _aspect;
         private bool _entire;
 
-        public KeyboardTextureProjection(Mesh left, Mesh right)
+        public KeyboardTextureProjection(Mesh left, MeshFilter leftFilter, Mesh right, MeshFilter rightFilter)
         {
             var bounds = left.bounds;
             bounds.Encapsulate(right.bounds);
             _aspect = bounds.size.x / bounds.size.z;
-            _left = new Half(left, bounds);
-            _right = new Half(right, bounds);
+            _left = new Half(left, leftFilter, bounds);
+            _right = new Half(right, rightFilter, bounds);
         }
 
         // 全体用の画像がない場合、正方形でないカスタム画像も従来通りキー全面に貼る。
@@ -43,13 +43,15 @@ namespace Baku.VMagicMirror
 
         private sealed class Half
         {
-            private readonly Mesh _mesh;
+            private readonly Mesh _original;
+            private readonly MeshFilter _filter;
             private readonly Vector2[] _perKey;
             private readonly Vector2[] _entireKeyboard;
 
-            public Half(Mesh mesh, Bounds bounds)
+            public Half(Mesh mesh, MeshFilter filter, Bounds bounds)
             {
-                _mesh = mesh;
+                _original = mesh;
+                _filter = filter;
                 _perKey = mesh.uv;
                 var vertices = mesh.vertices;
                 _entireKeyboard = new Vector2[vertices.Length];
@@ -61,7 +63,18 @@ namespace Baku.VMagicMirror
                 }
             }
 
-            public void SetMapping(bool entire) => _mesh.uv = entire ? _entireKeyboard : _perKey;
+            public void SetMapping(bool entire)
+            {
+                var uv = entire ? _entireKeyboard : _perKey;
+                _original.uv = uv;
+
+                // Deformable は有効化のたびに元メッシュを複製するため、描画中のメッシュは都度取得する。
+                var current = _filter.sharedMesh;
+                if (current != null && current != _original)
+                {
+                    current.uv = uv;
+                }
+            }
         }
     }
 }

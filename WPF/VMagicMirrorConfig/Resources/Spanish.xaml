@@ -281,6 +281,15 @@ En este modo se desactiva temporalmente el seguimiento de expresiones.</sys:Stri
 {0}
 
 Si la carpeta contiene archivos o subcarpetas ajenos al modelo, también se copiarán. ¿Quieres continuar?</sys:String>
+    <sys:String x:Key="Accessory_ConfirmReplaceGltf" xml:space="preserve">Se copiará toda la carpeta siguiente.
+
+{0}
+
+Se eliminará todo el contenido actual de la siguiente carpeta.
+
+{1}
+
+¿Quieres continuar?</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">Se reemplazará por completo la siguiente carpeta.
 
 {0}

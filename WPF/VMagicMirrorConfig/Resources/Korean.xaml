@@ -280,6 +280,15 @@
 {0}
 
 폴더에 모델과 관련 없는 파일이나 하위 폴더가 있으면 함께 복사됩니다. 계속하시겠습니까?</sys:String>
+    <sys:String x:Key="Accessory_ConfirmReplaceGltf" xml:space="preserve">다음 폴더 전체를 복사합니다.
+
+{0}
+
+다음 폴더의 기존 내용이 모두 삭제됩니다.
+
+{1}
+
+계속하시겠습니까?</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">다음 폴더 전체를 교체합니다.
 
 {0}

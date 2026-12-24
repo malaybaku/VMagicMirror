@@ -280,6 +280,15 @@
 {0}
 
 如果文件夹中有与模型无关的文件或子文件夹，它们也会被复制。是否继续？</sys:String>
+    <sys:String x:Key="Accessory_ConfirmReplaceGltf" xml:space="preserve">将复制以下整个文件夹。
+
+{0}
+
+以下文件夹中的现有内容将全部删除。
+
+{1}
+
+是否继续？</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">将整体替换以下文件夹。
 
 {0}

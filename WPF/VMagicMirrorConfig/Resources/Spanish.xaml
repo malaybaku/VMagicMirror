@@ -271,9 +271,9 @@ En este modo se desactiva temporalmente el seguimiento de expresiones.</sys:Stri
     <sys:String x:Key="Accessory_Header">Accesorios</sys:String>
     <sys:String x:Key="Accessory_Instruction" xml:space="preserve">Puedes ponerle accesorios a tu avatar.</sys:String>
     <sys:String x:Key="Accessory_Import">Importar</sys:String>
-    <sys:String x:Key="Accessory_ImportFile">Imagen PNG o modelo GLB</sys:String>
-    <sys:String x:Key="Accessory_ImportGltf">Modelo glTF</sys:String>
+    <sys:String x:Key="Accessory_ImportPng">Imagen PNG</sys:String>
     <sys:String x:Key="Accessory_ImportPngSequence">Secuencia PNG</sys:String>
+    <sys:String x:Key="Accessory_ImportModel">GLB / glTF</sys:String>
     <sys:String x:Key="Accessory_SelectFile">Elegir archivo…</sys:String>
     <sys:String x:Key="Accessory_SelectFolder">Elegir carpeta…</sys:String>
     <sys:String x:Key="Accessory_ConfirmReplaceFolder" xml:space="preserve">Se reemplazará por completo la siguiente carpeta.
@@ -281,7 +281,7 @@ En este modo se desactiva temporalmente el seguimiento de expresiones.</sys:Stri
 {0}
 
 Se eliminará todo su contenido actual. ¿Quieres continuar?</sys:String>
-    <sys:String x:Key="Accessory_InvalidGltf">Elige una carpeta con exactamente un archivo .gltf en el nivel superior.</sys:String>
+    <sys:String x:Key="Accessory_InvalidGltf">El archivo seleccionado debe ser el único archivo .gltf de su carpeta.</sys:String>
     <sys:String x:Key="Accessory_InvalidPngSequence">Elige una carpeta con al menos un archivo .png y ningún otro tipo de archivo en el nivel superior.</sys:String>
     <sys:String x:Key="Accessory_FolderConflict">Ya existe un archivo o una carpeta con ese nombre. Solo puedes reemplazar una carpeta de accesorios del mismo tipo.</sys:String>
     <sys:String x:Key="Accessory_FolderImportFailed">No se pudo importar la siguiente carpeta.</sys:String>

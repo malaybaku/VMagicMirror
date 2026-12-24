@@ -74,6 +74,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             var dialog = new OpenFileDialog
             {
                 ClientGuid = FileDialogClientGuids.Accessory,
+                DefaultDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
                 Filter = "PNG, GLB (*.png;*.glb)|*.png;*.glb",
                 Multiselect = true,
             };

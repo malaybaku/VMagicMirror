@@ -220,16 +220,16 @@
                                     <Style TargetType="TextBlock" BasedOn="{StaticResource KeyAssignTextBlock}"/>
                                     <Style TargetType="md:PackIcon" BasedOn="{StaticResource KeyAssignIcon}"/>
                                 </StackPanel.Resources>
-                                <md:PackIcon Kind="Number0BoxOutline"/>
-                                <md:PackIcon Kind="Number1BoxOutline"/>
-                                <md:PackIcon Kind="Number2BoxOutline"/>
-                                <md:PackIcon Kind="Number3BoxOutline"/>
-                                <md:PackIcon Kind="Number4BoxOutline"/>
-                                <md:PackIcon Kind="Number5BoxOutline"/>
-                                <md:PackIcon Kind="Number6BoxOutline"/>
-                                <md:PackIcon Kind="Number7BoxOutline"/>
-                                <md:PackIcon Kind="Number8BoxOutline"/>
-                                <md:PackIcon Kind="Number9BoxOutline"/>
+                                <md:PackIcon Kind="Number_0BoxOutline"/>
+                                <md:PackIcon Kind="Number_1BoxOutline"/>
+                                <md:PackIcon Kind="Number_2BoxOutline"/>
+                                <md:PackIcon Kind="Number_3BoxOutline"/>
+                                <md:PackIcon Kind="Number_4BoxOutline"/>
+                                <md:PackIcon Kind="Number_5BoxOutline"/>
+                                <md:PackIcon Kind="Number_6BoxOutline"/>
+                                <md:PackIcon Kind="Number_7BoxOutline"/>
+                                <md:PackIcon Kind="Number_8BoxOutline"/>
+                                <md:PackIcon Kind="Number_9BoxOutline"/>
                                 <Grid>
                                     <TextBlock Text="-"/>
                                 </Grid>

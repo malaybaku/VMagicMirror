@@ -126,7 +126,7 @@
                                Margin="20,10,20,0"/>
 
                     <TextBlock Text="{DynamicResource VMCP_PortInputError}"
-                               Foreground="{StaticResource MaterialDesignValidationErrorBrush}"
+                               Foreground="{DynamicResource MaterialDesign.Brush.ValidationError}"
                                Margin="15,5"
                                Visibility="{Binding HasInvalidPortNumber.Value, Converter={StaticResource BooleanToVisibilityConverter}}"
                                />
@@ -237,7 +237,7 @@
                             />
                         <TextBlock Grid.Row="0" Grid.Column="2"
                                    VerticalAlignment="Bottom"
-                                   Foreground="{StaticResource MaterialDesignValidationErrorBrush}"
+                                   Foreground="{DynamicResource MaterialDesign.Brush.ValidationError}"
                                    Visibility="{Binding HasInvalidSendAddress.Value,
                                                         Converter={StaticResource BooleanToVisibilityConverter}}"
                                    Text="{DynamicResource VMCP_Send_IpAddressError}"/>
@@ -251,7 +251,7 @@
                             />
                         <TextBlock Grid.Row="1" Grid.Column="2"
                                    VerticalAlignment="Bottom"
-                                   Foreground="{StaticResource MaterialDesignValidationErrorBrush}"
+                                   Foreground="{DynamicResource MaterialDesign.Brush.ValidationError}"
                                    Visibility="{Binding HasInvalidSendPortNumber.Value,
                                                         Converter={StaticResource BooleanToVisibilityConverter}}"
                                    Text="{DynamicResource VMCP_Send_PortInputError}"/>

@@ -19,8 +19,8 @@
     ShowDialogsOverTitleBar="False"
     OverlayFadeIn="{StaticResource InstantDialogOverlay}"
     WindowTransitionsEnabled="False"
-    WindowTitleBrush="{StaticResource PrimaryHueMidBrush}"
-    NonActiveWindowTitleBrush="{StaticResource PrimaryHueMidBrush}"
+    WindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+    NonActiveWindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
     Background="{StaticResource DefaultBackground}"
     >
     <Window.Resources>

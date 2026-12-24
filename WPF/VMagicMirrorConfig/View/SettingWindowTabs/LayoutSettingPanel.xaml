@@ -395,13 +395,13 @@
                         </Expander.Header>
                         <ItemsControl ItemsSource="{Binding BasicTextures}"/>
                     </Expander>
-                    <Expander Header="{DynamicResource Layout_Texture_GameControllers}">
+                    <Expander Header="{DynamicResource Layout_Texture_GameControllers}" BorderThickness="0,1,0,0">
                         <ItemsControl ItemsSource="{Binding GamepadTextures}"/>
                     </Expander>
-                    <Expander Header="{DynamicResource Layout_MidiVisible}">
+                    <Expander Header="{DynamicResource Layout_MidiVisible}" BorderThickness="0,1,0,0">
                         <ItemsControl ItemsSource="{Binding MidiTextures}"/>
                     </Expander>
-                    <Expander Header="{DynamicResource Layout_Texture_Manga}">
+                    <Expander Header="{DynamicResource Layout_Texture_Manga}" BorderThickness="0,1,0,0">
                         <StackPanel>
                             <TextBlock Margin="48,2,4,2" TextWrapping="Wrap" Text="{DynamicResource Layout_Texture_MangaHint}"/>
                             <ItemsControl ItemsSource="{Binding MangaTextures}"/>

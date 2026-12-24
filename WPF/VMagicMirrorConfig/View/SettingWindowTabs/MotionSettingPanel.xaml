@@ -81,7 +81,7 @@
                                       Content="{DynamicResource Motion_FullBody_TwistBodyMotion}"/>
                             <DockPanel Margin="15,3,5,3" IsEnabled="{Binding EnableTwistBodyMotion.Value}">
                                 <TextBlock Text="{DynamicResource Motion_FullBody_TwistBodyMotionStrength}" VerticalAlignment="Center"/>
-                                <TextBox DockPanel.Dock="Right" Width="36" TextAlignment="Right" VerticalAlignment="Center"
+                                <TextBox DockPanel.Dock="Right" Width="36" VerticalAlignment="Center"
                                            Text="{Binding Value, ElementName=sliderTwistBodyMotionStrength}"/>
                                 <Slider x:Name="sliderTwistBodyMotionStrength" Margin="8,0" Minimum="0" Maximum="200" TickFrequency="1" IsSnapToTickEnabled="True"
                                         Value="{Binding TwistBodyMotionStrength.Value, Mode=TwoWay}"/>
@@ -166,7 +166,7 @@
                                 <md:PackIcon Kind="InformationOutline"
                                              Margin="0"
                                              VerticalAlignment="Center"
-                                             Foreground="{StaticResource PrimaryHueMidBrush}"
+                                             Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
                                              />
                                 <TextBlock Text="{DynamicResource Motion_FullBody_EnableCustomHandDownPose_AlwaysDownWarning}" 
                                            Margin="10,0"

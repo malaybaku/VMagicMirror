@@ -122,7 +122,7 @@
 
                     <TextBlock Margin="35,0,10,5"
                                TextWrapping="Wrap"
-                               Foreground="{StaticResource MaterialDesignValidationErrorBrush}"
+                               Foreground="{DynamicResource MaterialDesign.Brush.ValidationError}"
                                Text="{DynamicResource FaceTracker_WebCamera_ExpressionTrackingDisabledBySingleTaskMode}"
                                Visibility="{Binding IsWebCamExpressionTrackingDisabledBySingleTaskMode.Value,
                                                     Converter={StaticResource BooleanToVisibilityConverter}}"
@@ -188,7 +188,7 @@
                                     <md:PackIcon Kind="WarningOutline"
                                                  Margin="0"
                                                  VerticalAlignment="Center"
-                                                 Foreground="{StaticResource PrimaryHueMidBrush}"
+                                                 Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
                                                  />
                                     <TextBlock Text="{DynamicResource ExTracker_PerfectSync_MissingBlendShape_Header}"
                                                Margin="3,0"
@@ -222,7 +222,7 @@
                     </Grid>
 
                     <Border Margin="15,5,10,5"
-                            BorderBrush="{StaticResource MaterialDesignToolForeground}"
+                            BorderBrush="{DynamicResource MaterialDesign.Brush.ToolBar.Item.Foreground}"
                             BorderThickness="1">
                         <StackPanel>
                             <ToggleButton x:Name="WebCameraDetailToggle"
@@ -352,7 +352,7 @@
                                 <md:PackIcon Kind="WarningOutline"
                                                  Margin="0"
                                                  VerticalAlignment="Center"
-                                                 Foreground="{StaticResource PrimaryHueMidBrush}"
+                                                 Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
                                                  />
                                 <TextBlock Text="{DynamicResource ExTracker_PerfectSync_MissingBlendShape_Header}" 
                                                Margin="3,0"
@@ -453,7 +453,7 @@
                         <StackPanel>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="3">
                                 <md:PackIcon Kind="WarningOutline" VerticalAlignment="Center"
-                                             Foreground="{StaticResource PrimaryHueMidBrush}"
+                                             Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
                                              />
                                 <TextBlock FontWeight="Bold"
                                        Text="{DynamicResource ExTracker_iFM_HasTrouble_Header}"
@@ -515,7 +515,7 @@
                             <md:PackIcon Grid.Column="0"
                                          Kind="WarningOutline"
                                          Margin="5"
-                                         Foreground="{StaticResource PrimaryHueMidBrush}"
+                                         Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
                                          VerticalAlignment="Center" />
                             <TextBlock  Grid.Column="1"
                                         Text="{DynamicResource FaceSwitch_Notice_WebCamLowPower}"
@@ -536,7 +536,7 @@
                             <md:PackIcon Grid.Column="0"
                                          Kind="WarningOutline"
                                          Margin="5"
-                                         Foreground="{StaticResource PrimaryHueMidBrush}"
+                                         Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
                                          VerticalAlignment="Center" />
                             <TextBlock  Grid.Column="1"
                                         TextWrapping="Wrap"

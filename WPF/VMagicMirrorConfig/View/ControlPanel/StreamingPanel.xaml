@@ -51,14 +51,6 @@
             <Setter Property="Width" Value="20"/>
             <Setter Property="Height" Value="20"/>
         </Style>
-        <Style TargetType="ToggleButton" x:Key="ViewOnOffToggleButton"
-               BasedOn="{StaticResource MaterialDesignFlatPrimaryToggleButton}"
-               >
-            <Setter Property="Width" Value="20"/>
-            <Setter Property="Height" Value="20"/>
-            <Setter Property="Margin" Value="2"/>
-            <Setter Property="md:ShadowAssist.ShadowDepth" Value="Depth1"/>
-        </Style>
         <Style TargetType="TextBlock" x:Key="BulletItemText">
             <Setter Property="Margin" Value="10,0"/>
             <Setter Property="FontSize" Value="12"/>
@@ -285,7 +277,7 @@
                                                       FallbackValue=Collapsed}"
                                  ToolTip="{DynamicResource Motion_Face_FolderMaybeIncorrect_Tooltip}"
                                  HorizontalAlignment="Center"
-                                 Background="{StaticResource SecondaryHueMidBrush}" Padding="3">
+                                 Background="{DynamicResource InstallPathWarningBackground}" Padding="3">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
                                 <TextBlock Text="{DynamicResource Motion_Face_FolderMaybeIncorrect_Header}" 
                                            FontWeight="Bold"
@@ -294,7 +286,7 @@
                                              Margin="0,0,5,0"
                                              VerticalAlignment="Center"
                                              Kind="HelpCircleOutline"
-                                             Foreground="{StaticResource PrimaryHueMidBrush}"
+                                             Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
                                              />
                             </StackPanel>
                         </md:Card>
@@ -399,7 +391,7 @@
                                           Content="{DynamicResource Motion_FullBody_TwistBodyMotion}"/>
                                 <DockPanel Margin="15,3,5,3" Visibility="{Binding EnableTwistBodyMotion.Value, Converter={StaticResource BooleanToVisibilityConverter}}">
                                     <TextBlock Text="{DynamicResource Motion_FullBody_TwistBodyMotionStrength}" VerticalAlignment="Center"/>
-                                    <TextBox DockPanel.Dock="Right" Width="36" TextAlignment="Right" VerticalAlignment="Center"
+                                    <TextBox DockPanel.Dock="Right" Width="36" VerticalAlignment="Center"
                                                Text="{Binding Value, ElementName=sliderTwistBodyMotionStrength}"/>
                                     <Slider x:Name="sliderTwistBodyMotionStrength" Margin="8,0" Minimum="0" Maximum="200" TickFrequency="1" IsSnapToTickEnabled="True"
                                             Value="{Binding TwistBodyMotionStrength.Value, Mode=TwoWay}"/>

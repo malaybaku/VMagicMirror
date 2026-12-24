@@ -18,8 +18,8 @@
     TitleCharacterCasing="Normal"
     OverlayFadeIn="{StaticResource InstantDialogOverlay}"
     WindowTransitionsEnabled="False"
-    WindowTitleBrush="{StaticResource PrimaryHueMidBrush}"
-    NonActiveWindowTitleBrush="{StaticResource PrimaryHueMidBrush}"
+    WindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+    NonActiveWindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
     Height="730" Width="550"
     MinHeight="630" MinWidth="580"
     ShowDialogsOverTitleBar="False"
@@ -215,7 +215,7 @@
             </TabItem>
         </dragablz:TabablzControl>
         <Border Grid.Row="1" Background="{StaticResource DefaultBackground}"
-                BorderBrush="{StaticResource PrimaryHueMidBrush}" BorderThickness="0,1,0,0"
+                BorderBrush="{DynamicResource MaterialDesign.Brush.Primary}" BorderThickness="0,1,0,0"
                 Visibility="{Binding IsLocalModelLoading.Value, Converter={StaticResource BooleanToVisibilityConverter}}">
             <Grid Margin="16,10">
                 <Grid.ColumnDefinitions>

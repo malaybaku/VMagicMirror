@@ -75,7 +75,7 @@
 
         <Ellipse Grid.Column="6"
                  Width="18" Height="18"
-                 Fill="{StaticResource PrimaryHueMidBrush}"
+                 Fill="{DynamicResource MaterialDesign.Brush.Primary}"
                  Visibility="{Binding Connected.Value, 
                                       Converter={StaticResource BooleanToVisibilityConverter}}"
                  />

@@ -272,8 +272,10 @@ Facial expression tracking is temporarily disabled in this mode.</sys:String>
       
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">Accessory</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">Import PNG images and GLB models.
-Copy entire folders for PNG sequences and glTF.</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">You can attach accessories to your avatar.
+- Use “Import” to add PNG images or 3D models in GLB format.
+- For PNG sequences and similar accessories, you must manually place the files in the designated folder.
+  Click “See More...” for details.</sys:String>
     <sys:String x:Key="Accessory_Import">Import</sys:String>
     <sys:String x:Key="Accessory_ImportDuplicates">Skipped because a file with the same name already exists.</sys:String>
     <sys:String x:Key="Accessory_ImportFailed">Could not import the following files.</sys:String>

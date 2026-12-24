@@ -274,8 +274,10 @@
     
     <!-- Accessory Panel -->
     <sys:String x:Key="Accessory_Header">アクセサリ</sys:String>
-    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">PNG画像とGLBモデルをインポートできます。
-連番PNGとglTFはフォルダごと配置してください。</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">アバターにアクセサリーを装着できます。
+- png画像やGLB形式の3Dモデルを「インポート」から追加して利用できます。
+- 連番png画像なども利用できますが、この場合は所定のフォルダにファイルを手作業で配置する必要があります。
+  詳細は「さらに詳しく…」を参照してください。</sys:String>
     <sys:String x:Key="Accessory_Import">インポート</sys:String>
     <sys:String x:Key="Accessory_ImportDuplicates">同名のファイルがあるためスキップしました。</sys:String>
     <sys:String x:Key="Accessory_ImportFailed">次のファイルをインポートできませんでした。</sys:String>

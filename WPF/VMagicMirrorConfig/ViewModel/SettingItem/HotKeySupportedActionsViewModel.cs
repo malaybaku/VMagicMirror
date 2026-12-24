@@ -94,6 +94,17 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
         private void RefreshItems()
         {
+            // 残った候補の選択が解除されないよう、消えたFileIdだけを先に取り除く。
+            var ids = _accessorySetting.Items.Items.Select(i => i.FileId).ToHashSet(AccessoryFile.FileIdComparer);
+            for (var i = _items.Count - 1; i >= ConstAvailableHotKeyActions.Length; i--)
+            {
+                if (!ids.Contains(_items[i].Content.ArgString))
+                {
+                    _items[i].Dispose();
+                    _items.RemoveAt(i);
+                }
+            }
+
             //Constなアクションの次に、設定ファイルにあるのと同じ順のアクセサリの項目を並べる
             for (var i = 0; i < _accessorySetting.Items.Items.Length; i++)
             {
@@ -113,21 +124,19 @@ namespace Baku.VMagicMirrorConfig.ViewModel
                 }
                 else
                 {
+                    var index = _items.IndexOf(vm);
+                    if (index != i + ConstAvailableHotKeyActions.Length)
+                    {
+                        _items.Move(index, i + ConstAvailableHotKeyActions.Length);
+                    }
                     //既存アイテムでも名前の扱いが変更してる可能性があるのでチェック
                     vm.UpdateAccessoryDisplayName(accessory);
                 }
             }
-
-            //並べ終わったあとであぶれた項目は消すべき項目のはずなので削除
-            var expectedCount = ConstAvailableHotKeyActions.Length + _accessorySetting.Items.Items.Length;
-            while (_items.Count > expectedCount)
-            {
-                _items.RemoveAt(_items.Count - 1);
-            }
         }
     }
 
-    public class HotKeySupportedActionViewModel : ViewModelBase
+    public class HotKeySupportedActionViewModel : ViewModelBase, IDisposable
     {
         private const string DisplayNameKeyPrefix = "Hotkey_Action_";
         private const string None = DisplayNameKeyPrefix + "None";
@@ -147,6 +156,8 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         }
 
         private readonly AccessorySettingModel? _accessorySetting;
+
+        public void Dispose() => LanguageSelector.Instance.LanguageChanged -= UpdateDisplayContent;
 
         public HotKeyActionContent Content { get; }
 

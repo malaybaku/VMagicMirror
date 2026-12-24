@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace Baku.VMagicMirrorConfig.Test
 {
@@ -525,6 +526,46 @@ namespace Baku.VMagicMirrorConfig.Test
             {
                 VmmCommands.ReloadAccessoryFiles, VmmCommands.SetAccessoryLayout,
             }));
+        }
+
+        [TestCase("A.png", "B.png")]
+        [TestCase("B.png", "A.png")]
+        public async Task DeletingAccessoryClearsOnlyItsHotKeysWithoutOpeningSettings(string deleted, string kept)
+        {
+            await _panel.ImportFileAsync(Source(deleted), UnexpectedConfirmation);
+            await _panel.ImportFileAsync(Source(kept), UnexpectedConfirmation);
+            var hotKeys = new HotKeySettingModel(_ipc, _model);
+            var toggle = (int)HotKeyActions.ToggleAccessory;
+            hotKeys.Load(new HotKeySetting
+            {
+                Items = [
+                    new() { Action = toggle, ActionArgString = deleted.ToUpperInvariant(), Key = (int)Key.A, ModifierKeys = (int)ModifierKeys.Control },
+                    new() { Action = toggle, ActionArgString = kept },
+                    new() { Action = (int)HotKeyActions.CallWtm, ActionArgNumber = 2 },
+                    new() { Action = toggle, ActionArgString = deleted },
+                ],
+            });
+            var updates = 0;
+            hotKeys.Updated += (_, _) => updates++;
+            var target = _model.Files.Single(f => f.FileId == deleted);
+            await _panel.DeleteFileAsync(target, _ => Task.FromResult(false));
+            Assert.That(updates, Is.Zero);
+            Assert.That(hotKeys.Save().Items[0].Action, Is.EqualTo(toggle));
+            await _panel.DeleteFileAsync(target, _ => Task.FromResult(true));
+            Assert.That(updates, Is.EqualTo(1));
+
+            var saved = hotKeys.Save().Items;
+            Assert.That(saved.Select(item => item.Action), Is.EqualTo(new[]
+            {
+                (int)HotKeyActions.None, toggle, (int)HotKeyActions.CallWtm, (int)HotKeyActions.None,
+            }));
+            Assert.That(saved[0].Key, Is.EqualTo((int)Key.A));
+            Assert.That(saved[0].ModifierKeys, Is.EqualTo((int)ModifierKeys.Control));
+            Assert.That(saved[0].ActionArgString, Is.Empty);
+            Assert.That(saved[1].ActionArgString, Is.EqualTo(kept));
+            Assert.That(saved[2].ActionArgNumber, Is.EqualTo(2));
+            await _panel.ImportFileAsync(Source(deleted), UnexpectedConfirmation);
+            Assert.That(hotKeys.Items[0].ActionContent, Is.EqualTo(HotKeyActionContent.Empty()));
         }
 
         [TestCase(AccessoryType.Gltf)]

@@ -26,6 +26,26 @@ namespace Baku.VMagicMirrorConfig.Test
         }
 
         [Test]
+        [Apartment(ApartmentState.STA)]
+        public void ClearingHotKeyComboSelectionNeverWritesNull()
+        {
+            var action = new HotKeyActionContent(HotKeyActions.ToggleAccessory, 0, "hat.PNG");
+            var editor = new ViewModel.HotKeyEditItemViewModel(HotKeyRegisterItem.Empty() with { ActionContent = action });
+            var actions = new System.Collections.ObjectModel.ObservableCollection<HotKeyActionContent>
+            {
+                HotKeyActionContent.Empty(), action with { ArgString = "Hat.png" },
+            };
+            var combo = new ComboBox { ItemsSource = actions };
+            combo.SetBinding(ComboBox.SelectedValueProperty, new Binding("ActionContent.Value") { Source = editor });
+            Assert.That(combo.SelectedIndex, Is.EqualTo(1));
+            HotKeyActionContent updated = null;
+            editor.UpdateItemRequested += change => updated = change.item.ActionContent;
+            actions.RemoveAt(1);
+            Assert.That(updated, Is.EqualTo(HotKeyActionContent.Empty()));
+            Assert.That(editor.ActionContent.Value, Is.EqualTo(updated));
+        }
+
+        [Test]
         public void OnlyAccessoryActionsIgnoreCaseInHotKeyArguments()
         {
             var saved = new HotKeyActionContent(HotKeyActions.ToggleAccessory, 0, "Hat.png");

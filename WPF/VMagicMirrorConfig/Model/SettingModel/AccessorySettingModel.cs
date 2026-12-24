@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -39,6 +40,9 @@ namespace Baku.VMagicMirrorConfig
         /// <see cref="RefreshFiles"/>が呼び出されてアイテムがリロードされると発火します。
         /// </summary>
         public event Action? ItemRefreshed;
+
+        // 設定切り替えではなく、再列挙で実体がなくなった場合だけ通知する。
+        public event Action<IReadOnlySet<string>>? FilesRemoved;
 
         /// <summary>
         /// <see cref="ItemRefreshed"/>以外でアイテムがリロードされた可能性がある場合に発火します。
@@ -149,8 +153,14 @@ namespace Baku.VMagicMirrorConfig
         /// </summary>
         public void RefreshFiles()
         {
+            var removed = Files.Select(f => f.FileId).ToHashSet(AccessoryFile.FileIdComparer);
             Files = AccessoryFile.LoadAccessoryFiles(_accessoryDir);
+            removed.ExceptWith(Files.Select(f => f.FileId));
             (Items, var missingFileIds) = FilterExistingItems(Items);
+            if (removed.Count > 0)
+            {
+                FilesRemoved?.Invoke(removed);
+            }
             ItemRefreshed?.Invoke();
             
             //「ファイルからの再読み込み」「レイアウト適用」「初読み込みアイテムのリセット」という

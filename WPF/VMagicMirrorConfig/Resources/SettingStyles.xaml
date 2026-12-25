@@ -113,6 +113,11 @@
         <Setter Property="TextWrapping" Value="Wrap"/>
     </Style>
 
+    <Style x:Key="SettingSubgroupHeading" TargetType="TextBlock" BasedOn="{StaticResource SettingSubheading}">
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="TextDecorations" Value="Underline"/>
+    </Style>
+
     <Style x:Key="SettingCheckBox" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
         <Setter Property="Margin" Value="0"/>
         <Setter Property="ContentTemplate">
@@ -137,11 +142,26 @@
         <Setter Property="Margin" Value="26,0,0,2"/>
     </Style>
 
+    <Style x:Key="SettingPropertyDescription" TargetType="TextBlock" BasedOn="{StaticResource SettingDescription}">
+        <Setter Property="Margin" Value="10,6,0,4"/>
+    </Style>
+
+    <!-- 関連する項目のまとまりの間に挿入する。 -->
+    <Style x:Key="SettingSpacerRow" TargetType="RowDefinition">
+        <Setter Property="Height" Value="8"/>
+    </Style>
+
     <!-- ラベルは幅に応じて折り返し、数値欄の幅は固定する。残りをスライダーに使う。 -->
     <Style x:Key="SettingLabelColumn" TargetType="ColumnDefinition">
         <Setter Property="Width" Value="2*"/>
         <Setter Property="MinWidth" Value="100"/>
         <Setter Property="MaxWidth" Value="116"/>
+    </Style>
+    <!-- 単位を含む長いラベルは、数値欄を除いた幅をスライダーと等分する。 -->
+    <Style x:Key="SettingWideLabelColumn" TargetType="ColumnDefinition">
+        <Setter Property="Width" Value="3*"/>
+        <Setter Property="MinWidth" Value="116"/>
+        <Setter Property="MaxWidth" Value="176"/>
     </Style>
     <GridLength x:Key="SettingValueWidth">52</GridLength>
 

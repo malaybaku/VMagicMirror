@@ -54,6 +54,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
+                            <RowDefinition Style="{StaticResource SettingSpacerRow}"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
@@ -114,16 +115,16 @@
                                   IsEnabled="{Binding EnableLipSync.Value}"
                                   IsChecked="{Binding AdjustLipSyncByVolume.Value}"/>
 
-                        <md:PackIcon Grid.Row="4" Kind="Webcam" VerticalAlignment="Center"/>
-                        <CheckBox Grid.Row="4" Grid.Column="1" Style="{StaticResource SettingCheckBox}"
+                        <md:PackIcon Grid.Row="5" Kind="Webcam" VerticalAlignment="Center"/>
+                        <CheckBox Grid.Row="5" Grid.Column="1" Style="{StaticResource SettingCheckBox}"
                                   Content="{DynamicResource Motion_Face_EnableFaceTracking}"
                                   IsChecked="{Binding EnableFaceTracking.Value}"/>
-                        <ComboBox Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="2" Style="{StaticResource DeviceComboBox}"
+                        <ComboBox Grid.Row="5" Grid.Column="2" Grid.ColumnSpan="2" Style="{StaticResource DeviceComboBox}"
                                   AutomationProperties.Name="{DynamicResource Motion_Face_CameraName}"
                                   IsEnabled="{Binding EnableFaceTracking.Value}"
                                   ItemsSource="{Binding CameraNames}"
                                   SelectedItem="{Binding CameraDeviceName.Value, Converter={StaticResource WhiteSpaceStringToNullConverter}}"/>
-                        <CheckBox Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="3" Style="{StaticResource SettingChildCheckBox}"
+                        <CheckBox Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="3" Style="{StaticResource SettingChildCheckBox}"
                                   Content="{DynamicResource Motion_Face_DisableFaceTrackingHorizontalFlip}"
                                   IsEnabled="{Binding EnableFaceTracking.Value}"
                                   IsChecked="{Binding DisableFaceTrackingHorizontalFlip.Value}"/>
@@ -206,13 +207,15 @@
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
+                            <RowDefinition Style="{StaticResource SettingSpacerRow}"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
+                            <RowDefinition Style="{StaticResource SettingSpacerRow}"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}" MinWidth="116" MaxWidth="156"/>
+                            <ColumnDefinition Style="{StaticResource SettingWideLabelColumn}"/>
                             <ColumnDefinition Width="3*"/>
                             <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
                         </Grid.ColumnDefinitions>
@@ -225,9 +228,9 @@
                         <TextBox Grid.Row="0" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
                                  Text="{Binding Value, ElementName=sliderFaceDefaultFun}"/>
 
-                        <TextBlock Grid.Row="1" Style="{StaticResource SettingPropertyLabel}"
+                        <TextBlock Grid.Row="2" Style="{StaticResource SettingPropertyLabel}"
                                    Text="{DynamicResource Motion_Face_NeutralClip}"/>
-                        <ComboBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource SettingComboBox}"
+                        <ComboBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource SettingComboBox}"
                                   ItemsSource="{Binding BlendShapeNames}"
                                   SelectedItem="{Binding FaceNeutralClip.Value}">
                             <ComboBox.ItemTemplate>
@@ -244,13 +247,13 @@
                                 </DataTemplate>
                             </ComboBox.ItemTemplate>
                         </ComboBox>
-                        <TextBlock Grid.Row="2" Grid.ColumnSpan="3" Style="{StaticResource SettingDescription}"
+                        <TextBlock Grid.Row="3" Grid.ColumnSpan="3" Style="{StaticResource SettingPropertyDescription}"
                                    Text="{DynamicResource Motion_Face_NeutralClip_Help}"/>
 
-                        <TextBlock Grid.Row="3" Style="{StaticResource SettingPropertyLabel}"
+                        <TextBlock Grid.Row="5" Style="{StaticResource SettingPropertyLabel}"
                                    Text="{DynamicResource Motion_Face_OffsetClip}"/>
-                        <view:OffsetClipSelector Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="5,1,0,1"/>
-                        <TextBlock Grid.Row="4" Grid.ColumnSpan="3" Style="{StaticResource SettingDescription}"
+                        <view:OffsetClipSelector Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Margin="5,1,0,1"/>
+                        <TextBlock Grid.Row="6" Grid.ColumnSpan="3" Style="{StaticResource SettingPropertyDescription}"
                                    Text="{DynamicResource Motion_Face_OffsetClip_Help}"/>
                     </Grid>
                 </StackPanel>

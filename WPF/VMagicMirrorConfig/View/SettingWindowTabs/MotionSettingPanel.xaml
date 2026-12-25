@@ -173,7 +173,7 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Style="{StaticResource SettingWideLabelColumn}"/>
                             <ColumnDefinition Width="3*"/>
                             <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
                         </Grid.ColumnDefinitions>
@@ -201,7 +201,7 @@
 
                     <TextBlock Style="{StaticResource SettingSubheading}"
                                Text="{DynamicResource Motion_Arm_ModeSpecitic}"/>
-                    <TextBlock Style="{StaticResource SettingDescription}" TextDecorations="Underline"
+                    <TextBlock Style="{StaticResource SettingSubgroupHeading}"
                                Text="{DynamicResource Motion_Arm_Typing_Section}"/>
                     <CheckBox Style="{StaticResource SettingChildCheckBox}"
                               Content="{DynamicResource Motion_Arm_EnableRandomTyping}"
@@ -219,14 +219,14 @@
                               Content="{DynamicResource Motion_Arm_EnableTypingAndMouseTimeout}"
                               IsChecked="{Binding EnableHandDownTimeout.Value}"/>
 
-                    <TextBlock Style="{StaticResource SettingDescription}" TextDecorations="Underline"
+                    <TextBlock Style="{StaticResource SettingSubgroupHeading}"
                                Text="{DynamicResource Motion_Arm_Presentation_Section}"/>
                     <CheckBox Style="{StaticResource SettingChildCheckBox}"
                               Content="{DynamicResource Motion_Arm_ShowPresentationPointer}"
                               IsChecked="{Binding ShowPresentationPointer.Value}"/>
                     <Grid Margin="16,0,0,0">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Style="{StaticResource SettingWideLabelColumn}"/>
                             <ColumnDefinition Width="3*"/>
                             <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
                         </Grid.ColumnDefinitions>

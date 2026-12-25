@@ -95,6 +95,7 @@
                         </Trigger>
                         <Trigger Property="IsExpanded" Value="True">
                             <Setter TargetName="Chevron" Property="Kind" Value="ChevronDown"/>
+                            <Setter TargetName="HeaderHighlight" Property="CornerRadius" Value="5,5,0,0"/>
                         </Trigger>
                         <Trigger Property="ResetCommand" Value="{x:Null}">
                             <Setter TargetName="Reset" Property="Visibility" Value="Collapsed"/>

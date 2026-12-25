@@ -150,7 +150,7 @@
             <view:SettingSection Header="{DynamicResource Shadow}" IconKind="BoxShadow"
                                  IsFeatureEnabled="{Binding EnableShadow.Value}"
                                  ResetCommand="{Binding ResetShadowSettingCommand}">
-                <StackPanel IsEnabled="{Binding EnableShadow.Value}">
+                <StackPanel>
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -388,7 +388,7 @@
             <view:SettingSection Header="{DynamicResource Wind}" IconKind="Fan"
                                  IsFeatureEnabled="{Binding EnableWind.Value}"
                                  ResetCommand="{Binding ResetWindSettingCommand}">
-                <Grid IsEnabled="{Binding EnableWind.Value}">
+                <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>

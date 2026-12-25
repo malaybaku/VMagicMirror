@@ -9,23 +9,24 @@
         <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Foreground}"/>
     </Style>
 
-    <!-- セクションの開閉だけを担当する。リセットと有効化は別のクリック領域にする。 -->
+    <!-- マウス操作後に背景色を残さず、キーボード移動時はフォーカス枠を表示する。 -->
+    <Style x:Key="SettingSectionFocusVisual" TargetType="Control">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Control">
+                    <Border BorderBrush="{DynamicResource AccentForeground}" BorderThickness="1"
+                            CornerRadius="4" Margin="1"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="SettingSectionToggle" TargetType="ToggleButton">
-        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource SettingSectionFocusVisual}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
-                    <Border Background="{TemplateBinding Background}" CornerRadius="4">
-                        <ContentPresenter VerticalAlignment="Center" Margin="8,2,4,2"/>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource SelectedTabItemBackground}"/>
-                        </Trigger>
-                        <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource SelectedTabItemBackground}"/>
-                        </Trigger>
-                    </ControlTemplate.Triggers>
+                    <Border Background="Transparent"/>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -41,46 +42,51 @@
                 <ControlTemplate TargetType="view:SettingSection">
                     <Border Background="{TemplateBinding Background}" CornerRadius="5">
                         <StackPanel>
-                            <Grid MinHeight="32">
+                            <Grid x:Name="HeaderRow" MinHeight="32">
                                 <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <ToggleButton x:Name="HeaderSite" Style="{StaticResource SettingSectionToggle}"
+
+                                <!-- 行全体を開閉領域にし、チェックとリセットだけ手前でクリックを受け取る。 -->
+                                <Border x:Name="HeaderHighlight" Grid.ColumnSpan="4" CornerRadius="5"
+                                        Background="{DynamicResource AccentForeground}" Opacity="0"/>
+                                <ToggleButton x:Name="HeaderSite" Grid.ColumnSpan="4"
+                                              Style="{StaticResource SettingSectionToggle}"
                                               IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
-                                              AutomationProperties.Name="{TemplateBinding Header}">
-                                    <DockPanel>
-                                        <md:PackIcon x:Name="Chevron" Kind="ChevronRight" VerticalAlignment="Center"/>
-                                        <md:PackIcon Kind="{TemplateBinding IconKind}" VerticalAlignment="Center"/>
-                                        <TextBlock Text="{TemplateBinding Header}" FontWeight="Bold"
-                                                   Margin="6,0,0,0" TextWrapping="Wrap"/>
-                                    </DockPanel>
-                                </ToggleButton>
-                                <Button x:Name="Reset" Grid.Column="1" Command="{TemplateBinding ResetCommand}"
+                                              AutomationProperties.Name="{TemplateBinding Header}"/>
+                                <StackPanel Orientation="Horizontal" Margin="8,0,2,0" VerticalAlignment="Center"
+                                            IsHitTestVisible="False">
+                                    <md:PackIcon x:Name="Chevron" Kind="ChevronRight"/>
+                                    <md:PackIcon Kind="{TemplateBinding IconKind}"/>
+                                </StackPanel>
+                                <CheckBox x:Name="Enable" Grid.Column="1" Width="24" Height="24" Margin="0"
+                                          IsChecked="{Binding IsFeatureEnabled, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                          AutomationProperties.Name="{TemplateBinding Header}"
+                                          AutomationProperties.HelpText="{DynamicResource SettingSection_Enable}"/>
+                                <TextBlock Grid.Column="2" Text="{TemplateBinding Header}" FontWeight="Bold"
+                                           Margin="4,2" TextWrapping="Wrap" IsHitTestVisible="False"/>
+                                <Button x:Name="Reset" Grid.Column="3" Command="{TemplateBinding ResetCommand}"
                                         Style="{StaticResource VmmFlatButton}" Width="28" Height="28"
                                         Padding="0" Margin="4,0,8,0"
                                         AutomationProperties.Name="{DynamicResource DialogTitle_ResetCategorySetting}">
                                     <md:PackIcon Kind="Refresh"/>
                                 </Button>
-                                <CheckBox x:Name="Enable" Grid.Column="2" Margin="0,0,12,0"
-                                          Content="{DynamicResource SettingSection_Enable}"
-                                          IsChecked="{Binding IsFeatureEnabled, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
-                                    <AutomationProperties.Name>
-                                        <MultiBinding StringFormat="{}{0} {1}">
-                                            <Binding Path="Header" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                            <Binding Path="Content" RelativeSource="{RelativeSource Self}"/>
-                                        </MultiBinding>
-                                    </AutomationProperties.Name>
-                                </CheckBox>
                             </Grid>
                             <ContentPresenter x:Name="Body" Margin="{TemplateBinding Padding}"/>
                         </StackPanel>
                     </Border>
                     <ControlTemplate.Triggers>
+                        <Trigger SourceName="HeaderRow" Property="IsMouseOver" Value="True">
+                            <Setter TargetName="HeaderHighlight" Property="Opacity" Value="0.14"/>
+                        </Trigger>
+                        <Trigger SourceName="HeaderSite" Property="IsPressed" Value="True">
+                            <Setter TargetName="HeaderHighlight" Property="Opacity" Value="0.26"/>
+                        </Trigger>
                         <Trigger Property="IsExpanded" Value="False">
                             <Setter TargetName="Body" Property="Visibility" Value="Collapsed"/>
-                            <Setter TargetName="Reset" Property="Visibility" Value="Collapsed"/>
                         </Trigger>
                         <Trigger Property="IsExpanded" Value="True">
                             <Setter TargetName="Chevron" Property="Kind" Value="ChevronDown"/>
@@ -147,7 +153,7 @@
 
     <Style x:Key="SettingPropertyTextBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
         <Setter Property="Margin" Value="4,0,0,0"/>
-        <Setter Property="TextAlignment" Value="Right"/>
+        <Setter Property="TextAlignment" Value="Left"/>
     </Style>
 
     <Style x:Key="SettingColorRow" TargetType="Grid">

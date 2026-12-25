@@ -8,6 +8,7 @@
              mc:Ignorable="d" 
              d:DataContext="{d:DesignInstance Type=vm:SaveLoadDataViewModel}"
              Height="520"
+             Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
              d:DesignWidth="400"
              HorizontalAlignment="Stretch">
     <UserControl.Resources>
@@ -35,7 +36,7 @@
                    />
 
         <Button Grid.Row="0"
-                Style="{StaticResource MaterialDesignFlatButton}"
+                Style="{StaticResource VmmFlatButton}"
                 Margin="5"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Top"
@@ -68,7 +69,7 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate DataType="{x:Type vm:SaveLoadFileItemViewModel}">
                         <Button x:Name="saveButton"
-                                Style="{StaticResource MaterialDesignOutlinedButton}"
+                                Style="{StaticResource VmmOutlinedButton}"
                                 Command="{Binding SelectThisCommand}"
                                 IsEnabled="{Binding CanChooseThisItem}"
                                 Width="400"
@@ -80,7 +81,7 @@
                                 >
                             <Grid>
                                 <Rectangle x:Name="mouseOverRect"
-                                           Fill="#80E0E0E0"
+                                           Fill="{DynamicResource SaveSlotHoverBackground}"
                                            Visibility="Collapsed"
                                            />
                                 <Rectangle Width="5" HorizontalAlignment="Left"

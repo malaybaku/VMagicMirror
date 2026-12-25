@@ -1,0 +1,39 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:metro="http://metro.mahapps.com/winfx/xaml/controls">
+    <SolidColorBrush x:Key="WindowTitleBackground" Color="#1565C0"/>
+    <Style x:Key="VmmWindowStyle" TargetType="metro:MetroWindow">
+        <Setter Property="WindowTitleBrush" Value="{StaticResource WindowTitleBackground}"/>
+        <Setter Property="NonActiveWindowTitleBrush" Value="{StaticResource WindowTitleBackground}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign.Brush.Primary}"/>
+        <Setter Property="NonActiveBorderBrush" Value="#646464"/>
+    </Style>
+
+    <SolidColorBrush x:Key="DefaultBackground" Color="#252525"/>
+    <SolidColorBrush x:Key="TabAreaBackground" Color="#323232"/>
+    <SolidColorBrush x:Key="SectionAreaBackground" Color="#323232"/>
+    <SolidColorBrush x:Key="AccentForeground" Color="#64B5F6"/>
+    <SolidColorBrush x:Key="FilledButtonBackground" Color="#2196F3"/>
+    <SolidColorBrush x:Key="FilledButtonForeground" Color="#102950"/>
+    <SolidColorBrush x:Key="UnselectedTabItemForeground" Color="#BDBDBD"/>
+    <SolidColorBrush x:Key="SelectedTabItemBackground" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="InactiveIconForeground" Color="#818181"/>
+    <SolidColorBrush x:Key="PreviewBackground" Color="#242424"/>
+    <SolidColorBrush x:Key="GamepadOutlineBrush" Color="#B0B0B0"/>
+    <SolidColorBrush x:Key="SaveSlotHoverBackground" Color="#16FFFFFF"/>
+    <SolidColorBrush x:Key="AvatarCardBorder" Color="#727272"/>
+    <SolidColorBrush x:Key="UpdateWindowTitleBackground" Color="#454545"/>
+
+    <SolidColorBrush x:Key="InstallPathWarningBackground" Color="#524116"/>
+    <SolidColorBrush x:Key="BuddyWarningBackground" Color="#524A1E"/>
+    <SolidColorBrush x:Key="WarningForeground" Color="#FFE38C"/>
+    <SolidColorBrush x:Key="BuddyLogBackground" Color="#292929"/>
+    <SolidColorBrush x:Key="BuddyLogForeground" Color="#E5E7EB"/>
+    <SolidColorBrush x:Key="BuddyLogWarning" Color="#FFBF58"/>
+    <SolidColorBrush x:Key="BuddyLogError" Color="#FF8980"/>
+
+    <SolidColorBrush x:Key="GuideOutline" Color="#CCFFFFFF"/>
+    <SolidColorBrush x:Key="GuideHeading" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="GuideBody" Color="#E0E5ED"/>
+    <SolidColorBrush x:Key="GuideProgressTrack" Color="#616D79"/>
+</ResourceDictionary>

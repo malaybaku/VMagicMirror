@@ -177,8 +177,8 @@
                                     Margin="25,5"
                                     Padding="5"
                                     Width="NaN"
-                                    Style="{StaticResource MaterialDesignOutlinedButton}"
-                                    Foreground="Black"
+                                    Style="{StaticResource VmmOutlinedButton}"
+                                    Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"
                                     Visibility="{Binding ShouldNotifyMissingBlendShapeClipNames.Value,
                                                          Converter={StaticResource BooleanToVisibilityConverter}, 
                                                          FallbackValue=Collapsed}"
@@ -188,14 +188,14 @@
                                     <md:PackIcon Kind="WarningOutline"
                                                  Margin="0"
                                                  VerticalAlignment="Center"
-                                                 Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
+                                                 Foreground="{DynamicResource AccentForeground}"
                                                  />
                                     <TextBlock Text="{DynamicResource ExTracker_PerfectSync_MissingBlendShape_Header}"
                                                Margin="3,0"
                                                />
                                 </StackPanel>
                             </Button>
-                            <Button Grid.Row="0" Style="{StaticResource MaterialDesignOutlinedButton}"
+                            <Button Grid.Row="0" Style="{StaticResource VmmOutlinedButton}"
                                     Padding="0"
                                     VerticalAlignment="Top"
                                     HorizontalAlignment="Right"
@@ -341,8 +341,8 @@
                                     Margin="25,5"
                                     Padding="5"
                                     Width="NaN"
-                                    Style="{StaticResource MaterialDesignOutlinedButton}"
-                                    Foreground="Black"
+                                    Style="{StaticResource VmmOutlinedButton}"
+                                    Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"
                                     Visibility="{Binding ShouldNotifyMissingBlendShapeClipNames.Value,
                                                          Converter={StaticResource BooleanToVisibilityConverter}, 
                                                          FallbackValue=Collapsed}"
@@ -352,14 +352,14 @@
                                 <md:PackIcon Kind="WarningOutline"
                                                  Margin="0"
                                                  VerticalAlignment="Center"
-                                                 Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
+                                                 Foreground="{DynamicResource AccentForeground}"
                                                  />
                                 <TextBlock Text="{DynamicResource ExTracker_PerfectSync_MissingBlendShape_Header}" 
                                                Margin="3,0"
                                                />
                             </StackPanel>
                         </Button>
-                        <Button Grid.Row="0" Style="{StaticResource MaterialDesignOutlinedButton}"
+                        <Button Grid.Row="0" Style="{StaticResource VmmOutlinedButton}"
                                     Padding="0"
                                     VerticalAlignment="Top"
                                     HorizontalAlignment="Right"
@@ -379,7 +379,7 @@
                         </StackPanel>
 
 
-                        <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                        <Button Style="{StaticResource VmmOutlinedButton}"
                                 Padding="0"
                                 VerticalAlignment="Top"
                                 HorizontalAlignment="Right"
@@ -453,7 +453,7 @@
                         <StackPanel>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="3">
                                 <md:PackIcon Kind="WarningOutline" VerticalAlignment="Center"
-                                             Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
+                                             Foreground="{DynamicResource AccentForeground}"
                                              />
                                 <TextBlock FontWeight="Bold"
                                        Text="{DynamicResource ExTracker_iFM_HasTrouble_Header}"
@@ -463,7 +463,7 @@
                                        Margin="10,0"
                                        TextWrapping="Wrap"                                       
                                        />
-                            <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                            <Button Style="{StaticResource VmmOutlinedButton}"
                                     HorizontalAlignment="Right"
                                     Padding="3"
                                     Margin="5"
@@ -515,7 +515,7 @@
                             <md:PackIcon Grid.Column="0"
                                          Kind="WarningOutline"
                                          Margin="5"
-                                         Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
+                                         Foreground="{DynamicResource AccentForeground}"
                                          VerticalAlignment="Center" />
                             <TextBlock  Grid.Column="1"
                                         Text="{DynamicResource FaceSwitch_Notice_WebCamLowPower}"
@@ -536,7 +536,7 @@
                             <md:PackIcon Grid.Column="0"
                                          Kind="WarningOutline"
                                          Margin="5"
-                                         Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
+                                         Foreground="{DynamicResource AccentForeground}"
                                          VerticalAlignment="Center" />
                             <TextBlock  Grid.Column="1"
                                         TextWrapping="Wrap"

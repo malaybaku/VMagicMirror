@@ -53,7 +53,20 @@
         </DataTemplate>
 
         <view:BooleanReverseToVisibilityConverter x:Key="BooleanReverseToVisibilityConverter"/>
-        <view:BuddyLogLevelToForegroundConverter x:Key="BuddyLogLevelToForegroundConverter"/>
+        <Style x:Key="LogMessageText" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="Foreground" Value="{DynamicResource BuddyLogForeground}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Level}" Value="{x:Static vmm:BuddyLogLevel.Warning}">
+                    <Setter Property="Foreground" Value="{DynamicResource BuddyLogWarning}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Level}" Value="{x:Static vmm:BuddyLogLevel.Error}">
+                    <Setter Property="Foreground" Value="{DynamicResource BuddyLogError}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Level}" Value="{x:Static vmm:BuddyLogLevel.Fatal}">
+                    <Setter Property="Foreground" Value="{DynamicResource BuddyLogError}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
         <view:BuddyPropertyDataTemplateSelector 
             x:Key="BuddyPropertyDataTemplateSelector"
             Vector3Template="{StaticResource BuddyVector3PropertyTemplate}"
@@ -316,7 +329,8 @@
                 <Style TargetType="ToggleButton" BasedOn="{StaticResource MahApps.Styles.Button}">
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding HasError.Value}" Value="True">
-                            <Setter Property="Background" Value="{StaticResource SecondaryAccentBrush}"/>
+                            <Setter Property="Background" Value="{DynamicResource BuddyWarningBackground}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource WarningForeground}"/>
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
@@ -338,7 +352,7 @@
                               Width="20" Margin="5,0"
                               IsChecked="{Binding IsActive.Value}"
                               />
-                    <TextBlock Foreground="{DynamicResource MaterialDesign.Brush.Foreground}"
+                    <TextBlock Foreground="{Binding Foreground, ElementName=ExpanderToggle}"
                                Style="{StaticResource {x:Type TextBlock}}"
                                Text="{Binding DisplayName.Value, FallbackValue=BuddyName}"/>
 
@@ -361,7 +375,7 @@
                 >
             <!-- 開発者モード: 直近N件のログを並べる-->
             <Border Margin="-5,5,-5,10"
-                    Background="#F3F4F6"                    
+                    Background="{DynamicResource BuddyLogBackground}"
                     Visibility="{Binding IsDeveloperMode.Value, Converter={StaticResource BooleanToVisibilityConverter}}"
                     >
                 <StackPanel>
@@ -382,7 +396,7 @@
                              <Run Text="{Binding FolderName, Mode=OneWay, FallbackValue=folderName}"/>
                         </TextBlock>
                         <Button Grid.Row="0" Grid.Column="1"
-                                Style="{StaticResource MaterialDesignOutlinedButton}"
+                                Style="{StaticResource VmmOutlinedButton}"
                                 Padding="4,0"
                                 Height="28"
                                 Content="{DynamicResource Buddy_Item_Reload}"
@@ -391,7 +405,8 @@
 
                         <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
                               Margin="0,8,0,0"
-                              Background="{StaticResource SecondaryAccentBrush}"
+                              Background="{DynamicResource BuddyWarningBackground}"
+                              TextElement.Foreground="{DynamicResource WarningForeground}"
                               Visibility="{Binding ShouldRestartToApplyDeveloperMode.Value, Converter={StaticResource BooleanToVisibilityConverter}}"
                               >
                             <StackPanel Orientation="Horizontal" Margin="4">
@@ -407,7 +422,7 @@
                         </Grid>
                     </Grid>
 
-                    <Rectangle Fill="DarkGray"
+                    <Rectangle Fill="{DynamicResource MaterialDesign.Brush.Separator.Background}"
                                Height="1"
                                Margin="5,5,5,0"
                                />
@@ -415,7 +430,7 @@
                     <StackPanel Orientation="Horizontal"
                                 Margin="8,4">
                         <StackPanel.Resources>
-                            <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+                            <Style TargetType="Button" BasedOn="{StaticResource VmmFlatButton}">
                                 <Setter Property="Width" Value="20"/>
                                 <Setter Property="Height" Value="20"/>
                                 <Setter Property="Padding" Value="0"/>
@@ -463,7 +478,7 @@
                                                FontFamily="Consolas"
                                                TextWrapping="Wrap"
                                                FontSize="10"
-                                               Foreground="{Binding Converter={StaticResource BuddyLogLevelToForegroundConverter}}"
+                                               Style="{StaticResource LogMessageText}"
                                                />
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -474,7 +489,7 @@
 
             <!-- 開発者モードではない: 直近の重大エラーを1件だけ表示する -->
             <Border Margin="-5,5,-5,10"
-                    Background="#F3F4F6"                                        
+                    Background="{DynamicResource BuddyLogBackground}"
                     Visibility="{Binding HasNonDeveloperError.Value, Converter={StaticResource BooleanToVisibilityConverter}}"
                     >
                 <StackPanel>
@@ -487,13 +502,13 @@
                                FontFamily="Consolas"
                                TextWrapping="Wrap"
                                FontSize="12"
-                               Foreground="#FF2800"
+                               Foreground="{DynamicResource BuddyLogError}"
                                />
 
                     <StackPanel Orientation="Horizontal"
                                 Margin="4,8">
                         <StackPanel.Resources>
-                            <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+                            <Style TargetType="Button" BasedOn="{StaticResource VmmOutlinedButton}">
                                 <Setter Property="Height" Value="28"/>
                                 <Setter Property="Padding" Value="0"/>
                                 <Setter Property="Margin" Value="4,0" />

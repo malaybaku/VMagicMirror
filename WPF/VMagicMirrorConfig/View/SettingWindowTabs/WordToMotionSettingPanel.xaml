@@ -17,7 +17,6 @@
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
         <view:BooleanReverseToVisibilityConverter x:Key="BooleanReverseToVisibilityConverter"/>
-        <view:BooleanToForegroundConverter x:Key="BooleanToForegroundConverter"/>
         <view:IntEqualityToVisibilityConverter x:Key="IntEqualityToVisibilityConverter"/>
         <view:NoteNumberToTextConverter x:Key="NoteNumberToTextConverter"/>
         <sys:Int32 x:Key="DeviceTypeNone">-1</sys:Int32>
@@ -89,7 +88,7 @@
                                                TextAlignment="Center"
                                                Text="{DynamicResource WordToMotion_KeyAssign}"
                                                />
-                            <Button Style="{StaticResource MaterialDesignFlatButton}"
+                            <Button Style="{StaticResource VmmFlatButton}"
                                             Width="20"
                                             Height="20" 
                                             Padding="0"
@@ -120,7 +119,7 @@
                                     <Setter Property="Height" Value="20"/>
                                     <Setter Property="Width" Value="20"/>
                                     <Setter Property="Margin" Value="0,10"/>
-                                    <Setter Property="Foreground" Value="Black"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
                                 </Style>
                             </Grid.Resources>
                             <Grid.ColumnDefinitions>
@@ -298,7 +297,7 @@
                                                     </Button>
 
                                                     <!--このアクションが体の動きを含むかどうかのインジケータ-->
-                                                    <md:PackIcon Foreground="LightGray"
+                                                    <md:PackIcon Foreground="{DynamicResource InactiveIconForeground}"
                                                                             Width="20" Height="20"
                                                                             Margin="8,0,5,0"
                                                                             Kind="HumanHandsup"
@@ -306,7 +305,7 @@
                                                                             Visibility="{Binding IsMotionTypeNone,
                                                                                                 Converter={StaticResource BooleanToVisibilityConverter}}"
                                                                             />
-                                                    <md:PackIcon Foreground="Black"
+                                                    <md:PackIcon Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"
                                                                             Width="20" Height="20"
                                                                             Margin="8,0,5,0"
                                                                             Kind="HumanHandsup"
@@ -316,14 +315,14 @@
                                                                             />
 
                                                     <!--このアクションが表情切り替えを含むかどうかのインジケータ-->
-                                                    <md:PackIcon Foreground="LightGray"
+                                                    <md:PackIcon Foreground="{DynamicResource InactiveIconForeground}"
                                                                             Width="16" Height="16"
                                                                             Kind="Face"
                                                                             VerticalAlignment="Center"
                                                                             Visibility="{Binding UseBlendShape,
                                                                                                 Converter={StaticResource BooleanReverseToVisibilityConverter}}"
                                                                             />
-                                                    <md:PackIcon Foreground="Black"
+                                                    <md:PackIcon Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"
                                                                             Width="16" Height="16"
                                                                             Kind="Face"
                                                                             VerticalAlignment="Center"
@@ -343,24 +342,24 @@
 
                                             <StackPanel Grid.Column="0"
                                                                 Orientation="Horizontal">
-                                                <Button Style="{StaticResource MaterialDesignFlatButton}"
+                                                <Button Style="{StaticResource VmmFlatButton}"
                                                                 Width="30" Height="30" Padding="0"
                                                                 Command="{Binding MoveUpCommand}">
                                                     <md:PackIcon Kind="ArrowUp" />
                                                 </Button>
-                                                <Button Style="{StaticResource MaterialDesignFlatButton}"
+                                                <Button Style="{StaticResource VmmFlatButton}"
                                                                 Width="30" Height="30" Padding="0"
                                                                 Command="{Binding MoveDownCommand}">
                                                     <md:PackIcon Kind="ArrowDown"/>
                                                 </Button>
-                                                <Button Style="{StaticResource MaterialDesignFlatButton}"
+                                                <Button Style="{StaticResource VmmFlatButton}"
                                                                 Width="30" Height="30" Padding="0"
                                                                 Command="{Binding PlayCommand}">
                                                     <md:PackIcon Kind="Play" />
                                                 </Button>
                                             </StackPanel>
 
-                                            <Button Grid.Column="2" Style="{StaticResource MaterialDesignFlatButton}"
+                                            <Button Grid.Column="2" Style="{StaticResource VmmFlatButton}"
                                                             Width="35" Height="30" Padding="0"
                                                             Command="{Binding DeleteCommand}">
                                                 <md:PackIcon Kind="Close"/>
@@ -371,7 +370,7 @@
                             </ItemsControl>
                             <Button Grid.Column="1" 
                                             IsEnabled="{Binding EnableWordToMotion.Value}"
-                                            Style="{StaticResource MaterialDesignFloatingActionMiniButton}"
+                                            Style="{StaticResource VmmFloatingActionMiniButton}"
                                             HorizontalAlignment="Left"
                                             VerticalAlignment="Bottom"
                                             Margin="15"
@@ -381,7 +380,7 @@
                             </Button>
                             <Button Grid.Column="1" 
                                             IsEnabled="{Binding EnableWordToMotion.Value}"
-                                            Style="{StaticResource MaterialDesignFlatButton}"
+                                            Style="{StaticResource VmmFlatButton}"
                                             HorizontalAlignment="Right"
                                             VerticalAlignment="Bottom"
                                             Margin="15"

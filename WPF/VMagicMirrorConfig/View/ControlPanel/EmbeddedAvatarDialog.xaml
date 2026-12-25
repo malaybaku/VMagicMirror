@@ -4,7 +4,8 @@
     xmlns:metro="http://metro.mahapps.com/winfx/xaml/controls"
     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
     HorizontalContentAlignment="Stretch" DialogContentMargin="0" Padding="0" Margin="0">
-    <Grid Background="{DynamicResource MaterialDesign.Brush.Card.Background}" MaxHeight="510">
+    <Grid Background="{DynamicResource MaterialDesign.Brush.Card.Background}"
+          TextElement.Foreground="{DynamicResource MaterialDesign.Brush.Foreground}" MaxHeight="510">
         <Grid.Resources>
             <BooleanToVisibilityConverter x:Key="HasSourceVisibility"/>
         </Grid.Resources>
@@ -15,7 +16,7 @@
         </Grid.RowDefinitions>
         <DockPanel Margin="12,8,12,0">
             <Button x:Name="CloseButton" DockPanel.Dock="Right"
-                    Style="{StaticResource MaterialDesignFlatButton}"
+                    Style="{StaticResource VmmFlatButton}"
                     Content="{DynamicResource Common_Close}" Click="CloseClicked"/>
             <TextBlock Style="{StaticResource SectionHeaderText}" VerticalAlignment="Center"
                        Margin="12,8" FontSize="20" Text="{DynamicResource Home_ChooseEmbeddedAvatar}" TextWrapping="Wrap"/>
@@ -33,7 +34,7 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Border Margin="12,8" Padding="20,20,20,16" CornerRadius="8"
-                                BorderBrush="#DCDFE4" BorderThickness="1">
+                                BorderBrush="{DynamicResource AvatarCardBorder}" BorderThickness="1">
                             <StackPanel>
                                 <Grid Height="{Binding ActualWidth, RelativeSource={RelativeSource Self}}" ClipToBounds="True">
                                     <md:PackIcon Kind="Account" Width="72" Height="72" Opacity="0.4"

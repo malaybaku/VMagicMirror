@@ -18,9 +18,8 @@
     TitleCharacterCasing="Normal"
     ShowDialogsOverTitleBar="False"
     WindowTransitionsEnabled="False"
-    WindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
-    NonActiveWindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
-    Background="{StaticResource TabAreaBackground}"
+    Style="{DynamicResource VmmWindowStyle}"
+    Background="{DynamicResource TabAreaBackground}"
     >
     <Window.DataContext>
         <vm:FaceTrackerEyeCalibrationViewModel />

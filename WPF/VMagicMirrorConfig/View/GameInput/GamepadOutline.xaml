@@ -6,14 +6,14 @@
     <UserControl.Resources>
         <Style x:Key="ButtonOrStick" TargetType="Ellipse">
             <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
-            <Setter Property="Stroke" Value="DarkGray"/>
+            <Setter Property="Stroke" Value="{DynamicResource GamepadOutlineBrush}"/>
             <Setter Property="Fill" Value="Transparent"/>
             <Setter Property="StrokeThickness" Value="2"/>
         </Style>
         <Style x:Key="StickEllipse" TargetType="Ellipse" BasedOn="{StaticResource ButtonOrStick}">
             <Setter Property="Width" Value="35" />
             <Setter Property="Height" Value="35" />
-            <Setter Property="Fill" Value="LightGray" />
+            <Setter Property="Fill" Value="{DynamicResource PreviewBackground}" />
         </Style>
         <Style x:Key="ButtonEllipse" TargetType="Ellipse" BasedOn="{StaticResource ButtonOrStick}">
             <Setter Property="Width" Value="18" />
@@ -22,15 +22,15 @@
         <Style x:Key="SmallButtonEllipse" TargetType="Ellipse" BasedOn="{StaticResource ButtonOrStick}">
             <Setter Property="Width" Value="8" />
             <Setter Property="Height" Value="8" />
-            <Setter Property="Fill" Value="LightGray" />
+            <Setter Property="Fill" Value="{DynamicResource PreviewBackground}" />
         </Style>
         <Style x:Key="OutlinePath" TargetType="Path">
-            <Setter Property="Stroke" Value="DarkGray"/>
+            <Setter Property="Stroke" Value="{DynamicResource GamepadOutlineBrush}"/>
             <Setter Property="Fill" Value="Transparent"/>
             <Setter Property="StrokeThickness" Value="2"/>
         </Style>
         <Style x:Key="PointPartPath" TargetType="Path">
-            <Setter Property="Stroke" Value="Black"/>
+            <Setter Property="Stroke" Value="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
             <Setter Property="Fill" Value="Transparent"/>
             <Setter Property="StrokeThickness" Value="1"/>
         </Style>
@@ -85,7 +85,7 @@
                      Canvas.Left="157" Canvas.Top="85" HorizontalAlignment="Left" VerticalAlignment="Center" />
 
                 <Path Style="{StaticResource OutlinePath}"
-                  Fill="LightGray"
+                  Fill="{DynamicResource PreviewBackground}"
                   Canvas.Left="85" Canvas.Top="83">
                     <Path.Data>
                         <PathGeometry Figures="M15,2 H25 V15 H38 V25 H25 V38 H15 V25 H2 V15 H15 Z"/>

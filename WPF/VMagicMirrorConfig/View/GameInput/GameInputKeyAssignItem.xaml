@@ -37,7 +37,7 @@
                    Text="{Binding RegisteredKey.Value}"
                    />
 
-        <Button Grid.Column="2" Style="{StaticResource MaterialDesignFlatButton}" 
+        <Button Grid.Column="2" Style="{StaticResource VmmFlatButton}"
                 Width="30" Height="30"  Margin="0" Padding="0"
                 Command="{Binding ClearInputCommand}">
             <md:PackIcon Kind="Refresh"/>

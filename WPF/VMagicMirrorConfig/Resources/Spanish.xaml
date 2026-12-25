@@ -64,6 +64,10 @@ También puedes usar estos avatares sin conexión.</sys:String>
     <sys:String x:Key="Home_LoadPrevSetting">Cargar de versión anterior</sys:String>
 
     <sys:String x:Key="Home_OtherSettings_Header">Otras preferencias</sys:String>
+    <sys:String x:Key="Home_Appearance">Apariencia</sys:String>
+    <sys:String x:Key="Home_Appearance_System">Según el sistema</sys:String>
+    <sys:String x:Key="Home_Appearance_Light">Claro</sys:String>
+    <sys:String x:Key="Home_Appearance_Dark">Oscuro</sys:String>
     <sys:String x:Key="Home_TranslationNotice">Algunas traducciones pueden ser imprecisas. Si es necesario, cambia a inglés para comprobar el texto.</sys:String>
     <sys:String x:Key="Home_ActivateOnStartupHeader">Iniciar al arrancar Windows</sys:String>
     <sys:String x:Key="Home_MinimizeOnLaunch">Minimizar el panel al iniciar</sys:String>

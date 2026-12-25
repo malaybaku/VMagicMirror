@@ -17,24 +17,28 @@
     ResizeMode="CanMinimize"
     TitleCharacterCasing="Normal"
     OverlayFadeIn="{StaticResource InstantDialogOverlay}"
+    OverlayBrush="{StaticResource DialogOverlayBrush}"
     WindowTransitionsEnabled="False"
-    WindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
-    NonActiveWindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+    Style="{DynamicResource VmmWindowStyle}"
     Height="730" Width="550"
     MinHeight="630" MinWidth="580"
     ShowDialogsOverTitleBar="False"
-    Background="{StaticResource TabAreaBackground}"
+    Background="{DynamicResource TabAreaBackground}"
     d:DataContext="{d:DesignInstance vm:MainWindowViewModel}"
     >
     <Window.DataContext>
         <vm:MainWindowViewModel/>
     </Window.DataContext>
     <Window.Resources>
-        <view:TabSelectionToForegroundConverter x:Key="SelectionToForeground"/>
-        <view:DecrementableTabSelectionToForegroundConverter x:Key="DecrementableTabSelectionToForegroundConverter"/>
         <Style TargetType="view:VerticalTabHeaderIconText">
             <Setter Property="IconWidth" Value="16" />
             <Setter Property="IconHeight" Value="16" />
+            <Setter Property="Foreground" Value="{DynamicResource UnselectedTabItemForeground}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=dragablz:DragablzItem}}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource AccentForeground}"/>
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
     </Window.Resources>
     <metro:MetroWindow.IconTemplate>
@@ -91,7 +95,7 @@
             x:Name="MainTabControl"             
             Style="{StaticResource ControlPanelTabControl}"
             FixedHeaderCount="6"
-            Background="{StaticResource DefaultBackground}"
+            Background="{DynamicResource DefaultBackground}"
             >
             <i:Interaction.Behaviors>
                 <view:TabVisibilityBehavior
@@ -113,12 +117,7 @@
                 <TabItem.Header>
                     <view:VerticalTabHeaderIconText
                         Text="{DynamicResource TopBar_Home}"                        
-                        IconKind="Home"
-                        Foreground="{Binding SelectedIndex,
-                                             ElementName=MainTabControl,
-                                             Converter={StaticResource SelectionToForeground},
-                                             ConverterParameter=0}"   
-                        />
+                        IconKind="Home"/>
                 </TabItem.Header>
                 <view:HomePanel x:Name="Home" />
             </TabItem>
@@ -126,12 +125,7 @@
                 <TabItem.Header>
                     <view:VerticalTabHeaderIconText 
                         Text="{DynamicResource TopBar_Streaming}"                        
-                        IconKind="Videocam"
-                        Foreground="{Binding SelectedIndex,
-                                             ElementName=MainTabControl,
-                                             Converter={StaticResource SelectionToForeground},
-                                             ConverterParameter=1}"                           
-                        />
+                        IconKind="Videocam"/>
                 </TabItem.Header>
                 <view:StreamingPanel x:Name="Streaming"/>
             </TabItem>
@@ -139,12 +133,7 @@
                 <TabItem.Header>
                     <view:VerticalTabHeaderIconText 
                         Text="{DynamicResource TopBar_FaceTracker}"                        
-                        IconKind="FaceRecognition"                        
-                        Foreground="{Binding SelectedIndex,
-                                             ElementName=MainTabControl,
-                                             Converter={StaticResource SelectionToForeground},
-                                             ConverterParameter=2}"                           
-                        />
+                        IconKind="FaceRecognition"/>
                 </TabItem.Header>
                 <view:FaceTrackerPanel x:Name="FaceTracker" />
             </TabItem>
@@ -152,12 +141,7 @@
                 <TabItem.Header>
                     <view:VerticalTabHeaderIconText 
                         Text="{DynamicResource TopBar_VMCP}"                        
-                        IconKind="AlphaVBoxOutline"                        
-                        Foreground="{Binding SelectedIndex,
-                                             ElementName=MainTabControl,
-                                             Converter={StaticResource SelectionToForeground},
-                                             ConverterParameter=3}"                           
-                        />
+                        IconKind="AlphaVBoxOutline"/>
                 </TabItem.Header>
                 <view:VMCPControlPanel />
             </TabItem>
@@ -165,16 +149,7 @@
                 <TabItem.Header>
                     <view:VerticalTabHeaderIconText 
                         Text="{DynamicResource TopBar_Accessory}"                        
-                        IconKind="Glasses">
-                        <view:VerticalTabHeaderIconText.Foreground>
-                            <MultiBinding Converter="{StaticResource DecrementableTabSelectionToForegroundConverter}"
-                                          ConverterParameter="4">
-                                <Binding Path="SelectedIndex" ElementName="MainTabControl"/>
-                                <Binding Path="DataContext.ShowVmcpTab.Value" 
-                                         RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType=metro:MetroWindow}" />
-                            </MultiBinding>
-                        </view:VerticalTabHeaderIconText.Foreground>
-                    </view:VerticalTabHeaderIconText>
+                        IconKind="Glasses"/>
                 </TabItem.Header>
                 <view:AccessoryPanel />
             </TabItem>
@@ -182,16 +157,7 @@
                 <TabItem.Header>
                     <view:VerticalTabHeaderIconText 
                         Text="{DynamicResource TopBar_Buddy}"                        
-                        IconKind="FavoriteFace">
-                        <view:VerticalTabHeaderIconText.Foreground>
-                            <MultiBinding Converter="{StaticResource DecrementableTabSelectionToForegroundConverter}"
-                                          ConverterParameter="5">
-                                <Binding Path="SelectedIndex" ElementName="MainTabControl"/>
-                                <Binding Path="DataContext.ShowVmcpTab.Value" 
-                                         RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType=metro:MetroWindow}" />
-                            </MultiBinding>
-                        </view:VerticalTabHeaderIconText.Foreground>
-                    </view:VerticalTabHeaderIconText>
+                        IconKind="FavoriteFace"/>
                 </TabItem.Header>
                 <view:BuddyPanel />
             </TabItem>
@@ -199,22 +165,12 @@
                 <TabItem.Header>
                     <view:VerticalTabHeaderIconText 
                         Text="{DynamicResource TopBar_HandTrack}"                        
-                        IconKind="Hand">
-                        <view:VerticalTabHeaderIconText.Foreground>
-                            <MultiBinding Converter="{StaticResource DecrementableTabSelectionToForegroundConverter}"
-                                          ConverterParameter="6">
-                                <Binding Path="SelectedIndex"
-                                         ElementName="MainTabControl" />
-                                <Binding Path="DataContext.ShowVmcpTab.Value" 
-                                         RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType=metro:MetroWindow}" />
-                            </MultiBinding>
-                        </view:VerticalTabHeaderIconText.Foreground>
-                    </view:VerticalTabHeaderIconText>
+                        IconKind="Hand"/>
                 </TabItem.Header>
                 <view:HandTrackingPanel />
             </TabItem>
         </dragablz:TabablzControl>
-        <Border Grid.Row="1" Background="{StaticResource DefaultBackground}"
+        <Border Grid.Row="1" Background="{DynamicResource DefaultBackground}"
                 BorderBrush="{DynamicResource MaterialDesign.Brush.Primary}" BorderThickness="0,1,0,0"
                 Visibility="{Binding IsLocalModelLoading.Value, Converter={StaticResource BooleanToVisibilityConverter}}">
             <Grid Margin="16,10">
@@ -233,7 +189,7 @@
                      HorizontalAlignment="Center"
                      Margin="20,0"
                      />
-        <Rectangle Fill="{StaticResource DefaultBackground}"
+        <Rectangle Fill="{DynamicResource DefaultBackground}"
                    Margin="0,50,0,0"
                    VerticalAlignment="Top"
                    HorizontalAlignment="Stretch"

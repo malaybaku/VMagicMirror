@@ -104,11 +104,11 @@
                         <StackPanel Orientation="Horizontal"
                                     Margin="10,1">
                             <TextBlock Text="{DynamicResource Window_BackgroundImage}"/>
-                            <Button Style="{StaticResource MaterialDesignFlatButton}"
+                            <Button Style="{StaticResource VmmFlatButton}"
                                     Content="{DynamicResource Window_BackgroundImage_Load}"
                                     Command="{Binding BackgroundImageSetCommand}"
                                     />
-                            <Button Style="{StaticResource MaterialDesignFlatButton}"
+                            <Button Style="{StaticResource VmmFlatButton}"
                                     Content="{DynamicResource Window_BackgroundImage_Clear}"
                                     Command="{Binding BackgroundImageClearCommand}"
                                     />
@@ -277,6 +277,7 @@
                                                       FallbackValue=Collapsed}"
                                  ToolTip="{DynamicResource Motion_Face_FolderMaybeIncorrect_Tooltip}"
                                  HorizontalAlignment="Center"
+                                 Foreground="{DynamicResource WarningForeground}"
                                  Background="{DynamicResource InstallPathWarningBackground}" Padding="3">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
                                 <TextBlock Text="{DynamicResource Motion_Face_FolderMaybeIncorrect_Header}" 
@@ -286,7 +287,7 @@
                                              Margin="0,0,5,0"
                                              VerticalAlignment="Center"
                                              Kind="HelpCircleOutline"
-                                             Foreground="{DynamicResource MaterialDesign.Brush.Primary}"
+                                             Foreground="{DynamicResource WarningForeground}"
                                              />
                             </StackPanel>
                         </md:Card>
@@ -301,7 +302,7 @@
                                 <TextBlock Text="{DynamicResource Motion_Face_ExTrackerWorking_Header}" 
                                            TextWrapping="Wrap"
                                            />
-                                <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                                <Button Style="{StaticResource VmmOutlinedButton}"
                                         Content="{DynamicResource Motion_Face_ExTrackerWorking_TurnOffExTracker}"
                                         Command="{Binding EndExTrackerIfNeededCommand}"
                                         HorizontalAlignment="Right"
@@ -470,7 +471,7 @@
                                   IsChecked="{Binding PenVisibility.Value}"
                                   Content="{DynamicResource Layout_Pen_Visibility}"
                                   />
-                        <Button Style="{StaticResource MaterialDesignFlatButton}"
+                        <Button Style="{StaticResource VmmFlatButton}"
                                 HorizontalAlignment="Right"
                                 
                                 Visibility="{Binding PenUnavailable.Value,
@@ -505,7 +506,7 @@
                             </Grid.ColumnDefinitions>
                             <md:PackIcon Grid.Column="0"
                                          VerticalAlignment="Center" 
-                                         Kind="WarningOutline" Foreground="{StaticResource MahApps.Brushes.Accent}" />
+                                         Kind="WarningOutline" Foreground="{DynamicResource MahApps.Brushes.Accent}" />
                             <TextBlock Grid.Column="1"
                                        FontWeight="Bold"
                                        Text="{DynamicResource Streaming_Visibility_OutlineWillNotWorkWarning}" 
@@ -583,7 +584,7 @@
                                            />
                             </StackPanel>
 
-                            <Button Style="{StaticResource MaterialDesignFlatButton}"
+                            <Button Style="{StaticResource VmmFlatButton}"
                                     Content="{DynamicResource Layout_Camera_HowTo}"
                                     Click="OnCameraHowToButtonClicked"
                                     MouseLeave="OnCameraHowToButtonMouseLeave"
@@ -784,7 +785,7 @@
                                 <vm:InstantWtmViewModel />
                             </StackPanel.DataContext>
                             <StackPanel.Resources>
-                                <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+                                <Style TargetType="Button" BasedOn="{StaticResource VmmFlatButton}">
                                     <Setter Property="Width" Value="28"/>
                                     <Setter Property="Height" Value="28"/>
                                     <Setter Property="Padding" Value="0"/>
@@ -816,7 +817,7 @@
                                 </Grid.ColumnDefinitions>
                                 <md:PackIcon Grid.Column="0"
                                              VerticalAlignment="Center" 
-                                             Kind="WarningOutline" Foreground="{StaticResource MahApps.Brushes.Accent}" />
+                                             Kind="WarningOutline" Foreground="{DynamicResource MahApps.Brushes.Accent}" />
                                 <TextBlock Grid.Column="1"
                                            Text="{DynamicResource Streaming_WordToMotion_GameInputActiveWarning}" 
                                            TextWrapping="Wrap"

@@ -6,6 +6,8 @@ namespace Baku.VMagicMirrorConfig
 {
     public partial class App : Application
     {
+        private AppThemeManager? _themeManager;
+
         public event Action? MainWindowInitialized;
 
         protected override void OnStartup(StartupEventArgs e)
@@ -14,10 +16,12 @@ namespace Baku.VMagicMirrorConfig
             DispatcherUnhandledException += OnUnhandledExceptionHappened;
             ModelInstaller.Initialize();
             ModelResolver.Instance.Resolve<PreferenceFileManager>().Load();
+            _themeManager = new AppThemeManager(this, ModelResolver.Instance.Resolve<PreferenceSettingModel>().Appearance);
         }
 
         protected override void OnExit(ExitEventArgs e)
         {
+            _themeManager?.Dispose();
             DispatcherUnhandledException -= OnUnhandledExceptionHappened;
             base.OnExit(e);
         }

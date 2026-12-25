@@ -17,30 +17,37 @@
     TitleCharacterCasing="Normal"
     ShowDialogsOverTitleBar="False"
     OverlayFadeIn="{StaticResource InstantDialogOverlay}"
+    OverlayBrush="{StaticResource DialogOverlayBrush}"
     WindowTransitionsEnabled="False"
-    WindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
-    NonActiveWindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
-    Background="{StaticResource TabAreaBackground}"
+    Style="{DynamicResource VmmWindowStyle}"
+    Background="{DynamicResource TabAreaBackground}"
     >
     <Window.Resources>
-        <view:TabSelectionToForegroundConverter x:Key="SelectionToForeground"/>
-        <view:TabSelectionToBackgroundConverter x:Key="SelectionToBackground"/>
         <Style TargetType="{x:Type dragablz:TabablzControl}" BasedOn="{StaticResource MaterialDesignAlternateTabablzControlStyle}" >
             <Style.Resources>
                 <SolidColorBrush x:Key="SecondaryAccentBrush" Color="{StaticResource Primary400}"/>
             </Style.Resources>
             <Setter Property="BorderBrush" Value="Transparent"/>
         </Style>
-        <Style TargetType="view:TabHeaderIconText">
+        <Style x:Key="SettingTabHeader" TargetType="UserControl">
             <Setter Property="Width" Value="82"/>
             <Setter Property="Height" Value="40"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource UnselectedTabItemForeground}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=dragablz:DragablzItem}}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource AccentForeground}"/>
+                    <Setter Property="Background" Value="{DynamicResource SelectedTabItemBackground}"/>
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
+        <Style TargetType="view:TabHeaderIconText" BasedOn="{StaticResource SettingTabHeader}"/>
     </Window.Resources>
     <dragablz:TabablzControl 
         x:Name="MainTabControl"
         FixedHeaderCount="5"
         TabStripPlacement="Left"
-        Background="{StaticResource DefaultBackground}">
+        Background="{DynamicResource DefaultBackground}">
         <dragablz:TabablzControl.HeaderItemTemplate>
             <DataTemplate>
                 <ContentControl Content="{Binding}"/>
@@ -54,16 +61,7 @@
                     IconWidth="15"
                     IconHeight="15"
                     TextMargin="0"
-                    TranslateX="-3"
-                    Background="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToBackground},
-                                        ConverterParameter=0}"
-                    Foreground="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToForeground},
-                                        ConverterParameter=0}"
-                    />
+                    TranslateX="-3"/>
             </TabItem.Header>
             <view:WindowSettingPanel />
         </TabItem>
@@ -75,16 +73,7 @@
                     IconWidth="18"
                     IconHeight="18"
                     TextMargin="0"
-                    TranslateX="-5"
-                    Background="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToBackground},
-                                        ConverterParameter=1}"
-                    Foreground="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToForeground},
-                                        ConverterParameter=1}"
-                    />
+                    TranslateX="-5"/>
             </TabItem.Header>
             <view:FaceSettingPanel />
         </TabItem>
@@ -96,16 +85,7 @@
                     IconWidth="18"
                     IconHeight="18"
                     TextMargin="0"
-                    TranslateX="-5"
-                    Background="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToBackground},
-                                        ConverterParameter=2}"
-                    Foreground="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToForeground},
-                                        ConverterParameter=2}"
-                    />
+                    TranslateX="-5"/>
             </TabItem.Header>
             <view:MotionSettingPanel />
         </TabItem>
@@ -117,16 +97,7 @@
                     IconWidth="17"
                     IconHeight="17"
                     TextMargin="0,0,0,0"
-                    TranslateX="-4"
-                    Background="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToBackground},
-                                        ConverterParameter=3}"
-                    Foreground="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToForeground},
-                                        ConverterParameter=3}"                        
-                    />
+                    TranslateX="-4"/>
             </TabItem.Header>
             <view:LayoutSettingPanel />
         </TabItem>
@@ -138,16 +109,7 @@
                     IconWidth="16"
                     IconHeight="16"
                     TextMargin="1,0,0,0"
-                    TranslateX="-4"
-                    Background="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToBackground},
-                                        ConverterParameter=4}"
-                    Foreground="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToForeground},
-                                        ConverterParameter=4}"                                
-                    />
+                    TranslateX="-4"/>
             </TabItem.Header>
             <view:EffectSettingPanel />
         </TabItem>
@@ -159,34 +121,15 @@
                     IconWidth="17"
                     IconHeight="17"
                     TextMargin="0,0,0,0"
-                    TranslateX="-4"
-                    Background="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToBackground},
-                                        ConverterParameter=5}"
-                    Foreground="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToForeground},
-                                        ConverterParameter=5}"                        
-                    />
+                    TranslateX="-4"/>
             </TabItem.Header>
             <view:DeviceSettingPanel />
         </TabItem>
         <TabItem>
             <TabItem.Header>
                 <!-- NOTE: "Word to Motion"が正式名だが、長すぎるのでアイコンにしておく-->
-                <UserControl
-                    Width="82"
-                    Height="40"
-                    Background="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToBackground},
-                                        ConverterParameter=6}"
-                    Foreground="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToForeground},
-                                        ConverterParameter=6}">
-
+                <!-- DragablzItem に接続されてから IsSelected を参照できるよう動的に解決する。 -->
+                <UserControl Style="{DynamicResource SettingTabHeader}">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
@@ -223,16 +166,7 @@
                     IconWidth="17"
                     IconHeight="17"
                     TextMargin="0,0,0,0"
-                    TranslateX="-4"
-                    Background="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToBackground},
-                                        ConverterParameter=7}"
-                    Foreground="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToForeground},
-                                        ConverterParameter=7}"                        
-                    />
+                    TranslateX="-4"/>
             </TabItem.Header>
             <view:VMCPSettingPanel />
         </TabItem>
@@ -244,16 +178,7 @@
                     IconWidth="17"
                     IconHeight="17"
                     TextMargin="0,0,0,0"
-                    TranslateX="-4"
-                    Background="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToBackground},
-                                        ConverterParameter=8}"
-                    Foreground="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToForeground},
-                                        ConverterParameter=8}"                        
-                    />
+                    TranslateX="-4"/>
             </TabItem.Header>
             <view:HotKeySettingPanel />
         </TabItem>
@@ -265,16 +190,7 @@
                     IconWidth="17"
                     IconHeight="17"
                     TextMargin="0,0,0,0"
-                    TranslateX="-4"
-                    Background="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToBackground},
-                                        ConverterParameter=9}"
-                    Foreground="{Binding SelectedIndex,
-                                        ElementName=MainTabControl,
-                                        Converter={StaticResource SelectionToForeground},
-                                        ConverterParameter=9}"                        
-                    />
+                    TranslateX="-4"/>
             </TabItem.Header>
             <view:SettingIoPanel />
         </TabItem>

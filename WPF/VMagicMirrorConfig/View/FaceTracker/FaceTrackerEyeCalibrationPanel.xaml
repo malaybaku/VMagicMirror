@@ -13,7 +13,7 @@
              d:DataContext="{d:DesignInstance vm:FaceTrackerEyeCalibrationViewModel}"
              d:DesignWidth="400"
              d:DesignHeight="700"
-             Background="{StaticResource DefaultBackground}"
+             Background="{DynamicResource DefaultBackground}"
              >
     <ScrollViewer VerticalScrollBarVisibility="Auto"
                   HorizontalScrollBarVisibility="Disabled">
@@ -28,7 +28,7 @@
                        />
 
 
-            <Button Style="{StaticResource MaterialDesignFlatButton}"
+            <Button Style="{StaticResource VmmFlatButton}"
                                 HorizontalAlignment="Right"
                                 Margin="8,4"
                                 Padding="4,0"
@@ -108,7 +108,7 @@
                                   Content="{DynamicResource EyeCalibration_ShowPreview}"/>
 
                         <!-- アイコンのみだと何をリセットするか分かりにくいのでテキストにしてる -->
-                        <Button Style="{StaticResource MaterialDesignFlatButton}"
+                        <Button Style="{StaticResource VmmFlatButton}"
                                 HorizontalAlignment="Right"
                                 Margin="0"
                                 Padding="4,0"

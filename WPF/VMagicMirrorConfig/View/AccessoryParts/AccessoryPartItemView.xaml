@@ -58,7 +58,7 @@
                     Command="{Binding DataContext.DeleteFileCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                     CommandParameter="{Binding File}">
                 <Button.Style>
-                    <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+                    <Style TargetType="Button" BasedOn="{StaticResource VmmFlatButton}">
                         <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Foreground}"/>
                         <Setter Property="Opacity" Value="0.5"/>
                         <Style.Triggers>

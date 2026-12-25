@@ -18,7 +18,7 @@
         <view:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
         <view:WidthBelowConverter x:Key="WidthBelowConverter"/>
         <BooleanToVisibilityConverter x:Key="TextureVisibility"/>
-        <Style x:Key="TextureButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+        <Style x:Key="TextureButton" TargetType="Button" BasedOn="{StaticResource VmmFlatButton}">
             <Setter Property="Padding" Value="4,0"/>
             <Setter Property="Margin" Value="4,3"/>
             <Setter Property="MinWidth" Value="0"/>
@@ -384,7 +384,7 @@
                                 Command="{Binding ResetDeviceTexturesCommand}"/>
                     </StackPanel>
                     <TextBlock Text="{DynamicResource Layout_Texture_Description}" TextWrapping="Wrap" Margin="10,0,10,6"/>
-                    <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                    <Button Style="{StaticResource VmmOutlinedButton}"
                             Padding="8,0" Margin="10,4,10,10" HorizontalAlignment="Right"
                             Height="Auto" MinHeight="30" Command="{Binding OpenLayoutDocUrlCommand}">
                         <TextBlock TextWrapping="Wrap" Text="{DynamicResource Layout_Texture_Tips_ButtonText}"/>

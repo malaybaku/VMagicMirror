@@ -19,8 +19,7 @@
     TitleCharacterCasing="Normal"
     ShowDialogsOverTitleBar="False"
     WindowTransitionsEnabled="False"
-    WindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
-    NonActiveWindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+    Style="{DynamicResource VmmWindowStyle}"
     Background="{DynamicResource MaterialDesign.Brush.Card.Background}"
     d:DataContext="{d:DesignInstance vm:ColorEditViewModel}">
 

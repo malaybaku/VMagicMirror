@@ -18,6 +18,10 @@
                 <ResourceDictionary Source="../../Resources/SettingStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <view:IntegerEqualityToVisibilityConverter x:Key="IntToVisibilityConverter"/>
+            <Style x:Key="BackgroundImageButton" TargetType="Button" BasedOn="{StaticResource VmmFlatButton}">
+                <Setter Property="Height" Value="24"/>
+                <Setter Property="Padding" Value="8,0"/>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -31,59 +35,60 @@
                     <CheckBox Style="{StaticResource SettingCheckBox}"
                               Content="{DynamicResource Window_Transparent}"
                               IsChecked="{Binding IsTransparent.Value, Mode=TwoWay}"/>
+
+                    <TextBlock Style="{StaticResource SettingSubheading}"
+                               Text="{DynamicResource Window_Basics_TransparencyOff}"/>
+                    <Grid Margin="16,0,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Width="3*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Window_BackgroundImage}"/>
+                        <WrapPanel Grid.Row="0" Grid.Column="1">
+                            <Button Style="{StaticResource BackgroundImageButton}"
+                                    Content="{DynamicResource Window_BackgroundImage_Load}"
+                                    Command="{Binding BackgroundImageSetCommand}"/>
+                            <Button Style="{StaticResource BackgroundImageButton}"
+                                    Content="{DynamicResource Window_BackgroundImage_Clear}"
+                                    Command="{Binding BackgroundImageClearCommand}"/>
+                        </WrapPanel>
+
+                        <TextBlock Grid.Row="1" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Window_Basics_BackgroundColor}"/>
+                        <Grid Grid.Row="1" Grid.Column="1" Style="{StaticResource SettingColorRow}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" MinWidth="24" MaxWidth="64"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Style="{StaticResource SettingColorSample}">
+                                <Rectangle.Fill>
+                                    <SolidColorBrush Color="{Binding PickerColor}"/>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <Button Grid.Column="1" Style="{StaticResource SettingColorEditButton}"
+                                    Command="{Binding EditBackgroundColorCommand}"/>
+                        </Grid>
+                    </Grid>
+
+                    <TextBlock Style="{StaticResource SettingSubheading}"
+                               Text="{DynamicResource Window_Basics_TransparencyOn}"/>
                     <CheckBox Style="{StaticResource SettingChildCheckBox}"
-                              Content="{DynamicResource Window_Draggable}"
+                              Content="{DynamicResource Window_Basics_Draggable}"
                               IsChecked="{Binding WindowDraggable.Value, Mode=TwoWay}"/>
                     <CheckBox Style="{StaticResource SettingChildCheckBox}"
                               Content="{DynamicResource Window_TopMost}"
                               IsChecked="{Binding TopMost.Value, Mode=TwoWay}"/>
 
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
-                            <ColumnDefinition Width="3*"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Style="{StaticResource SettingPropertyLabel}"
-                                   Text="{DynamicResource Window_BackgroundImage}"/>
-                        <WrapPanel Grid.Column="1">
-                            <Button Style="{StaticResource VmmFlatButton}" Padding="8,0"
-                                    Content="{DynamicResource Window_BackgroundImage_Load}"
-                                    Command="{Binding BackgroundImageSetCommand}"/>
-                            <Button Style="{StaticResource VmmFlatButton}" Padding="8,0"
-                                    Content="{DynamicResource Window_BackgroundImage_Clear}"
-                                    Command="{Binding BackgroundImageClearCommand}"/>
-                        </WrapPanel>
-                    </Grid>
                     <Button Style="{StaticResource SettingPositionResetButton}"
                             Content="{DynamicResource Window_ResetPosition}"
                             Command="{Binding ResetWindowPositionCommand}"/>
                 </StackPanel>
-            </view:SettingSection>
-
-            <view:SettingSection Header="{DynamicResource Window_BackgroundColor}" IconKind="ColorLens"
-                                 IsExpanded="True"
-                                 ResetCommand="{Binding ResetBackgroundColorSettingCommand}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
-                        <ColumnDefinition Width="3*"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Style="{StaticResource SettingPropertyLabel}"
-                               Text="{DynamicResource Window_BackgroundColor}"/>
-                    <Grid Grid.Column="1" Style="{StaticResource SettingColorRow}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" MinWidth="24" MaxWidth="64"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <Rectangle Style="{StaticResource SettingColorSample}">
-                            <Rectangle.Fill>
-                                <SolidColorBrush Color="{Binding PickerColor}"/>
-                            </Rectangle.Fill>
-                        </Rectangle>
-                        <Button Grid.Column="1" Style="{StaticResource SettingColorEditButton}"
-                                Command="{Binding EditBackgroundColorCommand}"/>
-                    </Grid>
-                </Grid>
             </view:SettingSection>
 
             <view:SettingSection Header="{DynamicResource Window_Crop_Enable}" IconKind="Crop"

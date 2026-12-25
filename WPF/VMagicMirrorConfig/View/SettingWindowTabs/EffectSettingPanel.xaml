@@ -20,6 +20,16 @@
             <view:WhiteSpaceStringToNullConverter x:Key="WhiteSpaceStringToNullConverter"/>
             <view:AntiAliasStyleToTextConverter x:Key="AntiAliasStyleToTextConverter"/>
             <view:AvailableFramerateToTextConverter x:Key="AvailableFramerateToTextConverter"/>
+
+            <!-- 見出しと同じ有効化操作を本文にも置く試行。詳細欄の IsEnabled には連動させない。 -->
+            <DataTemplate x:Key="EffectBodyWithEnable">
+                <StackPanel>
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource Bloom_Enable}"
+                              IsChecked="{Binding IsFeatureEnabled, RelativeSource={RelativeSource AncestorType=view:SettingSection}, Mode=TwoWay}"/>
+                    <ContentPresenter Content="{Binding}"/>
+                </StackPanel>
+            </DataTemplate>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -149,6 +159,7 @@
 
             <view:SettingSection Header="{DynamicResource Shadow}" IconKind="BoxShadow"
                                  IsFeatureEnabled="{Binding EnableShadow.Value}"
+                                 ContentTemplate="{StaticResource EffectBodyWithEnable}"
                                  ResetCommand="{Binding ResetShadowSettingCommand}">
                 <StackPanel IsEnabled="{Binding EnableShadow.Value}">
                     <Grid>
@@ -232,6 +243,7 @@
 
             <view:SettingSection Header="{DynamicResource Bloom}" IconKind="WhiteBalanceIridescent"
                                  IsFeatureEnabled="{Binding EnableBloom.Value}"
+                                 ContentTemplate="{StaticResource EffectBodyWithEnable}"
                                  ResetCommand="{Binding ResetBloomSettingCommand}">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -279,6 +291,7 @@
 
             <view:SettingSection Header="{DynamicResource OutlineEffect}" IconKind="BabyFaceOutline"
                                  IsFeatureEnabled="{Binding EnableOutlineEffect.Value}"
+                                 ContentTemplate="{StaticResource EffectBodyWithEnable}"
                                  ResetCommand="{Binding ResetOutlineEffectSettingCommand}">
                 <StackPanel>
                     <Grid>
@@ -324,6 +337,7 @@
 
             <view:SettingSection Header="{DynamicResource RimEffect}" IconKind="AlarmLightOutline"
                                  IsFeatureEnabled="{Binding RimEnabled.Value}"
+                                 ContentTemplate="{StaticResource EffectBodyWithEnable}"
                                  ResetCommand="{Binding ResetRimSettingCommand}">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -387,6 +401,7 @@
 
             <view:SettingSection Header="{DynamicResource Wind}" IconKind="Fan"
                                  IsFeatureEnabled="{Binding EnableWind.Value}"
+                                 ContentTemplate="{StaticResource EffectBodyWithEnable}"
                                  ResetCommand="{Binding ResetWindSettingCommand}">
                 <Grid IsEnabled="{Binding EnableWind.Value}">
                     <Grid.RowDefinitions>
@@ -425,6 +440,7 @@
 
             <view:SettingSection Header="{DynamicResource AO_Title}" IconKind="Blur"
                                  IsFeatureEnabled="{Binding EnableAmbientOcclusion.Value}"
+                                 ContentTemplate="{StaticResource EffectBodyWithEnable}"
                                  ResetCommand="{Binding ResetAmbientOcclusionSettingCommand}">
                 <Grid>
                     <Grid.RowDefinitions>

@@ -399,7 +399,11 @@
     <sys:String x:Key="Window_BackgroundColor">背景色</sys:String>
     <sys:String x:Key="Window_Transparent">背景を透過</sys:String>
     <sys:String x:Key="Window_Draggable">(透過中) アバター付近を掴んでドラッグ</sys:String>
-    <sys:String x:Key="Window_TopMost">(透過中) アバターをつねに最前面で表示</sys:String>
+    <sys:String x:Key="Window_Basics_TransparencyOff">背景透過オフ</sys:String>
+    <sys:String x:Key="Window_Basics_TransparencyOn">背景透過オン</sys:String>
+    <sys:String x:Key="Window_Basics_BackgroundColor">背景色:</sys:String>
+    <sys:String x:Key="Window_Basics_Draggable">アバター付近を掴んでドラッグ</sys:String>
+    <sys:String x:Key="Window_TopMost">アバターをつねに最前面で表示</sys:String>
     <sys:String x:Key="Window_ResetPosition">ウィンドウ位置のリセット</sys:String>
     
     <sys:String x:Key="Window_BackgroundImage">背景画像:</sys:String>

@@ -8,462 +8,270 @@
              xmlns:vm="clr-namespace:Baku.VMagicMirrorConfig.ViewModel"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type={x:Type vm:MotionSettingViewModel}}"
-             d:DesignWidth="400"
-             d:DesignHeight="1100"
-             >
+             d:DesignHeight="760"
+             d:DesignWidth="500">
     <UserControl.DataContext>
         <vm:MotionSettingViewModel />
     </UserControl.DataContext>
     <UserControl.Resources>
-        <view:BooleanReverseConverter x:Key="BooleanReverseConverter"/>
-        <view:WhiteSpaceStringToNullConverter x:Key="WhiteSpaceStringToNullConverter"/>
-        <view:Lv50Converter x:Key="Lv50Converter"/>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../../Resources/SettingStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <view:BooleanReverseConverter x:Key="BooleanReverseConverter"/>
+            <DataTemplate x:Key="MotionModeTemplate">
+                <TextBlock Margin="5,2" TextWrapping="Wrap" Text="{Binding Label.Value}"/>
+            </DataTemplate>
+        </ResourceDictionary>
     </UserControl.Resources>
-    <ScrollViewer VerticalScrollBarVisibility="Auto"
-                  HorizontalScrollBarVisibility="Disabled"
-                  >
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel>
+            <TextBlock Style="{StaticResource SettingPageTitle}" Text="{DynamicResource Motion_Header}"/>
 
-            <TextBlock 
-                Text="{DynamicResource Motion_Header}"                 
-                Style="{StaticResource SectionHeaderText}"
-                />
-            
-            <Border Style="{StaticResource SideMarginSectionBorder}">
+            <view:SettingSection Header="{DynamicResource Motion_FullBody}" IconKind="HumanWalk"
+                                 IsExpanded="True">
                 <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Width="3*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Motion_FullBody_BaseMode}"/>
+                        <ComboBox Grid.Column="1" Style="{StaticResource SettingComboBox}"
+                                  ItemsSource="{Binding BodyMotionAvailableModes}"
+                                  ItemTemplate="{StaticResource MotionModeTemplate}"
+                                  SelectedItem="{Binding BodyMotionMode, Mode=TwoWay}"/>
+                    </Grid>
 
-                    <StackPanel Orientation="Horizontal"
-                                Margin="5"
-                                >
-                        <TextBlock Text="{DynamicResource Motion_FullBody}"
-                                   Style="{StaticResource HeaderText}"
-                                   Margin="5"
-                                   />
-                    </StackPanel>
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource Motion_FullBody_TwistBodyMotion}"
+                              IsChecked="{Binding EnableTwistBodyMotion.Value}"/>
+                    <Grid Margin="16,0,0,0" IsEnabled="{Binding EnableTwistBodyMotion.Value}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Motion_FullBody_TwistBodyMotionStrength}"/>
+                        <Slider Grid.Column="1" x:Name="sliderTwistBodyMotionStrength"
+                                Minimum="0" Maximum="200"
+                                Value="{Binding TwistBodyMotionStrength.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderTwistBodyMotionStrength}"/>
+                    </Grid>
 
-                    <Grid Margin="10,5">
+                    <Grid>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition/>
+                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Width="3*"/>
                         </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Row="0" Grid.Column="0"
-                                       Text="{DynamicResource Motion_FullBody_BaseMode}"/>
-                        <ComboBox Grid.Row="0" Grid.Column="1"
-                                    HorizontalAlignment="Stretch"                                 
-                                    Margin="5,0,5,5"
-                                    ItemsSource="{Binding BodyMotionAvailableModes}"
-                                    SelectedItem="{Binding BodyMotionMode, Mode=TwoWay}"
-                                    md:HintAssist.Hint="Select..."
-                                    >
-                            <ComboBox.ItemTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding Label.Value}"/>
-                                </DataTemplate>
-                            </ComboBox.ItemTemplate>
-                        </ComboBox>
-
-                        <StackPanel Grid.Row="1" Grid.ColumnSpan="2">
-                            <CheckBox Margin="5,0"
-                                      IsChecked="{Binding EnableTwistBodyMotion.Value}"
-                                      Content="{DynamicResource Motion_FullBody_TwistBodyMotion}"/>
-                            <DockPanel Margin="15,3,5,3" IsEnabled="{Binding EnableTwistBodyMotion.Value}">
-                                <TextBlock Text="{DynamicResource Motion_FullBody_TwistBodyMotionStrength}" VerticalAlignment="Center"/>
-                                <TextBox DockPanel.Dock="Right" Width="36" VerticalAlignment="Center"
-                                           Text="{Binding Value, ElementName=sliderTwistBodyMotionStrength}"/>
-                                <Slider x:Name="sliderTwistBodyMotionStrength" Margin="8,0" Minimum="0" Maximum="200" TickFrequency="1" IsSnapToTickEnabled="True"
-                                        Value="{Binding TwistBodyMotionStrength.Value, Mode=TwoWay}"/>
-                            </DockPanel>
-                        </StackPanel>
-                        
-                        <TextBlock Grid.Row="2" Grid.Column="0"
-                                       Text="{DynamicResource Motion_Arm_MouseAndKeyMode}"/>
-                        <ComboBox Grid.Row="2" Grid.Column="1"
-                                  Margin="10,3" 
-                                  Height="30"
-                                  IsEnabled="{Binding EnableNoHandTrackMode.Value,
-                                                      Converter={StaticResource BooleanReverseConverter}}"
+                        <TextBlock Grid.Row="0" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Motion_Arm_MouseAndKeyMode}"/>
+                        <ComboBox Grid.Row="0" Grid.Column="1" Style="{StaticResource SettingComboBox}"
+                                  IsEnabled="{Binding EnableNoHandTrackMode.Value, Converter={StaticResource BooleanReverseConverter}}"
                                   ItemsSource="{Binding KeyboardAndMouseMotions}"
-                                  SelectedItem="{Binding KeyboardAndMouseMotionMode, Mode=TwoWay}"
-                                  Padding="0"
-                                  >
-                            <ComboBox.ItemContainerStyle>
-                                <Style TargetType="ComboBoxItem" BasedOn="{StaticResource MaterialDesignComboBoxItemStyle}">
-                                    <Setter Property="Padding" Value="0"/>
-                                    <Setter Property="Margin" Value="0"/>
-                                </Style>
-                            </ComboBox.ItemContainerStyle>
-                            <ComboBox.ItemTemplate>
-                                <DataTemplate DataType="{x:Type vm:MotionModeSelectionViewModel}">
-                                    <TextBlock Text="{Binding Label.Value}"/>
-                                </DataTemplate>
-                            </ComboBox.ItemTemplate>
-                        </ComboBox>
+                                  ItemTemplate="{StaticResource MotionModeTemplate}"
+                                  SelectedItem="{Binding KeyboardAndMouseMotionMode, Mode=TwoWay}"/>
 
-                        <TextBlock Grid.Row="3" Grid.Column="0" Text="{DynamicResource Motion_Arm_GamepadMode}"/>
-                        <ComboBox Grid.Row="3" Grid.Column="1"
-                                  Margin="10,3" 
-                                  IsEnabled="{Binding EnableNoHandTrackMode.Value,
-                                                      Converter={StaticResource BooleanReverseConverter}}"
+                        <TextBlock Grid.Row="1" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Motion_Arm_GamepadMode}"/>
+                        <ComboBox Grid.Row="1" Grid.Column="1" Style="{StaticResource SettingComboBox}"
+                                  IsEnabled="{Binding EnableNoHandTrackMode.Value, Converter={StaticResource BooleanReverseConverter}}"
                                   ItemsSource="{Binding GamepadMotions}"
-                                  SelectedItem="{Binding GamepadMotionMode, Mode=TwoWay}"
-                                  >
-                            <ComboBox.ItemTemplate>
-                                <DataTemplate DataType="{x:Type vm:MotionModeSelectionViewModel}">
-                                    <TextBlock Text="{Binding Label.Value}"/>
-                                </DataTemplate>
-                            </ComboBox.ItemTemplate>
-                        </ComboBox>
+                                  ItemTemplate="{StaticResource MotionModeTemplate}"
+                                  SelectedItem="{Binding GamepadMotionMode, Mode=TwoWay}"/>
+                    </Grid>
 
-                        <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="5,5,5,0">
-                            <CheckBox Margin="0,0,5,0"
-                                      VerticalContentAlignment="Center"
-                                      IsChecked="{Binding IsLeftHanded.Value, Mode=OneWay}"
-                                      Command="{Binding ToggleLeftHandedCommand}"
-                                      Content="{DynamicResource Motion_Arm_LeftHanded}"/>
-                            <view:HelpButton DataContext="{DynamicResource Motion_Arm_LeftHanded_Tooltip}"/>
-                        </StackPanel>
+                    <Grid HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <CheckBox Style="{StaticResource SettingCheckBox}"
+                                  Content="{DynamicResource Motion_Arm_LeftHanded}"
+                                  IsChecked="{Binding IsLeftHanded.Value, Mode=OneWay}"
+                                  Command="{Binding ToggleLeftHandedCommand}"/>
+                        <view:HelpButton Grid.Column="1" DataContext="{DynamicResource Motion_Arm_LeftHanded_Tooltip}"/>
+                    </Grid>
 
-                        <CheckBox Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"
-                                  Margin="5,15,5,0"
-                                  IsChecked="{Binding EnableCustomHandDownPose.Value}"
-                                  Content="{DynamicResource Motion_FullBody_EnableCustomHandDownPose}"/>
-                        <CheckBox Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2"
-                                  Margin="20,2,15,5"
-                                  Visibility="{Binding EnableCustomHandDownPose.Value,
-                                                      Converter={StaticResource BooleanToVisibilityConverter}}"
-                                  IsChecked="{Binding EnableDeviceFreeLayout.Value}"
-                                  Content="{DynamicResource Layout_DeviceFreeLayout}"/>
-                        <Button Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2"
-                                Width="NaN"
-                                HorizontalAlignment="Left"
-                                Margin="20,5"
-                                Visibility="{Binding EnableCustomHandDownPose.Value,
-                                                     Converter={StaticResource BooleanToVisibilityConverter}}"
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource Motion_FullBody_EnableCustomHandDownPose}"
+                              IsChecked="{Binding EnableCustomHandDownPose.Value}"/>
+                    <StackPanel Visibility="{Binding EnableCustomHandDownPose.Value, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <CheckBox Style="{StaticResource SettingChildCheckBox}"
+                                  Content="{DynamicResource Layout_DeviceFreeLayout}"
+                                  IsChecked="{Binding EnableDeviceFreeLayout.Value}"/>
+                        <Button Width="Auto" HorizontalAlignment="Left" Margin="16,2,0,4"
                                 Content="{DynamicResource Motion_FullBody_EnableCustomHandDownPose_Reset}"
-                                Command="{Binding ResetCustomHandDownPoseCommand}"
-                                />
-                        <Border Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2"
-                                Style="{StaticResource SideMarginSectionBorder}"
-                                HorizontalAlignment="Left"
-                                Margin="20,5,10,5"
-                                Padding="4"
-                                Visibility="{Binding EnableCustomHandDownPose.Value,
-                                                     Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <StackPanel Margin="2" Orientation="Horizontal">
-                                <md:PackIcon Kind="InformationOutline"
-                                             Margin="0"
-                                             VerticalAlignment="Center"
-                                             Foreground="{DynamicResource AccentForeground}"
-                                             />
-                                <TextBlock Text="{DynamicResource Motion_FullBody_EnableCustomHandDownPose_AlwaysDownWarning}" 
-                                           Margin="10,0"
-                                           TextWrapping="Wrap"
-                                           />
-                            </StackPanel>
-                        </Border>
-
-                        <Button Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2"
-                                Width="NaN"
-                                HorizontalAlignment="Left"
-                                Margin="20,5"
-                                Visibility="{Binding EnableGameInputLocomotion.Value,
-                                                     Converter={StaticResource BooleanToVisibilityConverter}}"
-                                Content="{DynamicResource Motion_FullBody_OpenGameInputSetting}"
-                                Command="{Binding OpenGameInputSettingWindowCommand}"
-                                />
-
-
-                    </Grid>
-                </StackPanel>
-            </Border>
-
-            <Border Style="{StaticResource SideMarginSectionBorder}">
-                <StackPanel>
-
-                    <StackPanel Orientation="Horizontal"
-                                Margin="5"
-                                >
-                        <TextBlock Text="{DynamicResource Motion_ShoulderAndBack}"
-                                   Style="{StaticResource HeaderText}"
-                                   Margin="5"
-                                   />
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetShoulderAndBackMotionSettingCommand}"
-                                />
+                                Command="{Binding ResetCustomHandDownPoseCommand}"/>
+                        <DockPanel Margin="16,0,0,0">
+                            <md:PackIcon Kind="InformationOutline" VerticalAlignment="Top" Margin="0,0,6,0"
+                                         Foreground="{DynamicResource AccentForeground}"/>
+                            <TextBlock Style="{StaticResource SettingDescription}"
+                                       Text="{DynamicResource Motion_FullBody_EnableCustomHandDownPose_AlwaysDownWarning}"/>
+                        </DockPanel>
                     </StackPanel>
 
-                    <CheckBox Margin="15,0" 
+                    <Button Width="Auto" HorizontalAlignment="Left" Margin="0,2"
+                            Visibility="{Binding EnableGameInputLocomotion.Value, Converter={StaticResource BooleanToVisibilityConverter}}"
+                            Content="{DynamicResource Motion_FullBody_OpenGameInputSetting}"
+                            Command="{Binding OpenGameInputSettingWindowCommand}"/>
+                </StackPanel>
+            </view:SettingSection>
+
+            <view:SettingSection Header="{DynamicResource Motion_ShoulderAndBack}" IconKind="Account"
+                                 ResetCommand="{Binding ResetShoulderAndBackMotionSettingCommand}">
+                <StackPanel>
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
                               Content="{DynamicResource Motion_Arm_EnableShoulderModify}"
-                              IsChecked="{Binding EnableShoulderMotionModify.Value}"
-                              />
-
-                    <Grid Margin="5,0,0,10">
-                        <Grid.RowDefinitions>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                        </Grid.RowDefinitions>
+                              IsChecked="{Binding EnableShoulderMotionModify.Value}"/>
+                    <Grid Margin="16,0,0,0" IsEnabled="{Binding EnableShoulderMotionModify.Value}">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="3*" />
-                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
                         </Grid.ColumnDefinitions>
-
-                        <TextBlock Grid.Row="0" Grid.Column="0"
-                                   Margin="20,0,5,0"
-                                   IsEnabled="{Binding EnableShoulderMotionModify.Value}"
+                        <TextBlock Style="{StaticResource SettingPropertyLabel}"
                                    Text="{DynamicResource Motion_Arm_ShoulderRotationOffset}"/>
-                        <Slider Grid.Row="0" Grid.Column="1"
-                                x:Name="sliderShoulderRotationOffset"
-                                Minimum="-200"
-                                Maximum="200"
-                                SmallChange="1"
-                                LargeChange="10"
-                                TickFrequency="1"
-                                IsSnapToTickEnabled="True"
-                                IsEnabled="{Binding EnableShoulderMotionModify.Value}"
-                                Value="{Binding ShoulderRotationOffset.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="0" Grid.Column="2"
-                                 IsEnabled="{Binding EnableShoulderMotionModify.Value}"
-                                 Text="{Binding Value, ElementName=sliderShoulderRotationOffset}"
-                                 />
-
-                        <TextBlock Grid.Row="1" Grid.Column="0"
+                        <Slider Grid.Column="1" x:Name="sliderShoulderRotationOffset"
+                                Minimum="-200" Maximum="200" SmallChange="1" LargeChange="10"
+                                Value="{Binding ShoulderRotationOffset.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderShoulderRotationOffset}"/>
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource SettingPropertyLabel}"
                                    Text="{DynamicResource Motion_FullBody_SpineAngleOffset}"/>
-                        <Slider Grid.Row="1" Grid.Column="1"
-                                x:Name="sliderSpineAngleOffset"
-                                Minimum="-100"
-                                Maximum="100"
-                                SmallChange="1"
-                                LargeChange="10"
-                                TickFrequency="1"
-                                IsSnapToTickEnabled="True"
-                                Value="{Binding SpineAngleOffset.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="1" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderSpineAngleOffset}"
-                                 />
+                        <Slider Grid.Column="1" x:Name="sliderSpineAngleOffset"
+                                Minimum="-100" Maximum="100" SmallChange="1" LargeChange="10"
+                                Value="{Binding SpineAngleOffset.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderSpineAngleOffset}"/>
                     </Grid>
                 </StackPanel>
-            </Border>
+            </view:SettingSection>
 
-            <Border Style="{StaticResource SideMarginSectionBorder}">
+            <view:SettingSection Header="{DynamicResource Motion_Arm}" IconKind="ArmFlexOutline"
+                                 ResetCommand="{Binding ResetArmMotionSettingCommand}">
                 <StackPanel>
-
-                    <StackPanel Orientation="Horizontal"
-                                Margin="5"
-                                >
-
-                        <TextBlock Text="{DynamicResource Motion_Arm}"
-                                   Style="{StaticResource HeaderText}"
-                                   Margin="5"
-                                   />
-
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetArmMotionSettingCommand}"
-                                />
-                    </StackPanel>
-
-
-                    <Grid Margin="5,0,0,10">
+                    <Grid>
                         <Grid.RowDefinitions>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="3*" />
-                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
                         </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Row="0" Grid.Column="0"
-                                       Text="{DynamicResource Motion_Arm_WaistWidth}"/>
-                        <Slider Grid.Row="0" Grid.Column="1"
-                                x:Name="sliderSpineWaistWidth"
-                                Minimum="1"
-                                Maximum="100"
-                                Value="{Binding WaistWidth.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="0" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderSpineWaistWidth}"
-                                 />
+                        <TextBlock Grid.Row="0" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Motion_Arm_WaistWidth}"/>
+                        <Slider Grid.Row="0" Grid.Column="1" x:Name="sliderSpineWaistWidth"
+                                Minimum="1" Maximum="100"
+                                Value="{Binding WaistWidth.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Row="0" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderSpineWaistWidth}"/>
 
-                        <TextBlock Grid.Row="1" Grid.Column="0"
-                                       Text="{DynamicResource Motion_Arm_ElbowCloseStrength}"/>
-                        <Slider Grid.Row="1" Grid.Column="1"
-                                x:Name="sliderElbowCloseStrength"
-                                Minimum="0"
-                                Maximum="100"
-                                Value="{Binding ElbowCloseStrength.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="1" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderElbowCloseStrength}"
-                                 />
-
-                        <CheckBox Grid.Row="2" Grid.Column="0"
-                                  Grid.ColumnSpan="3"
-                                  Margin="5" 
-                                  Content="{DynamicResource Motion_Arm_FpsAssumedRightHand}"
-                                  ToolTip="{DynamicResource Motion_Arm_FpsAssumedRightHand_Tooltip}"
-                                  IsChecked="{Binding EnableFpsAssumedRightHand.Value}"
-                                  />
+                        <TextBlock Grid.Row="1" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Motion_Arm_ElbowCloseStrength}"/>
+                        <Slider Grid.Row="1" Grid.Column="1" x:Name="sliderElbowCloseStrength"
+                                Minimum="0" Maximum="100"
+                                Value="{Binding ElbowCloseStrength.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Row="1" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderElbowCloseStrength}"/>
                     </Grid>
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource Motion_Arm_FpsAssumedRightHand}"
+                              ToolTip="{DynamicResource Motion_Arm_FpsAssumedRightHand_Tooltip}"
+                              IsChecked="{Binding EnableFpsAssumedRightHand.Value}"/>
 
-                    <TextBlock Style="{StaticResource HeaderText}"
-                               Margin="10,5"
+                    <TextBlock Style="{StaticResource SettingSubheading}"
                                Text="{DynamicResource Motion_Arm_ModeSpecitic}"/>
+                    <TextBlock Style="{StaticResource SettingDescription}" TextDecorations="Underline"
+                               Text="{DynamicResource Motion_Arm_Typing_Section}"/>
+                    <CheckBox Style="{StaticResource SettingChildCheckBox}"
+                              Content="{DynamicResource Motion_Arm_EnableRandomTyping}"
+                              IsChecked="{Binding EnableHidRandomTyping.Value}">
+                        <CheckBox.ContentTemplate>
+                            <DataTemplate>
+                                <DockPanel>
+                                    <md:PackIcon Kind="Lock" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                    <TextBlock Text="{Binding}" Margin="0,2" TextWrapping="Wrap"/>
+                                </DockPanel>
+                            </DataTemplate>
+                        </CheckBox.ContentTemplate>
+                    </CheckBox>
+                    <CheckBox Style="{StaticResource SettingChildCheckBox}"
+                              Content="{DynamicResource Motion_Arm_EnableTypingAndMouseTimeout}"
+                              IsChecked="{Binding EnableHandDownTimeout.Value}"/>
 
-                    <Border Style="{StaticResource SideMarginSectionBorder}" Margin="5">
-                        <StackPanel>
-                            <TextBlock Margin="10,5"
-                                       TextDecorations="Underline"
-                                       Text="{DynamicResource Motion_Arm_Typing_Section}"/>
-
-                            <CheckBox Margin="15,0" 
-                                      IsChecked="{Binding EnableHidRandomTyping.Value}">
-                                <StackPanel Orientation="Horizontal">
-                                    <md:PackIcon Kind="Lock" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{DynamicResource Motion_Arm_EnableRandomTyping}"/>
-                                </StackPanel>
-                            </CheckBox>
-                        
-                            <CheckBox Margin="15,0,15,5" 
-                                      Content="{DynamicResource Motion_Arm_EnableTypingAndMouseTimeout}"
-                                      IsChecked="{Binding EnableHandDownTimeout.Value}"
-                                      />
-
-                        </StackPanel>
-                    </Border>
-
-                    <Border Style="{StaticResource SideMarginSectionBorder}" Margin="5">
-                        <StackPanel>
-                            <Grid Margin="0,5">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition/>
-                                    <RowDefinition/>
-                                    <RowDefinition/>
-                                </Grid.RowDefinitions>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="3*" />
-                                    <ColumnDefinition Width="1*"/>
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
-                                           Margin="10,0,10,5"
-                                           TextDecorations="Underline"
-                                            Text="{DynamicResource Motion_Arm_Presentation_Section}"/>
-
-                                <CheckBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
-                                          Margin="15,0" 
-                                          Content="{DynamicResource Motion_Arm_ShowPresentationPointer}"
-                                          IsChecked="{Binding ShowPresentationPointer.Value}"
-                                          />
-
-                                <TextBlock Grid.Row="2" Grid.Column="0"
-                                            Margin="15,0,5,0"
-                                            Text="{DynamicResource Motion_Arm_PresenterArmRadiusMin}"/>
-                                <Slider Grid.Row="2" Grid.Column="1"
-                                        x:Name="sliderPresentationArmRadiusMin"
-                                        Minimum="1"
-                                        Maximum="100"
-                                        Value="{Binding PresentationArmRadiusMin.Value, Mode=TwoWay}"
-                                        />
-                                <TextBox Grid.Row="2" Grid.Column="2"
-                                         Text="{Binding Value, ElementName=sliderPresentationArmRadiusMin}"
-                                         />
-
-                            </Grid>
-
-                        </StackPanel>
-                    </Border>
-         
-                </StackPanel>                
-            </Border>
-
-            <Border Style="{StaticResource SideMarginSectionBorder}">
-                <StackPanel>
-
-                    <StackPanel Orientation="Horizontal"
-                                Margin="5">
-
-                        <TextBlock Text="{DynamicResource Motion_Wait}"
-                                   Style="{StaticResource HeaderText}"
-                                   Margin="5"
-                                   />
-                    
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetWaitMotionSettingCommand}"
-                                />
-
-                    </StackPanel>
-
-                    <Grid Margin="5,0,0,10">
-                        <Grid.RowDefinitions>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                        </Grid.RowDefinitions>
+                    <TextBlock Style="{StaticResource SettingDescription}" TextDecorations="Underline"
+                               Text="{DynamicResource Motion_Arm_Presentation_Section}"/>
+                    <CheckBox Style="{StaticResource SettingChildCheckBox}"
+                              Content="{DynamicResource Motion_Arm_ShowPresentationPointer}"
+                              IsChecked="{Binding ShowPresentationPointer.Value}"/>
+                    <Grid Margin="16,0,0,0">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="3*" />
-                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
                         </Grid.ColumnDefinitions>
-
-                        <CheckBox Grid.Row="0" Grid.Column="0"
-                                  Grid.ColumnSpan="2"
-                                  Margin="10,0"
-                                  VerticalAlignment="Center"
-                                  VerticalContentAlignment="Center"
-                                  IsChecked="{Binding EnableWaitMotion.Value}"
-                                  >
-                            <CheckBox.Content>
-                                <TextBlock Text="{DynamicResource Motion_Wait_EnableWaitMotion}"/>
-                            </CheckBox.Content>
-                        </CheckBox>
-
-                        <TextBlock Grid.Row="1" Grid.Column="0"
-                                   Text="{DynamicResource Motion_Wait_WaitMotionScale}"/>
-                        <Slider Grid.Row="1" Grid.Column="1"
-                                x:Name="sliderWaitMotionScale"
-                                Minimum="1"
-                                Maximum="500"
-                                Value="{Binding WaitMotionScale.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="1" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderWaitMotionScale}"
-                                 />
-
-                        <TextBlock Grid.Row="2" Grid.Column="0"
-                                   Text="{DynamicResource Motion_Wait_WaitMotionPeriod}"
-                                   />
-                        <Slider Grid.Row="2" Grid.Column="1"
-                                x:Name="sliderWaitMotionPeriod"
-                                Minimum="1"
-                                Maximum="30"
-                                Value="{Binding WaitMotionPeriod.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="2" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderWaitMotionPeriod}"
-                                 />
-
+                        <TextBlock Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Motion_Arm_PresenterArmRadiusMin}"/>
+                        <Slider Grid.Column="1" x:Name="sliderPresentationArmRadiusMin"
+                                Minimum="1" Maximum="100"
+                                Value="{Binding PresentationArmRadiusMin.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderPresentationArmRadiusMin}"/>
                     </Grid>
                 </StackPanel>
+            </view:SettingSection>
 
-            </Border>
+            <view:SettingSection Header="{DynamicResource Motion_Wait}" IconKind="HumanMeditation"
+                                 IsFeatureEnabled="{Binding EnableWaitMotion.Value}"
+                                 ResetCommand="{Binding ResetWaitMotionSettingCommand}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource Motion_Wait_WaitMotionScale}"/>
+                    <Slider Grid.Row="0" Grid.Column="1" x:Name="sliderWaitMotionScale"
+                            Minimum="1" Maximum="500"
+                            Value="{Binding WaitMotionScale.Value, Mode=TwoWay}"/>
+                    <TextBox Grid.Row="0" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                             Text="{Binding Value, ElementName=sliderWaitMotionScale}"/>
+
+                    <TextBlock Grid.Row="1" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource Motion_Wait_WaitMotionPeriod}"/>
+                    <Slider Grid.Row="1" Grid.Column="1" x:Name="sliderWaitMotionPeriod"
+                            Minimum="1" Maximum="30"
+                            Value="{Binding WaitMotionPeriod.Value, Mode=TwoWay}"/>
+                    <TextBox Grid.Row="1" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                             Text="{Binding Value, ElementName=sliderWaitMotionPeriod}"/>
+                </Grid>
+            </view:SettingSection>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

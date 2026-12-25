@@ -73,6 +73,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         public MotionModeSelectionViewModel[] GamepadMotions =>
             MotionModeSelectionViewModel.GamepadMotions;
 
+        public RProperty<bool> EnableNoHandTrackMode => _model.EnableNoHandTrackMode;
         public RProperty<bool> EnableGameInputLocomotion => _model.EnableGameInputLocomotionMode;
 
         private MotionModeSelectionViewModel? _keyboardAndMouseMotionMode = null;

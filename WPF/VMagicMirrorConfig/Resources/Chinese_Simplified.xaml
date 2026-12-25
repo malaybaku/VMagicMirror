@@ -392,7 +392,11 @@
     <sys:String x:Key="Window_BackgroundColor">背景色</sys:String>
     <sys:String x:Key="Window_Transparent">透明背景</sys:String>
     <sys:String x:Key="Window_Draggable">（透明窗口时）拖动虚拟形象</sys:String>
-    <sys:String x:Key="Window_TopMost">（透明窗口时）始终置顶</sys:String>
+    <sys:String x:Key="Window_Basics_TransparencyOff">关闭透明背景时</sys:String>
+    <sys:String x:Key="Window_Basics_TransparencyOn">开启透明背景时</sys:String>
+    <sys:String x:Key="Window_Basics_BackgroundColor">背景色：</sys:String>
+    <sys:String x:Key="Window_Basics_Draggable">拖动虚拟形象</sys:String>
+    <sys:String x:Key="Window_TopMost">虚拟形象始终置顶</sys:String>
     <sys:String x:Key="Window_ResetPosition">角色位置复位</sys:String>
 
     <sys:String x:Key="Window_BackgroundImage">背景图片：</sys:String>

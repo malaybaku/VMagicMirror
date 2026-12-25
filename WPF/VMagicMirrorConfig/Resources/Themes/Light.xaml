@@ -29,6 +29,7 @@
     <SolidColorBrush x:Key="BuddyLogWarning" Color="#FF9900"/>
     <SolidColorBrush x:Key="BuddyLogError" Color="#FF2800"/>
 
+    <SolidColorBrush x:Key="GuideOutline" Color="Transparent"/>
     <SolidColorBrush x:Key="GuideHeading" Color="#1C273A"/>
     <SolidColorBrush x:Key="GuideBody" Color="#303B4A"/>
     <SolidColorBrush x:Key="GuideProgressTrack" Color="#DCE6F0"/>

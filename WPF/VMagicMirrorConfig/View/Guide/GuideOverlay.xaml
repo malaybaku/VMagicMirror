@@ -85,4 +85,6 @@
             </DockPanel>
         </StackPanel>
     </Border>
+    <Path x:Name="Outline" Stroke="{DynamicResource GuideOutline}" StrokeThickness="1.5"
+          StrokeLineJoin="Round" IsHitTestVisible="False"/>
 </Canvas>

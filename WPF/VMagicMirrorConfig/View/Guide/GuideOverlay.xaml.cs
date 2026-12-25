@@ -368,9 +368,8 @@ namespace Baku.VMagicMirrorConfig.View
             if (hole.IsEmpty)
             {
                 Mask.Data = area;
-                Ring.Data = Pointer.Data = null;
-                Canvas.SetLeft(Card, (ActualWidth - Card.ActualWidth) / 2);
-                Canvas.SetTop(Card, (ActualHeight - Card.ActualHeight) / 2);
+                Ring.Data = null;
+                PlaceCard((ActualWidth - Card.ActualWidth) / 2, (ActualHeight - Card.ActualHeight) / 2);
                 return;
             }
 
@@ -382,9 +381,8 @@ namespace Baku.VMagicMirrorConfig.View
             var left = Math.Clamp(center - Card.ActualWidth / 2, margin, ActualWidth - Card.ActualWidth - margin);
             var below = ActualHeight - hole.Bottom >= hole.Top;
             var edge = below ? hole.Bottom + 16 : hole.Top - 16;
-            Canvas.SetLeft(Card, left);
-            Canvas.SetTop(Card, Math.Clamp(below ? edge : edge - Card.ActualHeight, 0,
-                Math.Max(0, ActualHeight - Card.ActualHeight)));
+            var top = Math.Clamp(below ? edge : edge - Card.ActualHeight, 0,
+                Math.Max(0, ActualHeight - Card.ActualHeight));
             var arrow = new StreamGeometry();
             using (var context = arrow.Open())
             {
@@ -392,7 +390,19 @@ namespace Baku.VMagicMirrorConfig.View
                 context.LineTo(new Point(center, edge + (below ? -10 : 10)), true, false);
                 context.LineTo(new Point(center + 10, edge), true, false);
             }
-            Pointer.Data = arrow;
+            PlaceCard(left, top, arrow);
+        }
+
+        private void PlaceCard(double left, double top, Geometry? pointer = null)
+        {
+            Canvas.SetLeft(Card, left);
+            Canvas.SetTop(Card, top);
+            Pointer.Data = pointer;
+
+            // Draw one contour so the base of the pointer has no dividing line.
+            var radius = Card.CornerRadius.TopLeft;
+            var body = new RectangleGeometry(new Rect(new Point(left, top), Card.RenderSize), radius, radius);
+            Outline.Data = pointer == null ? body : Geometry.Combine(body, pointer, GeometryCombineMode.Union, null);
         }
     }
 }

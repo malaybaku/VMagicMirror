@@ -684,6 +684,7 @@
     <sys:String x:Key="Light_Pitch">向き(上下)[deg]</sys:String>
     <sys:String x:Key="Light_BgAdjust">デスクトップの色調でライトを補正</sys:String>
     <sys:String x:Key="Setting_EditColor">色を編集</sys:String>
+    <sys:String x:Key="SettingSection_Enable">有効</sys:String>
 
     <sys:String x:Key="Shadow">影</sys:String>
     <sys:String x:Key="Shadow_Enable">影を有効化</sys:String>
@@ -694,7 +695,7 @@
     <sys:String x:Key="Shadow_Yaw">向き(横)[deg]</sys:String>
     <sys:String x:Key="Shadow_Pitch">向き(上下)[deg]</sys:String>
     <sys:String x:Key="Shadow_DepthOffset">奥行きの調整 [cm]</sys:String>
-    <sys:String x:Key="Shadow_FixedShadow_Header">全身表示用シャドウの設定 (クリックで展開)</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_Header">全身表示用シャドウ</sys:String>
     <sys:String x:Key="Shadow_FixedShadow_UseAlways">つねに全身表示用シャドウを適用</sys:String>
     <sys:String x:Key="Shadow_FixedShadow_UseOnLocomotion">下半身モーションの適用時には適用</sys:String>
         

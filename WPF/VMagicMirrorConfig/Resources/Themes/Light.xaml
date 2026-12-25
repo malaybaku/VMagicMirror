@@ -4,6 +4,8 @@
     <SolidColorBrush x:Key="TabAreaBackground" Color="#F3F3F3"/>
     <SolidColorBrush x:Key="SectionAreaBackground" Color="#F3F3F3"/>
     <SolidColorBrush x:Key="AccentForeground" Color="#2196F3"/>
+    <SolidColorBrush x:Key="FilledButtonBackground" Color="#2196F3"/>
+    <SolidColorBrush x:Key="FilledButtonForeground" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="UnselectedTabItemForeground" Color="#7F7F7F"/>
     <SolidColorBrush x:Key="SelectedTabItemBackground" Color="#5EC9C9C9"/>
     <SolidColorBrush x:Key="InactiveIconForeground" Color="LightGray"/>

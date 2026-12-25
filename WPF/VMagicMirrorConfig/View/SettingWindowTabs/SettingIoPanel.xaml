@@ -42,7 +42,7 @@
                                Margin="15,10"
                                />
 
-                    <Button Style="{StaticResource MaterialDesignRaisedButton}"
+                    <Button Style="{StaticResource VmmRaisedButton}"
                             HorizontalAlignment="Left"
                             Margin="25,5"
                             Command="{Binding ToggleSkipLocalVrmLicenseCheckCommand}"
@@ -51,7 +51,7 @@
                                                 Converter={StaticResource BooleanReverseConverter}}"
                             />
 
-                    <Button Style="{StaticResource MaterialDesignRaisedButton}"
+                    <Button Style="{StaticResource VmmRaisedButton}"
                             HorizontalAlignment="Left"
                             Margin="25,5"
                             Command="{Binding ToggleSkipLocalVrmLicenseCheckCommand}"
@@ -89,7 +89,7 @@
                             Content="{DynamicResource SettingFile_SeeMore}"
                             />
 
-                    <Button Style="{StaticResource MaterialDesignRaisedButton}"
+                    <Button Style="{StaticResource VmmRaisedButton}"
                             HorizontalAlignment="Left"
                             Margin="10,5"
                             Command="{Binding RequestEnableAutomationCommand}"
@@ -98,7 +98,7 @@
                                                 Converter={StaticResource BooleanReverseConverter}}"
                             />
 
-                    <Button Style="{StaticResource MaterialDesignRaisedButton}"
+                    <Button Style="{StaticResource VmmRaisedButton}"
                             HorizontalAlignment="Left"
                             Margin="10,5"
                             Command="{Binding RequestDisableAutomationCommand}"
@@ -126,7 +126,7 @@
                                  Margin="10,0"
                                  />
                         <Button Grid.Column="2"
-                                Style="{StaticResource MaterialDesignRaisedButton}"
+                                Style="{StaticResource VmmRaisedButton}"
                                 Content="{DynamicResource SettingFile_ApplyPortNumber}"
                                 IsEnabled="{Binding PortNumberIsInvalid, Converter={StaticResource BooleanReverseConverter}}"
                                 Padding="0"

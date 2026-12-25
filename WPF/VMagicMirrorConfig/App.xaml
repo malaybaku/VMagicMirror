@@ -32,7 +32,7 @@
             <!-- Dragablz の旧キー。他の互換ブラシは AppThemeManager がテーマ変更時に設定する。 -->
             <SolidColorBrush x:Key="SecondaryAccentBrush" Color="{StaticResource Secondary400}"/>
 
-            <!-- 青い背景のボタンは従来色を保ち、背景が透けるボタンの文字はダーク時に明るくする。 -->
+            <!-- 背景が透けるボタンの文字はダーク時に明るくする。 -->
             <Style x:Key="VmmFlatButton" TargetType="ButtonBase" BasedOn="{StaticResource MaterialDesignFlatButton}">
                 <Setter Property="Foreground" Value="{DynamicResource AccentForeground}"/>
             </Style>
@@ -40,7 +40,21 @@
                 <Setter Property="Foreground" Value="{DynamicResource AccentForeground}"/>
             </Style>
 
+            <!-- ウィンドウなどと共有する Primary は変えず、塗りつぶしボタンだけ配色を切り替える。 -->
+            <Style x:Key="VmmRaisedButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+                <Setter Property="Background" Value="{DynamicResource FilledButtonBackground}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource FilledButtonBackground}"/>
+                <Setter Property="Foreground" Value="{DynamicResource FilledButtonForeground}"/>
+            </Style>
+            <Style x:Key="VmmFloatingActionMiniButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignFloatingActionMiniButton}">
+                <Setter Property="Background" Value="{DynamicResource FilledButtonBackground}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource FilledButtonBackground}"/>
+                <Setter Property="Foreground" Value="{DynamicResource FilledButtonForeground}"/>
+            </Style>
             <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatMidBgButton}">
+                <Setter Property="Background" Value="{DynamicResource FilledButtonBackground}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource FilledButtonBackground}"/>
+                <Setter Property="Foreground" Value="{DynamicResource FilledButtonForeground}"/>
                 <Setter Property="Width" Value="80"/>
                 <Setter Property="Height" Value="30"/>
                 <Setter Property="Margin" Value="10,5"/>

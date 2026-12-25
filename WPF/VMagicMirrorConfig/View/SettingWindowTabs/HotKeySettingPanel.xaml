@@ -79,7 +79,7 @@
                     </ItemsControl>
                     <Button Grid.Column="1" 
                                         IsEnabled="{Binding EnableWordToMotion.Value}"
-                                        Style="{StaticResource MaterialDesignFloatingActionMiniButton}"
+                                        Style="{StaticResource VmmFloatingActionMiniButton}"
                                         HorizontalAlignment="Left"
                                         VerticalAlignment="Bottom"
                                         Margin="15"

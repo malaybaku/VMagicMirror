@@ -675,6 +675,7 @@
     <sys:String x:Key="Light_Pitch">상하 방향 (도)</sys:String>
     <sys:String x:Key="Light_BgAdjust">바탕 화면 색 기반 조명</sys:String>
     <sys:String x:Key="Setting_EditColor">색상 편집</sys:String>
+    <sys:String x:Key="SettingSection_Enable">켜기</sys:String>
 
     <sys:String x:Key="Shadow">그림자</sys:String>
     <sys:String x:Key="Shadow_Enable">그림자 켜기</sys:String>
@@ -685,7 +686,7 @@
     <sys:String x:Key="Shadow_Yaw">좌우 방향 (도)</sys:String>
     <sys:String x:Key="Shadow_Pitch">상하 방향 (도)</sys:String>
     <sys:String x:Key="Shadow_DepthOffset">깊이 오프셋 (cm)</sys:String>
-    <sys:String x:Key="Shadow_FixedShadow_Header">전신 그림자 설정 (클릭해서 펼치기)</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_Header">전신 그림자</sys:String>
     <sys:String x:Key="Shadow_FixedShadow_UseAlways">항상 전신 그림자 적용</sys:String>
     <sys:String x:Key="Shadow_FixedShadow_UseOnLocomotion">하체 모션이 활성화되면 적용</sys:String>
 

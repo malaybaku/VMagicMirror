@@ -675,6 +675,7 @@
     <sys:String x:Key="Light_Pitch">方向(上下)[deg]</sys:String>
     <sys:String x:Key="Light_BgAdjust">根據桌面顏色調整燈光</sys:String>
     <sys:String x:Key="Setting_EditColor">編輯顏色</sys:String>
+    <sys:String x:Key="SettingSection_Enable">啟用</sys:String>
 
     <sys:String x:Key="Shadow">陰影</sys:String>
     <sys:String x:Key="Shadow_Enable">啟用陰影</sys:String>
@@ -685,7 +686,7 @@
     <sys:String x:Key="Shadow_Yaw">方向(橫)[deg]</sys:String>
     <sys:String x:Key="Shadow_Pitch">方向(上下)[deg]</sys:String>
     <sys:String x:Key="Shadow_DepthOffset">深度調整 [cm]</sys:String>
-    <sys:String x:Key="Shadow_FixedShadow_Header">全身陰影設定（點選展開）</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_Header">全身陰影</sys:String>
     <sys:String x:Key="Shadow_FixedShadow_UseAlways">一律使用全身陰影</sys:String>
     <sys:String x:Key="Shadow_FixedShadow_UseOnLocomotion">使用遊戲輸入時套用</sys:String>
 

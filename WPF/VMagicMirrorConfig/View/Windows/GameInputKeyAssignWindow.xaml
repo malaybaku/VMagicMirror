@@ -20,8 +20,7 @@
     OverlayFadeIn="{StaticResource InstantDialogOverlay}"
     OverlayBrush="{StaticResource DialogOverlayBrush}"
     WindowTransitionsEnabled="False"
-    WindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
-    NonActiveWindowTitleBrush="{DynamicResource MaterialDesign.Brush.Primary}"
+    Style="{DynamicResource VmmWindowStyle}"
     Background="{DynamicResource DefaultBackground}"
     >
     <Window.Resources>

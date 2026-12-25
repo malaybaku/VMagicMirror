@@ -182,6 +182,28 @@
         <Setter Property="TextAlignment" Value="Left"/>
     </Style>
 
+    <Style x:Key="SettingActionButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Width" Value="Auto"/>
+        <Setter Property="Height" Value="Auto"/>
+        <Setter Property="MinHeight" Value="30"/>
+        <Setter Property="Margin" Value="0,4,0,2"/>
+        <Setter Property="Padding" Value="8,2"/>
+    </Style>
+
+    <Style x:Key="SettingPositionResetButton" TargetType="Button" BasedOn="{StaticResource SettingActionButton}">
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <DockPanel>
+                        <md:PackIcon Kind="Reload" Style="{StaticResource IconTextSetIcon}" Margin="0,0,5,0"/>
+                        <TextBlock Text="{Binding}" Style="{StaticResource IconSetSetText}" Margin="0" TextWrapping="Wrap"/>
+                    </DockPanel>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="SettingColorRow" TargetType="Grid">
         <Setter Property="Margin" Value="5,0,0,0"/>
         <Setter Property="MinHeight" Value="26"/>

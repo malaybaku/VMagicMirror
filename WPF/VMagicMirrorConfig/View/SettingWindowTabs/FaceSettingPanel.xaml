@@ -8,413 +8,235 @@
              xmlns:vm="clr-namespace:Baku.VMagicMirrorConfig.ViewModel"
              xmlns:vmm="clr-namespace:Baku.VMagicMirrorConfig"
              mc:Ignorable="d"
-             d:DesignWidth="400"
-             d:DesignHeight="1200"
-             >
+             d:DesignHeight="760"
+             d:DesignWidth="500">
     <UserControl.DataContext>
         <vm:FaceSettingViewModel />
     </UserControl.DataContext>
     <UserControl.Resources>
-        <view:BooleanReverseConverter x:Key="BooleanReverseConverter"/>
-        <view:BooleanReverseToVisibilityConverter x:Key="BooleanReverseToVisibilityConverter"/>
-        <view:WhiteSpaceStringToNullConverter x:Key="WhiteSpaceStringToNullConverter"/>
-        <view:Lv50Converter x:Key="Lv50Converter"/>
-        <view:Vrm1BlendShapeNameOrNoneConverter x:Key="Vrm1BlendShapeNameOrNoneConverter" />
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../../Resources/SettingStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <view:BooleanReverseConverter x:Key="BooleanReverseConverter"/>
+            <view:BooleanReverseToVisibilityConverter x:Key="BooleanReverseToVisibilityConverter"/>
+            <view:WhiteSpaceStringToNullConverter x:Key="WhiteSpaceStringToNullConverter"/>
+            <view:Lv50Converter x:Key="Lv50Converter"/>
+            <view:Vrm1BlendShapeNameOrNoneConverter x:Key="Vrm1BlendShapeNameOrNoneConverter"/>
+            <Style x:Key="DeviceComboBox" TargetType="ComboBox" BasedOn="{StaticResource SettingComboBox}">
+                <Setter Property="ItemTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <TextBlock Margin="5,2" TextTrimming="CharacterEllipsis" Text="{Binding}"/>
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="SelectedItem" Value="{x:Null}">
+                        <Setter Property="md:HintAssist.Hint" Value="{Binding Path=(AutomationProperties.Name), RelativeSource={RelativeSource Self}}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
     </UserControl.Resources>
-    <ScrollViewer VerticalScrollBarVisibility="Auto"
-                  HorizontalScrollBarVisibility="Disabled"
-                  >
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel>
-            <TextBlock 
-                Text="{DynamicResource Motion_Face}"                 
-                Style="{StaticResource SectionHeaderText}"
-                />
-            
-            <Border Style="{StaticResource SideMarginSectionBorder}">
+            <TextBlock Style="{StaticResource SettingPageTitle}" Text="{DynamicResource Motion_Face}"/>
+
+            <view:SettingSection Header="{DynamicResource Motion_Face_Basics}" IconKind="Face"
+                                 IsExpanded="True"
+                                 ResetCommand="{Binding ResetFaceBasicSettingCommand}">
                 <StackPanel>
-
-                    <StackPanel Orientation="Horizontal"
-                                Margin="5"
-                                >
-                        <TextBlock Text="{DynamicResource Motion_Face_Basics}"
-                                   Style="{StaticResource HeaderText}"
-                                   Margin="5"
-                                   />
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetFaceBasicSettingCommand}"
-                                />
-                    </StackPanel>
-
-                    <Grid Margin="5">
+                    <Grid>
                         <Grid.RowDefinitions>
-                            <RowDefinition/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
-                            <RowDefinition/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Style="{StaticResource SettingSpacerRow}"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="35"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}" MinWidth="112" MaxWidth="136"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
                         </Grid.ColumnDefinitions>
 
-                        <md:PackIcon Grid.Row="0" Grid.Column="0"
-                                     VerticalAlignment="Center"
-                                     HorizontalAlignment="Center"
-                                     Margin="5,0,0,0"
-                                     Width="25"
-                                     Height="25"
-                                     Kind="Microphone"
-                                     />
-                        
-                        <CheckBox Grid.Row="0" Grid.Column="1"
-                                  Margin="5"
-                                  IsChecked="{Binding EnableLipSync.Value}">
-                            <CheckBox.Content>
-                                <TextBlock Text="{DynamicResource Motion_Mouth_EnableLipSync}"/>
-                            </CheckBox.Content>
-                        </CheckBox>
-
-                        <ComboBox Grid.Row="0" Grid.Column="2"
-                                  HorizontalAlignment="Left"
-                                  Margin="5,0"
-                                  Width="200"
+                        <md:PackIcon Grid.Row="0" Kind="Microphone" VerticalAlignment="Center"/>
+                        <CheckBox Grid.Row="0" Grid.Column="1" Style="{StaticResource SettingCheckBox}"
+                                  Content="{DynamicResource Motion_Mouth_EnableLipSync}"
+                                  IsChecked="{Binding EnableLipSync.Value}"/>
+                        <ComboBox Grid.Row="0" Grid.Column="2" Grid.ColumnSpan="2" Style="{StaticResource DeviceComboBox}"
+                                  AutomationProperties.Name="{DynamicResource Motion_Mouth_MicrophoneName}"
                                   IsEnabled="{Binding EnableLipSync.Value}"
                                   ItemsSource="{Binding MicrophoneNames}"
-                                  SelectedItem="{Binding LipSyncMicrophoneDeviceName.Value, Converter={StaticResource WhiteSpaceStringToNullConverter}}"
-                                  md:HintAssist.Hint="Microphone"
-                                  />
+                                  SelectedItem="{Binding LipSyncMicrophoneDeviceName.Value, Converter={StaticResource WhiteSpaceStringToNullConverter}}"/>
 
-                        <Grid Grid.Row="1" Grid.Column="1"
-                              Grid.ColumnSpan="2"
-                              Margin="15,5,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="3*" />
-                                <ColumnDefinition Width="1*"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="{DynamicResource Motion_Mouth_Microphone_Sensitivity}"
-                                       />
-                            <Slider x:Name="sliderMicrophoneSensitivity"
-                                    Grid.Column="1"
-                                    Minimum="-50"
-                                    Maximum="50"
-                                    TickFrequency="1"
-                                    IsSnapToTickEnabled="True"
-                                    Value="{Binding MicrophoneSensitivity.Value, Mode=TwoWay}"
-                                    />
-                            <TextBox Grid.Column="2"
-                                     Text="{Binding Value, ElementName=sliderMicrophoneSensitivity}"
-                                     />
-                        </Grid>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource SettingPropertyLabel}" Margin="16,2,4,2"
+                                   Text="{DynamicResource Motion_Mouth_Microphone_Sensitivity}"/>
+                        <Slider Grid.Row="1" Grid.Column="2" x:Name="sliderMicrophoneSensitivity"
+                                Minimum="-50" Maximum="50"
+                                Value="{Binding MicrophoneSensitivity.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Row="1" Grid.Column="3" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderMicrophoneSensitivity}"/>
 
-                        <Grid Grid.Row="2" Grid.Column="1"
-                              Grid.ColumnSpan="2"
-                              Margin="0,5">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition />
-                                <ColumnDefinition Width="150" />
-                            </Grid.ColumnDefinitions>
-                            <CheckBox IsEnabled="{Binding EnableLipSync.Value}"
-                                      IsChecked="{Binding ShowMicrophoneVolume.Value}"
-                                      HorizontalAlignment="Left"
-                                      Margin="15,0,0,0"
-                                      >
-                                <TextBlock Text="{DynamicResource Motion_Mouth_Microphone_Visualize}" />
-                            </CheckBox>
-                            <Border Grid.Column="2"
-                                    Margin="0"
-                                    Height="8" Background="LightGray"
-                                    >
-                                <Grid Margin="0"
-                                      Height="6"
-                                      Background="LightGray">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="2*"/>
-                                        <ColumnDefinition Width="2*"/>
-                                        <ColumnDefinition Width="1*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <Grid.OpacityMask>
-                                        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
-                                            <GradientStop Offset="0" Color="White"/>
-                                            <GradientStop Offset="{Binding MicrophoneVolumeValue.Value,
-                                                                           Converter={StaticResource Lv50Converter}}"
-                                                          Color="White"/>
-                                            <GradientStop Offset="{Binding MicrophoneVolumeValue.Value,
-                                                                           Converter={StaticResource Lv50Converter}}"
-                                                          Color="Transparent"/>
-                                        </LinearGradientBrush>
-                                    </Grid.OpacityMask>
-                                    <Rectangle Grid.Column="0" Fill="DarkGray" />
-                                    <Rectangle Grid.Column="1" Fill="Lime" />
-                                    <Rectangle Grid.Column="2" Fill="Salmon" />
-                                </Grid>
-                            </Border>
-                        </Grid>
-
-                        <CheckBox Grid.Row="3" Grid.Column="1"                            
-                                  Grid.ColumnSpan="2"
-                                  Margin="15,0,0,15"
+                        <CheckBox Grid.Row="2" Grid.Column="1" Style="{StaticResource SettingChildCheckBox}"
+                                  Content="{DynamicResource Motion_Mouth_Microphone_Visualize}"
                                   IsEnabled="{Binding EnableLipSync.Value}"
-                                  IsChecked="{Binding AdjustLipSyncByVolume.Value}"
-                                  >
-                            <CheckBox.Content>
-                                <TextBlock Text="{DynamicResource Motion_Mouth_Microphone_AdjustLipSync}"/>
-                            </CheckBox.Content>
-                        </CheckBox>
+                                  IsChecked="{Binding ShowMicrophoneVolume.Value}"/>
+                        <Border Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2"
+                                Margin="5,0,0,0" Height="8" Background="LightGray">
+                            <Grid Height="6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.OpacityMask>
+                                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                        <GradientStop Offset="0" Color="White"/>
+                                        <GradientStop Offset="{Binding MicrophoneVolumeValue.Value, Converter={StaticResource Lv50Converter}}"
+                                                      Color="White"/>
+                                        <GradientStop Offset="{Binding MicrophoneVolumeValue.Value, Converter={StaticResource Lv50Converter}}"
+                                                      Color="Transparent"/>
+                                    </LinearGradientBrush>
+                                </Grid.OpacityMask>
+                                <Rectangle Grid.Column="0" Fill="DarkGray"/>
+                                <Rectangle Grid.Column="1" Fill="Lime"/>
+                                <Rectangle Grid.Column="2" Fill="Salmon"/>
+                            </Grid>
+                        </Border>
 
-                        <md:PackIcon Grid.Row="4" Grid.Column="0"
-                                     VerticalAlignment="Center"
-                                     HorizontalAlignment="Center"
-                                     Width="25"
-                                     Height="25"
-                                     Margin="5,0,0,0"
-                                     Kind="Webcam"
-                                     />
+                        <CheckBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Style="{StaticResource SettingChildCheckBox}"
+                                  Content="{DynamicResource Motion_Mouth_Microphone_AdjustLipSync}"
+                                  IsEnabled="{Binding EnableLipSync.Value}"
+                                  IsChecked="{Binding AdjustLipSyncByVolume.Value}"/>
 
-                        <CheckBox Grid.Row="4" Grid.Column="1"
-                                  Margin="5"
-                                  IsChecked="{Binding EnableFaceTracking.Value}"
-                                  >
-                            <CheckBox.Content>
-                                <TextBlock Text="{DynamicResource Motion_Face_EnableFaceTracking}"/>
-                            </CheckBox.Content>
-                        </CheckBox>
-
-                        <ComboBox Grid.Row="4" Grid.Column="2"
-                                  HorizontalAlignment="Left"
-                                  Margin="5,0"
-                                  Width="200"
+                        <md:PackIcon Grid.Row="5" Kind="Webcam" VerticalAlignment="Center"/>
+                        <CheckBox Grid.Row="5" Grid.Column="1" Style="{StaticResource SettingCheckBox}"
+                                  Content="{DynamicResource Motion_Face_EnableFaceTracking}"
+                                  IsChecked="{Binding EnableFaceTracking.Value}"/>
+                        <ComboBox Grid.Row="5" Grid.Column="2" Grid.ColumnSpan="2" Style="{StaticResource DeviceComboBox}"
+                                  AutomationProperties.Name="{DynamicResource Motion_Face_CameraName}"
                                   IsEnabled="{Binding EnableFaceTracking.Value}"
                                   ItemsSource="{Binding CameraNames}"
-                                  SelectedItem="{Binding CameraDeviceName.Value, Converter={StaticResource WhiteSpaceStringToNullConverter}}"
-                                  md:HintAssist.Hint="Camera"
-                                  />
-
-                        <CheckBox Grid.Row="6" Grid.Column="1"
-                                  Grid.ColumnSpan="2"
-                                  Margin="15,0,0,0"
+                                  SelectedItem="{Binding CameraDeviceName.Value, Converter={StaticResource WhiteSpaceStringToNullConverter}}"/>
+                        <CheckBox Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="3" Style="{StaticResource SettingChildCheckBox}"
+                                  Content="{DynamicResource Motion_Face_DisableFaceTrackingHorizontalFlip}"
                                   IsEnabled="{Binding EnableFaceTracking.Value}"
-                                  IsChecked="{Binding DisableFaceTrackingHorizontalFlip.Value}"
-                                  >
-                            <CheckBox.Content>
-                                <TextBlock Text="{DynamicResource Motion_Face_DisableFaceTrackingHorizontalFlip}"/>
-                            </CheckBox.Content>
-                        </CheckBox>
+                                  IsChecked="{Binding DisableFaceTrackingHorizontalFlip.Value}"/>
                     </Grid>
 
-                    <md:Card Margin="15,5,5,5" 
-                             Visibility="{Binding ShowInstallPathWarning, 
-                                                  Converter={StaticResource BooleanToVisibilityConverter}}"
+                    <md:Card Margin="0,2" Padding="5" HorizontalAlignment="Center"
+                             Visibility="{Binding ShowInstallPathWarning, Converter={StaticResource BooleanToVisibilityConverter}}"
                              ToolTip="{DynamicResource Motion_Face_FolderMaybeIncorrect_Tooltip}"
-                             HorizontalAlignment="Center"
                              Foreground="{DynamicResource WarningForeground}"
-                             Background="{DynamicResource InstallPathWarningBackground}" Padding="5">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
-                            <TextBlock Text="{DynamicResource Motion_Face_FolderMaybeIncorrect_Header}" 
-                                       FontWeight="Bold"
-                                       />
-                            <md:PackIcon Width="20" Height="20" Margin="0,0,5,0"
-                                         VerticalAlignment="Center"
-                                         Kind="HelpCircleOutline"
-                                         Foreground="{DynamicResource WarningForeground}"
-                                         />
-                        </StackPanel>
+                             Background="{DynamicResource InstallPathWarningBackground}">
+                        <DockPanel>
+                            <md:PackIcon DockPanel.Dock="Right" Kind="HelpCircleOutline"
+                                         Width="20" Height="20" Margin="5,0,0,0" VerticalAlignment="Center"
+                                         Foreground="{DynamicResource WarningForeground}"/>
+                            <TextBlock Style="{StaticResource SettingDescription}" FontWeight="Bold"
+                                       Text="{DynamicResource Motion_Face_FolderMaybeIncorrect_Header}"/>
+                        </DockPanel>
                     </md:Card>
 
-                    <CheckBox Margin="15,0,0,5"
-                              IsChecked="{Binding EnableVoiceBasedMotion.Value}"
-                              >
-                        <CheckBox.Content>
-                            <TextBlock Text="{DynamicResource Motion_Face_NoCamMotion}"/>
-                        </CheckBox.Content>
-                    </CheckBox>
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource Motion_Face_NoCamMotion}"
+                              IsChecked="{Binding EnableVoiceBasedMotion.Value}"/>
                 </StackPanel>
-            </Border>
+            </view:SettingSection>
 
-            <Border Style="{StaticResource SideMarginSectionBorder}">
+            <view:SettingSection Header="{DynamicResource Motion_Eye}" IconKind="Eye"
+                                 ResetCommand="{Binding ResetFaceEyeSettingCommand}">
                 <StackPanel>
-                    <StackPanel Orientation="Horizontal"
-                                Margin="5"
-                                >
-                        <md:PackIcon Kind="Eye"
-                                     Style="{StaticResource SettingHeaderPackIcon}"
-                                     />
-                        <TextBlock Text="{DynamicResource Motion_Eye}"
-                                   Style="{StaticResource HeaderText}"
-                                   Margin="5"
-                                   />
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetFaceEyeSettingCommand}"
-                                />
-                    </StackPanel>
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource Motion_Face_BlinkAdjust}"
+                              IsChecked="{Binding EnableBlinkAdjust.Value}"/>
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource Motion_Eye_MoveDuringClip}"
+                              IsChecked="{Binding MoveEyesDuringFaceClipApplied.Value}"/>
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource Motion_Eye_UseAvatarEyeBoneMap}"
+                              IsChecked="{Binding UseAvatarEyeBoneMap.Value}"/>
 
-                    <CheckBox Margin="15,5,0,0"
-                              IsChecked="{Binding EnableBlinkAdjust.Value}"
-                              >
-                        <CheckBox.Content>
-                            <TextBlock Text="{DynamicResource Motion_Face_BlinkAdjust}"/>
-                        </CheckBox.Content>
-                    </CheckBox>
-
-
-                    <CheckBox Margin="15,5,0,0"
-                              IsChecked="{Binding MoveEyesDuringFaceClipApplied.Value}"
-                              >
-                        <CheckBox.Content>
-                            <TextBlock Text="{DynamicResource Motion_Eye_MoveDuringClip}"/>
-                        </CheckBox.Content>
-                    </CheckBox>
-
-                    <Grid Margin="5,0,0,10">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
+                    <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="3*" />
-                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
                         </Grid.ColumnDefinitions>
-
-                        <CheckBox Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
-                                  Margin="10,0"
-                                  IsChecked="{Binding UseAvatarEyeBoneMap.Value}">
-                            <CheckBox.Content>
-                                <TextBlock Text="{DynamicResource Motion_Eye_UseAvatarEyeBoneMap}"/>
-                            </CheckBox.Content>
-                        </CheckBox>
-                        
-                        <TextBlock Grid.Row="1" Grid.Column="0"
-                                   Text="{DynamicResource Motion_Eye_RotScale}"
-                                   />
+                        <TextBlock Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Motion_Eye_RotScale}"/>
 
                         <!-- 後方互換性のため、カーブ設定を使用するときの値と使用しないときの値を独立に保持する -->
-                        <Slider x:Name="sliderEyeRotationScale"
-                                Grid.Row="1" Grid.Column="1"
-                                Visibility="{Binding UseAvatarEyeBoneMap.Value, 
-                                                     Converter={StaticResource BooleanReverseToVisibilityConverter}}"
-                                Minimum="1"
-                                Maximum="500"
-                                TickFrequency="1"
-                                IsSnapToTickEnabled="True"
-                                Value="{Binding EyeBoneRotationScale.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="1" Grid.Column="2"
-                                 Visibility="{Binding UseAvatarEyeBoneMap.Value, 
-                                                      Converter={StaticResource BooleanReverseToVisibilityConverter}}"
-                                 Text="{Binding Value, ElementName=sliderEyeRotationScale}"
-                                 />
-                        
-                        <Slider x:Name="sliderEyeRotationScaleWithMap"
-                                Grid.Row="1" Grid.Column="1"
-                                Visibility="{Binding UseAvatarEyeBoneMap.Value, 
-                                                     Converter={StaticResource BooleanToVisibilityConverter}}"
-                                Minimum="1"
-                                Maximum="500"
-                                TickFrequency="1"
-                                IsSnapToTickEnabled="True"
-                                Value="{Binding EyeBoneRotationScaleWithMap.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="1" Grid.Column="2"
-                                 Visibility="{Binding UseAvatarEyeBoneMap.Value, 
-                                                      Converter={StaticResource BooleanToVisibilityConverter}}"
-                                 Text="{Binding Value, ElementName=sliderEyeRotationScaleWithMap}"
-                                 />
+                        <Slider Grid.Column="1" x:Name="sliderEyeRotationScale"
+                                Visibility="{Binding UseAvatarEyeBoneMap.Value, Converter={StaticResource BooleanReverseToVisibilityConverter}}"
+                                Minimum="1" Maximum="500"
+                                Value="{Binding EyeBoneRotationScale.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Visibility="{Binding UseAvatarEyeBoneMap.Value, Converter={StaticResource BooleanReverseToVisibilityConverter}}"
+                                 Text="{Binding Value, ElementName=sliderEyeRotationScale}"/>
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
-                                   Visibility="{Binding UseAvatarEyeBoneMap.Value, 
-                                                        Converter={StaticResource BooleanReverseToVisibilityConverter}}"
-                                   TextAlignment="Right"
-                                   Margin="20,5,20,0" 
-                                   FontSize="11"
-                                   >
-                            <Run Text="{DynamicResource Motion_Eye_ApproxRotRangePrefix}"/>
-                            <Run Text="{Binding EyeRotRangeText, Mode=OneWay}"/>
-                            <Run Text="{DynamicResource Motion_Eye_ApproxRotRangeSuffix}"/>
-                        </TextBlock>
-
+                        <Slider Grid.Column="1" x:Name="sliderEyeRotationScaleWithMap"
+                                Visibility="{Binding UseAvatarEyeBoneMap.Value, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                Minimum="1" Maximum="500"
+                                Value="{Binding EyeBoneRotationScaleWithMap.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Visibility="{Binding UseAvatarEyeBoneMap.Value, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                 Text="{Binding Value, ElementName=sliderEyeRotationScaleWithMap}"/>
                     </Grid>
-
-
+                    <TextBlock Style="{StaticResource SettingDescription}" FontSize="11"
+                               Visibility="{Binding UseAvatarEyeBoneMap.Value, Converter={StaticResource BooleanReverseToVisibilityConverter}}">
+                        <Run Text="{DynamicResource Motion_Eye_ApproxRotRangePrefix}"/>
+                        <Run Text="{Binding EyeRotRangeText, Mode=OneWay}"/>
+                        <Run Text="{DynamicResource Motion_Eye_ApproxRotRangeSuffix}"/>
+                    </TextBlock>
                 </StackPanel>
-            </Border>
+            </view:SettingSection>
 
-            <Border Style="{StaticResource SideMarginSectionBorder}">
+            <view:SettingSection Header="{DynamicResource Motion_Face_BlendShape}" IconKind="SmileyOutline"
+                                 ResetCommand="{Binding ResetFaceBlendShapeSettingCommand}">
                 <StackPanel>
-                    <StackPanel Orientation="Horizontal"
-                                Margin="5"
-                                >
-                        <md:PackIcon Kind="SmileyOutline"
-                                     Style="{StaticResource SettingHeaderPackIcon}"
-                                     />
-                        <TextBlock Text="{DynamicResource Motion_Face_BlendShape}"
-                                   Style="{StaticResource HeaderText}"
-                                   Margin="5"
-                                   />
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetFaceBlendShapeSettingCommand}"
-                                />
-                    </StackPanel>
-
-                    <Grid Margin="5,0,0,10">
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource Motion_Face_DisableBlendShapeInterpolate}"
+                              IsChecked="{Binding DisableBlendShapeInterpolate.Value}"/>
+                    <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
+                            <RowDefinition Style="{StaticResource SettingSpacerRow}"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Style="{StaticResource SettingSpacerRow}"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="3*" />
-                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Style="{StaticResource SettingWideLabelColumn}"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
                         </Grid.ColumnDefinitions>
 
-                        <CheckBox Grid.Row="0" Grid.Column="0" 
-                                  Grid.ColumnSpan="2"
-                                  Margin="0,5"
-                                  IsChecked="{Binding DisableBlendShapeInterpolate.Value}"
-                                  >
-                            <CheckBox.Content>
-                                <TextBlock Text="{DynamicResource Motion_Face_DisableBlendShapeInterpolate}"/>
-                            </CheckBox.Content>
-                        </CheckBox>
+                        <TextBlock Grid.Row="0" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Motion_Face_DefaultFun}"/>
+                        <Slider Grid.Row="0" Grid.Column="1" x:Name="sliderFaceDefaultFun"
+                                Minimum="0" Maximum="100"
+                                Value="{Binding FaceDefaultFun.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Row="0" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderFaceDefaultFun}"/>
 
-                        <TextBlock Grid.Row="1" Grid.Column="0"
-                                    Text="{DynamicResource Motion_Face_DefaultFun}"/>
-                        <Slider Grid.Row="1" Grid.Column="1"
-                                x:Name="sliderFaceDefaultFun"
-                                Minimum="0"
-                                Maximum="100"
-                                Value="{Binding FaceDefaultFun.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="1" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderFaceDefaultFun}"
-                                 />
-
-                        <TextBlock Grid.Row="2" Grid.Column="0"
-                                   Text="{DynamicResource Motion_Face_NeutralClip}"
-                                   />
-
-                        <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3"
-                                   Margin="15,5,15,10"
-                                   Text="{DynamicResource Motion_Face_NeutralClip_Help}"
-                                   TextWrapping="Wrap"
-                                   />
-                        <ComboBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
-                                  HorizontalAlignment="Stretch"
-                                  Margin="5"
+                        <TextBlock Grid.Row="2" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Motion_Face_NeutralClip}"/>
+                        <ComboBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource SettingComboBox}"
                                   ItemsSource="{Binding BlendShapeNames}"
                                   SelectedItem="{Binding FaceNeutralClip.Value}">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>
-                                    <!-- NOTE: 言語と入力値の2つから表示が決まるため、MultiBindingしている -->
-                                    <TextBlock>
+                                    <!-- 言語と入力値の両方から表示名を決める。 -->
+                                    <TextBlock Margin="5,2" TextTrimming="CharacterEllipsis">
                                         <TextBlock.Text>
                                             <MultiBinding Converter="{StaticResource Vrm1BlendShapeNameOrNoneConverter}">
                                                 <Binding Path=""/>
@@ -425,46 +247,29 @@
                                 </DataTemplate>
                             </ComboBox.ItemTemplate>
                         </ComboBox>
+                        <TextBlock Grid.Row="3" Grid.ColumnSpan="3" Style="{StaticResource SettingPropertyDescription}"
+                                   Text="{DynamicResource Motion_Face_NeutralClip_Help}"/>
 
-
-                        <TextBlock Grid.Row="4" Grid.Column="0"
-                                   Text="{DynamicResource Motion_Face_OffsetClip}"
-                                   />
-
-                        <TextBlock Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3"
-                                   Margin="15,5"
-                                   Text="{DynamicResource Motion_Face_OffsetClip_Help}"
-                                   TextWrapping="Wrap"
-                                     />
-
-                        <view:OffsetClipSelector
-                            Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2"
-                            Margin="5"
-                            />
+                        <TextBlock Grid.Row="5" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Motion_Face_OffsetClip}"/>
+                        <view:OffsetClipSelector Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" Margin="5,1,0,1"/>
+                        <TextBlock Grid.Row="6" Grid.ColumnSpan="3" Style="{StaticResource SettingPropertyDescription}"
+                                   Text="{DynamicResource Motion_Face_OffsetClip_Help}"/>
                     </Grid>
                 </StackPanel>
-            </Border>
-            <Border Style="{StaticResource SideMarginSectionBorder}">
+            </view:SettingSection>
+
+            <view:SettingSection Header="{DynamicResource Motion_Face_PerfectSync}" IconKind="Sync"
+                                 ResetCommand="{Binding ResetPerfectSyncSettingCommand}">
                 <StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="5">
-                        <TextBlock Text="{DynamicResource Motion_Face_PerfectSync}"
-                                   Style="{StaticResource HeaderText}" Margin="5"/>
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetPerfectSyncSettingCommand}"/>
-                    </StackPanel>
-                    <CheckBox Margin="15,5"
-                              HorizontalContentAlignment="Stretch"
-                              IsChecked="{Binding PerfectSyncExpressionCaseSensitive.Value, Mode=TwoWay,
-                                                  Converter={StaticResource BooleanReverseConverter}}">
-                        <TextBlock Text="{DynamicResource PerfectSync_IgnoreCase}" TextWrapping="Wrap"/>
-                    </CheckBox>
-                    <CheckBox Margin="15,5"
-                              HorizontalContentAlignment="Stretch"
-                              IsChecked="{Binding PerfectSyncUseMeshBlendShapes.Value}">
-                        <TextBlock Text="{DynamicResource PerfectSync_UseMeshBlendShapes}" TextWrapping="Wrap"/>
-                    </CheckBox>
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource PerfectSync_IgnoreCase}"
+                              IsChecked="{Binding PerfectSyncExpressionCaseSensitive.Value, Mode=TwoWay, Converter={StaticResource BooleanReverseConverter}}"/>
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource PerfectSync_UseMeshBlendShapes}"
+                              IsChecked="{Binding PerfectSyncUseMeshBlendShapes.Value}"/>
                 </StackPanel>
-            </Border>
+            </view:SettingSection>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

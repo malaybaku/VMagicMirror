@@ -18,9 +18,6 @@ namespace Baku.VMagicMirrorConfig.ViewModel
                 () => _model.BackgroundImagePath.Value = ""
                 );
 
-            ResetBackgroundColorSettingCommand = new ActionCommand(
-                () => SettingResetUtils.ResetSingleCategoryAsync(_model.ResetBackgroundColor)
-                );
             ResetWindowPositionCommand = new ActionCommand(() => _model.ResetWindowPosition());
             ResetOpacitySettingCommand = new ActionCommand(
                 () => SettingResetUtils.ResetSingleCategoryAsync(_model.ResetOpacity)
@@ -119,7 +116,6 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         public ActionCommand BackgroundImageClearCommand { get; }
 
         public ActionCommand ResetWindowPositionCommand { get; }
-        public ActionCommand ResetBackgroundColorSettingCommand { get; }
         public ActionCommand ResetOpacitySettingCommand { get; }
         public ActionCommand ResetSpoutOutputSettingCommand { get; }
         public ActionCommand ResetCropSettingCommand { get; }

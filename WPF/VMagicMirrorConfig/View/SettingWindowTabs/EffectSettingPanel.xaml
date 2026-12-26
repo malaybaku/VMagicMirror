@@ -3,83 +3,57 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:view="clr-namespace:Baku.VMagicMirrorConfig.View"
              xmlns:vm="clr-namespace:Baku.VMagicMirrorConfig.ViewModel"
              mc:Ignorable="d"
-             d:DesignHeight="2050"
-             d:DesignWidth="450"
-             >
+             d:DesignHeight="760"
+             d:DesignWidth="500">
     <UserControl.DataContext>
         <vm:EffectSettingViewModel />
     </UserControl.DataContext>
     <UserControl.Resources>
-        <view:BooleanReverseConverter x:Key="BooleanReverseConverter"/>
-        <view:WhiteSpaceStringToNullConverter x:Key="WhiteSpaceStringToNullConverter"/>
-        <view:AntiAliasStyleToTextConverter x:Key="AntiAliasStyleToTextConverter"/>
-        <view:AvailableFramerateToTextConverter x:Key="AvailableFramerateToTextConverter"/>
-        <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
-            <Setter Property="Margin" Value="20,5"/>
-        </Style>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../../Resources/SettingStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <view:BooleanReverseConverter x:Key="BooleanReverseConverter"/>
+            <view:WhiteSpaceStringToNullConverter x:Key="WhiteSpaceStringToNullConverter"/>
+            <view:AntiAliasStyleToTextConverter x:Key="AntiAliasStyleToTextConverter"/>
+            <view:AvailableFramerateToTextConverter x:Key="AvailableFramerateToTextConverter"/>
+        </ResourceDictionary>
     </UserControl.Resources>
-    <ScrollViewer VerticalScrollBarVisibility="Auto"
-                  HorizontalScrollBarVisibility="Disabled"
-                  >
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel>
+            <TextBlock Style="{StaticResource SettingPageTitle}" Text="{DynamicResource Effect_Header}"/>
 
-            <TextBlock 
-                Text="{DynamicResource Effect_Header}"                 
-                Style="{StaticResource SectionHeaderText}"
-                />
-            
-            <Border Style="{StaticResource SideMarginSectionBorder}">
+            <view:SettingSection Header="{DynamicResource ImageQuality}" IconKind="Monitors"
+                                 IsExpanded="True"
+                                 ResetCommand="{Binding ResetImageQualitySettingCommand}">
                 <StackPanel>
-
-                    <StackPanel Orientation="Horizontal"
-                                Margin="5">
-
-                        <md:PackIcon Kind="Monitors"
-                                     Style="{StaticResource SettingHeaderPackIcon}"
-                                     />
-
-                        <TextBlock Text="{DynamicResource ImageQuality}"
-                                   Style="{StaticResource HeaderText}"
-                                   Margin="5"
-                                   />
-
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetImageQualitySettingCommand}"
-                                />
-                    </StackPanel>
-
                     <Grid>
                         <Grid.RowDefinitions>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="100"/>
-                            <ColumnDefinition/>
+                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
                         </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Row="0" Grid.Column="0"
+                        <TextBlock Grid.Row="0" Style="{StaticResource SettingPropertyLabel}"
                                    Text="{DynamicResource ImageQuality_CurrentQuality}"/>
-                        <ComboBox Grid.Row="0" Grid.Column="1"
-                                  Margin="5"
+                        <ComboBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource SettingComboBox}"
                                   ItemsSource="{Binding ImageQualityNames}"
-                                  SelectedItem="{Binding ImageQuality.Value, Converter={StaticResource WhiteSpaceStringToNullConverter}}"
-                                  md:HintAssist.Hint="Quality"
-                                  />
+                                  SelectedItem="{Binding ImageQuality.Value, Converter={StaticResource WhiteSpaceStringToNullConverter}}"/>
 
-                        <TextBlock Grid.Row="1" Grid.Column="0"
+                        <TextBlock Grid.Row="1" Style="{StaticResource SettingPropertyLabel}"
                                    Text="{DynamicResource ImageQuality_AntiAlias}"/>
-                        <ComboBox Grid.Row="1" Grid.Column="1"
-                                  Margin="5"
+                        <ComboBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource SettingComboBox}"
                                   ItemsSource="{Binding AvailableAntiAliasStyle}"
-                                  SelectedItem="{Binding AntiAliasStyle.Value}"
-                                  md:HintAssist.Hint="Choose..."
-                                  >
+                                  SelectedItem="{Binding AntiAliasStyle.Value}">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Path={}, Converter={StaticResource AntiAliasStyleToTextConverter}}"/>
@@ -87,731 +61,407 @@
                             </ComboBox.ItemTemplate>
                         </ComboBox>
 
-                        <TextBlock Grid.Row="2" Grid.Column="0"
+                        <TextBlock Grid.Row="2" Style="{StaticResource SettingPropertyLabel}"
                                    Text="{DynamicResource ImageQuality_Framerate}"/>
-                        <ComboBox Grid.Row="2" Grid.Column="1"
-                                  Margin="5"
+                        <ComboBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource SettingComboBox}"
                                   ItemsSource="{Binding AvailableTargetFramerateStyle}"
-                                  SelectedItem="{Binding TargetFramerateStyle.Value}"
-                                  >
+                                  SelectedItem="{Binding TargetFramerateStyle.Value}">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding Path={}, Converter={StaticResource AvailableFramerateToTextConverter}}"/>
+                                    <TextBlock Margin="5,2" TextWrapping="Wrap"
+                                               Text="{Binding Path={}, Converter={StaticResource AvailableFramerateToTextConverter}}"/>
                                 </DataTemplate>
                             </ComboBox.ItemTemplate>
                         </ComboBox>
                     </Grid>
 
-                    <CheckBox Margin="10,5"
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
                               Content="{DynamicResource ImageQuality_UseBoneFrameReduction}"
-                              IsChecked="{Binding UseFrameReductionEffect.Value}"
-                              />
-
-                    <CheckBox Margin="10,5"
+                              IsChecked="{Binding UseFrameReductionEffect.Value}"/>
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
                               Content="{DynamicResource ImageQuality_DisableHdrAlways}"
-                              IsChecked="{Binding DisableHdrAlways.Value}"
-                              />
-
-                    <TextBlock Margin="25,0,25,15" 
-                               TextWrapping="Wrap"
-                               Text="{DynamicResource ImageQuality_DisableHdrAlways_Notice}"
-                        />
+                              IsChecked="{Binding DisableHdrAlways.Value}"/>
+                    <TextBlock Style="{StaticResource SettingCheckBoxDescription}"
+                               Text="{DynamicResource ImageQuality_DisableHdrAlways_Notice}"/>
                 </StackPanel>
-            </Border>
+            </view:SettingSection>
 
-            <Border Style="{StaticResource SideMarginSectionBorder}">
+            <view:SettingSection Header="{DynamicResource Light}" IconKind="LightbulbOn"
+                                 IsExpanded="True"
+                                 ResetCommand="{Binding ResetLightSettingCommand}">
                 <StackPanel>
-
-                    <StackPanel Orientation="Horizontal">
-
-                        <md:PackIcon Style="{StaticResource SettingHeaderPackIcon}"
-                                     Kind="LightbulbOn"
-                                     />
-
-                        <TextBlock Text="{DynamicResource Light}"
-                                   Margin="5"
-                                   Style="{StaticResource HeaderText}"
-                                   />
-
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetLightSettingCommand}"
-                                />
-
-                    </StackPanel>
-
-                    <Grid Margin="5">
-                        <Grid.Resources>
-                            <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                <Setter Property="TextAlignment" Value="Center"/>
-                            </Style>
-                        </Grid.Resources>
+                    <Grid>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="32"/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="3*" />
-                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Row="0" Grid.Column="0"
-                                   Text="{DynamicResource Light_Color}" />
 
-                        <StackPanel Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2"
-                                    Orientation="Horizontal">
-                            <Rectangle Style="{StaticResource ColorSampleRectangle}">
+                        <TextBlock Grid.Row="0" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Light_Color}"/>
+                        <Grid Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource SettingColorRow}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" MinWidth="24" MaxWidth="64"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Style="{StaticResource SettingColorSample}">
                                 <Rectangle.Fill>
                                     <SolidColorBrush Color="{Binding LightColor}"/>
                                 </Rectangle.Fill>
                             </Rectangle>
-                            <Button Grid.Row="0" Grid.Column="2"
-                                    Style="{DynamicResource ColorEditButton}"
-                                    Command="{Binding EditLightColorCommand}">
-                                <StackPanel Orientation="Horizontal">
-                                    <md:PackIcon Style="{StaticResource ColorEditButtonIcon}"/>
-                                    <TextBlock Style="{StaticResource ColorEditButtonText}"
-                                               Text="{DynamicResource Setting_EditColor}"/>
-                                </StackPanel>
-                            </Button>
+                            <Button Grid.Column="1" Style="{StaticResource SettingColorEditButton}"
+                                    Command="{Binding EditLightColorCommand}"/>
+                        </Grid>
 
-                        </StackPanel>
+                        <TextBlock Grid.Row="1" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Light_Intensity}"/>
+                        <Slider Grid.Row="1" Grid.Column="1" x:Name="sliderLightIntensity"
+                                Minimum="0" Maximum="500" Value="{Binding LightIntensity.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Row="1" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderLightIntensity}"/>
 
+                        <TextBlock Grid.Row="2" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Light_Yaw}"/>
+                        <Slider Grid.Row="2" Grid.Column="1" x:Name="sliderLightYaw"
+                                Minimum="-180" Maximum="180" Value="{Binding LightYaw.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Row="2" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderLightYaw}"/>
 
-                        <TextBlock Grid.Row="1" Grid.Column="0"
-                                   Text="{DynamicResource Light_Intensity}" />
-                        <Slider Grid.Row="1" Grid.Column="1"
-                                x:Name="sliderLightIntensity"
-                                Minimum="0"
-                                Maximum="500"
-                                Value="{Binding LightIntensity.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="1" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderLightIntensity}"
-                                 />
-
-                        <TextBlock Grid.Row="2" Grid.Column="0"
-                                   Text="{DynamicResource Light_Yaw}" />
-                        <Slider Grid.Row="2" Grid.Column="1"
-                                x:Name="sliderLightYaw"
-                                Minimum="-180"
-                                Maximum="180"
-                                Value="{Binding LightYaw.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="2" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderLightYaw}"
-                                 />
-
-                        <TextBlock Grid.Row="3" Grid.Column="0"
-                                   Text="{DynamicResource Light_Pitch}" />
-                        <Slider Grid.Row="3" Grid.Column="1"
-                                x:Name="sliderLightPitch"
-                                Minimum="-90"
-                                Maximum="90"
-                                Value="{Binding LightPitch.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="3" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderLightPitch}"
-                                 />
-
+                        <TextBlock Grid.Row="3" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Light_Pitch}"/>
+                        <Slider Grid.Row="3" Grid.Column="1" x:Name="sliderLightPitch"
+                                Minimum="-90" Maximum="90" Value="{Binding LightPitch.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Row="3" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderLightPitch}"/>
                     </Grid>
 
-                    <CheckBox Content="{DynamicResource Light_BgAdjust}"
-                              Margin="15,5"
-                              IsChecked="{Binding UseDesktopLightAdjust.Value}"
-                              />
-
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource Light_BgAdjust}"
+                              IsChecked="{Binding UseDesktopLightAdjust.Value}"/>
                 </StackPanel>
-            </Border>
+            </view:SettingSection>
 
-            <Border Style="{StaticResource SideMarginSectionBorder}">
+            <view:SettingSection Header="{DynamicResource Shadow}" IconKind="BoxShadow"
+                                 IsFeatureEnabled="{Binding EnableShadow.Value}"
+                                 ResetCommand="{Binding ResetShadowSettingCommand}">
                 <StackPanel>
-
-                    <StackPanel Orientation="Horizontal"
-                                Margin="5">
-
-                        <md:PackIcon Kind="BoxShadow"
-                                     Style="{StaticResource SettingHeaderPackIcon}"
-                                     />
-
-                        <TextBlock Text="{DynamicResource Shadow}"
-                                   Style="{StaticResource HeaderText}"
-                                   Margin="5"
-                                   />
-
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetShadowSettingCommand}"
-                                />
-                    </StackPanel>
-
-                    <CheckBox Margin="10,5,10,10"
-                              Content="{DynamicResource Shadow_Enable}"
-                              IsChecked="{Binding EnableShadow.Value}"
-                              />
-
-                    <Grid Margin="5"
-                          IsEnabled="{Binding EnableShadow.Value}"
-                          >
-                        <Grid.Resources>
-                            <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                <Setter Property="TextAlignment" Value="Center"/>
-                            </Style>
-                        </Grid.Resources>
+                    <Grid>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="32"/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="3*" />
-                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
                         </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Row="0" Grid.Column="0"
-                                   Text="{DynamicResource Shadow_Color}" />
-                        <StackPanel Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2"
-                                    Orientation="Horizontal">
-                            <Rectangle Style="{StaticResource ColorSampleRectangle}">
+                        <TextBlock Grid.Row="0" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Shadow_Color}"/>
+                        <Grid Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource SettingColorRow}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" MinWidth="24" MaxWidth="64"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Style="{StaticResource SettingColorSample}">
                                 <Rectangle.Fill>
                                     <SolidColorBrush Color="{Binding ShadowColor}"/>
                                 </Rectangle.Fill>
                             </Rectangle>
-                            <Button Style="{DynamicResource ColorEditButton}"
-                                    Command="{Binding EditShadowColorCommand}">
-                                <StackPanel Orientation="Horizontal">
-                                    <md:PackIcon Style="{StaticResource ColorEditButtonIcon}"/>
-                                    <TextBlock Style="{StaticResource ColorEditButtonText}"
-                                               Text="{DynamicResource Setting_EditColor}"/>
-                                </StackPanel>
-                            </Button>
-                        </StackPanel>
+                            <Button Grid.Column="1" Style="{StaticResource SettingColorEditButton}"
+                                    Command="{Binding EditShadowColorCommand}"/>
+                        </Grid>
 
-                        <TextBlock Grid.Row="1" Grid.Column="0"
-                                   Text="{DynamicResource Shadow_Intensity}" />
-                        <Slider Grid.Row="1" Grid.Column="1"
-                                x:Name="sliderShadowIntensity"
-                                Minimum="0"
-                                Maximum="100"
-                                Value="{Binding ShadowIntensity.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="1" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderShadowIntensity}"
-                                 />
+                        <TextBlock Grid.Row="1" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Shadow_Intensity}"/>
+                        <Slider Grid.Row="1" Grid.Column="1" x:Name="sliderShadowIntensity"
+                                Minimum="0" Maximum="100" Value="{Binding ShadowIntensity.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Row="1" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderShadowIntensity}"/>
 
-                        <TextBlock Grid.Row="2" Grid.Column="0"
-                                   Text="{DynamicResource Shadow_Blur}" />
-                        <Slider Grid.Row="2" Grid.Column="1"
-                                x:Name="sliderShadowBlur"
-                                Minimum="0"
-                                Maximum="100"
-                                Value="{Binding ShadowBlur.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="2" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderShadowBlur}"
-                                 />
+                        <TextBlock Grid.Row="2" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Shadow_Blur}"/>
+                        <Slider Grid.Row="2" Grid.Column="1" x:Name="sliderShadowBlur"
+                                Minimum="0" Maximum="100" Value="{Binding ShadowBlur.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Row="2" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderShadowBlur}"/>
 
-                        <TextBlock Grid.Row="3" Grid.Column="0"
-                                   Text="{DynamicResource Shadow_Yaw}" />
-                        <Slider Grid.Row="3" Grid.Column="1"
-                                x:Name="sliderShadowYaw"
-                                Minimum="-180"
-                                Maximum="180"
-                                Value="{Binding ShadowYaw.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="3" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderShadowYaw}"
-                                 />
+                        <TextBlock Grid.Row="3" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Shadow_Yaw}"/>
+                        <Slider Grid.Row="3" Grid.Column="1" x:Name="sliderShadowYaw"
+                                Minimum="-180" Maximum="180" Value="{Binding ShadowYaw.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Row="3" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderShadowYaw}"/>
 
-                        <TextBlock Grid.Row="4" Grid.Column="0"
-                                   Text="{DynamicResource Shadow_Pitch}" />
-                        <Slider Grid.Row="4" Grid.Column="1"
-                                x:Name="sliderShadowPitch"
-                                Minimum="-90"
-                                Maximum="90"
-                                Value="{Binding ShadowPitch.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="4" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderShadowPitch}"
-                                 />
+                        <TextBlock Grid.Row="4" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Shadow_Pitch}"/>
+                        <Slider Grid.Row="4" Grid.Column="1" x:Name="sliderShadowPitch"
+                                Minimum="-90" Maximum="90" Value="{Binding ShadowPitch.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Row="4" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderShadowPitch}"/>
 
-                        <TextBlock Grid.Row="5" Grid.Column="0"
-                                   Text="{DynamicResource Shadow_DepthOffset}" />
-                        <Slider Grid.Row="5" Grid.Column="1"
-                                x:Name="sliderShadowDepthOffset"
-                                Minimum="1"
-                                Maximum="250"
-                                Value="{Binding ShadowDepthOffset.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="5" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderShadowDepthOffset}"
-                                 />
-
+                        <TextBlock Grid.Row="5" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Shadow_DepthOffset}"/>
+                        <Slider Grid.Row="5" Grid.Column="1" x:Name="sliderShadowDepthOffset"
+                                Minimum="1" Maximum="250" Value="{Binding ShadowDepthOffset.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Row="5" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderShadowDepthOffset}"/>
                     </Grid>
 
-                    <Expander Header="{DynamicResource Shadow_FixedShadow_Header}"
-                              Margin="5,10"
-                              IsExpanded="False">
-                        <StackPanel IsEnabled="{Binding EnableShadow.Value}">
-                            <CheckBox Margin="10,5"
-                                      Content="{DynamicResource Shadow_FixedShadow_UseAlways}"
-                                      IsChecked="{Binding EnableFixedShadowAlways.Value}"
-                                      />
-                            <CheckBox Margin="20,5,10,5"
-                                      IsEnabled="{Binding EnableFixedShadowAlways.Value, Converter={StaticResource BooleanReverseConverter}}"
-                                      Content="{DynamicResource Shadow_FixedShadow_UseOnLocomotion}"
-                                      IsChecked="{Binding EnableFixedShadowWhenLocomotionActive.Value}"
-                                      />
-                        </StackPanel>
-                    </Expander>
+                    <TextBlock Style="{StaticResource SettingSubheading}"
+                               Text="{DynamicResource Shadow_FixedShadow_Header}"/>
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource Shadow_FixedShadow_UseAlways}"
+                              IsChecked="{Binding EnableFixedShadowAlways.Value}"/>
+                    <CheckBox Style="{StaticResource SettingChildCheckBox}"
+                              IsEnabled="{Binding EnableFixedShadowAlways.Value, Converter={StaticResource BooleanReverseConverter}}"
+                              Content="{DynamicResource Shadow_FixedShadow_UseOnLocomotion}"
+                              IsChecked="{Binding EnableFixedShadowWhenLocomotionActive.Value}"/>
                 </StackPanel>
-            </Border>
+            </view:SettingSection>
 
-            <Border Style="{StaticResource SideMarginSectionBorder}">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal">
+            <view:SettingSection Header="{DynamicResource Bloom}" IconKind="WhiteBalanceIridescent"
+                                 IsFeatureEnabled="{Binding EnableBloom.Value}"
+                                 ResetCommand="{Binding ResetBloomSettingCommand}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
+                    </Grid.ColumnDefinitions>
 
-                        <md:PackIcon Kind="WhiteBalanceIridescent"
-                                     Style="{StaticResource SettingHeaderPackIcon}"
-                                     />
-
-                        <TextBlock Text="{DynamicResource Bloom}"
-                                   Margin="5"
-                                   Style="{StaticResource HeaderText}"
-                                   />
-                        
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetBloomSettingCommand}"
-                                />
-                    </StackPanel>
-
-                    <CheckBox Margin="10,5"
-                              Content="{DynamicResource Bloom_Enable}"
-                              IsChecked="{Binding EnableBloom.Value}"
-                              />
-
-                    <Grid Margin="5">
-                        <Grid.Resources>
-                            <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                <Setter Property="TextAlignment" Value="Center"/>
-                            </Style>
-                        </Grid.Resources>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="32"/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                        </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource Bloom_Color}"/>
+                    <Grid Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource SettingColorRow}">
                         <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MinWidth="24" MaxWidth="64"/>
                             <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="3*" />
-                            <ColumnDefinition Width="1*"/>
                         </Grid.ColumnDefinitions>
-
-                        <TextBlock Grid.Row="0" Grid.Column="0"
-                                   Text="{DynamicResource Bloom_Color}" />
-                        <StackPanel Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2"
-                                    Orientation="Horizontal">
-                            <Rectangle Grid.Row="0" Grid.Column="1"
-                                       Style="{StaticResource ColorSampleRectangle}">
-                                <Rectangle.Fill>
-                                    <SolidColorBrush Color="{Binding BloomColor}"/>
-                                </Rectangle.Fill>
-                            </Rectangle>
-                            <Button Grid.Row="0" Grid.Column="2"
-                                    Style="{DynamicResource ColorEditButton}"
-                                    Command="{Binding EditBloomColorCommand}">
-                                <StackPanel Orientation="Horizontal">
-                                    <md:PackIcon Style="{StaticResource ColorEditButtonIcon}"/>
-                                    <TextBlock Style="{StaticResource ColorEditButtonText}"
-                                               Text="{DynamicResource Setting_EditColor}"/>
-                                </StackPanel>
-                            </Button>
-
-                        </StackPanel>
-
-                        <TextBlock Grid.Row="1" Grid.Column="0"
-                                   Text="{DynamicResource Bloom_Intensity}" />
-                        <Slider Grid.Row="1" Grid.Column="1"
-                                x:Name="sliderBloomIntensity"
-                                Minimum="0"
-                                Maximum="500"
-                                Value="{Binding BloomIntensity.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="1" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderBloomIntensity}"
-                                 />
-
-                        <TextBlock Grid.Row="2" Grid.Column="0"
-                               Text="{DynamicResource Bloom_Threshold}"
-                               />
-                        <Slider Grid.Row="2" Grid.Column="1"
-                                x:Name="sliderBloomThreshold"
-                                Minimum="0"
-                                Maximum="500"
-                                Value="{Binding BloomThreshold.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="2" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderBloomThreshold}"
-                                 />
+                        <Rectangle Style="{StaticResource SettingColorSample}">
+                            <Rectangle.Fill>
+                                <SolidColorBrush Color="{Binding BloomColor}"/>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                        <Button Grid.Column="1" Style="{StaticResource SettingColorEditButton}"
+                                Command="{Binding EditBloomColorCommand}"/>
                     </Grid>
-                </StackPanel>
-            </Border>
 
-            <Border Style="{StaticResource SideMarginSectionBorder}">
+                    <TextBlock Grid.Row="1" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource Bloom_Intensity}"/>
+                    <Slider Grid.Row="1" Grid.Column="1" x:Name="sliderBloomIntensity"
+                            Minimum="0" Maximum="500" Value="{Binding BloomIntensity.Value, Mode=TwoWay}"/>
+                    <TextBox Grid.Row="1" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                             Text="{Binding Value, ElementName=sliderBloomIntensity}"/>
+
+                    <TextBlock Grid.Row="2" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource Bloom_Threshold}"/>
+                    <Slider Grid.Row="2" Grid.Column="1" x:Name="sliderBloomThreshold"
+                            Minimum="0" Maximum="500" Value="{Binding BloomThreshold.Value, Mode=TwoWay}"/>
+                    <TextBox Grid.Row="2" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                             Text="{Binding Value, ElementName=sliderBloomThreshold}"/>
+                </Grid>
+            </view:SettingSection>
+
+            <view:SettingSection Header="{DynamicResource OutlineEffect}" IconKind="BabyFaceOutline"
+                                 IsFeatureEnabled="{Binding EnableOutlineEffect.Value}"
+                                 ResetCommand="{Binding ResetOutlineEffectSettingCommand}">
                 <StackPanel>
-                    <StackPanel Orientation="Horizontal">
-
-                        <md:PackIcon Kind="BabyFaceOutline"
-                                     Style="{StaticResource SettingHeaderPackIcon}"
-                                     />
-
-                        <TextBlock Text="{DynamicResource OutlineEffect}"
-                                   Margin="5"
-                                   Style="{StaticResource HeaderText}"
-                                   />
-
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetOutlineEffectSettingCommand}"
-                                />
-                    </StackPanel>
-
-                    <CheckBox Margin="10,5,10,5"
-                              Content="{DynamicResource OutlineEffect_Enable}"
-                              IsChecked="{Binding EnableOutlineEffect.Value}"
-                              />
-
-                    <Grid Margin="5">
-                        <Grid.Resources>
-                            <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                <Setter Property="TextAlignment" Value="Center"/>
-                            </Style>
-                        </Grid.Resources>
+                    <Grid>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="32"/>
-                            <RowDefinition/>
-                            <RowDefinition/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="3*" />
-                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
                         </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Row="0" Grid.Column="0"
-                                   Text="{DynamicResource OutlineEffect_Color}" />
-                        <StackPanel Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2"
-                                    Orientation="Horizontal">
-                            <Rectangle Grid.Row="0" Grid.Column="1"
-                                   Style="{StaticResource ColorSampleRectangle}">
+                        <TextBlock Grid.Row="0" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource OutlineEffect_Color}"/>
+                        <Grid Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource SettingColorRow}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" MinWidth="24" MaxWidth="64"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Style="{StaticResource SettingColorSample}">
                                 <Rectangle.Fill>
                                     <SolidColorBrush Color="{Binding OutlineEffectColor}"/>
                                 </Rectangle.Fill>
                             </Rectangle>
-                            <Button Grid.Row="0" Grid.Column="2"
-                                    Style="{StaticResource ColorEditButton}"
-                                    Command="{Binding EditOutlineEffectColorCommand}">
-                                <StackPanel Orientation="Horizontal">
-                                    <md:PackIcon Style="{StaticResource ColorEditButtonIcon}"/>
-                                    <TextBlock Style="{StaticResource ColorEditButtonText}"
-                                               Text="{DynamicResource Setting_EditColor}"/>
-                                </StackPanel>
-                            </Button>
-                        </StackPanel>
+                            <Button Grid.Column="1" Style="{StaticResource SettingColorEditButton}"
+                                    Command="{Binding EditOutlineEffectColorCommand}"/>
+                        </Grid>
 
-                        <TextBlock Grid.Row="1" Grid.Column="0"
-                                   Text="{DynamicResource OutlineEffect_Thickness}" />
-                        <Slider Grid.Row="1" Grid.Column="1"
-                                x:Name="sliderOutlineEffectThickness"
-                                Minimum="1"
-                                Maximum="150"
-                                Value="{Binding OutlineEffectThickness.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="1" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderOutlineEffectThickness}"
-                                 />
-
-                        <CheckBox Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
-                                  Margin="10,10,10,15"
-                                  Content="{DynamicResource OutlineEffect_HighQualityMode}"
-                                  IsChecked="{Binding OutlineEffectHighQualityMode.Value}"
-                                  />
-
+                        <TextBlock Grid.Row="1" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource OutlineEffect_Thickness}"/>
+                        <Slider Grid.Row="1" Grid.Column="1" x:Name="sliderOutlineEffectThickness"
+                                Minimum="1" Maximum="150" Value="{Binding OutlineEffectThickness.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Row="1" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderOutlineEffectThickness}"/>
                     </Grid>
+
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource OutlineEffect_HighQualityMode}"
+                              IsChecked="{Binding OutlineEffectHighQualityMode.Value}"/>
                 </StackPanel>
-            </Border>
+            </view:SettingSection>
 
-            <Border Style="{StaticResource SideMarginSectionBorder}">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal">
+            <view:SettingSection Header="{DynamicResource RimEffect}" IconKind="AlarmLightOutline"
+                                 IsFeatureEnabled="{Binding RimEnabled.Value}"
+                                 ResetCommand="{Binding ResetRimSettingCommand}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
+                    </Grid.ColumnDefinitions>
 
-                        <md:PackIcon Kind="AlarmLightOutline"
-                                     Style="{StaticResource SettingHeaderPackIcon}"
-                                     />
-
-                        <TextBlock Text="{DynamicResource RimEffect}"
-                                   Margin="5"
-                                   Style="{StaticResource HeaderText}"
-                                   />
-
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetRimSettingCommand}"
-                                />
-                    </StackPanel>
-
-                    <CheckBox Margin="10,5,10,5"
-                              Content="{DynamicResource RimEffect_Enable}"
-                              IsChecked="{Binding RimEnabled.Value}"
-                              />
-
-                    <Grid Margin="5">
-                        <Grid.Resources>
-                            <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                <Setter Property="TextAlignment" Value="Center"/>
-                            </Style>
-                        </Grid.Resources>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="32"/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                        </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource RimEffect_Color}"/>
+                    <Grid Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource SettingColorRow}">
                         <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MinWidth="24" MaxWidth="64"/>
                             <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="3*" />
-                            <ColumnDefinition Width="1*"/>
                         </Grid.ColumnDefinitions>
-
-                        <TextBlock Grid.Row="0" Grid.Column="0"
-                                    Text="{DynamicResource RimEffect_Color}" />
-                        <StackPanel Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2"
-                                    Orientation="Horizontal">
-                            <Rectangle Style="{StaticResource ColorSampleRectangle}">
-                                <Rectangle.Fill>
-                                    <SolidColorBrush Color="{Binding RimColor}"/>
-                                </Rectangle.Fill>
-                            </Rectangle>
-                            <Button Style="{StaticResource ColorEditButton}"
-                                    Command="{Binding EditRimColorCommand}">
-                                <StackPanel Orientation="Horizontal">
-                                    <md:PackIcon Style="{StaticResource ColorEditButtonIcon}"/>
-                                    <TextBlock Style="{StaticResource ColorEditButtonText}"
-                                               Text="{DynamicResource Setting_EditColor}"/>
-                                </StackPanel>
-                            </Button>
-
-                        </StackPanel>
-
-                        <TextBlock Grid.Row="1" Grid.Column="0"
-                                   Text="{DynamicResource RimEffect_HdrColorIntensity}" />
-                        <Slider Grid.Row="1" Grid.Column="1"
-                                x:Name="sliderRimHdrColorIntensity"
-                                Minimum="-10"
-                                Maximum="100"
-                                Value="{Binding RimHdrColorIntensity.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="1" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderRimHdrColorIntensity}"
-                                 />
-
-                        <TextBlock Grid.Row="2" Grid.Column="0"
-                                   Text="{DynamicResource RimEffect_Intensity}" />
-                        <Slider Grid.Row="2" Grid.Column="1"
-                                x:Name="sliderRimIntensity"
-                                Minimum="0"
-                                Maximum="100"
-                                Value="{Binding RimIntensity.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="2" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderRimIntensity}"
-                                 />
-
-                        <TextBlock Grid.Row="3" Grid.Column="0"
-                               Text="{DynamicResource RimEffect_Thickness}"
-                               />
-                        <Slider Grid.Row="3" Grid.Column="1"
-                                x:Name="sliderRimThickness"
-                                Minimum="0"
-                                Maximum="100"
-                                Value="{Binding RimThickness.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="3" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderRimThickness}"
-                                 />
-
-                        <TextBlock Grid.Row="4" Grid.Column="0"
-                               Text="{DynamicResource RimEffect_Angle}"
-                               />
-                        <Slider Grid.Row="4" Grid.Column="1"
-                                x:Name="sliderRimAngle"
-                                Minimum="0"
-                                Maximum="360"
-                                Value="{Binding RimAngle.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="4" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderRimAngle}"
-                                 />
-
+                        <Rectangle Style="{StaticResource SettingColorSample}">
+                            <Rectangle.Fill>
+                                <SolidColorBrush Color="{Binding RimColor}"/>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                        <Button Grid.Column="1" Style="{StaticResource SettingColorEditButton}"
+                                Command="{Binding EditRimColorCommand}"/>
                     </Grid>
-                </StackPanel>
-            </Border>
 
-            <Border Style="{StaticResource SideMarginSectionBorder}">
-                <StackPanel>
+                    <TextBlock Grid.Row="1" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource RimEffect_HdrColorIntensity}"/>
+                    <Slider Grid.Row="1" Grid.Column="1" x:Name="sliderRimHdrColorIntensity"
+                            Minimum="-10" Maximum="100" Value="{Binding RimHdrColorIntensity.Value, Mode=TwoWay}"/>
+                    <TextBox Grid.Row="1" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                             Text="{Binding Value, ElementName=sliderRimHdrColorIntensity}"/>
 
-                    <StackPanel Orientation="Horizontal"
-                                Margin="5">
+                    <TextBlock Grid.Row="2" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource RimEffect_Intensity}"/>
+                    <Slider Grid.Row="2" Grid.Column="1" x:Name="sliderRimIntensity"
+                            Minimum="0" Maximum="100" Value="{Binding RimIntensity.Value, Mode=TwoWay}"/>
+                    <TextBox Grid.Row="2" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                             Text="{Binding Value, ElementName=sliderRimIntensity}"/>
 
-                        <md:PackIcon Kind="Fan"
-                                     Style="{StaticResource SettingHeaderPackIcon}"
-                                     />
+                    <TextBlock Grid.Row="3" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource RimEffect_Thickness}"/>
+                    <Slider Grid.Row="3" Grid.Column="1" x:Name="sliderRimThickness"
+                            Minimum="0" Maximum="100" Value="{Binding RimThickness.Value, Mode=TwoWay}"/>
+                    <TextBox Grid.Row="3" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                             Text="{Binding Value, ElementName=sliderRimThickness}"/>
 
-                        <TextBlock Text="{DynamicResource Wind}"
-                                   Style="{StaticResource HeaderText}"
-                                   Margin="5"
-                                   />
+                    <TextBlock Grid.Row="4" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource RimEffect_Angle}"/>
+                    <Slider Grid.Row="4" Grid.Column="1" x:Name="sliderRimAngle"
+                            Minimum="0" Maximum="360" Value="{Binding RimAngle.Value, Mode=TwoWay}"/>
+                    <TextBox Grid.Row="4" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                             Text="{Binding Value, ElementName=sliderRimAngle}"/>
+                </Grid>
+            </view:SettingSection>
 
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetWindSettingCommand}"
-                                />
-                    </StackPanel>
+            <view:SettingSection Header="{DynamicResource Wind}" IconKind="Fan"
+                                 IsFeatureEnabled="{Binding EnableWind.Value}"
+                                 ResetCommand="{Binding ResetWindSettingCommand}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
+                    </Grid.ColumnDefinitions>
 
-                    <CheckBox Margin="10,5,10,15"
-                              Content="{DynamicResource Wind_Enable}"
-                              IsChecked="{Binding EnableWind.Value}"
-                              />
+                    <TextBlock Grid.Row="0" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource Wind_Strength}"/>
+                    <Slider Grid.Row="0" Grid.Column="1" x:Name="sliderWindStrength"
+                            Minimum="10" Maximum="1000" Value="{Binding WindStrength.Value, Mode=TwoWay}"/>
+                    <TextBox Grid.Row="0" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                             Text="{Binding Value, ElementName=sliderWindStrength}"/>
 
-                    <Grid Margin="5"
-                          IsEnabled="{Binding EnableWind.Value}"
-                          >
-                        <Grid.Resources>
-                            <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                <Setter Property="TextAlignment" Value="Center"/>
-                            </Style>
-                        </Grid.Resources>
-                        <Grid.RowDefinitions>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                        </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="1" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource Wind_Interval}"/>
+                    <Slider Grid.Row="1" Grid.Column="1" x:Name="sliderWindInterval"
+                            Minimum="10" Maximum="500" Value="{Binding WindInterval.Value, Mode=TwoWay}"/>
+                    <TextBox Grid.Row="1" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                             Text="{Binding Value, ElementName=sliderWindInterval}"/>
+
+                    <TextBlock Grid.Row="2" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource Wind_Yaw}"/>
+                    <Slider Grid.Row="2" Grid.Column="1" x:Name="sliderWindYaw"
+                            Minimum="-180" Maximum="180" Value="{Binding WindYaw.Value, Mode=TwoWay}"/>
+                    <TextBox Grid.Row="2" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                             Text="{Binding Value, ElementName=sliderWindYaw}"/>
+                </Grid>
+            </view:SettingSection>
+
+            <view:SettingSection Header="{DynamicResource AO_Title}" IconKind="Blur"
+                                 IsFeatureEnabled="{Binding EnableAmbientOcclusion.Value}"
+                                 ResetCommand="{Binding ResetAmbientOcclusionSettingCommand}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource AO_Color}"/>
+                    <Grid Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource SettingColorRow}">
                         <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MinWidth="24" MaxWidth="64"/>
                             <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="3*" />
-                            <ColumnDefinition Width="1*"/>
                         </Grid.ColumnDefinitions>
-
-                        <TextBlock Grid.Row="0" Grid.Column="0"
-                                   Text="{DynamicResource Wind_Strength}" />
-                        <Slider Grid.Row="0" Grid.Column="1"
-                                x:Name="sliderWindStrength"
-                                Minimum="10"
-                                Maximum="1000"
-                                Value="{Binding WindStrength.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="0" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderWindStrength}"
-                                 />
-
-                        <TextBlock Grid.Row="1" Grid.Column="0"
-                                   Text="{DynamicResource Wind_Interval}" />
-                        <Slider Grid.Row="1" Grid.Column="1"
-                                x:Name="sliderWindInterval"
-                                Minimum="10"
-                                Maximum="500"
-                                Value="{Binding WindInterval.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="1" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderWindInterval}"
-                                 />
-
-                        <TextBlock Grid.Row="2" Grid.Column="0"
-                                   Text="{DynamicResource Wind_Yaw}" />
-                        <Slider Grid.Row="2" Grid.Column="1"
-                                x:Name="sliderWindYaw"
-                                Minimum="-180"
-                                Maximum="180"
-                                Value="{Binding WindYaw.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="2" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderWindYaw}"
-                                 />
-
+                        <Rectangle Style="{StaticResource SettingColorSample}">
+                            <Rectangle.Fill>
+                                <SolidColorBrush Color="{Binding AmbientOcclusionColor}"/>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                        <Button Grid.Column="1" Style="{StaticResource SettingColorEditButton}"
+                                Command="{Binding EditAmbientOcclusionColorCommand}"/>
                     </Grid>
-                </StackPanel>
-            </Border>
 
-            <Border Style="{StaticResource SideMarginSectionBorder}">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal">
-                        <md:PackIcon Kind="Blur"
-                                     Style="{StaticResource SettingHeaderPackIcon}"
-                                     />
-                        <TextBlock Text="{DynamicResource AO_Title}"
-                                   Margin="5"
-                                   Style="{StaticResource HeaderText}"
-                                   />
-
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetAmbientOcclusionSettingCommand}"
-                                />
-                    </StackPanel>
-
-                    <CheckBox Content="{DynamicResource AO_Enable}"
-                              IsChecked="{Binding EnableAmbientOcclusion.Value, Mode=TwoWay}"
-                              />
-
-                    <Grid Margin="5">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="32"/>
-                            <RowDefinition/>
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="3*" />
-                            <ColumnDefinition Width="1*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <TextBlock Grid.Row="0" Grid.Column="0"
-                                   Text="{DynamicResource AO_Color}" />
-                        <StackPanel Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2"
-                                    Orientation="Horizontal">
-                            <Rectangle Style="{StaticResource ColorSampleRectangle}">
-                                <Rectangle.Fill>
-                                    <SolidColorBrush Color="{Binding AmbientOcclusionColor}"/>
-                                </Rectangle.Fill>
-                            </Rectangle>
-                            <Button Style="{StaticResource ColorEditButton}"
-                                    Command="{Binding EditAmbientOcclusionColorCommand}">
-                                <StackPanel Orientation="Horizontal">
-                                    <md:PackIcon Style="{StaticResource ColorEditButtonIcon}"/>
-                                    <TextBlock Style="{StaticResource ColorEditButtonText}"
-                                               Text="{DynamicResource Setting_EditColor}"/>
-                                </StackPanel>
-                            </Button>
-                        </StackPanel>
-
-                        <TextBlock Grid.Row="1" Grid.Column="0"
-                                   Text="{DynamicResource AO_Intensity}" />
-                        <Slider Grid.Row="1" Grid.Column="1"
-                                x:Name="sliderAmbientOcclusionIntensity"
-                                Minimum="0"
-                                Maximum="200"
-                                Value="{Binding AmbientOcclusionIntensity.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Row="1" Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderAmbientOcclusionIntensity}"
-                                 />
-                    </Grid>
-                </StackPanel>
-            </Border>
-
+                    <TextBlock Grid.Row="1" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource AO_Intensity}"/>
+                    <Slider Grid.Row="1" Grid.Column="1" x:Name="sliderAmbientOcclusionIntensity"
+                            Minimum="0" Maximum="200" Value="{Binding AmbientOcclusionIntensity.Value, Mode=TwoWay}"/>
+                    <TextBox Grid.Row="1" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                             Text="{Binding Value, ElementName=sliderAmbientOcclusionIntensity}"/>
+                </Grid>
+            </view:SettingSection>
         </StackPanel>
     </ScrollViewer>
-
 </UserControl>
 

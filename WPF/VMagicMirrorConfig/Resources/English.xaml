@@ -397,7 +397,10 @@ Restart (turn off and on) the buddy to get more detailed log.</sys:String>
     <sys:String x:Key="Window_BackgroundColor">Background</sys:String>
     <sys:String x:Key="Window_Transparent">Transparent Window</sys:String>
     <sys:String x:Key="Window_Draggable">(When Transparent) Drag avatar</sys:String>
-    <sys:String x:Key="Window_TopMost">(When Transparent) Always Foreground</sys:String>
+    <sys:String x:Key="Window_Basics_TransparencyOn">Background Transparency On</sys:String>
+    <sys:String x:Key="Window_Basics_BackgroundColor">BG Color:</sys:String>
+    <sys:String x:Key="Window_Basics_Draggable">Drag avatar</sys:String>
+    <sys:String x:Key="Window_TopMost">Keep avatar on top</sys:String>
     <sys:String x:Key="Window_ResetPosition">Reset Window Position</sys:String>
     
     <sys:String x:Key="Window_BackgroundImage">BG Image:</sys:String>
@@ -681,6 +684,7 @@ Leave the file path blank to use the default image.</sys:String>
     <sys:String x:Key="Light_Pitch">Pitch Angle [deg]</sys:String>
     <sys:String x:Key="Light_BgAdjust">Desktop Color Based Lighting</sys:String>
     <sys:String x:Key="Setting_EditColor">Edit Color</sys:String>
+    <sys:String x:Key="SettingSection_Enable">Enable</sys:String>
 
     <sys:String x:Key="Shadow">Shadow</sys:String>
     <sys:String x:Key="Shadow_Enable">Enable Shadow</sys:String>
@@ -691,7 +695,7 @@ Leave the file path blank to use the default image.</sys:String>
     <sys:String x:Key="Shadow_Yaw">Yaw Angle [deg]</sys:String>
     <sys:String x:Key="Shadow_Pitch">Pitch Angle [deg]</sys:String>
     <sys:String x:Key="Shadow_DepthOffset">Depth Offset [cm]</sys:String>
-    <sys:String x:Key="Shadow_FixedShadow_Header">Full Body Shadow Settings (Click to Expand)</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_Header">Full Body Shadow</sys:String>
     <sys:String x:Key="Shadow_FixedShadow_UseAlways">Always Apply Full Body Shadow</sys:String>
     <sys:String x:Key="Shadow_FixedShadow_UseOnLocomotion">Apply When Locomotion is Active</sys:String>
     

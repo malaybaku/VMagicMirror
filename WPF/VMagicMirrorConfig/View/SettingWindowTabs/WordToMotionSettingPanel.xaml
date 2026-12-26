@@ -33,7 +33,7 @@
 
             <TextBlock 
                 Text="{DynamicResource WordToMotion_Header}"                 
-                Style="{StaticResource SectionHeaderText}"
+                Style="{StaticResource SettingPageTitle}"
                 />
             <Border Style="{StaticResource SideMarginSectionBorder}"
                     Margin="10,5">

@@ -8,409 +8,312 @@
              xmlns:vm="clr-namespace:Baku.VMagicMirrorConfig.ViewModel"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type={x:Type vm:LayoutSettingViewModel}}"
-             d:DesignWidth="400"
-             d:DesignHeight="1050"
-             >
+             d:DesignHeight="760"
+             d:DesignWidth="500">
     <UserControl.DataContext>
         <vm:LayoutSettingViewModel />
     </UserControl.DataContext>
     <UserControl.Resources>
-        <view:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
-        <view:WidthBelowConverter x:Key="WidthBelowConverter"/>
-        <BooleanToVisibilityConverter x:Key="TextureVisibility"/>
-        <Style x:Key="TextureButton" TargetType="Button" BasedOn="{StaticResource VmmFlatButton}">
-            <Setter Property="Padding" Value="4,0"/>
-            <Setter Property="Margin" Value="4,3"/>
-            <Setter Property="MinWidth" Value="0"/>
-            <Setter Property="MinHeight" Value="28"/>
-            <Setter Property="Height" Value="Auto"/>
-            <Setter Property="FontSize" Value="12"/>
-        </Style>
-        <DataTemplate DataType="{x:Type vm:DeviceTextureViewModel}">
-            <StackPanel Margin="48,8,28,8">
-                <TextBlock Text="{Binding Name}" Margin="0,0,0,2" FontWeight="Bold" TextWrapping="Wrap"/>
-                <Grid x:Name="Controls" Margin="12,0,0,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition x:Name="BrowseColumn" Width="Auto"/>
-                        <ColumnDefinition x:Name="ResetColumn" Width="Auto"/>
-                    </Grid.ColumnDefinitions>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../../Resources/SettingStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <view:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
+            <view:WidthBelowConverter x:Key="WidthBelowConverter"/>
+
+            <Style x:Key="ViewPointButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="Width" Value="26"/>
+                <Setter Property="Height" Value="26"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Margin" Value="2"/>
+            </Style>
+
+            <Style x:Key="TextureGroup" TargetType="view:SettingSection" BasedOn="{StaticResource {x:Type view:SettingSection}}">
+                <Setter Property="Margin" Value="0,2,0,0"/>
+                <Setter Property="Padding" Value="16,0,0,6"/>
+                <Setter Property="Background" Value="Transparent"/>
+            </Style>
+
+            <Style x:Key="TexturePath" TargetType="TextBox" BasedOn="{StaticResource SettingPropertyTextBox}">
+                <Setter Property="FontSize" Value="12"/>
+                <Style.Triggers>
+                    <Trigger Property="Text" Value="">
+                        <Setter Property="md:HintAssist.Hint" Value="{DynamicResource Layout_Texture_FilePathHint}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="TextureButton" TargetType="Button" BasedOn="{StaticResource VmmFlatButton}">
+                <Setter Property="Padding" Value="4,0"/>
+                <Setter Property="Margin" Value="4,1"/>
+                <Setter Property="MinWidth" Value="0"/>
+                <Setter Property="MinHeight" Value="26"/>
+                <Setter Property="Height" Value="Auto"/>
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" Margin="0" TextWrapping="Wrap"/>
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <DataTemplate DataType="{x:Type vm:DeviceTextureViewModel}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SettingSubheading}" Text="{Binding Name}"/>
+                    <Grid x:Name="Controls" Margin="12,0,0,0" Grid.IsSharedSizeScope="True">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition x:Name="BrowseColumn" Width="Auto"/>
+                            <ColumnDefinition x:Name="ResetColumn" Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid x:Name="ImageField" Margin="0,1,4,1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="TextureLabel"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource SettingPropertyLabel}"
+                                       Text="{DynamicResource Layout_Texture_Image}"/>
+                            <TextBox Grid.Column="1" Style="{StaticResource TexturePath}"
+                                     Text="{Binding FilePath, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                     KeyDown="TexturePath_KeyDown"
+                                     AutomationProperties.Name="{Binding Name}"/>
+                        </Grid>
+                        <Button x:Name="Browse" Grid.Column="1" Style="{StaticResource TextureButton}"
+                                Content="{DynamicResource Layout_Texture_Select}"
+                                Command="{Binding SelectCommand}"/>
+                        <Button x:Name="Clear" Grid.Column="2" Style="{StaticResource TextureButton}"
+                                Content="{DynamicResource Layout_Texture_Clear}"
+                                Command="{Binding ClearCommand}"/>
+
+                        <Grid x:Name="ColorField" Grid.Row="2" Grid.ColumnSpan="2"
+                              Visibility="{Binding HasColor, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="TextureLabel"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource SettingPropertyLabel}"
+                                       Text="{DynamicResource Layout_Texture_Color}"/>
+                            <Grid Grid.Column="1" Style="{StaticResource SettingColorRow}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" MinWidth="24" MaxWidth="64"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Rectangle Style="{StaticResource SettingColorSample}">
+                                    <Rectangle.Fill>
+                                        <SolidColorBrush Color="{Binding Color.Color}"/>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                                <Button Grid.Column="1" Style="{StaticResource SettingColorEditButton}"
+                                        Command="{Binding EditColorCommand}"/>
+                            </Grid>
+                        </Grid>
+                        <Button x:Name="ResetColor" Grid.Row="2" Grid.Column="2" Style="{StaticResource TextureButton}"
+                                Content="{DynamicResource Layout_Texture_ResetColor}"
+                                Command="{Binding ResetColorCommand}"
+                                Visibility="{Binding HasColor, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                    </Grid>
+                </StackPanel>
+                <DataTemplate.Triggers>
+                    <!-- 狭いときはパス欄を確保し、操作ボタンを各入力欄の下に移す。 -->
+                    <DataTrigger Binding="{Binding ActualWidth, ElementName=Controls, Converter={StaticResource WidthBelowConverter}, ConverterParameter=310}" Value="True">
+                        <Setter TargetName="ImageField" Property="Grid.ColumnSpan" Value="3"/>
+                        <Setter TargetName="Browse" Property="Grid.Row" Value="1"/>
+                        <Setter TargetName="Clear" Property="Grid.Row" Value="1"/>
+                        <Setter TargetName="ColorField" Property="Grid.ColumnSpan" Value="3"/>
+                        <Setter TargetName="ResetColor" Property="Grid.Row" Value="3"/>
+                        <Setter TargetName="Browse" Property="Padding" Value="2,0"/>
+                        <Setter TargetName="ResetColor" Property="Padding" Value="0"/>
+                        <Setter TargetName="BrowseColumn" Property="Width" Value="5*"/>
+                        <Setter TargetName="ResetColumn" Property="Width" Value="6*"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+            <TextBlock Style="{StaticResource SettingPageTitle}" Text="{DynamicResource Layout_Header}"/>
+
+            <view:SettingSection Header="{DynamicResource Layout_Camera}" IconKind="Videocam"
+                                 IsExpanded="True"
+                                 ResetCommand="{Binding ResetCameraSettingCommand}">
+                <StackPanel>
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource Layout_EnableFreeCameraMode}"
+                              IsChecked="{Binding EnableFreeCameraMode.Value}"/>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Style="{StaticResource SettingSpacerRow}"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="{StaticResource SettingValueWidth}"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Layout_Camera_Fov}"/>
+                        <Slider Grid.Row="0" Grid.Column="1" x:Name="sliderCameraFov"
+                                Minimum="1" Maximum="179"
+                                Value="{Binding CameraFov.Value, Mode=TwoWay}"/>
+                        <TextBox Grid.Row="0" Grid.Column="2" Style="{StaticResource SettingPropertyTextBox}"
+                                 Text="{Binding Value, ElementName=sliderCameraFov}"/>
+
+                        <TextBlock Grid.Row="2" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Layout_Camera_QuickSave}"/>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal">
+                            <Button Style="{StaticResource ViewPointButton}" CommandParameter="1" Content="1"
+                                    Command="{Binding QuickSaveViewPointCommand}"/>
+                            <Button Style="{StaticResource ViewPointButton}" CommandParameter="2" Content="2"
+                                    Command="{Binding QuickSaveViewPointCommand}"/>
+                            <Button Style="{StaticResource ViewPointButton}" CommandParameter="3" Content="3"
+                                    Command="{Binding QuickSaveViewPointCommand}"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Row="3" Style="{StaticResource SettingPropertyLabel}"
+                                   Text="{DynamicResource Layout_Camera_QuickLoad}"/>
+                        <StackPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal">
+                            <Button Style="{StaticResource ViewPointButton}" CommandParameter="1" Content="1"
+                                    Command="{Binding QuickLoadViewPointCommand}"
+                                    IsEnabled="{Binding QuickSave1.Value, Converter={StaticResource StringNotEmptyConverter}}"/>
+                            <Button Style="{StaticResource ViewPointButton}" CommandParameter="2" Content="2"
+                                    Command="{Binding QuickLoadViewPointCommand}"
+                                    IsEnabled="{Binding QuickSave2.Value, Converter={StaticResource StringNotEmptyConverter}}"/>
+                            <Button Style="{StaticResource ViewPointButton}" CommandParameter="3" Content="3"
+                                    Command="{Binding QuickLoadViewPointCommand}"
+                                    IsEnabled="{Binding QuickSave3.Value, Converter={StaticResource StringNotEmptyConverter}}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- 見出しのリセットと異なり、視野角や保存済みの視点は変更しない。 -->
+                    <Button Style="{StaticResource SettingPositionResetButton}"
+                            Content="{DynamicResource Layout_Camera_ResetPosition}"
+                            Command="{Binding ResetCameraPositionCommand}"/>
+                </StackPanel>
+            </view:SettingSection>
+
+            <view:SettingSection Header="{DynamicResource Layout_DeviceLayout}" IconKind="TabletDashboard"
+                                 IsExpanded="True"
+                                 ResetCommand="{Binding ResetDeviceLayoutCommand}">
+                <StackPanel>
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource Layout_DeviceFreeLayout}"
+                              IsChecked="{Binding EnableDeviceFreeLayout.Value}"/>
+                    <Grid HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Style="{StaticResource SettingActionButton}" Command="{Binding MirrorDeviceLayoutCommand}">
+                            <TextBlock Margin="0" TextWrapping="Wrap" Text="{DynamicResource Layout_MirrorDeviceLayout}"/>
+                        </Button>
+                        <view:HelpButton Grid.Column="1" DataContext="{DynamicResource Layout_MirrorDeviceLayout_Tooltip}"/>
+                    </Grid>
+                </StackPanel>
+            </view:SettingSection>
+
+            <view:SettingSection Header="{DynamicResource Layout_Hid}" IconKind="Eye"
+                                 ResetCommand="{Binding ResetDeviceVisibilityAndEffectCommand}">
+                <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Style="{StaticResource SettingSpacerRow}"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <DockPanel x:Name="ImageField" Margin="0,3,6,3">
-                        <TextBlock Text="{DynamicResource Layout_Texture_Image}" Margin="0,0,6,0"/>
-                        <TextBox Text="{Binding FilePath, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
-                                 KeyDown="TexturePath_KeyDown" Margin="0" FontSize="12"
-                                 md:HintAssist.Hint="{DynamicResource Layout_Texture_FilePathHint}"
-                                 AutomationProperties.Name="{Binding Name}"/>
-                    </DockPanel>
-                    <Button x:Name="Browse" Grid.Column="1" Style="{StaticResource TextureButton}"
-                            Command="{Binding SelectCommand}">
-                        <TextBlock Text="{DynamicResource Layout_Texture_Select}" Margin="0" TextWrapping="Wrap"/>
-                    </Button>
-                    <Button x:Name="Clear" Grid.Column="2" Style="{StaticResource TextureButton}"
-                            Command="{Binding ClearCommand}">
-                        <TextBlock Text="{DynamicResource Layout_Texture_Clear}" Margin="0" TextWrapping="Wrap"/>
-                    </Button>
-                    <Grid x:Name="ColorField" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,3,4,3"
-                          Visibility="{Binding HasColor, Converter={StaticResource TextureVisibility}}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*" MinWidth="24" MaxWidth="64"/>
-                            <ColumnDefinition Width="3*"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Text="{DynamicResource Layout_Texture_Color}" Margin="0,0,6,0"/>
-                        <Rectangle Grid.Column="1" Style="{StaticResource ColorSampleRectangle}"
-                                   Width="Auto" HorizontalAlignment="Stretch" Margin="0">
-                            <Rectangle.Fill>
-                                <SolidColorBrush Color="{Binding Color.Color}"/>
-                            </Rectangle.Fill>
-                        </Rectangle>
-                        <Button Grid.Column="2" Style="{StaticResource ColorEditButton}" Margin="8,0,0,0" Padding="1,0"
-                                MinWidth="0" MinHeight="24" Height="Auto" HorizontalAlignment="Left"
-                                Command="{Binding EditColorCommand}">
-                            <DockPanel>
-                                <md:PackIcon Style="{StaticResource ColorEditButtonIcon}"/>
-                                <TextBlock Text="{DynamicResource Setting_EditColor}" Style="{StaticResource ColorEditButtonText}"
-                                           TextWrapping="Wrap"/>
-                            </DockPanel>
-                        </Button>
-                    </Grid>
-                    <Button x:Name="ResetColor" Grid.Row="2" Grid.Column="2" Style="{StaticResource TextureButton}"
-                            Command="{Binding ResetColorCommand}"
-                            Visibility="{Binding HasColor, Converter={StaticResource TextureVisibility}}">
-                        <TextBlock Text="{DynamicResource Layout_Texture_ResetColor}" Margin="0" TextWrapping="Wrap"/>
-                    </Button>
-                </Grid>
-            </StackPanel>
-            <DataTemplate.Triggers>
-                <!-- 狭いときはパス欄を確保し、操作ボタンを各入力欄の下に移す。 -->
-                <DataTrigger Binding="{Binding ActualWidth, ElementName=Controls, Converter={StaticResource WidthBelowConverter}, ConverterParameter=310}" Value="True">
-                    <Setter TargetName="ImageField" Property="Grid.ColumnSpan" Value="3"/>
-                    <Setter TargetName="Browse" Property="Grid.Row" Value="1"/>
-                    <Setter TargetName="Clear" Property="Grid.Row" Value="1"/>
-                    <Setter TargetName="ColorField" Property="Grid.ColumnSpan" Value="3"/>
-                    <Setter TargetName="ResetColor" Property="Grid.Row" Value="3"/>
-                    <Setter TargetName="Browse" Property="Padding" Value="2,0"/>
-                    <Setter TargetName="ResetColor" Property="Padding" Value="0"/>
-                    <Setter TargetName="BrowseColumn" Property="Width" Value="5*"/>
-                    <Setter TargetName="ResetColumn" Property="Width" Value="6*"/>
-                </DataTrigger>
-            </DataTemplate.Triggers>
-        </DataTemplate>
-        <Style TargetType="md:PackIcon" x:Key="HeaderPackIcon">
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Width" Value="20"/>
-            <Setter Property="Height" Value="20"/>
-        </Style>
-    </UserControl.Resources>
-    <ScrollViewer VerticalScrollBarVisibility="Auto"
-                  HorizontalScrollBarVisibility="Disabled"
-                  >
-        <StackPanel>
-
-            <TextBlock 
-                Text="{DynamicResource Layout_Header}"                 
-                Style="{StaticResource SectionHeaderText}"
-                />
-            
-            <Border Style="{StaticResource SideMarginSectionBorder}">
-                <StackPanel>
-
-                    <StackPanel Orientation="Horizontal" Margin="5">
-
-                        <md:PackIcon Kind="Videocam"
-                                     Style="{StaticResource SettingHeaderPackIcon}"
-                                     />
-                        <TextBlock Text="{DynamicResource Layout_Camera}"
-                                   Style="{StaticResource HeaderText}"
-                                   VerticalAlignment="Center"
-                                   Margin="5"
-                                   />
-
-                        <!-- このリセットボタンは他と違って「位置をリセット」と同じ処理で、確認ダイアログは出ない -->
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetCameraSettingCommand}"
-                                />
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Style="{StaticResource SettingLabelColumn}"/>
+                        <ColumnDefinition Width="3*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.ColumnSpan="2">
+                        <CheckBox Style="{StaticResource SettingCheckBox}"
+                                  Content="{DynamicResource Layout_HidVisible}"
+                                  IsChecked="{Binding HidVisibility.Value}"/>
+                        <CheckBox Style="{StaticResource SettingCheckBox}"
+                                  Content="{DynamicResource Layout_Pen_Visibility}"
+                                  IsChecked="{Binding PenVisibility.Value}"/>
+                        <CheckBox Style="{StaticResource SettingCheckBox}"
+                                  Content="{DynamicResource Layout_GamepadVisible}"
+                                  IsChecked="{Binding GamepadVisibility.Value}"/>
+                        <CheckBox Style="{StaticResource SettingCheckBox}"
+                                  Content="{DynamicResource Layout_MidiVisible}"
+                                  IsChecked="{Binding MidiControllerVisibility.Value}"/>
                     </StackPanel>
-                    
+                    <CheckBox Grid.Row="2" Grid.ColumnSpan="2" Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource Layout_HideUnusedDevices}"
+                              IsChecked="{Binding HideUnusedDevices.Value}"/>
 
-                    <CheckBox Content="{DynamicResource Layout_EnableFreeCameraMode}" 
-                              IsChecked="{Binding EnableFreeCameraMode.Value}"
-                              Margin="10,5"
-                              />
-
-                    <Grid Margin="5">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="3*" />
-                            <ColumnDefinition Width="1*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <TextBlock Grid.Column="0"
-                                   Text="{DynamicResource Layout_Camera_Fov}"
-                                   />
-                        <Slider Grid.Column="1"
-                                x:Name="sliderCameraFov"
-                                Minimum="1"
-                                Maximum="179"
-                                Value="{Binding CameraFov.Value, Mode=TwoWay}"
-                                />
-                        <TextBox Grid.Column="2"
-                                 Text="{Binding Value, ElementName=sliderCameraFov}"
-                                 />
-                    </Grid>
-
-                    <Grid Margin="10,0">
-                        <Grid.Resources>
-                            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-                                <Setter Property="Padding" Value="0"/>
-                                <Setter Property="Width" Value="25"/>
-                                <Setter Property="Height" Value="25"/>
-                                <Setter Property="Margin" Value="2"/>
+                    <TextBlock Grid.Row="3" Style="{StaticResource SettingPropertyLabel}"
+                               Text="{DynamicResource Layout_Hid_TypingEffect_Header_Streaming}"/>
+                    <ComboBox Grid.Row="3" Grid.Column="1"
+                              ItemsSource="{Binding TypingEffectSelections}"
+                              SelectedItem="{Binding TypingEffectItem}">
+                        <ComboBox.Style>
+                            <Style TargetType="ComboBox" BasedOn="{StaticResource SettingComboBox}">
+                                <Style.Triggers>
+                                    <Trigger Property="SelectedItem" Value="{x:Null}">
+                                        <Setter Property="md:HintAssist.Hint" Value="Effect"/>
+                                    </Trigger>
+                                </Style.Triggers>
                             </Style>
-                        </Grid.Resources>
-                        <Grid.RowDefinitions>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                            <RowDefinition/>
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Row="0" Grid.Column="0" 
-                                   Margin="0"
-                                   Text="{DynamicResource Layout_Camera_QuickSave}"/>
-                        <TextBlock Grid.Row="1" Grid.Column="0"
-                                   Margin="0"
-                                   Text="{DynamicResource Layout_Camera_QuickLoad}"/>
+                        </ComboBox.Style>
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="5,2">
+                                    <md:PackIcon Width="20" Height="20" VerticalAlignment="Center"
+                                                 Kind="{Binding IconKind, Mode=OneTime}"/>
+                                    <TextBlock Margin="5,0,0,0" TextWrapping="Wrap" Text="{Binding EffectName}"/>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </Grid>
+            </view:SettingSection>
 
-                        <Button Grid.Row="0" Grid.Column="1"
-                                Command="{Binding QuickSaveViewPointCommand}"
-                                CommandParameter="1"
-                                Content="1"
-                                />
-                        <Button Grid.Row="0" Grid.Column="2"
-                                Command="{Binding QuickSaveViewPointCommand}"
-                                CommandParameter="2"
-                                Content="2"
-                                />
-                        <Button Grid.Row="0" Grid.Column="3"
-                                Command="{Binding QuickSaveViewPointCommand}"
-                                CommandParameter="3"
-                                Content="3"
-                                />
-
-                        <Button Grid.Row="1" Grid.Column="1"
-                                Command="{Binding QuickLoadViewPointCommand}"
-                                IsEnabled="{Binding QuickSave1.Value, Converter={StaticResource StringNotEmptyConverter}}"
-                                CommandParameter="1"
-                                Content="1"
-                                />
-                        <Button Grid.Row="1" Grid.Column="2"
-                                Command="{Binding QuickLoadViewPointCommand}"
-                                IsEnabled="{Binding QuickSave2.Value, Converter={StaticResource StringNotEmptyConverter}}"
-                                CommandParameter="2"
-                                Content="2"
-                                />
-                        <Button Grid.Row="1" Grid.Column="3"
-                                Command="{Binding QuickLoadViewPointCommand}"
-                                IsEnabled="{Binding QuickSave3.Value, Converter={StaticResource StringNotEmptyConverter}}"
-                                CommandParameter="3"
-                                Content="3"
-                                />
-
-                    </Grid>
-
-                    <Button HorizontalAlignment="Left"
-                            Width="150"
-                            Command="{Binding ResetCameraPositionCommand}"
-                            >
-                        <StackPanel Style="{StaticResource IconTextSetStackPanel}">
-                            <md:PackIcon Style="{StaticResource IconTextSetIcon}"
-                                         Kind="Reload"
-                                         />
-                            <TextBlock Style="{StaticResource IconSetSetText}"
-                                       Text="{DynamicResource Layout_Camera_ResetPosition}"
-                                       />
-                        </StackPanel>
+            <view:SettingSection Header="{DynamicResource Layout_Texture_Header}" IconKind="Palette"
+                                 ResetCommand="{Binding ResetDeviceTexturesCommand}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SettingDescription}"
+                               Text="{DynamicResource Layout_Texture_Description}"/>
+                    <Button Style="{StaticResource VmmOutlinedButton}" HorizontalAlignment="Right"
+                            Margin="0,4,0,6" Padding="8,2" Height="Auto" MinHeight="30"
+                            Command="{Binding OpenLayoutDocUrlCommand}">
+                        <TextBlock Margin="0" TextWrapping="Wrap" Text="{DynamicResource Layout_Texture_Tips_ButtonText}"/>
                     </Button>
 
-                </StackPanel>
-            </Border>
-
-            <Border Style="{StaticResource SideMarginSectionBorder}">
-                <StackPanel>
-
-                    <StackPanel Orientation="Horizontal"
-                                Margin="5"
-                                >
-                        <md:PackIcon Kind="TabletDashboard"
-                                     Style="{StaticResource SettingHeaderPackIcon}"
-                                     />
-
-                        <TextBlock Text="{DynamicResource Layout_DeviceLayout}"
-                                   Style="{StaticResource HeaderText}"
-                                   Margin="5"
-                                   />
-
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetDeviceLayoutCommand}"
-                                />
-                    </StackPanel>
-
-                    <CheckBox Margin="20,2"
-                              VerticalContentAlignment="Center"
-                              IsChecked="{Binding EnableDeviceFreeLayout.Value}">
-                        <CheckBox.Content>
-                            <TextBlock Text="{DynamicResource Layout_DeviceFreeLayout}"/>
-                        </CheckBox.Content>
-                    </CheckBox>
-
-                    <StackPanel Margin="20,5" Orientation="Horizontal">
-                        <Button Width="NaN"
-                                Margin="0,0,5,0"
-                                Command="{Binding MirrorDeviceLayoutCommand}"
-                                Content="{DynamicResource Layout_MirrorDeviceLayout}"/>
-                        <view:HelpButton DataContext="{DynamicResource Layout_MirrorDeviceLayout_Tooltip}"/>
-                    </StackPanel>
-                </StackPanel>
-            </Border>
-
-            <Border Style="{StaticResource SideMarginSectionBorder}">
-                <StackPanel>
-
-                    <StackPanel Orientation="Horizontal"
-                                Margin="5"
-                                >
-                        <md:PackIcon Kind="Eye"
-                                     Style="{StaticResource SettingHeaderPackIcon}"
-                                     />
-
-                        <TextBlock Text="{DynamicResource Layout_Hid}"
-                                   Style="{StaticResource HeaderText}"
-                                   Margin="5"
-                                   />
-
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetDeviceVisibilityAndEffectCommand}"
-                                />
-                    </StackPanel>
-
-                    <CheckBox Margin="20,0"
-                              VerticalContentAlignment="Center"
-                              IsChecked="{Binding HidVisibility.Value}">
-                        <TextBlock Text="{DynamicResource Layout_HidVisible}"/>
-                    </CheckBox>
-
-                    <CheckBox Margin="20,0"
-                              VerticalContentAlignment="Center"
-                              IsChecked="{Binding PenVisibility.Value}">
-                        <TextBlock Text="{DynamicResource Layout_Pen_Visibility}"/>
-                    </CheckBox>
-
-                    <CheckBox Margin="20,0"
-                              VerticalContentAlignment="Center"
-                              IsChecked="{Binding GamepadVisibility.Value}">
-                        <TextBlock Text="{DynamicResource Layout_GamepadVisible}"/>
-                    </CheckBox>
-                    
-                    <CheckBox Margin="20,0"
-                              VerticalContentAlignment="Center"
-                              IsChecked="{Binding MidiControllerVisibility.Value}">
-                        <TextBlock Text="{DynamicResource Layout_MidiVisible}"/>
-                    </CheckBox>
-
-                    <CheckBox Margin="20,10,20,0"
-                              VerticalContentAlignment="Center"
-                              IsChecked="{Binding HideUnusedDevices.Value}">
-                        <TextBlock Text="{DynamicResource Layout_HideUnusedDevices}"/>
-                    </CheckBox>
-
-                    <Grid Margin="17,5,5,5">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Margin="5,3"
-                                        Text="{DynamicResource Layout_Hid_TypingEffect_Header_Streaming}"
-                                        />
-                        <ComboBox Grid.Column="1"
-                                  HorizontalAlignment="Stretch"
-                                  Margin="5,0"
-                                  ItemsSource="{Binding TypingEffectSelections}"
-                                  SelectedItem="{Binding TypingEffectItem}"
-                                  md:HintAssist.Hint="Effect"
-                                  >
-                            <ComboBox.ItemTemplate>
-                                <DataTemplate>
-                                    <Grid Height="20" VerticalAlignment="Center">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="20"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <md:PackIcon Grid.Column="0"
-                                                     Width="20" Height="20"
-                                                     Margin="0"
-                                                     Kind="{Binding IconKind, Mode=OneTime}"
-                                                     />
-                                        <TextBlock Grid.Column="1"
-                                                   Margin="5,0,0,0"
-                                                   Text="{Binding EffectName}"
-                                                   />
-                                    </Grid>
-                                </DataTemplate>
-                            </ComboBox.ItemTemplate>
-                        </ComboBox>
-                    </Grid>
-
-                </StackPanel>
-            </Border>
-
-            <Border Style="{StaticResource SideMarginSectionBorder}">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="5">
-                        <md:PackIcon Kind="Palette" Style="{StaticResource SettingHeaderPackIcon}"/>
-                        <TextBlock Text="{DynamicResource Layout_Texture_Header}"
-                                   Style="{StaticResource HeaderText}" Margin="5"/>
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetDeviceTexturesCommand}"/>
-                    </StackPanel>
-                    <TextBlock Text="{DynamicResource Layout_Texture_Description}" TextWrapping="Wrap" Margin="10,0,10,6"/>
-                    <Button Style="{StaticResource VmmOutlinedButton}"
-                            Padding="8,0" Margin="10,4,10,10" HorizontalAlignment="Right"
-                            Height="Auto" MinHeight="30" Command="{Binding OpenLayoutDocUrlCommand}">
-                        <TextBlock TextWrapping="Wrap" Text="{DynamicResource Layout_Texture_Tips_ButtonText}"/>
-                    </Button>
-                    <Expander IsExpanded="True">
-                        <Expander.Header>
-                            <TextBlock Text="{DynamicResource Layout_Texture_BasicDevices}" TextWrapping="Wrap"/>
-                        </Expander.Header>
+                    <view:SettingSection Style="{StaticResource TextureGroup}" IconKind="Keyboard"
+                                         Header="{DynamicResource Layout_Texture_BasicDevices}">
                         <ItemsControl ItemsSource="{Binding BasicTextures}"/>
-                    </Expander>
-                    <Expander Header="{DynamicResource Layout_Texture_GameControllers}" BorderThickness="0,1,0,0">
+                    </view:SettingSection>
+                    <view:SettingSection Style="{StaticResource TextureGroup}" IconKind="GamepadVariant"
+                                         Header="{DynamicResource Layout_Texture_GameControllers}">
                         <ItemsControl ItemsSource="{Binding GamepadTextures}"/>
-                    </Expander>
-                    <Expander Header="{DynamicResource Layout_MidiVisible}" BorderThickness="0,1,0,0">
+                    </view:SettingSection>
+                    <view:SettingSection Style="{StaticResource TextureGroup}" IconKind="MidiPort"
+                                         Header="{DynamicResource Layout_MidiVisible}">
                         <ItemsControl ItemsSource="{Binding MidiTextures}"/>
-                    </Expander>
-                    <Expander Header="{DynamicResource Layout_Texture_Manga}" BorderThickness="0,1,0,0">
+                    </view:SettingSection>
+                    <view:SettingSection Style="{StaticResource TextureGroup}" IconKind="Comment"
+                                         Header="{DynamicResource Layout_Texture_Manga}">
                         <StackPanel>
-                            <TextBlock Margin="48,2,4,2" TextWrapping="Wrap" Text="{DynamicResource Layout_Texture_MangaHint}"/>
+                            <TextBlock Style="{StaticResource SettingDescription}"
+                                       Text="{DynamicResource Layout_Texture_MangaHint}"/>
                             <ItemsControl ItemsSource="{Binding MangaTextures}"/>
                         </StackPanel>
-                    </Expander>
+                    </view:SettingSection>
                 </StackPanel>
-            </Border>
-
+            </view:SettingSection>
         </StackPanel>
     </ScrollViewer>
-
 </UserControl>

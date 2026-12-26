@@ -3,135 +3,75 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:view="clr-namespace:Baku.VMagicMirrorConfig.View"
              xmlns:vm="clr-namespace:Baku.VMagicMirrorConfig.ViewModel"
              mc:Ignorable="d"
-             d:DesignWidth="400"
-             d:DesignHeight="1050"
-             >
+             d:DesignHeight="760"
+             d:DesignWidth="500">
     <UserControl.DataContext>
         <vm:DeviceConnectionViewModel />
     </UserControl.DataContext>
     <UserControl.Resources>
-        <view:BooleanReverseConverter x:Key="BooleanReverseConverter"/>
-        <Style TargetType="md:PackIcon" x:Key="HeaderPackIcon">
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Width" Value="20"/>
-            <Setter Property="Height" Value="20"/>
-        </Style>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../../Resources/SettingStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </UserControl.Resources>
-    <ScrollViewer VerticalScrollBarVisibility="Auto"
-                  HorizontalScrollBarVisibility="Disabled"
-                  >
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel>
+            <TextBlock Style="{StaticResource SettingPageTitle}" Text="{DynamicResource Devices_Header}"/>
 
-            <TextBlock 
-                Text="{DynamicResource Devices_Header}"                 
-                Style="{StaticResource SectionHeaderText}"
-                />
-
-            <Border Style="{StaticResource SideMarginSectionBorder}">
+            <view:SettingSection Header="{DynamicResource Devices_Gamepad_Header}" IconKind="GamepadVariant"
+                                 IsExpanded="True"
+                                 ResetCommand="{Binding ResetGamepadSettingCommand}">
                 <StackPanel>
+                    <CheckBox Style="{StaticResource SettingCheckBox}"
+                              Content="{DynamicResource Devices_GamepadEnable}"
+                              IsChecked="{Binding GamepadEnabled.Value}"/>
+                    <CheckBox Style="{StaticResource SettingChildCheckBox}"
+                              Content="{DynamicResource Devices_Gamepad_PreferDirectInput}"
+                              IsEnabled="{Binding GamepadEnabled.Value}"
+                              IsChecked="{Binding PreferDirectInput.Value}"/>
 
-                    <StackPanel Orientation="Horizontal"
-                                Margin="5"
-                                >
+                    <TextBlock Style="{StaticResource SettingSubheading}"
+                               Text="{DynamicResource Devices_GamepadLean}"/>
+                    <UniformGrid Columns="2" Margin="16,0,0,0" IsEnabled="{Binding GamepadEnabled.Value}">
+                        <CheckBox Style="{StaticResource SettingCheckBox}"
+                                  Content="{DynamicResource Devices_GamepadLean_None}"
+                                  IsChecked="{Binding GamepadLeanNone.Value}"/>
+                        <CheckBox Style="{StaticResource SettingCheckBox}"
+                                  Content="{DynamicResource Devices_GamepadLean_LeftButtons}"
+                                  IsChecked="{Binding GamepadLeanLeftButtons.Value}"/>
+                        <CheckBox Style="{StaticResource SettingCheckBox}"
+                                  Content="{DynamicResource Devices_GamepadLean_LeftStick}"
+                                  IsChecked="{Binding GamepadLeanLeftStick.Value}"/>
+                        <CheckBox Style="{StaticResource SettingCheckBox}"
+                                  Content="{DynamicResource Devices_GamepadLean_RightStick}"
+                                  IsChecked="{Binding GamepadLeanRightStick.Value}"/>
+                    </UniformGrid>
 
-                        <md:PackIcon Kind="GamepadVariant"
-                                     Style="{StaticResource SettingHeaderPackIcon}"
-                                     />
-                        <TextBlock Text="{DynamicResource Devices_Gamepad_Header}"
-                                   Style="{StaticResource HeaderText}"
-                                   Margin="5"
-                                   />
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetGamepadSettingCommand}"
-                                />
-                    </StackPanel>
-
-
-                    <StackPanel>
-
-                        <CheckBox Margin="20,0"
-                                  VerticalAlignment="Center"
-                                  VerticalContentAlignment="Center"
-                                  IsChecked="{Binding GamepadEnabled.Value}"
-                                  >
-                            <TextBlock Text="{DynamicResource Devices_GamepadEnable}"/>
-                        </CheckBox>
-                        <CheckBox Margin="40,0,0,0"
-                                  VerticalAlignment="Center"
-                                  VerticalContentAlignment="Center"
-                                  IsEnabled="{Binding GamepadEnabled.Value}"
-                                  IsChecked="{Binding PreferDirectInput.Value}"
-                                  >
-                            <TextBlock Text="{DynamicResource Devices_Gamepad_PreferDirectInput}"/>
-                        </CheckBox>
-
-                        <TextBlock Text="{DynamicResource Devices_GamepadLean}"/>
-
-                        <CheckBox Margin="20,0"
-                                  IsEnabled="{Binding GamepadEnabled.Value}"
-                                  IsChecked="{Binding GamepadLeanNone.Value}"
-                                  Content="{DynamicResource Devices_GamepadLean_None}"/>
-                        <CheckBox Margin="20,0"
-                                  IsEnabled="{Binding GamepadEnabled.Value}"
-                                  IsChecked="{Binding GamepadLeanLeftButtons.Value}"
-                                  Content="{DynamicResource Devices_GamepadLean_LeftButtons}"/>
-                        <CheckBox Margin="20,0"
-                                  IsEnabled="{Binding GamepadEnabled.Value}"
-                                  IsChecked="{Binding GamepadLeanLeftStick.Value}"
-                                  Content="{DynamicResource Devices_GamepadLean_LeftStick}"/>
-                        <CheckBox Margin="20,0"
-                                  IsEnabled="{Binding GamepadEnabled.Value}"
-                                  IsChecked="{Binding GamepadLeanRightStick.Value}"
-                                  Content="{DynamicResource Devices_GamepadLean_RightStick}"/>
-
-                        <TextBlock Text="{DynamicResource Devices_GamepadLean_Reverse}"/>
-
-                        <CheckBox Margin="20,0"
-                                  IsEnabled="{Binding GamepadEnabled.Value}"
-                                  IsChecked="{Binding GamepadLeanReverseHorizontal.Value}"
-                                  Content="{DynamicResource Devices_GamepadLean_ReverseHorizontal}"/>
-                        <CheckBox Margin="20,0"
-                                  IsEnabled="{Binding GamepadEnabled.Value}"
-                                  IsChecked="{Binding GamepadLeanReverseVertical.Value}"
-                                  Content="{DynamicResource Devices_GamepadLean_ReverseVertical}"/>
-
-                    </StackPanel>
+                    <TextBlock Style="{StaticResource SettingSubheading}"
+                               Text="{DynamicResource Devices_GamepadLean_Reverse}"/>
+                    <UniformGrid Columns="2" Margin="16,0,0,0" IsEnabled="{Binding GamepadEnabled.Value}">
+                        <CheckBox Style="{StaticResource SettingCheckBox}"
+                                  Content="{DynamicResource Devices_GamepadLean_ReverseHorizontal}"
+                                  IsChecked="{Binding GamepadLeanReverseHorizontal.Value}"/>
+                        <CheckBox Style="{StaticResource SettingCheckBox}"
+                                  Content="{DynamicResource Devices_GamepadLean_ReverseVertical}"
+                                  IsChecked="{Binding GamepadLeanReverseVertical.Value}"/>
+                    </UniformGrid>
                 </StackPanel>
-            </Border>
+            </view:SettingSection>
 
-            <Border Style="{StaticResource SideMarginSectionBorder}">
-                <StackPanel>
-
-                    <StackPanel Orientation="Horizontal"
-                                Margin="5"
-                                >
-                        <md:PackIcon Kind="MidiPort"
-                                     Style="{StaticResource SettingHeaderPackIcon}"
-                                     />
-
-                        <TextBlock Text="{DynamicResource Devices_Midi_Header}"
-                                   Style="{StaticResource HeaderText}"
-                                   Margin="5"
-                                   />
-
-                        <Button Style="{StaticResource CategorySettingResetButton}"
-                                Command="{Binding ResetMidiSettingCommand}"
-                                />
-                    </StackPanel>
-
-                    <CheckBox Margin="20,2"
-                              VerticalContentAlignment="Center"
-                              IsChecked="{Binding EnableMidiRead.Value}">
-                        <TextBlock Text="{DynamicResource Devices_Midi_ReadEnable}"/>
-                    </CheckBox>
-
-                </StackPanel>
-            </Border>
-
+            <view:SettingSection Header="{DynamicResource Devices_Midi_Header}" IconKind="MidiPort"
+                                 IsExpanded="True"
+                                 ResetCommand="{Binding ResetMidiSettingCommand}">
+                <CheckBox Style="{StaticResource SettingCheckBox}"
+                          Content="{DynamicResource Devices_Midi_ReadEnable}"
+                          IsChecked="{Binding EnableMidiRead.Value}"/>
+            </view:SettingSection>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

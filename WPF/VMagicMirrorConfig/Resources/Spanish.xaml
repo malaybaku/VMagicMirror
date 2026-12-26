@@ -394,7 +394,10 @@ Reinicia el personaje (desactívalo y actívalo) para obtener registros más det
     <sys:String x:Key="Window_BackgroundColor">Fondo</sys:String>
     <sys:String x:Key="Window_Transparent">Ventana transparente</sys:String>
     <sys:String x:Key="Window_Draggable">Arrastrar el avatar (ventana transparente)</sys:String>
-    <sys:String x:Key="Window_TopMost">Mantener al frente (ventana transparente)</sys:String>
+    <sys:String x:Key="Window_Basics_TransparencyOn">Transparencia de fondo activada</sys:String>
+    <sys:String x:Key="Window_Basics_BackgroundColor">Color de fondo:</sys:String>
+    <sys:String x:Key="Window_Basics_Draggable">Arrastrar el avatar</sys:String>
+    <sys:String x:Key="Window_TopMost">Mantener el avatar siempre al frente</sys:String>
     <sys:String x:Key="Window_ResetPosition">Restablecer posición</sys:String>
 
     <sys:String x:Key="Window_BackgroundImage">Imagen de fondo:</sys:String>
@@ -678,6 +681,7 @@ Deja la ruta en blanco para usar la imagen predeterminada.</sys:String>
     <sys:String x:Key="Light_Pitch">Inclinación vertical (°)</sys:String>
     <sys:String x:Key="Light_BgAdjust">Luz según color del escritorio</sys:String>
     <sys:String x:Key="Setting_EditColor">Editar color</sys:String>
+    <sys:String x:Key="SettingSection_Enable">Activar</sys:String>
 
     <sys:String x:Key="Shadow">Sombra</sys:String>
     <sys:String x:Key="Shadow_Enable">Activar sombra</sys:String>
@@ -688,7 +692,7 @@ Deja la ruta en blanco para usar la imagen predeterminada.</sys:String>
     <sys:String x:Key="Shadow_Yaw">Giro horizontal (°)</sys:String>
     <sys:String x:Key="Shadow_Pitch">Inclinación vertical (°)</sys:String>
     <sys:String x:Key="Shadow_DepthOffset">Ajuste de profundidad (cm)</sys:String>
-    <sys:String x:Key="Shadow_FixedShadow_Header">Sombra de cuerpo completo (ampliar)</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_Header">Sombra de cuerpo completo</sys:String>
     <sys:String x:Key="Shadow_FixedShadow_UseAlways">Aplicar siempre la sombra de cuerpo completo</sys:String>
     <sys:String x:Key="Shadow_FixedShadow_UseOnLocomotion">Aplicar en modo de juego</sys:String>
 

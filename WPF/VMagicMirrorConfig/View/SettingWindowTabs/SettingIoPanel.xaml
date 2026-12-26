@@ -28,7 +28,7 @@
         <StackPanel>
 
             <TextBlock Text="{DynamicResource SettingFile_Header}"                 
-                       Style="{StaticResource SectionHeaderText}"
+                       Style="{StaticResource SettingPageTitle}"
                        />
 
             <Border Style="{StaticResource SideMarginSectionBorder}">

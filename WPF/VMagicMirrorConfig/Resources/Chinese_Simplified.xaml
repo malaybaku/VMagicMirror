@@ -392,7 +392,10 @@
     <sys:String x:Key="Window_BackgroundColor">背景色</sys:String>
     <sys:String x:Key="Window_Transparent">透明背景</sys:String>
     <sys:String x:Key="Window_Draggable">（透明窗口时）拖动虚拟形象</sys:String>
-    <sys:String x:Key="Window_TopMost">（透明窗口时）始终置顶</sys:String>
+    <sys:String x:Key="Window_Basics_TransparencyOn">开启透明背景时</sys:String>
+    <sys:String x:Key="Window_Basics_BackgroundColor">背景色：</sys:String>
+    <sys:String x:Key="Window_Basics_Draggable">拖动虚拟形象</sys:String>
+    <sys:String x:Key="Window_TopMost">虚拟形象始终置顶</sys:String>
     <sys:String x:Key="Window_ResetPosition">角色位置复位</sys:String>
 
     <sys:String x:Key="Window_BackgroundImage">背景图片：</sys:String>
@@ -675,6 +678,7 @@
     <sys:String x:Key="Light_Pitch">方向(上下)[deg]</sys:String>
     <sys:String x:Key="Light_BgAdjust">根据桌面颜色调整灯光</sys:String>
     <sys:String x:Key="Setting_EditColor">编辑颜色</sys:String>
+    <sys:String x:Key="SettingSection_Enable">启用</sys:String>
 
     <sys:String x:Key="Shadow">阴影</sys:String>
     <sys:String x:Key="Shadow_Enable">启动影子</sys:String>
@@ -685,7 +689,7 @@
     <sys:String x:Key="Shadow_Yaw">方向(横)[deg]</sys:String>
     <sys:String x:Key="Shadow_Pitch">方向(上下)[deg]</sys:String>
     <sys:String x:Key="Shadow_DepthOffset">深度调整 [cm]</sys:String>
-    <sys:String x:Key="Shadow_FixedShadow_Header">全身阴影设置（点击展开）</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_Header">全身阴影</sys:String>
     <sys:String x:Key="Shadow_FixedShadow_UseAlways">始终使用全身阴影</sys:String>
     <sys:String x:Key="Shadow_FixedShadow_UseOnLocomotion">使用游戏输入时应用</sys:String>
 

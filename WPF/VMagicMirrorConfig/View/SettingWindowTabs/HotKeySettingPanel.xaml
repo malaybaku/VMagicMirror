@@ -33,7 +33,7 @@
         <StackPanel>
             <TextBlock 
                 Text="{DynamicResource Hotkey_Header}"                 
-                Style="{StaticResource SectionHeaderText}"
+                Style="{StaticResource SettingPageTitle}"
                 />
             <Border Style="{StaticResource SideMarginSectionBorder}">
                 <StackPanel>

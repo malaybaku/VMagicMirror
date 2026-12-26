@@ -247,14 +247,25 @@ namespace Baku.VMagicMirror
                 instance = await UniVrmLoader.LoadBytesAsync(bytes,
                     canLoadVrm0X: true, // Migrate embedded VRM 0.x before applying .mouv material overrides.
                     controlRigGenerationOption: ControlRigGenerationOption.Generate,
-                    showMeshes: source == null, // Keep .mouv hidden until its overrides have been applied.
+                    showMeshes: false,
                     materialGenerator: new VmmUrpVrm10MaterialDescriptorGenerator(),
                     vrmMetaInformationCallback: (_, meta, _) =>
                         modelVersion = meta != null ? CurrentModelVersion.Vrm10 : CurrentModelVersion.Vrm0x,
                     ct: _cts.Token
                 );
 
+                // ロード完了が Update 後だと、最初のポーズに更新前の IK 目標が使われる。
+                // 新モデルは非表示のまま待ち、次の Update に間に合うタイミングで切り替える。
+                instance.UpdateType = Vrm10Instance.UpdateTypes.None;
+                await UniTask.NextFrame(PlayerLoopTiming.EarlyUpdate);
+                if (_cts.IsCancellationRequested)
+                {
+                    Object.Destroy(instance.gameObject);
+                    return;
+                }
+
                 source?.Apply(instance);
+                instance.GetComponent<UniGLTF.RuntimeGltfInstance>().ShowMeshes();
 
                 //NOTE: VRM 0.xのcontext.EnableUpdateWhenOffscreen();に相当する。
                 //LoadBytesAsyncの一貫で実行されてそうだったら消してもいい

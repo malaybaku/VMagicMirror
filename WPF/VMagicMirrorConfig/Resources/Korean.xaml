@@ -392,7 +392,6 @@
     <sys:String x:Key="Window_BackgroundColor">배경색</sys:String>
     <sys:String x:Key="Window_Transparent">배경 투명</sys:String>
     <sys:String x:Key="Window_Draggable">(투명일 때) 아바타 끌기</sys:String>
-    <sys:String x:Key="Window_Basics_TransparencyOff">배경 투명 꺼짐</sys:String>
     <sys:String x:Key="Window_Basics_TransparencyOn">배경 투명 켜짐</sys:String>
     <sys:String x:Key="Window_Basics_BackgroundColor">배경색:</sys:String>
     <sys:String x:Key="Window_Basics_Draggable">아바타 끌기</sys:String>

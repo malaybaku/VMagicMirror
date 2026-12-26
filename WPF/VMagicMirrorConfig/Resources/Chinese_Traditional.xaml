@@ -392,7 +392,6 @@
     <sys:String x:Key="Window_BackgroundColor">背景色</sys:String>
     <sys:String x:Key="Window_Transparent">透明背景</sys:String>
     <sys:String x:Key="Window_Draggable">（透明視窗時）拖曳虛擬角色</sys:String>
-    <sys:String x:Key="Window_Basics_TransparencyOff">關閉透明背景時</sys:String>
     <sys:String x:Key="Window_Basics_TransparencyOn">開啟透明背景時</sys:String>
     <sys:String x:Key="Window_Basics_BackgroundColor">背景色：</sys:String>
     <sys:String x:Key="Window_Basics_Draggable">拖曳虛擬角色</sys:String>

@@ -3,12 +3,6 @@
                     xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
                     xmlns:view="clr-namespace:Baku.VMagicMirrorConfig.View">
 
-    <Style x:Key="SettingPageTitle" TargetType="TextBlock" BasedOn="{StaticResource SectionHeaderText}">
-        <Setter Property="FontSize" Value="20"/>
-        <Setter Property="Margin" Value="12,8,12,6"/>
-        <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Foreground}"/>
-    </Style>
-
     <!-- マウス操作後に背景色を残さず、キーボード移動時はフォーカス枠を表示する。 -->
     <Style x:Key="SettingSectionFocusVisual" TargetType="Control">
         <Setter Property="Template">

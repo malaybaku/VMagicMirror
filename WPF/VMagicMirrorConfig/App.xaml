@@ -97,6 +97,12 @@
                 <Setter Property="FontSize" Value="24"/>
             </Style>
 
+            <Style x:Key="SettingPageTitle" TargetType="TextBlock" BasedOn="{StaticResource SectionHeaderText}">
+                <Setter Property="FontSize" Value="20"/>
+                <Setter Property="Margin" Value="12,8,12,6"/>
+                <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Foreground}"/>
+            </Style>
+
             <Style x:Key="HeaderText" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
                 <Setter Property="FontWeight" Value="Bold"/>
                 <Setter Property="Margin" Value="10,15,10,0"/>

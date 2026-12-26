@@ -20,7 +20,7 @@
         <StackPanel>
             <TextBlock 
                 Text="{DynamicResource VMCP_Header}"                 
-                Style="{StaticResource SectionHeaderText}"
+                Style="{StaticResource SettingPageTitle}"
                 />
             <Border Style="{StaticResource SideMarginSectionBorder}">
                 <StackPanel>

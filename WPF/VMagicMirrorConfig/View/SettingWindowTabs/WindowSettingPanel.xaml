@@ -36,9 +36,7 @@
                               Content="{DynamicResource Window_Transparent}"
                               IsChecked="{Binding IsTransparent.Value, Mode=TwoWay}"/>
 
-                    <TextBlock Style="{StaticResource SettingSubheading}"
-                               Text="{DynamicResource Window_Basics_TransparencyOff}"/>
-                    <Grid Margin="16,0,0,0">
+                    <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>

@@ -293,7 +293,7 @@
                     </Button>
 
                     <view:SettingSection Style="{StaticResource TextureGroup}" IconKind="Keyboard"
-                                         Header="{DynamicResource Layout_Texture_BasicDevices}" IsExpanded="True">
+                                         Header="{DynamicResource Layout_Texture_BasicDevices}">
                         <ItemsControl ItemsSource="{Binding BasicTextures}"/>
                     </view:SettingSection>
                     <view:SettingSection Style="{StaticResource TextureGroup}" IconKind="GamepadVariant"

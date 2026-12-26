@@ -512,7 +512,7 @@
     <sys:String x:Key="Motion_Face">顔・表情</sys:String>
 
     <!-- Face : Basic -->
-    <sys:String x:Key="Motion_Face_Basics">基本の設定</sys:String>
+    <sys:String x:Key="Motion_Face_Basics">基本設定</sys:String>
     
     <sys:String x:Key="Motion_Mouth">口・リップシンク</sys:String>
     <sys:String x:Key="Motion_Mouth_EnableLipSync">リップシンク</sys:String>

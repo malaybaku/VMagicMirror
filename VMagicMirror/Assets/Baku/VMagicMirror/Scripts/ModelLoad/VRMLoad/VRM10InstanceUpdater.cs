@@ -1,4 +1,3 @@
-using System;
 using R3;
 using UnityEngine;
 using UniVRM10;
@@ -13,6 +12,7 @@ namespace Baku.VMagicMirror
     public class VRM10InstanceUpdater : MonoBehaviour
     {
         private bool _hasModel;
+        private bool _warmUpSpringBones;
         private Vrm10Instance _instance;
 
         private readonly Subject<Unit> _preRuntimeProcessed = new();
@@ -26,12 +26,14 @@ namespace Baku.VMagicMirror
             vrmLoadable.VrmLoaded += info =>
             {
                 _instance = info.Instance;
+                _warmUpSpringBones = _instance.SpringBone.Springs.Count > 0;
                 _hasModel = true;
             };
 
             vrmLoadable.VrmDisposing += () =>
             {
                 _instance = null;
+                _warmUpSpringBones = false;
                 _hasModel = false;
             };
         }
@@ -42,6 +44,12 @@ namespace Baku.VMagicMirror
             {
                 _preRuntimeProcessed.OnNext(Unit.Default);
                 _instance.Runtime.Process();
+                // 通常の揺れもの更新はポーズ転写より先に走るので、初回だけ転写後の姿勢で追加計算する。
+                if (_warmUpSpringBones)
+                {
+                    _warmUpSpringBones = false;
+                    UniVrmLoader.WarmUpSpringBones();
+                }
                 _postRuntimeProcessed.OnNext(Unit.Default);
             }
         }

@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using UniGLTF;
 using UniGLTF.Extensions.VRMC_vrm;
 using UniVRM10;
+using UniVRM10.FastSpringBones;
 using UniVRM10.Migration;
 using UnityEngine;
 
@@ -52,6 +53,25 @@ namespace Baku.VMagicMirror
                     ? null
                     : (thumbnail, meta, oldMeta) => vrmMetaInformationCallback(thumbnail, meta, oldMeta),
                 ct: ct);
+        }
+
+        // FastSpringBoneService は登録済みの全モデルを一括更新する。初回の追加計算中だけ手動に切り替える。
+        public static void WarmUpSpringBones()
+        {
+            var service = FastSpringBoneService.Instance;
+            var previousUpdateType = service.UpdateType;
+            try
+            {
+                service.UpdateType = FastSpringBoneService.UpdateTypes.Manual;
+                for (var i = 0; i < 8; i++)
+                {
+                    service.ManualUpdate(0.05f);
+                }
+            }
+            finally
+            {
+                service.UpdateType = previousUpdateType;
+            }
         }
 
         public static Task<RuntimeGltfInstance> LoadAnimationAsync(VrmAnimationImporter importer)

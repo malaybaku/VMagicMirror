@@ -1,6 +1,6 @@
 {
   "name": "VMagicMirror.UniVrmBridge",
   "rootNamespace": "Baku.VMagicMirror",
-  "references": ["UniGLTF", "UniGLTF.Utils", "VRM10"],
+  "references": ["UniGLTF", "UniGLTF.Utils", "VRM10", "FastSpringBone10"],
   "autoReferenced": true
 }

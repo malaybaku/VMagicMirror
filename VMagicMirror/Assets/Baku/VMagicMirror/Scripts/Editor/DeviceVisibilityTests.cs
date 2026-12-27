@@ -1,5 +1,6 @@
 using Baku.VMagicMirror.InterProcess;
 using Baku.VMagicMirror.IpcMessage;
+using Deform;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -63,6 +64,31 @@ namespace Baku.VMagicMirror.Tests
             Assert.That(devices.PenVisible.CurrentValue, Is.True);
             Assert.That(devices.GamepadVisible.CurrentValue, Is.False);
             Assert.That(devices.MidiControllerVisible.CurrentValue, Is.False);
+        }
+
+        [TestCase("Keyboard", 2)]
+        [TestCase("TouchPad", 1)]
+        [TestCase("PenTablet", 1)]
+        public void DeviceMeshesStartCollapsedBeforeVisibilitySetup(string name, int meshCount)
+        {
+            // DeformはOnEnableで初回と次フレーム用の変形を計算する。
+            // SetupでFactorを設定するだけでは初回表示時に展開済みメッシュが一瞬見える。
+            var path = $"Assets/Baku/VMagicMirror/Prefabs/Devices/{name}.prefab";
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            var magnets = prefab.GetComponentsInChildren<MagnetDeformer>();
+            Assert.That(magnets, Has.Length.EqualTo(meshCount));
+            foreach (var magnet in magnets)
+            {
+                Assert.That(magnet.Factor, Is.EqualTo(1f), magnet.name);
+            }
+        }
+
+        [Test]
+        public void MidiKnobWaitsForTheControllersMagnetBeforeItsFirstUpdate()
+        {
+            const string path = "Assets/Baku/VMagicMirror/Prefabs/Devices/DeviceItems/MidiKnob.prefab";
+            var knob = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            Assert.That(knob.GetComponentInChildren<Deformable>().enabled, Is.False);
         }
 
         [TestCase("TouchPad")]

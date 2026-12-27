@@ -34,7 +34,9 @@ namespace Baku.VMagicMirror
                 .Knobs
                 .Select(k => k.GetComponentInChildren<Deformable>()))
             {
+                // OnEnableで初回の形状が決まるので、ノブは本体のMagnetを登録してから有効にする。
                 deformable.AddDeformer(_deformer);
+                deformable.enabled = true;
             }
             
             //NOTE: 1フレーム目のRenderの時点でMIDIコンを非表示にするため、直接Rendererを切る

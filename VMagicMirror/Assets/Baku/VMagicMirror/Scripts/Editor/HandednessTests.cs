@@ -107,6 +107,9 @@ namespace Baku.VMagicMirror.Tests
                 view.Setup(null);
                 var left = keyboard.GetComponent<MeshRenderer>();
                 var right = keyboard.transform.Find("Keyboard_RightSide").GetComponent<MeshRenderer>();
+                view.SetUsage(KeyboardUsage.BothHands);
+                Assert.That(left.enabled || right.enabled, Is.False);
+                view.SetVisibility(true, immediate: true);
                 view.SetUsage(KeyboardUsage.RightHandOnly);
                 Assert.That(left.enabled, Is.False);
                 Assert.That(right.enabled && right.gameObject.activeInHierarchy, Is.True);

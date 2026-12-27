@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using Deform;
 using DG.Tweening;
+using R3;
 using UnityEngine;
 using Zenject;
 
@@ -11,7 +12,7 @@ namespace Baku.VMagicMirror
     public class MidiControllerVisibility : MonoBehaviour
     {
         [Inject] private DeformableCounter _deformableCounter = null;
-
+        [Inject] private DeviceVisibilityRepository _visibility = null;
         
         private MagnetDeformer _deformer = null;
         private Renderer _renderer = null;
@@ -43,12 +44,12 @@ namespace Baku.VMagicMirror
                 knob.enabled = false;
             }
             
-            //Deformerのアニメーションを効かせるため、こっちはこっちでやる
-            SetVisibility(false);
+            _visibility.MidiControllerVisible.Subscribe(SetVisibility).AddTo(this);
         }
 
-        public void SetVisibility(bool visible)
+        private void SetVisibility(bool visible)
         {
+            if (visible == _latestVisibility) return;
             _latestVisibility = visible;
             DOTween
                 .To(

@@ -1,32 +1,26 @@
-﻿namespace Baku.VMagicMirror
+﻿using R3;
+
+namespace Baku.VMagicMirror
 {
     //TODO: ParticleStoreの
     public class ParticleControlReceiver
     {
         private const int InvalidTypingEffectIndex = ParticleStore.InvalidTypingEffectIndex;
 
-        public ParticleControlReceiver(IMessageReceiver receiver, ParticleStore particleStore)
+        public ParticleControlReceiver(IMessageReceiver receiver, ParticleStore particleStore, DeviceVisibilityRepository visibility)
         {
             _particleStore = particleStore;
+            _visibility = visibility;
+            Observable.Merge(
+                    visibility.HidVisible.AsUnitObservable(),
+                    visibility.MidiControllerVisible.AsUnitWithoutLatest(),
+                    visibility.GamepadVisible.AsUnitWithoutLatest())
+                .Subscribe(_ => UpdateParticleIndex())
+                .AddTo(particleStore);
             receiver.AssignCommandHandler(
                 VmmCommands.SetKeyboardTypingEffectType,
                 message => SetParticleType(message.ToInt())
                 );
-            receiver.AssignCommandHandler(
-                VmmCommands.HidVisibility,
-                message => SetKeyboardVisibility(message.ToBoolean())
-                );
-            receiver.AssignCommandHandler(
-                VmmCommands.MidiControllerVisibility,
-                message => SetMidiVisibility(message.ToBoolean())
-                );
-            receiver.AssignCommandHandler(
-                VmmCommands.GamepadVisibility,
-                v =>
-                {
-                    _gamepadDeviceVisible = v.ToBoolean();
-                    UpdateParticleIndex();
-                });
             receiver.AssignCommandHandler(
                 VmmCommands.SetGamepadMotionMode, v =>
                 {
@@ -35,13 +29,10 @@
                 });
         }
 
-        private readonly ParticleStore _particleStore = null;
+        private readonly ParticleStore _particleStore;
+        private readonly DeviceVisibilityRepository _visibility;
 
         private int _selectedIndex = -1;
-        private bool _keyboardIsVisible = true;
-        private bool _midiVisible = false;
-
-        private bool _gamepadDeviceVisible = false;
         private GamepadMotionModes _gamepadMotionMode = GamepadMotionModes.Gamepad;
         
         private void SetParticleType(int typeIndex)
@@ -50,24 +41,12 @@
             UpdateParticleIndex();
         }
 
-        private void SetKeyboardVisibility(bool visible)
-        {
-            _keyboardIsVisible = visible;
-            UpdateParticleIndex();
-        }
-
-        private void SetMidiVisibility(bool visible)
-        {
-            _midiVisible = visible;
-            UpdateParticleIndex();
-        }
-
         private void UpdateParticleIndex()
         {
             _particleStore.SetParticleIndex(
-                _keyboardIsVisible ? _selectedIndex : InvalidTypingEffectIndex,
-                _midiVisible ? _selectedIndex : InvalidTypingEffectIndex,
-                _gamepadDeviceVisible && _gamepadMotionMode == GamepadMotionModes.ArcadeStick 
+                _visibility.HidVisible.CurrentValue ? _selectedIndex : InvalidTypingEffectIndex,
+                _visibility.MidiControllerVisible.CurrentValue ? _selectedIndex : InvalidTypingEffectIndex,
+                _visibility.GamepadVisible.CurrentValue && _gamepadMotionMode == GamepadMotionModes.ArcadeStick
                     ? _selectedIndex
                     : InvalidTypingEffectIndex
                 );

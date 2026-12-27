@@ -23,11 +23,8 @@ namespace Baku.VMagicMirror
         private MidiControllerProvider _midiController = null;
         private ParticleStore _particleStore = null;
         
-        private MidiControllerVisibility _midiControllerVisibility = null;
-
         [Inject]
         public void Initialize(
-            IMessageReceiver receiver,
             KeyboardProvider keyboard, 
             TouchPadProvider touchPad,
             PenTabletProvider penTablet,
@@ -39,13 +36,6 @@ namespace Baku.VMagicMirror
             _touchPad = touchPad;
             _midiController = midiController;
             _particleStore = particleStore;
-            //NOTE: 利用頻度が少なそうだから…という理由であえて触ってないが、MidiControllerもKeyboard等と同じくVisibilitViewに書き換えてよい
-            _midiControllerVisibility = midiController.GetComponent<MidiControllerVisibility>();
-
-            receiver.AssignCommandHandler(
-                VmmCommands.MidiControllerVisibility,
-                message => SetMidiVisibility(message.ToBoolean())
-                );
         }
 
         private void Update()
@@ -109,9 +99,6 @@ namespace Baku.VMagicMirror
                 midiTransform.localScale = p.ArmLengthFactor * refMidiScale;
             }
         }
-
-        private void SetMidiVisibility(bool v)
-            => _midiControllerVisibility.SetVisibility(v);
     }
 }
 

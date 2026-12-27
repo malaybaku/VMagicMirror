@@ -15,10 +15,11 @@ namespace Baku.VMagicMirror
 
         public override void Initialize()
         {
-            _receiver.BindBoolProperty(VmmCommands.HidVisibility, _hidVisible);
-            _receiver.BindBoolProperty(VmmCommands.SetPenVisibility, _penVisible);
-            _receiver.BindBoolProperty(VmmCommands.GamepadVisibility, _gamepadVisible);
-            _receiver.BindBoolProperty(VmmCommands.MidiControllerVisibility, _midiControllerVisible);
+            _receiver.BindAction(VmmCommands.StartupEnded, () => _startupEnded.Value = true);
+            BindVisibility(VmmCommands.HidVisibility, _hidVisible, true);
+            BindVisibility(VmmCommands.SetPenVisibility, _penVisible, true);
+            BindVisibility(VmmCommands.GamepadVisibility, _gamepadVisible, false);
+            BindVisibility(VmmCommands.MidiControllerVisibility, _midiControllerVisible, false);
             _receiver.BindBoolProperty(VmmCommands.EnableDeviceFreeLayout, _enableDeviceFreeLayout);
             _receiver.BindBoolProperty(VmmCommands.HideUnusedDevices, _rawHideUnusedDevices);
 
@@ -31,8 +32,19 @@ namespace Baku.VMagicMirror
                 .AddTo(this);
         }
 
-        private readonly ReactiveProperty<bool> _hidVisible = new(true);
-        private readonly ReactiveProperty<bool> _penVisible = new(true);
+        // 表示設定より後に操作モードやレイアウトが届くことがあるため、起動時は設定値だけを保持する。
+        private void BindVisibility(VmmCommands command, ReactiveProperty<bool> visible, bool defaultValue)
+        {
+            var requested = new ReactiveProperty<bool>(defaultValue);
+            _receiver.BindBoolProperty(command, requested);
+            requested.CombineLatest(_startupEnded, (show, ready) => show && ready)
+                .Subscribe(value => visible.Value = value)
+                .AddTo(this);
+        }
+
+        private readonly ReactiveProperty<bool> _startupEnded = new();
+        private readonly ReactiveProperty<bool> _hidVisible = new();
+        private readonly ReactiveProperty<bool> _penVisible = new();
         private readonly ReactiveProperty<bool> _gamepadVisible = new();
         private readonly ReactiveProperty<bool> _midiControllerVisible = new();
 

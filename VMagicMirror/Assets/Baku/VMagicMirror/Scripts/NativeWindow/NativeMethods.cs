@@ -176,6 +176,22 @@ namespace Baku.VMagicMirror
         public static void SetUnityWindowTopMost(bool enable) => SetWindowPos(GetUnityWindowHandle(), enable ? HWND_TOPMOST : HWND_NOTOPMOST, 0, 0, 0, 0, SetWindowPosFlags.IgnoreMoveAndResize);
         public static void SetUnityWindowTitle(string title) => SetWindowText(GetUnityWindowHandle(), title);
 
+        private const int DWMWA_CLOAK = 13;
+
+        [DllImport("Dwmapi.dll")]
+        private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
+
+        public static bool TrySetWindowCloaked(IntPtr hwnd, bool cloaked)
+        {
+            int value = cloaked ? 1 : 0;
+            int result = DwmSetWindowAttribute(hwnd, DWMWA_CLOAK, ref value, sizeof(int));
+            if (result != 0)
+            {
+                Debug.LogWarning($"DwmSetWindowAttribute(DWMWA_CLOAK, {value}) failed: 0x{result:X8}");
+            }
+            return result == 0;
+        }
+
         [DllImport("Dwmapi.dll")]
         public static extern uint DwmExtendFrameIntoClientArea(IntPtr hWnd, ref DwmMargin margins);
         public static void SetDwmTransparent(bool enable)
@@ -237,7 +253,24 @@ namespace Baku.VMagicMirror
         [DllImport("user32.dll")]
         private static extern int GetWindowThreadProcessId(IntPtr hWnd, ref int processId);
         
-        private static IntPtr GetSelfWindowHandle(int processId)
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern int GetClassName(IntPtr hwnd, StringBuilder className, int maxCount);
+
+        private static bool IsUnityPlayerWindow(IntPtr hwnd)
+        {
+            var name = new StringBuilder(64);
+            GetClassName(hwnd, name, name.Capacity);
+            return name.ToString() == "UnityWndClass";
+        }
+
+        // 起動直後は他の補助ウィンドウを隠したり、そのハンドルをキャッシュしたりしないようにする。
+        public static IntPtr FindStartupPlayerWindow()
+        {
+            using var process = System.Diagnostics.Process.GetCurrentProcess();
+            return GetSelfWindowHandle(process.Id, playerOnly: true);
+        }
+
+        private static IntPtr GetSelfWindowHandle(int processId, bool playerOnly = false)
         {
             var ret = IntPtr.Zero;
 
@@ -245,7 +278,7 @@ namespace Baku.VMagicMirror
             {
                 int id = -1;
                 GetWindowThreadProcessId(hWnd, ref id);
-                if (id == processId)
+                if (id == processId && (!playerOnly || IsUnityPlayerWindow(hWnd)))
                 {
                     ret = hWnd;
                     return false;

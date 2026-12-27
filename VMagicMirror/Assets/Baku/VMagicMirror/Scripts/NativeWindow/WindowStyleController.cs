@@ -77,6 +77,38 @@ namespace Baku.VMagicMirror
 
         private readonly WindowAreaIo _windowAreaIo = new();
 
+        private static IntPtr _startupCloakedWindow;
+
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        // BeforeSplashScreen では既に通常のウィンドウが見えることがある。
+        // 最小化すると位置復元に影響するため、描画を継続したまま DWM で隠す。
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
+        private static void HideWindowOnTransparentStartup()
+        {
+            if (!ReadTransparentBackgroundSetting())
+            {
+                return;
+            }
+
+            var hwnd = FindStartupPlayerWindow();
+            if (hwnd != IntPtr.Zero && TrySetWindowCloaked(hwnd, true))
+            {
+                _startupCloakedWindow = hwnd;
+            }
+        }
+
+        // 初期化エラー等で Awake がウィンドウを引き取れなかった場合も、隠したままにしない。
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void ShowUnclaimedStartupWindow()
+        {
+            if (_startupCloakedWindow != IntPtr.Zero)
+            {
+                TrySetWindowCloaked(_startupCloakedWindow, false);
+                _startupCloakedWindow = IntPtr.Zero;
+            }
+        }
+#endif
+
         [Inject]
         public void Initialize(
             IVRMLoadable vrmLoadable, 
@@ -162,8 +194,7 @@ namespace Baku.VMagicMirror
                 SetWindowLong(hWnd, GWL_EXSTYLE, _defaultExWindowStyle);
             }
 
-            CheckSettingFileDirect();
-            _windowAreaIo.LoadAsync(this.GetCancellationTokenOnDestroy()).Forget();
+            RestoreStartupWindowAsync(this.GetCancellationTokenOnDestroy()).Forget();
             _windowPositionCheckCount = windowPositionCheckInterval;            
         }
 
@@ -192,17 +223,40 @@ namespace Baku.VMagicMirror
             _mouseObserve = null;
         }
 
-        private void CheckSettingFileDirect()
+        private static bool ReadTransparentBackgroundSetting()
         {
             var reader = new DirectSettingFileReader();
             reader.Load();
-            if (reader.TransparentBackground)
+            return reader.TransparentBackground;
+        }
+
+        private async UniTaskVoid RestoreStartupWindowAsync(CancellationToken cancellationToken)
+        {
+            var cloakedWindow = _startupCloakedWindow;
+            _startupCloakedWindow = IntPtr.Zero;
+            try
             {
-                //NOTE: このif文の中身には、WPF側で「背景を透過」にチェックを入れた時の挙動の一部を入れているが、
-                //見た目に関するものだけにしている(全部やるとクリックスルー設定が絡んで難しくなるので)
-                SetWindowTransparency(true);
-                SetWindowFrameVisibility(false);
-                _cameraBackgroundColorController.ForceSetBackgroundTransparent();
+                if (cloakedWindow != IntPtr.Zero || ReadTransparentBackgroundSetting())
+                {
+                    // クリックスルー等は従来通り WPF からの設定を待ち、見た目だけ先に適用する。
+                    SetWindowTransparency(true);
+                    SetWindowFrameVisibility(false);
+                    _cameraBackgroundColorController.ForceSetBackgroundTransparent();
+                }
+
+                await _windowAreaIo.LoadAsync(cancellationToken);
+                if (cloakedWindow != IntPtr.Zero)
+                {
+                    // ウィンドウサイズの復元後、透過背景で描画したフレームが表示に回るまで待つ。
+                    await UniTask.NextFrame(cancellationToken);
+                }
+            }
+            finally
+            {
+                if (cloakedWindow != IntPtr.Zero)
+                {
+                    TrySetWindowCloaked(cloakedWindow, false);
+                }
             }
         }
 
@@ -593,7 +647,7 @@ namespace Baku.VMagicMirror
         /// アプリ起動時に呼び出すことで、前回に保存した設定があればそれを読みこんで適用します。
         /// また、適用結果によってウィンドウがユーザーから見えない位置に移動した場合は復帰処理を行います。
         /// </summary>
-        public async UniTaskVoid LoadAsync(CancellationToken cancellationToken)
+        public async UniTask LoadAsync(CancellationToken cancellationToken)
         {
             if (PlayerPrefs.HasKey(InitialPositionXKey) && PlayerPrefs.HasKey(InitialPositionYKey))
             {

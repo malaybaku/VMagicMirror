@@ -154,19 +154,20 @@ namespace Baku.VMagicMirror.WordToMotion
 
         private void SetAvailableMotionClipNames(ReceivedQuery q)
         {
-            //カスタムモーションと呼ばれるものがvmm_motionとvrmaの2種類あるが、引数によってはvrmaのみを返却する
-            var vrmaOnly = q.ToBoolean();
-            if (vrmaOnly)
+            try
             {
-                q.Result = string.Join("\t", _vrmaRepository.GetAvailableMotionNames());
+                var vrmaOnly = q.ToBoolean();
+                var names = vrmaOnly
+                    ? _vrmaRepository.GetAvailableMotionNames()
+                    : _customMotionRepository.LoadAvailableCustomMotionNames().Concat(_vrmaRepository.GetAvailableMotionNames());
+                q.Result = string.Join("\t", names);
             }
-            else
+            catch (Exception ex)
             {
-                q.Result = string.Join("\t", 
-                    _customMotionRepository
-                        .LoadAvailableCustomMotionNames()
-                        .Concat(_vrmaRepository.GetAvailableMotionNames())
-                );
+                // 一覧を取得できなくても WPF が起動処理を続けて StartupEnded を送れるようにする。
+                q.Result = string.Empty;
+                LogOutput.Instance.Write(ex);
+                return;
             }
             Debug.Log("Get Available CustomMotion Clip Names, result = " + q.Result);
         }

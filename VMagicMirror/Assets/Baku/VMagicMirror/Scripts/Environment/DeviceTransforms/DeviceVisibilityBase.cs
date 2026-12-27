@@ -1,7 +1,6 @@
 ﻿using Deform;
 using DG.Tweening;
 using UnityEngine;
-using Zenject;
 
 namespace Baku.VMagicMirror
 {
@@ -9,49 +8,24 @@ namespace Baku.VMagicMirror
     [RequireComponent(typeof(MagnetDeformer))]
     public abstract class DeviceVisibilityBase : MonoBehaviour
     {
-        [Inject] private DeformableCounter _deformableCounter = null;
+        private DeformableCounter _deformableCounter;
 
         private MagnetDeformer _deformer = null;
         private Renderer _renderer = null;
-        public bool IsVisible { get; private set; } = true;
+        public bool IsVisible { get; private set; }
 
         /// <summary>
-        /// <see cref="OnStart"/>以降で参照可能な、メインのレンダラーを取得します。
+        /// <see cref="Setup"/>以降で参照可能な、メインのレンダラーを取得します。
         /// </summary>
         protected Renderer MainRenderer => _renderer;
 
-        private bool _componentInitialized;
-
-        /// <summary>
-        /// Start関数の時点で実行されます。
-        /// </summary>
-        protected virtual void OnStart()
-        {
-        }
-        
-        private void Start()
-        {
-            InitializeComponents();
-            OnStart();
-        }
-
         public void Setup(DeformableCounter deformableCounter)
         {
-            //NOTE: このクラスを使ってる全箇所がSetupを呼ぶようになったら _deformableCounterのfield injectionをやめてよい
             _deformableCounter = deformableCounter;
-            InitializeComponents();
-        }
-
-        private void InitializeComponents()
-        {
-            if (_componentInitialized)
-            {
-                return;
-            }
-
-            _componentInitialized = true;
             _deformer = GetComponent<MagnetDeformer>();
             _renderer = GetComponentInChildren<Renderer>();
+            // 最初の描画から左右のキーなどの子メッシュも含めて隠す。
+            SetVisibility(false, immediate: true);
         }
         
         /// <summary>
@@ -70,34 +44,45 @@ namespace Baku.VMagicMirror
         {
         }
 
-        public void SetVisibility(bool visible)
+        private void SetRendererEnabled(bool enabled)
         {
+            _renderer.enabled = enabled;
+            OnRendererEnableUpdated(enabled);
+        }
+
+        private void SetFactor(float value)
+        {
+            _deformer.Factor = value;
+            OnSetMagnetDeformerValue(value);
+        }
+
+        public void SetVisibility(bool visible, bool immediate = false)
+        {
+            if (!immediate && IsVisible == visible) return;
             IsVisible = visible;
+            var factor = visible ? 0f : 1f;
+            if (immediate)
+            {
+                SetRendererEnabled(visible);
+                SetFactor(factor);
+                return;
+            }
+
             DOTween
-                .To(
-                    () => _deformer.Factor, 
-                    v =>
-                    {
-                        _deformer.Factor = v;
-                        OnSetMagnetDeformerValue(v);
-                    }, 
-                    visible ? 0.0f : 1.0f, 
-                    0.5f)
+                .To(() => _deformer.Factor, SetFactor, factor, 0.5f)
                 .SetEase(Ease.OutCubic)
                 .OnStart(() =>
                 {
                     _deformableCounter.Increment();
                     if (visible)
                     {
-                        _renderer.enabled = true;
-                        OnRendererEnableUpdated(true);
+                        SetRendererEnabled(true);
                     }
                 })
                 .OnComplete(() =>
                 {
                     _deformableCounter.Decrement();
-                    _renderer.enabled = IsVisible;
-                    OnRendererEnableUpdated(IsVisible);
+                    SetRendererEnabled(IsVisible);
                 });
         }
     }

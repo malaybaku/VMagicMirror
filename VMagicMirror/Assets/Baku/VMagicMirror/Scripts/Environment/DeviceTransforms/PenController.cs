@@ -50,7 +50,7 @@ namespace Baku.VMagicMirror
 
         private bool _isVisible;
         private bool _handOnTablet;
-        private bool _isPenVisible = true;
+        private bool _isPenVisible;
         private bool ShouldVisible => _handOnTablet && _isPenVisible && Current.Valid;
 
         private Collider _collider = null;
@@ -58,10 +58,10 @@ namespace Baku.VMagicMirror
         private TweenerCore<Vector3, Vector3, VectorOptions> _tweener;
 
         [Inject]
-        public void Initialize(IMessageReceiver receiver, IMessageSender sender, IVRMLoadable vrmLoadable,
+        public void Initialize(DeviceVisibilityRepository visibility, IMessageSender sender, IVRMLoadable vrmLoadable,
             BodyMotionModeController motionMode)
         {
-            receiver.AssignCommandHandler(VmmCommands.SetPenVisibility, message => SetDeviceVisibility(message.ToBoolean()));
+            visibility.PenVisible.Subscribe(SetDeviceVisibility).AddTo(this);
             motionMode.IsLeftHanded.Subscribe(left =>
             {
                 _leftHanded = left;

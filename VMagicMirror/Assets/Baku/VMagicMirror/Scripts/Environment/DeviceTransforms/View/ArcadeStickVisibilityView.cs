@@ -18,6 +18,10 @@ namespace Baku.VMagicMirror
             _deformableCounter = deformableCounter;
             _deformer = GetComponent<MagnetDeformer>();
             _renderers = GetComponentsInChildren<Renderer>();
+            foreach (var r in _renderers)
+            {
+                r.enabled = false;
+            }
         }
 
         public void SetVisible(bool visible)

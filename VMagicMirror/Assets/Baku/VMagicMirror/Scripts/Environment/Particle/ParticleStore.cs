@@ -74,6 +74,7 @@ namespace Baku.VMagicMirror
         [Inject]
         public void Initialize(
             IMessageReceiver receiver,
+            DeviceVisibilityRepository visibility,
             IDevicesRoot devicesRoot, 
             KeyboardProvider keyboard,
             TouchPadProvider touchPad,
@@ -83,7 +84,7 @@ namespace Baku.VMagicMirror
             _keyboardParticleParent = keyboard.transform;
             _mouseParticlePrefabParent = touchPad.transform;
             
-            _ = new ParticleControlReceiver(receiver, this);
+            _ = new ParticleControlReceiver(receiver, this, visibility);
         }
 
         private void Start()

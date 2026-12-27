@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using Deform;
 using DG.Tweening;
+using R3;
 using UnityEngine;
 using Zenject;
 
@@ -11,7 +12,7 @@ namespace Baku.VMagicMirror
     public class MidiControllerVisibility : MonoBehaviour
     {
         [Inject] private DeformableCounter _deformableCounter = null;
-
+        [Inject] private DeviceVisibilityRepository _visibility = null;
         
         private MagnetDeformer _deformer = null;
         private Renderer _renderer = null;
@@ -33,7 +34,9 @@ namespace Baku.VMagicMirror
                 .Knobs
                 .Select(k => k.GetComponentInChildren<Deformable>()))
             {
+                // OnEnableで初回の形状が決まるので、ノブは本体のMagnetを登録してから有効にする。
                 deformable.AddDeformer(_deformer);
+                deformable.enabled = true;
             }
             
             //NOTE: 1フレーム目のRenderの時点でMIDIコンを非表示にするため、直接Rendererを切る
@@ -43,12 +46,12 @@ namespace Baku.VMagicMirror
                 knob.enabled = false;
             }
             
-            //Deformerのアニメーションを効かせるため、こっちはこっちでやる
-            SetVisibility(false);
+            _visibility.MidiControllerVisible.Subscribe(SetVisibility).AddTo(this);
         }
 
-        public void SetVisibility(bool visible)
+        private void SetVisibility(bool visible)
         {
+            if (visible == _latestVisibility) return;
             _latestVisibility = visible;
             DOTween
                 .To(

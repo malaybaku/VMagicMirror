@@ -1,7 +1,6 @@
 ﻿using System;
 using System.IO;
 using System.Xml.Linq;
-using System.Xml.XPath;
 
 namespace Baku.VMagicMirror
 {
@@ -10,39 +9,47 @@ namespace Baku.VMagicMirror
     /// </summary>
     public class DirectSettingFileReader
     {
-        public void Load()
+        public static DirectSettingFileReader Load()
         {
             try
             {
-                LoadPropertiesFromSettingFile();
+                if (SpecialFiles.AutoSaveSettingFileExists())
+                {
+                    using var reader = new StreamReader(SpecialFiles.AutoSaveSettingFilePath);
+                    return new DirectSettingFileReader(XDocument.Load(reader));
+                }
             }
             catch (Exception ex)
             {
                 LogOutput.Instance.Write(ex);
-                TransparentBackground = false;
             }
+            return new DirectSettingFileReader(null);
         }
-        
-        public bool TransparentBackground { get; private set; }
 
-        private void LoadPropertiesFromSettingFile()
+        public bool TransparentBackground { get; }
+        public string AutoLoadFilePath { get; }
+        public string AutoLoadEmbeddedAvatarId { get; }
+
+        public DirectSettingFileReader(XDocument document)
         {
-            if (!SpecialFiles.AutoSaveSettingFileExists())
+            var data = document?.Element("SaveData");
+            if (data == null) return;
+
+            TransparentBackground = IsTrue(data.Element("WindowSetting")?.Element("IsTransparent"));
+
+            // WPF の SettingFileIo と MainWindowViewModel と同じ条件・優先順。VRoid Hub は確認が必要。
+            if (!IsTrue(data.Element("IsInternalSaveFile")) || !IsTrue(data.Element("AutoLoadLastLoadedVrm")))
             {
                 return;
             }
 
-            try
+            AutoLoadFilePath = data.Element("LastLoadedVrmFilePath")?.Value;
+            if (string.IsNullOrEmpty(AutoLoadFilePath))
             {
-                using var sr = new StreamReader(SpecialFiles.AutoSaveSettingFilePath);
-                var doc = XDocument.Load(sr);
-                var node = doc.XPathSelectElement("/SaveData/WindowSetting/IsTransparent");
-                TransparentBackground = node != null && bool.TryParse(node.Value, out var result) && result;
-            }
-            catch (Exception ex)
-            {
-                LogOutput.Instance.Write(ex);
+                AutoLoadEmbeddedAvatarId = data.Element("LastLoadedEmbeddedAvatarId")?.Value;
             }
         }
+
+        private static bool IsTrue(XElement element) => bool.TryParse(element?.Value, out var value) && value;
     }
 }

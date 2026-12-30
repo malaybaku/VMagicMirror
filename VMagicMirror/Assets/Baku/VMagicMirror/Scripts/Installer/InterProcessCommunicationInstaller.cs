@@ -11,6 +11,8 @@ namespace Baku.VMagicMirror.Installer
         
         public override void Install(DiContainer container)
         {
+            container.BindInstance(DirectSettingFileReader.Load());
+
             container
                 .BindInterfacesTo<MmfBasedMessageIo>()
                 .AsCached();

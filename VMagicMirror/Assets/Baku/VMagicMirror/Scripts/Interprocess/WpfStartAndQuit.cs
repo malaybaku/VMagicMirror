@@ -23,6 +23,8 @@ namespace Baku.VMagicMirror
                 ConfigExePath
                 );
         private IMessageSender _sender;
+        private VRM10LoadController _avatarLoader;
+        private DirectSettingFileReader _startupSettings;
 
         private List<IReleaseBeforeQuit> _releaseItems = new();
 
@@ -30,10 +32,13 @@ namespace Baku.VMagicMirror
         private readonly Atomic<bool> _releaseCompleted = new();
 
         [Inject]
-        public void Initialize(IMessageSender sender, List<IReleaseBeforeQuit> releaseNeededItems)
+        public void Initialize(IMessageSender sender, List<IReleaseBeforeQuit> releaseNeededItems,
+            VRM10LoadController avatarLoader, DirectSettingFileReader startupSettings)
         {
             _sender = sender;
             _releaseItems = releaseNeededItems;
+            _avatarLoader = avatarLoader;
+            _startupSettings = startupSettings;
         }
         
         private void Start()
@@ -133,8 +138,6 @@ namespace Baku.VMagicMirror
             }
             
             StartProcess(path);
-            // WPF側のウィンドウ閉じでUnity側が閉じられるようにProcess Idを教えておく。これはEditorの場合は不要
-            _sender.SendCommand(MessageFactory.SetUnityProcessId(Process.GetCurrentProcess().Id));
         }
 
         private void ActivateWpfFromEditor()
@@ -179,6 +182,14 @@ namespace Baku.VMagicMirror
                 Arguments = args,
             };
             Process.Start(startInfo);
+            if (!Application.isEditor)
+            {
+                // WPF側のウィンドウ閉じでUnity側が閉じられるようにProcess Idを教えておく。
+                _sender.SendCommand(MessageFactory.SetUnityProcessId(Process.GetCurrentProcess().Id));
+            }
+
+            // ファイル読み込み等の同期処理で WPF 自体の起動を遅らせない。
+            _avatarLoader.BeginStartupLoad(_startupSettings);
         }
     }
 }

@@ -47,6 +47,7 @@ namespace Baku.VMagicMirror
 
         private Vrm10Instance _instance = null;
         private MouvLoadSource _mouvSource;
+        private StartupAvatarLoad _startupLoad;
         
         [Inject]
         public VRM10LoadController(
@@ -74,6 +75,7 @@ namespace Baku.VMagicMirror
 
         public void Initialize()
         {
+            _receiver.AssignCommandHandler(VmmCommands.StartupEnded, _ => DiscardStartupLoad());
             _receiver.AssignCommandHandler(
                 VmmCommands.OpenVrmPreview,
                 message =>
@@ -83,6 +85,7 @@ namespace Baku.VMagicMirror
                         return;
                     }
 
+                    DiscardStartupLoad();
                     LoadModelForPreview(message.GetStringValue()).Forget();
                 });
             _receiver.AssignCommandHandler(
@@ -115,13 +118,47 @@ namespace Baku.VMagicMirror
                 .AddTo(_disposable);
 
             _preloadData.LoadRequested
-                .Subscribe(value => LoadModelAsync(preload: value.Data).Forget())
+                .Subscribe(value =>
+                {
+                    DiscardStartupLoad();
+                    LoadModelAsync(preload: value.Data).Forget();
+                })
                 .AddTo(_disposable);
         }
+
+        public void BeginStartupLoad(DirectSettingFileReader settings)
+        {
+            if (_preloadData.ShouldIgnoreNonPreloadData || _startupLoad != null) return;
+
+            var path = settings.AutoLoadFilePath;
+            if (!string.IsNullOrEmpty(path))
+            {
+                if (File.Exists(path) && IsSupportedModel(path))
+                {
+                    LoadModelAsync(path: path, speculative: true).Forget();
+                }
+            }
+            else if (!string.IsNullOrEmpty(settings.AutoLoadEmbeddedAvatarId))
+            {
+                var entry = _embeddedAvatars.Available.FirstOrDefault(e => e.info.id == settings.AutoLoadEmbeddedAvatarId);
+                if (entry != null) LoadModelAsync(embedded: entry, speculative: true).Forget();
+            }
+        }
+
+        // Open と StartupEnded は同じフレームでも届く。要求に合流した時点で先読みの管理から外す。
+        private StartupAvatarLoad TakeStartupLoad()
+        {
+            var load = _startupLoad;
+            _startupLoad = null;
+            return load;
+        }
+
+        private void DiscardStartupLoad() => TakeStartupLoad()?.Cancel();
 
         public void Dispose()
         {
             _disposable.Dispose();
+            DiscardStartupLoad();
             _cts?.Cancel();
             _cts?.Dispose();
             ReleaseCurrentVrm();
@@ -181,6 +218,8 @@ namespace Baku.VMagicMirror
 
         private void LoadModelFromFile(string path)
         {
+            if (TakeStartupLoad()?.TryAccept(path, null) == true) return;
+
             if (!File.Exists(path))
             {
                 NotifyLoadModelFromFileEnded();
@@ -200,37 +239,53 @@ namespace Baku.VMagicMirror
         private void LoadEmbeddedAvatar(string id)
         {
             var entry = _embeddedAvatars.Available.FirstOrDefault(e => e.info.id == id);
+            var startup = TakeStartupLoad();
             if (_preloadData.ShouldIgnoreNonPreloadData || entry == null)
             {
+                startup?.Cancel();
                 NotifyLoadModelFromFileEnded();
                 return;
             }
 
             _previewBroker.RequestHide();
+            if (startup?.TryAccept(null, entry) == true) return;
             LoadModelAsync(embedded: entry).Forget();
         }
 
-        private async UniTaskVoid LoadModelAsync(string path = null, EmbeddedAvatar embedded = null, byte[] preload = null)
+        private async UniTaskVoid LoadModelAsync(
+            string path = null, EmbeddedAvatar embedded = null, byte[] preload = null, bool speculative = false)
         {
-            var model = new LocalAvatarImport();
+            using var startup = speculative ? new StartupAvatarLoad(path, embedded, _cts.Token) : null;
+            if (startup != null) _startupLoad = startup;
+            var ct = startup?.Token ?? _cts.Token;
+            var model = new LocalAvatarImport(ct, startup?.Requested);
             UniTask import;
             try
             {
-                import = path != null ? model.ImportFileAsync(path, _cts.Token)
-                    : embedded != null ? model.ImportEmbeddedAsync(embedded, _cts.Token)
-                    : model.ImportBytesAsync(preload, _cts.Token);
+                import = path != null ? model.ImportFileAsync(path)
+                    : embedded != null ? model.ImportEmbeddedAsync(embedded)
+                    : model.ImportBytesAsync(preload);
             }
             catch (Exception ex)
             {
                 model.Dispose();
+                if (startup != null && !await startup.Requested)
+                {
+                    LogOutput.Instance.Write(ex);
+                    return;
+                }
                 NotifyLoadModelFromFileEnded();
                 HandleLoadError(ex);
                 return;
             }
 
+            // インポートはすでに進行中。WPF が要求するまで、エラーを含めて結果を外に出さない。
+            var requested = startup == null || await startup.Requested;
             try
             {
+                // UniVRM には途中でキャンセルできない区間があるため、破棄時も完了を待って解放する。
                 await import;
+                if (!requested) return;
                 // ロード完了が Update 後だと、最初のポーズに更新前の IK 目標が使われる。
                 // 新モデルは非表示のまま待ち、次の Update に間に合うタイミングで切り替える。
                 await UniTask.NextFrame(PlayerLoopTiming.EarlyUpdate);
@@ -240,6 +295,11 @@ namespace Baku.VMagicMirror
             }
             catch (Exception ex)
             {
+                if (!requested || ct.IsCancellationRequested)
+                {
+                    if (ex is not OperationCanceledException) LogOutput.Instance.Write(ex);
+                    return;
+                }
                 if (model.Instance != null && _instance == model.Instance)
                 {
                     // SetModel で所有権を移した後のセットアップ中に失敗した場合。
@@ -251,7 +311,10 @@ namespace Baku.VMagicMirror
             finally
             {
                 try { model?.Dispose(); }
-                finally { NotifyLoadModelFromFileEnded(); }
+                finally
+                {
+                    if (requested) NotifyLoadModelFromFileEnded();
+                }
             }
         }
 
@@ -294,6 +357,7 @@ namespace Baku.VMagicMirror
 
         public void OnVrmLoadedFromVRoidHub(string modelId, Vrm10Instance instance, bool isVrm10)
         {
+            DiscardStartupLoad();
             try 
             {
                 //オクルージョン関連は切っておく:

@@ -154,6 +154,27 @@ v5.3.0以前のバージョンでは日本語、英語、および部分的に�
 事例として、COMODO Internet Securityの使用時にこの現象が起きることが報告されています。
 
 
+#### VRoid Hubのアバターをロードするとファイルパスのエラーが表示される
+{: .doc-sec2 }
+
+VRoid Hubからモデルをロードしようとして失敗し、エラーメッセージに `vroid_sdk\character_model_version_cache_files` というテキストが含まれる場合、PCに保存されたアバターのキャッシュ状態に問題がある可能性があります。
+
+この場合、下記の手順でキャッシュを削除して再実行します。この操作はVMagicMirrorの設定やPC上のVRMファイルには影響しません。
+
+<div class="doc-ul" markdown="1">
+
+1. VMagicMirrorを終了します。
+2. ファイルエクスプローラーのアドレスバーに `%LOCALAPPDATA%\Temp\DefaultCompany\VMagicMirror` を貼り付けてEnterキーを押すことで、アプリケーションのキャッシュフォルダを開きます。
+3. 開いたフォルダに `vroid_sdk` フォルダがあることを確認し、このフォルダの名前を `vroid_sdk_backup` などの別名に変更します。
+4. VMagicMirrorを起動し、`VRoid Hubで選択` からもう一度アバターをロードします。アバターはVRoid Hubから再ダウンロードされます。
+
+</div>
+
+もし手順3でフォルダが使用中であるなどと表示された場合は、VMagicMirrorが完全に終了していることや、 `vroid_sdk` のフォルダを開いている他のエクスプローラーがないか確認したあと、もう一度名前を変更してください。
+
+本手順でアバターがロードできた場合、手順3で退避した `vroid_sdk_backup` に相当するフォルダは削除して問題ありません。
+
+
 #### 影が綺麗に映らない
 {: .doc-sec2 }
 

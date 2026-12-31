@@ -47,6 +47,7 @@ namespace Baku.VMagicMirror
 
         private Vrm10Instance _instance = null;
         private MouvLoadSource _mouvSource;
+        private StartupAvatarLoad _startupLoad;
         
         [Inject]
         public VRM10LoadController(
@@ -74,6 +75,7 @@ namespace Baku.VMagicMirror
 
         public void Initialize()
         {
+            _receiver.AssignCommandHandler(VmmCommands.StartupEnded, _ => DiscardStartupLoad());
             _receiver.AssignCommandHandler(
                 VmmCommands.OpenVrmPreview,
                 message =>
@@ -83,6 +85,7 @@ namespace Baku.VMagicMirror
                         return;
                     }
 
+                    DiscardStartupLoad();
                     LoadModelForPreview(message.GetStringValue()).Forget();
                 });
             _receiver.AssignCommandHandler(
@@ -96,7 +99,7 @@ namespace Baku.VMagicMirror
                     }
 
                     _previewBroker.RequestHide();
-                    LoadModelFromFileAsync(message.GetStringValue()).Forget();
+                    LoadModelFromFile(message.GetStringValue());
                 });
             _receiver.AssignCommandHandler(
                 VmmCommands.OpenEmbeddedAvatar,
@@ -115,22 +118,53 @@ namespace Baku.VMagicMirror
                 .AddTo(_disposable);
 
             _preloadData.LoadRequested
-                .Subscribe(value => LoadModelFromBytesAsync(value.Data).Forget())
+                .Subscribe(value =>
+                {
+                    DiscardStartupLoad();
+                    LoadModelAsync(preload: value.Data).Forget();
+                })
                 .AddTo(_disposable);
         }
+
+        public void BeginStartupLoad(DirectSettingFileReader settings)
+        {
+            if (_preloadData.ShouldIgnoreNonPreloadData || _startupLoad != null) return;
+
+            var path = settings.AutoLoadFilePath;
+            if (!string.IsNullOrEmpty(path))
+            {
+                if (File.Exists(path) && IsSupportedModel(path))
+                {
+                    LoadModelAsync(path: path, speculative: true).Forget();
+                }
+            }
+            else if (!string.IsNullOrEmpty(settings.AutoLoadEmbeddedAvatarId))
+            {
+                var entry = _embeddedAvatars.Available.FirstOrDefault(e => e.info.id == settings.AutoLoadEmbeddedAvatarId);
+                if (entry != null) LoadModelAsync(embedded: entry, speculative: true).Forget();
+            }
+        }
+
+        // Open と StartupEnded は同じフレームでも届く。要求に合流した時点で先読みの管理から外す。
+        private StartupAvatarLoad TakeStartupLoad()
+        {
+            var load = _startupLoad;
+            _startupLoad = null;
+            return load;
+        }
+
+        private void DiscardStartupLoad() => TakeStartupLoad()?.Cancel();
 
         public void Dispose()
         {
             _disposable.Dispose();
+            DiscardStartupLoad();
             _cts?.Cancel();
             _cts?.Dispose();
             ReleaseCurrentVrm();
         }
 
-        private static bool IsMouv(string path) =>
-            string.Equals(Path.GetExtension(path), ".mouv", StringComparison.OrdinalIgnoreCase);
-
-        private static bool IsSupportedModel(string path) => IsMouv(path) ||
+        private static bool IsSupportedModel(string path) => LocalAvatarImport.IsMouv(path) ||
             string.Equals(Path.GetExtension(path), ".vrm", StringComparison.OrdinalIgnoreCase);
         
         private async UniTaskVoid LoadModelForPreview(string path)
@@ -150,7 +184,7 @@ namespace Baku.VMagicMirror
             MouvLoadSource source = null;
             try
             {
-                source = IsMouv(path) ? new MouvLoadSource(path) : null;
+                source = LocalAvatarImport.IsMouv(path) ? new MouvLoadSource(path) : null;
                 var bytes = source != null ? source.Data.VrmBytes : File.ReadAllBytes(path);
                 //コールバックが呼ばれて終わり、インスタンスはすぐ捨てる
                 instance = await UniVrmLoader.LoadBytesAsync(bytes,
@@ -182,8 +216,10 @@ namespace Baku.VMagicMirror
             LocalVrmLoadEnded?.Invoke();
         }
 
-        private async UniTaskVoid LoadModelFromFileAsync(string path)
+        private void LoadModelFromFile(string path)
         {
+            if (TakeStartupLoad()?.TryAccept(path, null) == true) return;
+
             if (!File.Exists(path))
             {
                 NotifyLoadModelFromFileEnded();
@@ -197,105 +233,107 @@ namespace Baku.VMagicMirror
                 return;
             }
 
-            byte[] bytes;
-            MouvLoadSource source = null;
-            try
-            { 
-                source = IsMouv(path) ? new MouvLoadSource(path) : null;
-                bytes = source != null ? source.Data.VrmBytes : File.ReadAllBytes(path);
-            }
-            catch (Exception ex)
-            {
-                source?.Dispose();
-                NotifyLoadModelFromFileEnded();
-                HandleLoadError(ex);
-                return;
-            }
-
-            await LoadModelFromBytesAsync(bytes, source);
+            LoadModelAsync(path: path).Forget();
         }
 
         private void LoadEmbeddedAvatar(string id)
         {
             var entry = _embeddedAvatars.Available.FirstOrDefault(e => e.info.id == id);
+            var startup = TakeStartupLoad();
             if (_preloadData.ShouldIgnoreNonPreloadData || entry == null)
             {
+                startup?.Cancel();
                 NotifyLoadModelFromFileEnded();
                 return;
             }
 
             _previewBroker.RequestHide();
-            try
-            {
-                var bytes = entry.model.bytes;
-                var source = entry.isMouv ? new MouvLoadSource(bytes) : null;
-                LoadModelFromBytesAsync(source == null ? bytes : source.Data.VrmBytes, source, entry.info).Forget();
-            }
-            catch (Exception ex)
-            {
-                NotifyLoadModelFromFileEnded();
-                HandleLoadError(ex);
-            }
+            if (startup?.TryAccept(null, entry) == true) return;
+            LoadModelAsync(embedded: entry).Forget();
         }
 
-        private async UniTask LoadModelFromBytesAsync(byte[] bytes, MouvLoadSource source = null, EmbeddedAvatarInfo embedded = null)
+        private async UniTaskVoid LoadModelAsync(
+            string path = null, EmbeddedAvatar embedded = null, byte[] preload = null, bool speculative = false)
         {
-            Vrm10Instance instance = null;
-            var modelVersion = CurrentModelVersion.Unloaded;
+            using var startup = speculative ? new StartupAvatarLoad(path, embedded, _cts.Token) : null;
+            if (startup != null) _startupLoad = startup;
+            var ct = startup?.Token ?? _cts.Token;
+            var model = new LocalAvatarImport(ct, startup?.Requested);
+            UniTask import;
             try
             {
-                instance = await UniVrmLoader.LoadBytesAsync(bytes,
-                    canLoadVrm0X: true, // Migrate embedded VRM 0.x before applying .mouv material overrides.
-                    controlRigGenerationOption: ControlRigGenerationOption.Generate,
-                    showMeshes: false,
-                    materialGenerator: new VmmUrpVrm10MaterialDescriptorGenerator(),
-                    vrmMetaInformationCallback: (_, meta, _) =>
-                        modelVersion = meta != null ? CurrentModelVersion.Vrm10 : CurrentModelVersion.Vrm0x,
-                    ct: _cts.Token
-                );
-
-                // ロード完了が Update 後だと、最初のポーズに更新前の IK 目標が使われる。
-                // 新モデルは非表示のまま待ち、次の Update に間に合うタイミングで切り替える。
-                instance.UpdateType = Vrm10Instance.UpdateTypes.None;
-                await UniTask.NextFrame(PlayerLoopTiming.EarlyUpdate);
-                if (_cts.IsCancellationRequested)
-                {
-                    Object.Destroy(instance.gameObject);
-                    return;
-                }
-
-                source?.Apply(instance);
-                instance.GetComponent<UniGLTF.RuntimeGltfInstance>().ShowMeshes();
-
-                //NOTE: VRM 0.xのcontext.EnableUpdateWhenOffscreen();に相当する。
-                //LoadBytesAsyncの一貫で実行されてそうだったら消してもいい
-                foreach(var sr in instance.gameObject.GetComponentsInChildren<SkinnedMeshRenderer>())
-                {
-                    sr.updateWhenOffscreen = true;
-                }
-                
-                SetModel(instance, modelVersion, source);
-                source = null;
-                _sender.SendCommand(MessageFactory.ModelNameConfirmedOnLoad(
-                    embedded?.displayName ?? ("VRM File: " + instance.Vrm.Meta.Name)));
-                if (embedded != null)
-                {
-                    _sender.SendCommand(Message.String(VmmServerCommands.EmbeddedAvatarLoaded, embedded.id));
-                }
+                import = path != null ? model.ImportFileAsync(path)
+                    : embedded != null ? model.ImportEmbeddedAsync(embedded)
+                    : model.ImportBytesAsync(preload);
             }
             catch (Exception ex)
             {
-                if (instance != null)
+                model.Dispose();
+                if (startup != null && !await startup.Requested)
                 {
-                    if (_instance == instance) ReleaseCurrentVrm();
-                    else Object.Destroy(instance.gameObject);
+                    LogOutput.Instance.Write(ex);
+                    return;
+                }
+                NotifyLoadModelFromFileEnded();
+                HandleLoadError(ex);
+                return;
+            }
+
+            // インポートはすでに進行中。WPF が要求するまで、エラーを含めて結果を外に出さない。
+            var requested = startup == null || await startup.Requested;
+            try
+            {
+                // UniVRM には途中でキャンセルできない区間があるため、破棄時も完了を待って解放する。
+                await import;
+                if (!requested) return;
+                // ロード完了が Update 後だと、最初のポーズに更新前の IK 目標が使われる。
+                // 新モデルは非表示のまま待ち、次の Update に間に合うタイミングで切り替える。
+                await UniTask.NextFrame(PlayerLoopTiming.EarlyUpdate);
+                if (_cts.IsCancellationRequested) return;
+                ApplyModel(model);
+                model = null; // 以降は ReleaseCurrentVrm で解放する。
+            }
+            catch (Exception ex)
+            {
+                if (!requested || ct.IsCancellationRequested)
+                {
+                    if (ex is not OperationCanceledException) LogOutput.Instance.Write(ex);
+                    return;
+                }
+                if (model.Instance != null && _instance == model.Instance)
+                {
+                    // SetModel で所有権を移した後のセットアップ中に失敗した場合。
+                    model = null;
+                    ReleaseCurrentVrm();
                 }
                 HandleLoadError(ex);
             }
             finally
             {
-                try { source?.Dispose(); }
-                finally { NotifyLoadModelFromFileEnded(); }
+                try { model?.Dispose(); }
+                finally
+                {
+                    if (requested) NotifyLoadModelFromFileEnded();
+                }
+            }
+        }
+
+        private void ApplyModel(LocalAvatarImport model)
+        {
+            var instance = model.Instance;
+            model.Source?.Apply(instance);
+            instance.GetComponent<UniGLTF.RuntimeGltfInstance>().ShowMeshes();
+            foreach (var sr in instance.gameObject.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                sr.updateWhenOffscreen = true;
+            }
+
+            SetModel(instance, model.Version, model.Source);
+            _sender.SendCommand(MessageFactory.ModelNameConfirmedOnLoad(
+                model.Embedded?.displayName ?? ("VRM File: " + instance.Vrm.Meta.Name)));
+            if (model.Embedded != null)
+            {
+                _sender.SendCommand(Message.String(VmmServerCommands.EmbeddedAvatarLoaded, model.Embedded.id));
             }
         }
         
@@ -319,6 +357,7 @@ namespace Baku.VMagicMirror
 
         public void OnVrmLoadedFromVRoidHub(string modelId, Vrm10Instance instance, bool isVrm10)
         {
+            DiscardStartupLoad();
             try 
             {
                 //オクルージョン関連は切っておく:

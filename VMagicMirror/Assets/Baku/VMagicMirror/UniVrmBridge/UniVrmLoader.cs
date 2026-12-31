@@ -43,7 +43,8 @@ namespace Baku.VMagicMirror
             bool showMeshes = true,
             IMaterialDescriptorGenerator materialGenerator = null,
             Action<Texture2D, Meta, Vrm0Meta> vrmMetaInformationCallback = null,
-            CancellationToken ct = default)
+            CancellationToken ct = default,
+            Task<bool> springBoneActivation = null)
         {
             // UniVRM can modify its input during coordinate conversion, including VRM 0.x migration.
             // Keep callers' bytes reusable for previews, repeated loads and override validation.
@@ -52,7 +53,23 @@ namespace Baku.VMagicMirror
                 vrmMetaInformationCallback: vrmMetaInformationCallback == null
                     ? null
                     : (thumbnail, meta, oldMeta) => vrmMetaInformationCallback(thumbnail, meta, oldMeta),
-                ct: ct);
+                ct: ct,
+                springboneRuntime: springBoneActivation == null ? null : new DeferredSpringBoneRuntime(springBoneActivation));
+        }
+
+        // UpdateType=None でも共有の FastSpringBoneService は動く。未採用のモデルを登録すると
+        // 待機中に物理が進み、破棄時に UniGLTF のバッファ再構築でバックアップ領域も残る。
+        // インポート終盤の登録だけ要求まで待ち、破棄時は登録をスキップして UniVRM の後片付けに進む。
+        private sealed class DeferredSpringBoneRuntime : Vrm10FastSpringboneRuntime, IVrm10SpringBoneRuntime
+        {
+            private readonly Task<bool> _activation;
+
+            public DeferredSpringBoneRuntime(Task<bool> activation) => _activation = activation;
+
+            async Task IVrm10SpringBoneRuntime.InitializeAsync(Vrm10Instance instance, IAwaitCaller awaitCaller)
+            {
+                if (await _activation) await base.InitializeAsync(instance, awaitCaller);
+            }
         }
 
         // FastSpringBoneService は登録済みの全モデルを一括更新する。初回の追加計算中だけ手動に切り替える。

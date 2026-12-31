@@ -10,6 +10,7 @@ namespace Baku.VMagicMirror
         private readonly IVRMLoadable _vrmLoadable;
         private readonly StartupLoadingCover _cover;
         private readonly IVRMPreloadData _preloadData;
+        private readonly DirectSettingFileReader _startupSettings;
         
         private bool _fadeOutCalled;
         private bool _delayFadeout;
@@ -22,11 +23,13 @@ namespace Baku.VMagicMirror
             IMessageReceiver receiver,
             IVRMLoadable vrmLoadable,
             StartupLoadingCover cover,
+            DirectSettingFileReader startupSettings,
             [InjectOptional] IVRMPreloadData preloadData)
         {
             _receiver = receiver;
             _vrmLoadable = vrmLoadable;
             _cover = cover;
+            _startupSettings = startupSettings;
             _preloadData = preloadData ?? new EmptyVRMPreloadData();
         }
         
@@ -53,9 +56,7 @@ namespace Baku.VMagicMirror
             _receiver.AssignCommandHandler(VmmCommands.OpenEmbeddedAvatar, _ => DelayFadeoutForModel());
 
             // 透過背景の場合は蓋絵が残るとかえって邪魔なため、早めに外す
-            var settingReader = new DirectSettingFileReader();
-            settingReader.Load();
-            if (settingReader.TransparentBackground)
+            if (_startupSettings.TransparentBackground)
             {
                 FadeOutLoadingCoverImmediate();
             }

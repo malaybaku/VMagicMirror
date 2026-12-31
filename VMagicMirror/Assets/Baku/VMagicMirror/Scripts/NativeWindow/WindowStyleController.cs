@@ -69,6 +69,7 @@ namespace Baku.VMagicMirror
         private const float AlphaLerpFactor = 0.2f;
 
         private WindowStateRepository _windowStateRepository;
+        private DirectSettingFileReader _startupSettings;
         private CameraUtilWrapper _camera;
         private CameraBackgroundColorController _cameraBackgroundColorController;
         private CropAndOutlineController _cropAndOutlineController;
@@ -85,7 +86,7 @@ namespace Baku.VMagicMirror
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
         private static void HideWindowOnTransparentStartup()
         {
-            if (!ReadTransparentBackgroundSetting())
+            if (!DirectSettingFileReader.Load().TransparentBackground)
             {
                 return;
             }
@@ -114,6 +115,7 @@ namespace Baku.VMagicMirror
             IVRMLoadable vrmLoadable, 
             IMessageReceiver receiver, 
             IKeyMouseEventSource keyboardEventSource,
+            DirectSettingFileReader startupSettings,
             WindowStateRepository windowStateRepository,
             CameraUtilWrapper cameraUtilWrapper,
             CameraBackgroundColorController cameraBackgroundColorController,
@@ -122,6 +124,7 @@ namespace Baku.VMagicMirror
             )
         {
             _windowStateRepository = windowStateRepository;
+            _startupSettings = startupSettings;
             _camera = cameraUtilWrapper;
             _buddyObjectRaycastChecker = buddyObjectRaycastChecker;
             _cameraBackgroundColorController = cameraBackgroundColorController;
@@ -223,20 +226,13 @@ namespace Baku.VMagicMirror
             _mouseObserve = null;
         }
 
-        private static bool ReadTransparentBackgroundSetting()
-        {
-            var reader = new DirectSettingFileReader();
-            reader.Load();
-            return reader.TransparentBackground;
-        }
-
         private async UniTaskVoid RestoreStartupWindowAsync(CancellationToken cancellationToken)
         {
             var cloakedWindow = _startupCloakedWindow;
             _startupCloakedWindow = IntPtr.Zero;
             try
             {
-                if (cloakedWindow != IntPtr.Zero || ReadTransparentBackgroundSetting())
+                if (cloakedWindow != IntPtr.Zero || _startupSettings.TransparentBackground)
                 {
                     // クリックスルー等は従来通り WPF からの設定を待ち、見た目だけ先に適用する。
                     SetWindowTransparency(true);

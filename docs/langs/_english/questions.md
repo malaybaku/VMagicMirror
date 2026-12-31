@@ -144,6 +144,26 @@ Please try to disable the security software in this case.
 
 As far as the creator knows, COMODO Internet Security leads this issue, but it is just an example.
 
+#### I see a file path in an error message when loading an avatar from VRoid Hub
+{: .doc-sec2 }
+
+If an avatar fails to load from VRoid Hub and the error message includes `vroid_sdk\character_model_version_cache_files`, there may be a problem with the avatar cache on your PC.
+
+Follow these steps to clear the cache and try again. This won't affect your VMagicMirror settings or the VRM files on your PC.
+
+<div class="doc-ul" markdown="1">
+
+1. Exit VMagicMirror.
+2. In File Explorer, paste `%LOCALAPPDATA%\Temp\DefaultCompany\VMagicMirror` into the address bar and press Enter to open VMagicMirror's cache folder.
+3. Find the `vroid_sdk` folder and give it a different name, such as `vroid_sdk_backup`.
+4. Start VMagicMirror and select `Choose on VRoid Hub` to load the avatar again. VMagicMirror will download a fresh copy from VRoid Hub.
+
+</div>
+
+If Windows reports that the folder is in use during step 3, make sure VMagicMirror has closed completely. Close any File Explorer tabs or windows showing `vroid_sdk` or its subfolders, then try renaming the folder again.
+
+Once the avatar loads successfully, you can safely delete the backup folder you renamed in step 3 (for example, `vroid_sdk_backup`).
+
 #### Shadow looks not good
 {: .doc-sec2 }
 
